@@ -1,0 +1,429 @@
+{
+  "schema_version": "1.0",
+  "code": "A1-01A",
+  "slug": "01a-identities",
+  "title": "Identities: Comparing Like Terms & Substitution",
+  "subtitle": "Mastering HKDSE Section A(1) & Paper 2 MCQ Identity Techniques",
+  "tags": [
+    "Identities",
+    "Comparing Like Terms",
+    "Substitution",
+    "HKDSE Math A(1)"
+  ],
+  "exam_weight_note": "Featured in HKDSE Paper 1 Section A(1) (3-4 marks) and Paper 2 MCQ (Q1-Q8, 1-2 questions every year).",
+  "sub_skills": [
+    {
+      "skill_id": "S1",
+      "skill_title": "Comparing Like Terms (Coefficients & Constant Terms)",
+      "when_to_use": "Use when both sides of an identity are expressed in expanded or easily expandable polynomial form, and matching corresponding powers of x gives direct linear equations.",
+      "interactive_demo_idea": "Visual Balance Scale where matching x^2, x^1, and constant weights lock into place, illustrating that like-power coefficients on the left must equal those on the right.",
+      "steps": [
+        {
+          "step_num": 1,
+          "action": "Expand both L.H.S. and R.H.S. completely into standard polynomial form.",
+          "example_html": "Expand 2(3<i>x</i> &minus; 4) + 5<i>x</i> &equiv; <i>ax</i> + <i>b</i> &rArr; 6<i>x</i> &minus; 8 + 5<i>x</i> &equiv; <i>ax</i> + <i>b</i>"
+        },
+        {
+          "step_num": 2,
+          "action": "Group terms by power of x (x^2 terms, x terms, constant terms).",
+          "example_html": "Combine like terms on L.H.S.: 11<i>x</i> &minus; 8 &equiv; <i>ax</i> + <i>b</i>"
+        },
+        {
+          "step_num": 3,
+          "action": "Equate corresponding coefficients to solve for unknown constants.",
+          "example_html": "Equate coefficients: <i>a</i> = 11, <i>b</i> = &minus;8."
+        }
+      ],
+      "common_trap": "Forgetting to distribute negative signs across brackets or equating terms with different powers of x."
+    },
+    {
+      "skill_id": "S2",
+      "skill_title": "Factor-Zero Substitution ('Kill-the-Bracket' Method)",
+      "when_to_use": "Use when the identity contains linear factor brackets like (x - k) or (x + k). Setting x = k or x = -k eliminates whole terms instantly.",
+      "interactive_demo_idea": "'Zap' button over brackets like (x - 4) that substitutes x = 4, causing that entire term to turn to 0 and revealing the remaining target constant.",
+      "steps": [
+        {
+          "step_num": 1,
+          "action": "Identify the root of a factor bracket (e.g. if bracket is (x - r), set x = r).",
+          "example_html": "Given (<i>x</i> + 6)(<i>x</i> &minus; 2) + <i>k</i> &equiv; (<i>x</i> &minus; 1)<sup>2</sup> &minus; 20, choose <i>x</i> = 2 to kill the bracket."
+        },
+        {
+          "step_num": 2,
+          "action": "Substitute x = r into BOTH L.H.S. and R.H.S. simultaneously.",
+          "example_html": "L.H.S. = (2 + 6)(0) + <i>k</i> = <i>k</i>. R.H.S. = (2 &minus; 1)<sup>2</sup> &minus; 20 = 1 &minus; 20 = &minus;19."
+        },
+        {
+          "step_num": 3,
+          "action": "Evaluate the arithmetic on both sides to solve for the target constant directly.",
+          "example_html": "<i>k</i> = &minus;19."
+        }
+      ],
+      "common_trap": "Substituting x = r into only one side of the identity, or making sign errors when squaring negative bases."
+    },
+    {
+      "skill_id": "S3",
+      "skill_title": "Hybrid Method (x^2-Coefficient Matching + Substitution)",
+      "when_to_use": "Use when an identity contains multiple unknown constants where matching the leading coefficient (x^2) immediately gives one constant, and substituting a convenient value solves the remaining unknown.",
+      "interactive_demo_idea": "Dual-action puzzle slider where Step 1 locks leading constant p via x^2 coefficient inspection, and Step 2 evaluates a zero-point to unlock q.",
+      "steps": [
+        {
+          "step_num": 1,
+          "action": "Inspect coefficients of x^2 on both sides to determine leading constant immediately.",
+          "example_html": "<i>p</i>(<i>x</i> + 2)<sup>2</sup> + <i>q</i>(<i>x</i> &minus; 1) &equiv; 3<i>x</i><sup>2</sup> + 14<i>x</i> + 7. Compare <i>x</i><sup>2</sup> coefficients: <i>p</i> = 3."
+        },
+        {
+          "step_num": 2,
+          "action": "Substitute a simple value (e.g. x = 0 or a bracket root) into the identity.",
+          "example_html": "Substitute <i>x</i> = &minus;2: 0 + <i>q</i>(&minus;2 &minus; 1) = 3(&minus;2)<sup>2</sup> + 14(&minus;2) + 7."
+        },
+        {
+          "step_num": 3,
+          "action": "Use the known leading constant to solve for the remaining constant.",
+          "example_html": "&minus;3<i>q</i> = 12 &minus; 28 + 7 = &minus;9 &rArr; <i>q</i> = 3."
+        }
+      ],
+      "common_trap": "Assuming the leading x^2 coefficient is always 1 when a multiplier p or a is attached to a squared term like p(x + k)^2."
+    },
+    {
+      "skill_id": "S4",
+      "skill_title": "Multi-Bracket Cascades & Ratio Determination",
+      "when_to_use": "Use for advanced Paper 2 questions with 3 unknowns (a, b, c) or ratio expressions a : b : c where sequential substitution of multiple bracket roots or comparing coefficients across all powers produces a clean system.",
+      "interactive_demo_idea": "Domino Cascade visualizer where substituting x = -1 unlocks a, which then feeds into x = 0 to unlock b, and finally yields ratio a : b : c.",
+      "steps": [
+        {
+          "step_num": 1,
+          "action": "Identify all bracket roots or equate coefficients power by power.",
+          "example_html": "Given 2<i>x</i><sup>2</sup> &minus; 8<i>ax</i> + 3<i>b</i> &equiv; <i>x</i>(2<i>x</i> &minus; <i>b</i>) + 5<i>c</i>."
+        },
+        {
+          "step_num": 2,
+          "action": "Extract equations linking pairs of constants.",
+          "example_html": "Compare <i>x</i>: &minus;8<i>a</i> = &minus;<i>b</i> &rArr; <i>b</i> = 8<i>a</i> &rArr; <i>a</i> : <i>b</i> = 1 : 8."
+        },
+        {
+          "step_num": 3,
+          "action": "Express all constants in terms of one variable to form normalized ratio a : b : c.",
+          "example_html": "Compare constants: 3<i>b</i> = 5<i>c</i> &rArr; <i>a</i> : <i>b</i> : <i>c</i> = 5 : 40 : 24."
+        }
+      ],
+      "common_trap": "Setting up messy 3-variable simultaneous equations instead of picking zero-points or equating coefficients directly."
+    }
+  ],
+  "formulas": [
+    {
+      "formula_id": "F1",
+      "name": "Perfect Square Identity (Addition)",
+      "formula_html": "(<i>a</i> + <i>b</i>)<sup>2</sup> &equiv; <i>a</i><sup>2</sup> + 2<i>ab</i> + <i>b</i><sup>2</sup>",
+      "variables_and_conditions": "Valid for all real numbers or algebraic expressions <i>a</i> and <i>b</i>.",
+      "quick_tip": "Remember the middle term is +2ab, not ab."
+    },
+    {
+      "formula_id": "F2",
+      "name": "Perfect Square Identity (Subtraction)",
+      "formula_html": "(<i>a</i> &minus; <i>b</i>)<sup>2</sup> &equiv; <i>a</i><sup>2</sup> &minus; 2<i>ab</i> + <i>b</i><sup>2</sup>",
+      "variables_and_conditions": "Valid for all real numbers or algebraic expressions <i>a</i> and <i>b</i>.",
+      "quick_tip": "The square term +b^2 is ALWAYS positive; only the middle term is -2ab."
+    },
+    {
+      "formula_id": "F3",
+      "name": "Difference of Two Squares Identity",
+      "formula_html": "<i>a</i><sup>2</sup> &minus; <i>b</i><sup>2</sup> &equiv; (<i>a</i> + <i>b</i>)(<i>a</i> &minus; <i>b</i>)",
+      "variables_and_conditions": "Valid for all real numbers or algebraic expressions <i>a</i> and <i>b</i>.",
+      "quick_tip": "Useful both for expanding product brackets and for combining squared terms."
+    },
+    {
+      "formula_id": "F4",
+      "name": "Fundamental Property of Identities",
+      "formula_html": "L.H.S. &equiv; R.H.S. for ALL values of <i>x</i>",
+      "variables_and_conditions": "Holds for any variable replacement x in R.",
+      "quick_tip": "You can substitute ANY value for x (e.g. x = 0, 1, -2) to create true equations for unknown constants."
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "5",
+      "acceptable_plain_answers": [
+        "5"
+      ],
+      "answer_design_rule": "Direct expansion and coefficient comparison of x.",
+      "question_html": "Let <i>a</i> be a constant. If 4(2<i>x</i> &minus; 5) &minus; 3<i>x</i> &equiv; <i>ax</i> &minus; 20, find the value of <i>a</i>.",
+      "diagram_spec": null,
+      "hint_html": "Expand the left-hand side and collect the <i>x</i> terms together.",
+      "common_error_note": "Student might forget to multiply 4 by 2x, getting 2x - 3x = -1.",
+      "worked_solution_steps_html": [
+        "L.H.S. = 8<i>x</i> &minus; 20 &minus; 3<i>x</i> = 5<i>x</i> &minus; 20.",
+        "Equating L.H.S. and R.H.S.: 5<i>x</i> &minus; 20 &equiv; <i>ax</i> &minus; 20.",
+        "Comparing coefficients of <i>x</i> on both sides: <i>a</i> = 5."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q2",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "4",
+      "acceptable_plain_answers": [
+        "4"
+      ],
+      "answer_design_rule": "Match constant terms or x-coefficients.",
+      "question_html": "Let <i>k</i> be a constant. If (<i>x</i> + <i>k</i>)(<i>x</i> &minus; 3) &equiv; <i>x</i><sup>2</sup> + <i>x</i> &minus; 12, find the value of <i>k</i>.",
+      "diagram_spec": null,
+      "hint_html": "Expand L.H.S. to get <i>x</i><sup>2</sup> + (<i>k</i> &minus; 3)<i>x</i> &minus; 3<i>k</i> and compare with R.H.S.",
+      "common_error_note": "Student might solve k - 3 = 1 correctly as 4, but make sign error on -3k = -12.",
+      "worked_solution_steps_html": [
+        "L.H.S. = <i>x</i><sup>2</sup> &minus; 3<i>x</i> + <i>kx</i> &minus; 3<i>k</i> = <i>x</i><sup>2</sup> + (<i>k</i> &minus; 3)<i>x</i> &minus; 3<i>k</i>.",
+        "Compare coefficients of <i>x</i>: <i>k</i> &minus; 3 = 1 &rArr; <i>k</i> = 4.",
+        "Verify with constant term: &minus;3(4) = &minus;12. Correct!"
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q3",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S2",
+      "target_answer_html": "3",
+      "acceptable_plain_answers": [
+        "3"
+      ],
+      "answer_design_rule": "Substitute x = 3 to eliminate (x - 3)^2 term instantly.",
+      "question_html": "Let <i>q</i> be a constant. If (<i>x</i> &minus; 5)(<i>x</i> &minus; 1) + 7 &equiv; (<i>x</i> &minus; 3)<sup>2</sup> + <i>q</i>, find the value of <i>q</i>.",
+      "diagram_spec": null,
+      "hint_html": "Substitute <i>x</i> = 3 into both sides of the identity to kill the bracket (<i>x</i> &minus; 3).",
+      "common_error_note": "Student might forget to add +7 on the L.H.S. when substituting x = 3.",
+      "worked_solution_steps_html": [
+        "Substitute <i>x</i> = 3 into both sides of the identity.",
+        "L.H.S. = (3 &minus; 5)(3 &minus; 1) + 7 = (&minus;2)(2) + 7 = &minus;4 + 7 = 3.",
+        "R.H.S. = (3 &minus; 3)<sup>2</sup> + <i>q</i> = 0 + <i>q</i> = <i>q</i>.",
+        "Therefore, <i>q</i> = 3."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q4",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "7",
+      "acceptable_plain_answers": [
+        "7"
+      ],
+      "answer_design_rule": "Perfect square expansion (2x + 3)^2 = 4x^2 + 12x + 9 minus 5x.",
+      "question_html": "Let <i>p</i> be a constant. If (2<i>x</i> + 3)<sup>2</sup> &minus; 5<i>x</i> &equiv; 4<i>x</i><sup>2</sup> + <i>px</i> + 9, find the value of <i>p</i>.",
+      "diagram_spec": null,
+      "hint_html": "Expand (2<i>x</i> + 3)<sup>2</sup> using (<i>a</i> + <i>b</i>)<sup>2</sup> &equiv; <i>a</i><sup>2</sup> + 2<i>ab</i> + <i>b</i><sup>2</sup>.",
+      "common_error_note": "Student forgets middle term 2ab = 12x and expands as 4x^2 + 9 - 5x, getting p = -5.",
+      "worked_solution_steps_html": [
+        "Expand L.H.S.: (2<i>x</i> + 3)<sup>2</sup> &minus; 5<i>x</i> = (4<i>x</i><sup>2</sup> + 12<i>x</i> + 9) &minus; 5<i>x</i> = 4<i>x</i><sup>2</sup> + 7<i>x</i> + 9.",
+        "Equate to R.H.S.: 4<i>x</i><sup>2</sup> + 7<i>x</i> + 9 &equiv; 4<i>x</i><sup>2</sup> + <i>px</i> + 9.",
+        "Comparing coefficients of <i>x</i>: <i>p</i> = 7."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q5",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S1",
+      "target_answer_html": "a = 3, b = 4",
+      "acceptable_plain_answers": [
+        "a = 3, b = 4",
+        "3, 4",
+        "a=3, b=4",
+        "a=3,b=4"
+      ],
+      "answer_design_rule": "Compare x^2 coefficient to get a, constant term to get b, verify x term.",
+      "question_html": "If <i>a</i> and <i>b</i> are constants such that (<i>ax</i> &minus; 3)(2<i>x</i> + <i>b</i>) &equiv; 6<i>x</i><sup>2</sup> + 6<i>x</i> &minus; 12, find <i>a</i> and <i>b</i>. State your answer in the format <i>a</i> = ..., <i>b</i> = ... .",
+      "diagram_spec": null,
+      "hint_html": "Expand L.H.S. to 2<i>ax</i><sup>2</sup> + (<i>ab</i> &minus; 6)<i>x</i> &minus; 3<i>b</i>, then match coefficients of <i>x</i><sup>2</sup> and constant terms.",
+      "common_error_note": "Student sets -3b = -12 to get b = -4 due to sign error.",
+      "worked_solution_steps_html": [
+        "Expand L.H.S.: 2<i>ax</i><sup>2</sup> + <i>abx</i> &minus; 6<i>x</i> &minus; 3<i>b</i> = 2<i>ax</i><sup>2</sup> + (<i>ab</i> &minus; 6)<i>x</i> &minus; 3<i>b</i>.",
+        "Compare <i>x</i><sup>2</sup> coefficients: 2<i>a</i> = 6 &rArr; <i>a</i> = 3.",
+        "Compare constant terms: &minus;3<i>b</i> = &minus;12 &rArr; <i>b</i> = 4.",
+        "Check <i>x</i> coefficient: <i>ab</i> &minus; 6 = (3)(4) &minus; 6 = 6. Matches R.H.S.! Answer: <i>a</i> = 3, <i>b</i> = 4."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q6",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S2",
+      "target_answer_html": "-49",
+      "acceptable_plain_answers": [
+        "-49"
+      ],
+      "answer_design_rule": "Substitute x = -5 to eliminate L.H.S. completely and get k = -(-7)^2 = -49.",
+      "question_html": "Let <i>h</i> and <i>k</i> be constants. If (<i>x</i> + 5)(<i>x</i> + <i>h</i>) &equiv; (<i>x</i> &minus; 2)<sup>2</sup> + <i>k</i>, find the value of <i>k</i>.",
+      "diagram_spec": null,
+      "hint_html": "Put <i>x</i> = &minus;5 into both sides of the identity so L.H.S. becomes 0.",
+      "common_error_note": "Student calculates (-5 - 2)^2 = -49 instead of +49, arriving at k = +49.",
+      "worked_solution_steps_html": [
+        "Substitute <i>x</i> = &minus;5 into the identity:",
+        "L.H.S. = (&minus;5 + 5)(&minus;5 + <i>h</i>) = 0.",
+        "R.H.S. = (&minus;5 &minus; 2)<sup>2</sup> + <i>k</i> = (&minus;7)<sup>2</sup> + <i>k</i> = 49 + <i>k</i>.",
+        "Equating sides: 0 = 49 + <i>k</i> &rArr; <i>k</i> = &minus;49."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q7",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "p = 2, q = 4",
+      "acceptable_plain_answers": [
+        "p = 2, q = 4",
+        "2, 4",
+        "p=2, q=4",
+        "p=2,q=4"
+      ],
+      "answer_design_rule": "x^2 coefficient matching yields p=2; substitute x = -3 yields q=4.",
+      "question_html": "If <i>p</i> and <i>q</i> are constants such that <i>p</i>(<i>x</i> + 3)<sup>2</sup> + <i>q</i>(<i>x</i> &minus; 2) &equiv; 2<i>x</i><sup>2</sup> + 16<i>x</i> + 10, find <i>p</i> and <i>q</i>. State your answer in the format <i>p</i> = ..., <i>q</i> = ... .",
+      "diagram_spec": null,
+      "hint_html": "Match <i>x</i><sup>2</sup> coefficient first to find <i>p</i> immediately, then substitute <i>x</i> = &minus;3 to kill the (<i>x</i> + 3) bracket.",
+      "common_error_note": "Student expands incorrectly as p(x^2 + 9), missing 6px.",
+      "worked_solution_steps_html": [
+        "Expand L.H.S. leading term: <i>p</i>(<i>x</i><sup>2</sup> + 6<i>x</i> + 9) + <i>qx</i> &minus; 2<i>q</i> = <i>px</i><sup>2</sup> + (6<i>p</i> + <i>q</i>)<i>x</i> + (9<i>p</i> &minus; 2<i>q</i>).",
+        "Compare <i>x</i><sup>2</sup> coefficients: <i>p</i> = 2.",
+        "Substitute <i>x</i> = &minus;3 into identity: 0 + <i>q</i>(&minus;3 &minus; 2) = 2(&minus;3)<sup>2</sup> + 16(&minus;3) + 10.",
+        "&minus;5<i>q</i> = 18 &minus; 48 + 10 = &minus;20 &rArr; <i>q</i> = 4.",
+        "Answer: <i>p</i> = 2, <i>q</i> = 4."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q8",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S2",
+      "target_answer_html": "m = 4, n = 5",
+      "acceptable_plain_answers": [
+        "m = 4, n = 5",
+        "4, 5",
+        "m=4, n=5",
+        "m=4,n=5"
+      ],
+      "answer_design_rule": "Compare x terms (2m - 3 = 5 => m = 4), then compare constant terms (-3m + n = -7 => n = 5).",
+      "question_html": "If <i>m</i> and <i>n</i> are constants such that (2<i>x</i> &minus; 3)(<i>x</i> + <i>m</i>) + <i>n</i> &equiv; 2<i>x</i><sup>2</sup> + 5<i>x</i> &minus; 7, find <i>m</i> and <i>n</i>. State your answer in the format <i>m</i> = ..., <i>n</i> = ... .",
+      "diagram_spec": null,
+      "hint_html": "Expand L.H.S. to 2<i>x</i><sup>2</sup> + (2<i>m</i> &minus; 3)<i>x</i> &minus; 3<i>m</i> + <i>n</i> and compare coefficients step by step.",
+      "common_error_note": "Student misidentifies coefficient of x as m - 3 instead of 2m - 3.",
+      "worked_solution_steps_html": [
+        "L.H.S. = 2<i>x</i><sup>2</sup> + 2<i>mx</i> &minus; 3<i>x</i> &minus; 3<i>m</i> + <i>n</i> = 2<i>x</i><sup>2</sup> + (2<i>m</i> &minus; 3)<i>x</i> + (&minus;3<i>m</i> + <i>n</i>).",
+        "Compare <i>x</i> coefficients: 2<i>m</i> &minus; 3 = 5 &rArr; 2<i>m</i> = 8 &rArr; <i>m</i> = 4.",
+        "Compare constant terms: &minus;3(4) + <i>n</i> = &minus;7 &rArr; &minus;12 + <i>n</i> = &minus;7 &rArr; <i>n</i> = 5.",
+        "Answer: <i>m</i> = 4, <i>n</i> = 5."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q9",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "1 : 3 : 6",
+      "acceptable_plain_answers": [
+        "1 : 3 : 6",
+        "1:3:6"
+      ],
+      "answer_design_rule": "Match x coefficients to get a : b, match constant terms to get b : c, merge into a : b : c.",
+      "question_html": "Let <i>a</i>, <i>b</i>, and <i>c</i> be non-zero constants such that 3<i>x</i><sup>2</sup> &minus; 6<i>ax</i> + 4<i>b</i> &equiv; <i>x</i>(3<i>x</i> &minus; 2<i>b</i>) + 2<i>c</i>. Find the ratio <i>a</i> : <i>b</i> : <i>c</i>.",
+      "diagram_spec": null,
+      "hint_html": "Expand R.H.S. to 3<i>x</i><sup>2</sup> &minus; 2<i>bx</i> + 2<i>c</i>. Equate <i>x</i> coefficients and constant terms separately.",
+      "common_error_note": "Student forgets to combine ratios through the common variable b.",
+      "worked_solution_steps_html": [
+        "Expand R.H.S.: 3<i>x</i><sup>2</sup> &minus; 2<i>bx</i> + 2<i>c</i>.",
+        "Compare <i>x</i> coefficients: &minus;6<i>a</i> = &minus;2<i>b</i> &rArr; 3<i>a</i> = <i>b</i> &rArr; <i>a</i> : <i>b</i> = 1 : 3.",
+        "Compare constant terms: 4<i>b</i> = 2<i>c</i> &rArr; <i>c</i> = 2<i>b</i> &rArr; <i>b</i> : <i>c</i> = 1 : 2 = 3 : 6.",
+        "Combining ratios: <i>a</i> : <i>b</i> : <i>c</i> = 1 : 3 : 6."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q10",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "a = 3, b = 2, c = 12",
+      "acceptable_plain_answers": [
+        "a = 3, b = 2, c = 12",
+        "3, 2, 12",
+        "a=3, b=2, c=12",
+        "a=3,b=2,c=12"
+      ],
+      "answer_design_rule": "Cascade extraction: a = 3 from x^2, 2a + b = 8 => b = 2, a - 2b + c = 11 => c = 12.",
+      "question_html": "If <i>a</i>, <i>b</i>, and <i>c</i> are constants such that <i>a</i>(<i>x</i> + 1)<sup>2</sup> + <i>b</i>(<i>x</i> &minus; 2) + <i>c</i> &equiv; 3<i>x</i><sup>2</sup> + 8<i>x</i> + 11, find <i>a</i>, <i>b</i>, and <i>c</i>. State your answer in the format <i>a</i> = ..., <i>b</i> = ..., <i>c</i> = ... .",
+      "diagram_spec": null,
+      "hint_html": "Expand L.H.S. as <i>ax</i><sup>2</sup> + (2<i>a</i> + <i>b</i>)<i>x</i> + (<i>a</i> &minus; 2<i>b</i> + <i>c</i>) and solve in sequence from <i>x</i><sup>2</sup> down to constant term.",
+      "common_error_note": "Student neglects -2b in the constant term when expanding b(x - 2).",
+      "worked_solution_steps_html": [
+        "L.H.S. = <i>a</i>(<i>x</i><sup>2</sup> + 2<i>x</i> + 1) + <i>bx</i> &minus; 2<i>b</i> + <i>c</i> = <i>ax</i><sup>2</sup> + (2<i>a</i> + <i>b</i>)<i>x</i> + (<i>a</i> &minus; 2<i>b</i> + <i>c</i>).",
+        "Compare <i>x</i><sup>2</sup> coefficients: <i>a</i> = 3.",
+        "Compare <i>x</i> coefficients: 2(3) + <i>b</i> = 8 &rArr; 6 + <i>b</i> = 8 &rArr; <i>b</i> = 2.",
+        "Compare constant terms: 3 &minus; 2(2) + <i>c</i> = 11 &rArr; &minus;1 + <i>c</i> = 11 &rArr; <i>c</i> = 12.",
+        "Answer: <i>a</i> = 3, <i>b</i> = 2, <i>c</i> = 12."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q11",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S3",
+      "target_answer_html": "-16",
+      "acceptable_plain_answers": [
+        "-16"
+      ],
+      "answer_design_rule": "Fast substitution shortcut: put x = 4 => k = (4 - 1)^2 - 25 = 9 - 25 = -16.",
+      "question_html": "Let <i>h</i> and <i>k</i> be constants. If (<i>x</i> + <i>h</i>)(<i>x</i> &minus; 4) + <i>k</i> &equiv; (<i>x</i> &minus; 1)<sup>2</sup> &minus; 25, find the value of <i>k</i>.",
+      "diagram_spec": null,
+      "hint_html": "Use 'kill-the-bracket' method by substituting <i>x</i> = 4 into both sides of the identity.",
+      "common_error_note": "Student attempts to find h first by expanding, makes arithmetic error in -4h + k = -24.",
+      "worked_solution_steps_html": [
+        "Substitute <i>x</i> = 4 into the identity:",
+        "L.H.S. = (4 + <i>h</i>)(4 &minus; 4) + <i>k</i> = (4 + <i>h</i>)(0) + <i>k</i> = <i>k</i>.",
+        "R.H.S. = (4 &minus; 1)<sup>2</sup> &minus; 25 = 3<sup>2</sup> &minus; 25 = 9 &minus; 25 = &minus;16.",
+        "Therefore, <i>k</i> = &minus;16."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q12",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "u = -6, v = -23",
+      "acceptable_plain_answers": [
+        "u = -6, v = -23",
+        "-6, -23",
+        "u=-6, v=-23",
+        "u=-6,v=-23"
+      ],
+      "answer_design_rule": "Match x coefficient: u - 6 = 2u => u = -6. Constant term: -(2u + v) = -8u - 13 => v = -23.",
+      "question_html": "If <i>u</i> and <i>v</i> are constants such that (<i>x</i> &minus; 2)(3<i>x</i> + <i>u</i>) &minus; <i>v</i> &equiv; 3<i>x</i><sup>2</sup> + 2<i>u</i>(<i>x</i> &minus; 4) &minus; 13, find <i>u</i> and <i>v</i>. State your answer in the format <i>u</i> = ..., <i>v</i> = ... .",
+      "diagram_spec": null,
+      "hint_html": "Expand both sides completely: L.H.S. = 3<i>x</i><sup>2</sup> + (<i>u</i> &minus; 6)<i>x</i> &minus; (2<i>u</i> + <i>v</i>) and R.H.S. = 3<i>x</i><sup>2</sup> + 2<i>ux</i> &minus; (8<i>u</i> + 13).",
+      "common_error_note": "Student forgets to distribute -1 to both 2u and v on L.H.S., getting -2u + v.",
+      "worked_solution_steps_html": [
+        "L.H.S. = 3<i>x</i><sup>2</sup> + <i>ux</i> &minus; 6<i>x</i> &minus; 2<i>u</i> &minus; <i>v</i> = 3<i>x</i><sup>2</sup> + (<i>u</i> &minus; 6)<i>x</i> &minus; (2<i>u</i> + <i>v</i>).",
+        "R.H.S. = 3<i>x</i><sup>2</sup> + 2<i>ux</i> &minus; 8<i>u</i> &minus; 13 = 3<i>x</i><sup>2</sup> + 2<i>ux</i> &minus; (8<i>u</i> + 13).",
+        "Compare <i>x</i> coefficients: <i>u</i> &minus; 6 = 2<i>u</i> &rArr; <i>u</i> = &minus;6.",
+        "Compare constant terms: &minus;[2(&minus;6) + <i>v</i>] = &minus;8(&minus;6) &minus; 13 &rArr; &minus;(&minus;12 + <i>v</i>) = 48 &minus; 13 = 35.",
+        "12 &minus; <i>v</i> = 35 &rArr; <i>v</i> = &minus;23. Answer: <i>u</i> = &minus;6, <i>v</i> = &minus;23."
+      ],
+      "audit_status": "VERIFIED"
+    }
+  ],
+  "teacher_audit_summary": {
+    "ms_chan": "All 12 items are strictly aligned with HKDSE Section A(1) and Paper 2 MCQ syllabus boundaries. Excludes cubic identities, polynomial division, and remainder theorem, keeping focus entirely on identity strategies.",
+    "mr_cheung": "Every constant across Q1–Q12 has been rigorously verified by expanding both sides algebraically and testing zero-point substitutions. All target values are exact integers and free of mathematical ambiguity.",
+    "ms_wong": "All question texts, sub-skill mini-examples, and distractor/trap definitions feature 100% original numerical values, ensuring zero verbatim overlap with past DSE papers or textbook sources."
+  }
+}

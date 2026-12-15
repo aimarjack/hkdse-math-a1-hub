@@ -43,15 +43,15 @@
       <div class="hub-mastery-grid" aria-label="Overall Hub Mastery Summary">
         <div class="hub-mastery-box">
           <div class="hub-mastery-label" data-i18n="hubModulesLabel">Hub Coverage</div>
-          <div id="hub-active-count" class="hub-mastery-val">1 / 13 Modules Active</div>
-          <div class="progress-track" role="progressbar" id="hub-active-track" aria-valuenow="8" aria-valuemin="0" aria-valuemax="100">
-            <div id="hub-active-bar" class="progress-fill" style="width: 8%;"></div>
+          <div id="hub-active-count" class="hub-mastery-val">2 / 13 Modules Active</div>
+          <div class="progress-track" role="progressbar" id="hub-active-track" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100">
+            <div id="hub-active-bar" class="progress-fill" style="width: 15%;"></div>
           </div>
         </div>
 
         <div class="hub-mastery-box">
           <div class="hub-mastery-label" data-i18n="hubMasteryLabel">Active Question Mastery</div>
-          <div id="hub-mastery-summary" class="hub-mastery-val">0 / 52 Mastered (0%)</div>
+          <div id="hub-mastery-summary" class="hub-mastery-val">0 / 64 Mastered (0%)</div>
           <div class="progress-track" role="progressbar" id="hub-mastery-track" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
             <div id="hub-mastery-bar" class="progress-fill" style="width: 0%;"></div>
           </div>
@@ -61,15 +61,15 @@
 
     <section class="toolbar" aria-label="Search and filter skill modules">
       <label for="topic-search" class="sr-only" data-i18n="searchLabel">Search Section A(1) skill modules</label>
-      <input id="topic-search" class="search-input" type="search" autocomplete="off" placeholder="Search module code, unit, title, game, or skill (e.g. A1-02, Factor Atelier, 複利息)...">
+      <input id="topic-search" class="search-input" type="search" autocomplete="off" placeholder="Search module code, unit, title, game, or skill (e.g. A1-01A, Identity Decoder, 複利息)...">
 
       <div class="filter-panel">
         <div class="filter-group">
           <span class="filter-group-label" data-i18n="statusFilterLabel">Status</span>
           <div id="status-filter-row" class="filter-row" role="group" aria-label="Status filter">
             <button type="button" class="filter-chip status-chip" data-status-filter="all" aria-pressed="true">All (13)</button>
-            <button type="button" class="filter-chip status-chip" data-status-filter="active" aria-pressed="false">Active (1)</button>
-            <button type="button" class="filter-chip status-chip" data-status-filter="soon" aria-pressed="false">Coming Soon (12)</button>
+            <button type="button" class="filter-chip status-chip" data-status-filter="active" aria-pressed="false">Active (2)</button>
+            <button type="button" class="filter-chip status-chip" data-status-filter="soon" aria-pressed="false">Coming Soon (11)</button>
           </div>
         </div>
 
@@ -179,7 +179,7 @@
           unit: '1',
           code: 'A1-01A',
           slug: '01a-identities',
-          active: false,
+          active: true,
           totalQuestions: 12,
           title: { en: 'Identities: Comparing Like Terms & Substitution', zh: '恆等式：比較同類項與代入法' },
           focus: {
@@ -898,6 +898,7 @@
 
       btnResetConfirm.addEventListener('click', () => {
         GameCore.resetLocalData();
+        MODULES.forEach((m) => Progress.safeRemove(`mathHub_progress_${m.slug}`));
         resetConfirmBox.classList.add('hidden');
         refreshHeaderXp();
         refreshHubSummary();

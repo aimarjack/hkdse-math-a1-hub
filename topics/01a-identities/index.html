@@ -1,0 +1,2777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>A1-01A Identities: Comparing Like Terms &amp; Substitution | HKDSE Math A(1) Hub</title>
+  <meta name="description" content="HKDSE Mathematics Section A(1) A1-01A Identities: step-by-step sub-skills, Factor-Substitution vs. Compare-Like-Terms Explorer, pure HTML formulas, 12-question bank, and 3-level Identity Decoder game.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%239d174d'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='14' font-weight='bold'%3EA1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/hub.css">
+  <style>
+    /* Scoped A1-01A Overflow Prevention, Explorer Workbench, Checkpoints & Multi-Slot UX */
+    .split-grid,
+    .cards-grid-2,
+    .level-cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (min-width: 680px) {
+      .level-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 768px) {
+      .split-grid {
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      }
+      .cards-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .card,
+    .keypad-dock,
+    .explorer-pane {
+      min-width: 0;
+    }
+
+    .explorer-level-row {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .eq-stage {
+      background: var(--surface);
+      border: 1.5px solid var(--border-rose);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem;
+      font-size: 1.08rem;
+      font-weight: 750;
+      color: var(--ink);
+      margin: 0.6rem 0;
+    }
+
+    .eq-term {
+      display: inline-block;
+      padding: 0.14rem 0.36rem;
+      border-radius: 8px;
+      transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .eq-term.is-killed {
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--rose);
+      opacity: 0.45;
+      background: var(--rose-soft);
+      color: var(--muted);
+    }
+
+    .eq-zero-tag {
+      display: inline-block;
+      margin-left: 0.25rem;
+      padding: 0.02rem 0.38rem;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      border: 1px solid var(--border-rose);
+      color: var(--rose);
+      font-size: 0.72rem;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .eq-term.is-highlight {
+      background: var(--lilac-soft);
+      color: var(--lilac);
+      box-shadow: 0 0 0 1.5px var(--lilac);
+    }
+
+    .x-chip-row {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin: 0.65rem 0;
+    }
+
+    .x-chip {
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 750;
+      font-size: 0.9rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .x-chip:hover {
+      background: var(--surface);
+      border-color: var(--border-rose);
+    }
+
+    .x-chip.is-used {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+
+    .x-chip.is-decoy-hit {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .unknown-badge-row {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin: 0.55rem 0 0.75rem;
+    }
+
+    .unknown-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      min-height: 36px;
+      padding: 0.25rem 0.72rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px dashed var(--border);
+      background: var(--card);
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .unknown-badge.is-locked {
+      border-style: solid;
+      border-color: var(--mint);
+      background: var(--mint-soft);
+      color: var(--mint);
+    }
+
+    .sub-log {
+      list-style: none;
+      margin: 0.65rem 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .sub-log li {
+      background: var(--surface-lilac);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.88rem;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 0.45rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 0.42rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .rule5-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.65rem;
+    }
+
+    @media (min-width: 768px) {
+      .rule5-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Step 1 Anti-Guessing Checkpoints & Step 2 Multi-Slot Inputs */
+    .checkpoint-box {
+      margin-top: 0.75rem;
+      padding: 0.8rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-lilac);
+    }
+
+    .checkpoint-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+
+    .checkpoint-btn {
+      min-height: 46px;
+      width: 100%;
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      white-space: normal;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .checkpoint-btn:hover:not(:disabled) {
+      background: var(--surface);
+      border-color: var(--border-rose);
+    }
+
+    .checkpoint-btn.is-correct {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+
+    .checkpoint-btn.is-wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .keypad-dock.is-locked {
+      opacity: 0.68;
+    }
+
+    .slot-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+
+    .editing-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: var(--lilac-soft);
+      color: var(--lilac);
+      border: 1px solid rgba(91, 33, 182, 0.24);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .slot-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .slot-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .slot-row.is-active-slot {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(157, 23, 77, 0.15);
+    }
+
+    .slot-var-label {
+      font-weight: 800;
+      color: var(--lilac);
+      font-size: 0.98rem;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .slot-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      border: 0;
+      outline: none;
+      background: transparent;
+      font-size: max(18px, 1.1rem);
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .slot-input:focus-visible {
+      outline: none;
+    }
+
+    .step-lock-banner {
+      margin: 0.45rem 0 0.2rem;
+      padding: 0.48rem 0.7rem;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(180, 83, 9, 0.24);
+      color: var(--amber);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="has-bottom-nav">
+  <header class="site-header">
+    <div class="container">
+      <div class="topic-hud">
+        <!-- Row 1: Hub Back, Lv/XP Pill, Formula Drawer -->
+        <div class="hud-row">
+          <div class="hud-group">
+            <a href="../../index.html" class="btn btn-sm" data-i18n="backHub">← Hub</a>
+            <span class="topic-code" id="hud-topic-code">A1-01A</span>
+          </div>
+          <div class="hud-group">
+            <button id="hud-player-pill" type="button" class="pill-btn btn-sm xp-pill" aria-haspopup="dialog">
+              <span id="hud-player-name">Guest</span>
+              <span>·</span>
+              <span id="hud-rank-xp">Lv.1 · 0 XP</span>
+            </button>
+            <button id="btn-formula-drawer" type="button" class="btn btn-sm btn-lilac" aria-haspopup="dialog" data-i18n="formulasBtn">
+              Formulas
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 2: Quick Level/Mode Controls, Language, Mute -->
+        <div class="hud-row">
+          <div class="hud-group" role="group" aria-label="Quick game level controls">
+            <button type="button" class="btn btn-sm hud-lvl-btn" data-hud-level="1">L1</button>
+            <button type="button" class="btn btn-sm hud-lvl-btn" data-hud-level="2">L2</button>
+            <button type="button" class="btn btn-sm hud-lvl-btn" data-hud-level="3">L3</button>
+          </div>
+          <div class="hud-group">
+            <button id="btn-lang" type="button" class="btn btn-sm" aria-label="Switch language">EN / 繁中</button>
+            <button id="btn-mute" type="button" class="btn btn-sm" aria-pressed="false" aria-label="Toggle sound">🔊</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop/iPad Horizontal Tabs (>=768px) -->
+      <nav class="desktop-tabs" role="tablist" aria-label="Topic sections">
+        <button type="button" class="tab-btn" role="tab" data-tab="overview" aria-selected="true" data-i18n="tabOverview">Overview</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="skills" aria-selected="false" data-i18n="tabSkills">Skills &amp; Explorer</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="formulas" aria-selected="false" data-i18n="tabFormulas">Formulas (4)</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="practice" aria-selected="false" data-i18n="tabPractice">Practice (12)</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="game" aria-selected="false" data-i18n="tabGame">Identity Decoder</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: #overview -->
+    <section id="panel-overview" class="tab-panel" data-panel="overview" aria-labelledby="overview-title">
+      <div class="hero-card">
+        <span class="status-badge badge-rose" id="overview-code-badge">A1-01A · Unit 1 · Section A(1) &amp; Paper 2</span>
+        <h1 id="overview-title">Identities: Comparing Like Terms &amp; Substitution</h1>
+        <p id="overview-subtitle" class="lead"></p>
+        <div id="overview-tags" class="tag-row"></div>
+      </div>
+
+      <div class="split-grid">
+        <article class="card">
+          <h2 style="margin-top:0;" data-i18n="examNoteHeading">HKDSE Exam Weight &amp; Scope</h2>
+          <p id="overview-exam-note" style="margin-bottom:0.8rem;"></p>
+          <div class="callout-tip">
+            <strong data-i18n="overviewTipTitle">5-Second Decision Rule:</strong>
+            <span data-i18n="overviewTipText">Have clean linear brackets like (x − 4) with a single outside constant? Kill the bracket with x = 4! Is the unknown trapped inside a square (2x + p)² or a fractional bracket (3x − 2)? Expand and compare like terms directly!</span>
+          </div>
+
+          <details class="reveal-stage" style="margin-top:0.85rem;">
+            <summary id="audit-summary-toggle" data-i18n="auditSummaryToggle">Teacher Audit Board (12 / 12 Verified)</summary>
+            <div id="overview-audit-body" style="font-size:0.86rem; margin-top:0.35rem;"></div>
+          </details>
+        </article>
+
+        <article class="card">
+          <h2 style="margin-top:0;" data-i18n="masteryHeading">Live Module Mastery</h2>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span data-i18n="combinedMasteryLabel">Combined Mastery (Practice + Game)</span>
+              <span id="overview-mastery-pct" class="num-tabular">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overview-mastery-track">
+              <div id="overview-mastery-bar" class="progress-fill" style="width:0%;"></div>
+            </div>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-tile">
+              <div class="readout-label" data-i18n="practiceGotItLbl">Practice Got It</div>
+              <div class="readout-val" id="overview-practice-count">0 / 12</div>
+            </div>
+            <div class="readout-tile">
+              <div class="readout-label" data-i18n="gameMasteredLbl">Game Mastered</div>
+              <div class="readout-val" id="overview-game-count">0 / 12</div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.9rem;">
+            <button type="button" class="btn btn-lilac" data-jump-tab="skills" data-i18n="goSkillsBtn">Skills &amp; Explorer</button>
+            <button type="button" class="btn btn-mint" data-jump-tab="practice" data-i18n="goPracticeBtn">12 Practice Qs</button>
+            <button type="button" class="btn btn-primary" data-jump-tab="game" data-i18n="goGameBtn">Play Identity Decoder</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: #skills -->
+    <section id="panel-skills" class="tab-panel hidden" data-panel="skills" aria-labelledby="skills-heading">
+      <div class="hero-card">
+        <span class="status-badge badge-lilac" data-i18n="skillsBadge">S1 – S4 Strategies &amp; Workbench</span>
+        <h2 id="skills-heading" data-i18n="skillsHeading">Identity Sub-Skills &amp; Zero-Out Explorer</h2>
+        <p class="lead" data-i18n="skillsLead">Contrast Factor-Zero Substitution with Comparing Like Terms using interactive identities, decoy checks, and the HKDSE 5-Second Decision Rule.</p>
+      </div>
+
+      <!-- Interactive Explorer: Factor-Substitution vs. Compare-Like-Terms -->
+      <article class="card" style="margin-bottom:1.15rem;" aria-labelledby="explorer-title">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.65rem; flex-wrap:wrap;">
+          <div>
+            <span class="status-badge badge-rose" data-i18n="explorerBadge">Interactive Lab</span>
+            <h3 id="explorer-title" style="margin:0.35rem 0 0.25rem;" data-i18n="explorerTitle">Factor-Substitution vs. Compare-Like-Terms Explorer</h3>
+          </div>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button type="button" id="btn-exp-compare" class="btn btn-sm btn-lilac" aria-pressed="false" data-i18n="toggleCompareBtn">Show Expand &amp; Compare Like Terms</button>
+            <button type="button" id="btn-exp-reset" class="btn btn-sm" data-i18n="expResetBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="explorer-level-row" role="group" aria-label="Select Explorer Identity Level">
+          <button type="button" class="filter-chip exp-lvl-btn" data-exp-level="1" aria-pressed="true" data-i18n="expLv1Tab">Level 1 · HKDSE MCQ (2 Unknowns)</button>
+          <button type="button" class="filter-chip exp-lvl-btn" data-exp-level="2" aria-pressed="false" data-i18n="expLv2Tab">Level 2 · 2-Factor Split</button>
+          <button type="button" class="filter-chip exp-lvl-btn" data-exp-level="3" aria-pressed="false" data-i18n="expLv3Tab">Level 3 · 3-Unknown Cascade</button>
+        </div>
+
+        <div class="split-grid">
+          <!-- Left Pane: Live Zero-Out Substitution Workbench -->
+          <div class="explorer-pane">
+            <div style="font-size:0.86rem; font-weight:750; color:var(--rose);" data-i18n="expWorkbenchTitle">Live Zero-Out Workbench</div>
+            <div id="exp-eq-stage" class="eq-stage math-scroll"></div>
+
+            <div style="font-size:0.84rem; font-weight:700; color:var(--ink-soft);" data-i18n="expTapChipHint">Tap a value of x to substitute (watch zero-factors cross out):</div>
+            <div id="exp-chips-host" class="x-chip-row"></div>
+
+            <div style="font-size:0.84rem; font-weight:700; color:var(--ink-soft);" data-i18n="expLockedLbl">Solved Unknowns:</div>
+            <div id="exp-unknowns-host" class="unknown-badge-row"></div>
+
+            <div id="exp-alert" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+            <ul id="exp-log-list" class="sub-log"></ul>
+          </div>
+
+          <!-- Right Pane: Side-by-Side Expand & Compare Like Terms -->
+          <div class="explorer-pane">
+            <div id="exp-compare-card" class="card hidden" style="background:var(--surface-lilac); margin-bottom:0.75rem;">
+              <span class="status-badge badge-lilac" data-i18n="compareMethodBadge">Expand &amp; Compare Like Terms</span>
+              <div id="exp-compare-body" style="margin-top:0.5rem;"></div>
+            </div>
+
+            <div id="exp-compare-placeholder" class="callout-tip" style="margin-top:0;">
+              <strong data-i18n="compareHintTitle">Compare Both Methods Side by Side:</strong>
+              <span data-i18n="compareHintBody">Click “Show Expand &amp; Compare Like Terms” above to inspect how polynomial expansion solves this exact identity by power matching — and see which approach saves time!</span>
+            </div>
+
+            <details id="rule5-drawer" class="reveal-stage" style="margin-top:0.75rem;">
+              <summary data-i18n="rule5Summary">5-Second Rule: When Compare Like Terms Wins (2 Worked Examples)</summary>
+              <div class="rule5-grid">
+                <div class="card" style="padding:0.85rem;">
+                  <span class="status-badge badge-rose" data-i18n="rule5Ex1Badge">Case 1 · Unknown Inside a Square</span>
+                  <div class="formula-box math-scroll" style="font-size:0.95rem;">(2<i>x</i> + <i>p</i>)<sup>2</sup> + <i>q</i> &equiv; 4<i>x</i><sup>2</sup> &minus; 12<i>x</i> + 15</div>
+                  <p style="font-size:0.84rem; color:var(--ink-soft); margin:0.35rem 0;" data-i18n="rule5Ex1Why">
+                    No clean number kills the bracket because <i>p</i> is trapped inside (2<i>x</i> + <i>p</i>)<sup>2</sup>!
+                  </p>
+                  <div style="font-size:0.84rem;" data-i18n="rule5Ex1Work">
+                    Expand L.H.S. = 4<i>x</i><sup>2</sup> + 4<i>px</i> + (<i>p</i><sup>2</sup> + <i>q</i>). Match <i>x</i>: 4<i>p</i> = &minus;12 &rArr; <b><i>p</i> = &minus;3</b>. Match constants: (&minus;3)<sup>2</sup> + <i>q</i> = 15 &rArr; <b><i>q</i> = 6</b>!
+                  </div>
+                </div>
+
+                <div class="card" style="padding:0.85rem;">
+                  <span class="status-badge badge-lilac" data-i18n="rule5Ex2Badge">Case 2 · Fractional Bracket Root</span>
+                  <div class="formula-box math-scroll" style="font-size:0.95rem;">(3<i>x</i> &minus; 2)(2<i>x</i> + <i>a</i>) + <i>b</i> &equiv; 6<i>x</i><sup>2</sup> + 11<i>x</i> &minus; 15</div>
+                  <p style="font-size:0.84rem; color:var(--ink-soft); margin:0.35rem 0;" data-i18n="rule5Ex2Why">
+                    Killing (3<i>x</i> &minus; 2) needs <i>x</i> = <span class="frac"><span>2</span><span>3</span></span>, causing messy fraction arithmetic!
+                  </p>
+                  <div style="font-size:0.84rem;" data-i18n="rule5Ex2Work">
+                    Expand L.H.S. = 6<i>x</i><sup>2</sup> + (3<i>a</i> &minus; 4)<i>x</i> + (&minus;2<i>a</i> + <i>b</i>). Match <i>x</i>: 3<i>a</i> &minus; 4 = 11 &rArr; <b><i>a</i> = 5</b>. Match constants: &minus;2(5) + <i>b</i> = &minus;15 &rArr; <b><i>b</i> = &minus;5</b>!
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </article>
+
+      <h3 style="margin:0.5rem 0 0.75rem;" data-i18n="subSkillsTitle">Sub-Skills S1 – S4</h3>
+      <div id="skills-cards" class="cards-grid-2"></div>
+    </section>
+
+    <!-- TAB 3: #formulas -->
+    <section id="panel-formulas" class="tab-panel hidden" data-panel="formulas" aria-labelledby="formulas-heading">
+      <div class="hero-card">
+        <h2 id="formulas-heading" data-i18n="formulasHeading">Formula Reference Sheet (4 Core Identity Rules)</h2>
+        <p class="lead" data-i18n="formulasLead">Pure HTML identity formulas with variable conditions and HKDSE examiner tips.</p>
+      </div>
+      <div id="formulas-grid" class="cards-grid-2"></div>
+    </section>
+
+    <!-- TAB 4: #practice -->
+    <section id="panel-practice" class="tab-panel hidden" data-panel="practice" aria-labelledby="practice-heading">
+      <div class="hero-card">
+        <h2 id="practice-heading" data-i18n="practiceHeading">Structured Practice Bank (12 Questions)</h2>
+        <p class="lead" data-i18n="practiceLead">Filter by Tier or Sub-Skill, reveal Hint, Common Trap, and Full Solution step by step, then mark Got It or Review Later.</p>
+        <div class="filter-row" style="margin-top:0.8rem;" role="group" aria-label="Filter practice questions by tier">
+          <button type="button" class="filter-chip prac-tier-btn" data-tier="all" aria-pressed="true" data-i18n="tierAll">All (12)</button>
+          <button type="button" class="filter-chip prac-tier-btn" data-tier="1" aria-pressed="false" data-i18n="tier1">Tier 1: Core (4)</button>
+          <button type="button" class="filter-chip prac-tier-btn" data-tier="2" aria-pressed="false" data-i18n="tier2">Tier 2: Standard (4)</button>
+          <button type="button" class="filter-chip prac-tier-btn" data-tier="3" aria-pressed="false" data-i18n="tier3">Tier 3: DSE Challenge (4)</button>
+        </div>
+        <div class="filter-row" style="margin-top:0.5rem;" role="group" aria-label="Filter practice questions by sub-skill">
+          <button type="button" class="filter-chip prac-skill-btn" data-skill="all" aria-pressed="true" data-i18n="skillAll">All Skills</button>
+          <button type="button" class="filter-chip prac-skill-btn" data-skill="S1" aria-pressed="false">S1</button>
+          <button type="button" class="filter-chip prac-skill-btn" data-skill="S2" aria-pressed="false">S2</button>
+          <button type="button" class="filter-chip prac-skill-btn" data-skill="S3" aria-pressed="false">S3</button>
+          <button type="button" class="filter-chip prac-skill-btn" data-skill="S4" aria-pressed="false">S4</button>
+          <button type="button" class="filter-chip prac-skill-btn" data-skill="review" aria-pressed="false" data-i18n="skillReview">Review Later</button>
+        </div>
+      </div>
+      <div id="practice-list" class="cards-grid-2"></div>
+      <p id="practice-empty" class="card hidden" data-i18n="practiceEmpty">No practice questions match this filter combination.</p>
+    </section>
+
+    <!-- TAB 5: #game -->
+    <section id="panel-game" class="tab-panel hidden" data-panel="game" aria-labelledby="game-heading">
+      <div class="hero-card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; flex-wrap:wrap;">
+          <div>
+            <span class="status-badge badge-rose" data-i18n="gameBadge">3-Level · 12-Question Identity Game</span>
+            <h2 id="game-heading" style="margin:0.35rem 0 0.25rem;" data-i18n="gameHeading">Identity Decoder Challenge</h2>
+            <p class="lead" data-i18n="gameLead">Pass the Tier-adapted Step 1 opening checkpoint first, then fill every unknown slot using the colon-enabled touch keypad.</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button id="btn-set-name" type="button" class="btn btn-sm btn-lilac" aria-haspopup="dialog" data-i18n="playerNameBtn">Player Name</button>
+            <button id="btn-field-guide" type="button" class="btn btn-sm" aria-haspopup="dialog" data-i18n="fieldGuideBtn">Field Guide</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Level Selector Cards -->
+      <div class="level-cards" id="game-level-cards">
+        <button type="button" class="level-btn is-current" data-level="1">
+          <span class="status-badge badge-mint" data-i18n="l1Badge">L1 · Core (+20 XP)</span>
+          <strong data-i18n="l1Title">Execution Moves (Q1–Q4)</strong>
+          <span style="font-size:0.82rem; color:var(--ink-soft);" id="l1-best-lbl">Mastered: 0 / 4 · Best: 0 / 4</span>
+        </button>
+
+        <button type="button" class="level-btn" data-level="2">
+          <span class="status-badge badge-lilac" data-i18n="l2Badge">L2 · Standard (+35 XP)</span>
+          <strong data-i18n="l2Title">5-Second Rule &amp; Dual Pairs (Q5–Q8)</strong>
+          <span style="font-size:0.82rem; color:var(--ink-soft);" id="l2-best-lbl">Mastered: 0 / 4 · Best: 0 / 4</span>
+        </button>
+
+        <button type="button" class="level-btn" data-level="3" id="btn-level-3">
+          <span class="status-badge badge-amber" id="l3-lock-badge" data-i18n="l3Badge">L3 · DSE Challenge (+50 XP)</span>
+          <strong data-i18n="l3Title">Cascades &amp; Ratios (Q9–Q12)</strong>
+          <span style="font-size:0.82rem; color:var(--ink-soft);" id="l3-best-lbl">Unlock: ≥3/4 in L2</span>
+        </button>
+      </div>
+
+      <!-- Active Round Split Grid -->
+      <div id="game-stage" class="split-grid">
+        <!-- Left: Question & Anti-Guessing Opening Checkpoint -->
+        <article class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.65rem;">
+            <span class="topic-code" id="game-q-badge">L1 · Q1 (1 / 4)</span>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <span class="status-badge badge-rose" id="game-skill-badge">S1</span>
+              <span class="status-badge badge-lilac num-tabular" id="game-streak-badge">Streak: 0</span>
+            </div>
+          </div>
+
+          <p id="game-question-text" style="font-size:1.05rem; font-weight:650; margin:0.4rem 0 0.75rem;"></p>
+
+          <!-- Step 1: Deterministic Tier-Adapted Anti-Guessing Checkpoint -->
+          <div class="checkpoint-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+              <span style="font-size:0.84rem; font-weight:800; color:var(--lilac);" id="checkpoint-tier-tag">Step 1 — Opening Move Checkpoint</span>
+              <span id="checkpoint-status-pill" class="status-badge badge-soon">Locked</span>
+            </div>
+            <p id="checkpoint-prompt" style="margin:0.35rem 0 0; font-weight:700; font-size:0.93rem;"></p>
+            <div id="checkpoint-options" class="checkpoint-grid" role="group" aria-label="Step 1 Opening Checkpoint"></div>
+          </div>
+
+          <div id="game-feedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+
+          <div id="game-next-wrap" class="hidden" style="margin-top:0.8rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" id="btn-next-q" class="btn btn-primary" data-i18n="nextQBtn">Next Question →</button>
+          </div>
+        </article>
+
+        <!-- Right: Multi-Slot Answer Inputs & Custom Colon Touch Keypad -->
+        <aside id="keypad-dock" class="keypad-dock is-locked" aria-label="Custom touch math keypad">
+          <div class="slot-header">
+            <span style="font-size:0.86rem; font-weight:750; color:var(--rose);" data-i18n="answerStepTitle">Step 2 — Enter Answer (Keypad or Keyboard):</span>
+            <span id="editing-slot-pill" class="editing-pill">Editing: a</span>
+          </div>
+
+          <div id="game-slots-host" class="slot-stack"></div>
+
+          <div id="step-lock-banner" class="step-lock-banner" data-i18n="stepLockBanner">
+            Pass Step 1 on the left to unlock answer slots!
+          </div>
+
+          <div class="keypad-grid" id="math-keypad">
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
+            <button type="button" class="key-btn key-action" data-key="BACKSPACE" aria-label="Backspace">⌫</button>
+
+            <button type="button" class="key-btn" data-key="4">4</button>
+            <button type="button" class="key-btn" data-key="5">5</button>
+            <button type="button" class="key-btn" data-key="6">6</button>
+            <button type="button" class="key-btn key-action" data-key="CLEAR" data-i18n="keyClear">Clear</button>
+
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn key-op" data-key="-" aria-label="Minus">−</button>
+
+            <button type="button" class="key-btn" data-key="0">0</button>
+            <button type="button" class="key-btn key-op" data-key=":" aria-label="Colon ratio separator">:</button>
+            <button type="button" class="key-btn key-action" data-key="NEXT_SLOT" id="btn-next-slot" style="grid-column:span 2;" data-i18n="nextSlotBtn">Next Slot</button>
+
+            <button type="button" class="key-btn key-submit" data-key="SUBMIT" id="btn-submit-answer" data-i18n="submitBtn">Submit Answer</button>
+            <button type="button" class="key-btn key-action" data-key="HINT" style="grid-column:span 2;" data-i18n="hintBtn">Show Hint</button>
+          </div>
+          <p id="game-hint-box" class="callout-tip hidden" style="margin-bottom:0;"></p>
+        </aside>
+      </div>
+
+      <!-- End-of-Round Diagnostic Dossier -->
+      <section id="game-dossier" class="dossier-card hidden" aria-live="polite" style="margin-top:1rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+          <div>
+            <span class="status-badge badge-mint" data-i18n="dossierBadge">End-of-Round Diagnostic Dossier</span>
+            <h3 id="dossier-title" style="margin:0.35rem 0 0.1rem;" data-i18n="dossierTitle">Identity Decoder Summary</h3>
+          </div>
+          <span id="sync-status-pill" class="sync-pill" data-status="local">Saved Locally</span>
+        </div>
+
+        <div class="readout-grid">
+          <div class="readout-tile">
+            <div class="readout-label" data-i18n="dossierPlayer">Student</div>
+            <div class="readout-val" id="dossier-player" style="font-size:1rem;">—</div>
+          </div>
+          <div class="readout-tile">
+            <div class="readout-label" data-i18n="dossierRank">Rank</div>
+            <div class="readout-val" id="dossier-rank" style="font-size:0.95rem;">Lv.1</div>
+          </div>
+          <div class="readout-tile">
+            <div class="readout-label" data-i18n="dossierAccuracy">Accuracy</div>
+            <div class="readout-val" id="dossier-accuracy">4 / 4 (100%)</div>
+          </div>
+          <div class="readout-tile">
+            <div class="readout-label" data-i18n="dossierXp">Round XP</div>
+            <div class="readout-val" id="dossier-xp">+0 XP</div>
+          </div>
+        </div>
+
+        <div class="math-scroll">
+          <table class="dossier-table" id="dossier-table">
+            <thead>
+              <tr>
+                <th data-i18n="colQ">Question</th>
+                <th data-i18n="colBase">Checkpoint</th>
+                <th data-i18n="colResult">Diagnostic</th>
+              </tr>
+            </thead>
+            <tbody id="dossier-tbody"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.9rem;">
+          <button type="button" id="btn-replay-level" class="btn btn-lilac" data-i18n="replayBtn">Replay Level</button>
+          <button type="button" id="btn-next-level" class="btn btn-primary" data-i18n="nextLevelBtn">Next Level →</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Mobile Fixed Bottom Tab Bar (<768px) -->
+  <nav class="bottom-nav" role="tablist" aria-label="Mobile topic navigation">
+    <button type="button" class="bottom-tab" role="tab" data-tab="overview" aria-selected="true">
+      <span class="tab-icon" aria-hidden="true">✦</span>
+      <span data-i18n="mobOverview">Overview</span>
+    </button>
+    <button type="button" class="bottom-tab" role="tab" data-tab="skills" aria-selected="false">
+      <span class="tab-icon" aria-hidden="true">◈</span>
+      <span data-i18n="mobSkills">Skills</span>
+    </button>
+    <button type="button" class="bottom-tab" role="tab" data-tab="formulas" aria-selected="false">
+      <span class="tab-icon" aria-hidden="true">ƒ</span>
+      <span data-i18n="mobFormulas">Formulas</span>
+    </button>
+    <button type="button" class="bottom-tab" role="tab" data-tab="practice" aria-selected="false">
+      <span class="tab-icon" aria-hidden="true">✎</span>
+      <span data-i18n="mobPractice">Practice</span>
+    </button>
+    <button type="button" class="bottom-tab" role="tab" data-tab="game" aria-selected="false">
+      <span class="tab-icon" aria-hidden="true">♛</span>
+      <span data-i18n="mobGame">Game</span>
+    </button>
+  </nav>
+
+  <!-- Persistent Quick Formula Drawer (<dialog>) -->
+  <dialog id="formula-drawer" class="hub-dialog" aria-labelledby="drawer-title">
+    <div class="dialog-head">
+      <h2 id="drawer-title" data-i18n="drawerTitle">Quick Formula Drawer (4)</h2>
+      <button type="button" id="btn-close-drawer" class="btn btn-sm" aria-label="Close formula drawer">✕</button>
+    </div>
+    <div id="drawer-formula-list"></div>
+  </dialog>
+
+  <!-- Player Name Modal (<dialog>) -->
+  <dialog id="name-dialog" class="hub-dialog" aria-labelledby="name-dialog-title">
+    <div class="dialog-head">
+      <h2 id="name-dialog-title" data-i18n="nameModalTitle">Set Identity Decoder Player Name</h2>
+      <button type="button" id="btn-close-name" class="btn btn-sm" aria-label="Close name dialog">✕</button>
+    </div>
+    <p style="margin-top:0; font-size:0.9rem; color:var(--ink-soft);" data-i18n="nameModalDesc">
+      Enter your classroom display name (2–16 characters) to appear on your End-of-Round Diagnostic Dossier.
+    </p>
+    <form id="name-modal-form" novalidate>
+      <label for="name-modal-input" class="sr-only" data-i18n="nameModalTitle">Display name</label>
+      <input id="name-modal-input" class="dialog-input" type="text" maxlength="16" placeholder="e.g. Chloe Chan or 陳小敏">
+      <p id="name-modal-msg" style="margin:0.45rem 0 0.75rem; font-size:0.86rem; min-height:1.25em;"></p>
+      <div style="display:flex; gap:0.5rem; justify-content:flex-end;">
+        <button type="submit" class="btn btn-primary" data-i18n="saveNameBtn">Save &amp; Continue</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Field Guide & Teacher Demo Toggle (<dialog>) -->
+  <dialog id="field-guide-dialog" class="hub-dialog" aria-labelledby="guide-dialog-title">
+    <div class="dialog-head">
+      <h2 id="guide-dialog-title" data-i18n="guideTitle">Identity Decoder Field Guide</h2>
+      <button type="button" id="btn-close-guide" class="btn btn-sm" aria-label="Close field guide">✕</button>
+    </div>
+    <ul style="padding-left:1.2rem; margin-top:0; font-size:0.92rem;" id="guide-rules-list">
+      <li data-i18n="guideRule1">L1 Core: +20 XP/Q · L2 Standard: +35 XP/Q · L3 Challenge: +50 XP/Q.</li>
+      <li data-i18n="guideRule2">First-try mastery bonus: +10 XP. Every 3-streak: +15 XP!</li>
+      <li data-i18n="guideRule3">Daily Review Cap: Re-playing already mastered questions awards +5 XP once per day.</li>
+      <li data-i18n="guideRule4">Level 3 unlocks automatically after scoring ≥3/4 in Level 2 (Q5–Q8).</li>
+    </ul>
+    <div class="card" style="background:var(--surface); margin-top:0.85rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+        <div>
+          <strong data-i18n="demoTitle">Teacher Demo Mode</strong>
+          <div style="font-size:0.82rem; color:var(--ink-soft);" data-i18n="demoDesc">Preview Level 3 immediately without clearing Level 2 first.</div>
+        </div>
+        <button type="button" id="btn-toggle-demo" class="btn btn-sm btn-lilac" aria-pressed="false" data-i18n="demoOff">Locked (Normal)</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Embedded Validated 12-Question Topic Data -->
+  <script id="topic-data" type="application/json">{"schema_version":"1.0","code":"A1-01A","slug":"01a-identities","title":"Identities: Comparing Like Terms & Substitution","subtitle":"Mastering HKDSE Section A(1) & Paper 2 MCQ Identity Techniques","tags":["Identities","Comparing Like Terms","Substitution","HKDSE Math A(1)"],"exam_weight_note":"Featured in HKDSE Paper 1 Section A(1) (3-4 marks) and Paper 2 MCQ (Q1-Q8, 1-2 questions every year).","sub_skills":[{"skill_id":"S1","skill_title":"Comparing Like Terms (Coefficients & Constant Terms)","when_to_use":"Use when both sides of an identity are expressed in expanded or easily expandable polynomial form, and matching corresponding powers of x gives direct linear equations.","interactive_demo_idea":"Visual Balance Scale where matching x^2, x^1, and constant weights lock into place, illustrating that like-power coefficients on the left must equal those on the right.","steps":[{"step_num":1,"action":"Expand both L.H.S. and R.H.S. completely into standard polynomial form.","example_html":"Expand 2(3<i>x</i> &minus; 4) + 5<i>x</i> &equiv; <i>ax</i> + <i>b</i> &rArr; 6<i>x</i> &minus; 8 + 5<i>x</i> &equiv; <i>ax</i> + <i>b</i>"},{"step_num":2,"action":"Group terms by power of x (x^2 terms, x terms, constant terms).","example_html":"Combine like terms on L.H.S.: 11<i>x</i> &minus; 8 &equiv; <i>ax</i> + <i>b</i>"},{"step_num":3,"action":"Equate corresponding coefficients to solve for unknown constants.","example_html":"Equate coefficients: <i>a</i> = 11, <i>b</i> = &minus;8."}],"common_trap":"Forgetting to distribute negative signs across brackets or equating terms with different powers of x."},{"skill_id":"S2","skill_title":"Factor-Zero Substitution ('Kill-the-Bracket' Method)","when_to_use":"Use when the identity contains linear factor brackets like (x - k) or (x + k). Setting x = k or x = -k eliminates whole terms instantly.","interactive_demo_idea":"'Zap' button over brackets like (x - 4) that substitutes x = 4, causing that entire term to turn to 0 and revealing the remaining target constant.","steps":[{"step_num":1,"action":"Identify the root of a factor bracket (e.g. if bracket is (x - r), set x = r).","example_html":"Given (<i>x</i> + 6)(<i>x</i> &minus; 2) + <i>k</i> &equiv; (<i>x</i> &minus; 1)<sup>2</sup> &minus; 20, choose <i>x</i> = 2 to kill the bracket."},{"step_num":2,"action":"Substitute x = r into BOTH L.H.S. and R.H.S. simultaneously.","example_html":"L.H.S. = (2 + 6)(0) + <i>k</i> = <i>k</i>. R.H.S. = (2 &minus; 1)<sup>2</sup> &minus; 20 = 1 &minus; 20 = &minus;19."},{"step_num":3,"action":"Evaluate the arithmetic on both sides to solve for the target constant directly.","example_html":"<i>k</i> = &minus;19."}],"common_trap":"Substituting x = r into only one side of the identity, or making sign errors when squaring negative bases."},{"skill_id":"S3","skill_title":"Hybrid Method (x^2-Coefficient Matching + Substitution)","when_to_use":"Use when an identity contains multiple unknown constants where matching the leading coefficient (x^2) immediately gives one constant, and substituting a convenient value solves the remaining unknown.","interactive_demo_idea":"Dual-action puzzle slider where Step 1 locks leading constant p via x^2 coefficient inspection, and Step 2 evaluates a zero-point to unlock q.","steps":[{"step_num":1,"action":"Inspect coefficients of x^2 on both sides to determine leading constant immediately.","example_html":"<i>p</i>(<i>x</i> + 2)<sup>2</sup> + <i>q</i>(<i>x</i> &minus; 1) &equiv; 3<i>x</i><sup>2</sup> + 14<i>x</i> + 7. Compare <i>x</i><sup>2</sup> coefficients: <i>p</i> = 3."},{"step_num":2,"action":"Substitute a simple value (e.g. x = 0 or a bracket root) into the identity.","example_html":"Substitute <i>x</i> = &minus;2: 0 + <i>q</i>(&minus;2 &minus; 1) = 3(&minus;2)<sup>2</sup> + 14(&minus;2) + 7."},{"step_num":3,"action":"Use the known leading constant to solve for the remaining constant.","example_html":"&minus;3<i>q</i> = 12 &minus; 28 + 7 = &minus;9 &rArr; <i>q</i> = 3."}],"common_trap":"Assuming the leading x^2 coefficient is always 1 when a multiplier p or a is attached to a squared term like p(x + k)^2."},{"skill_id":"S4","skill_title":"Multi-Bracket Cascades & Ratio Determination","when_to_use":"Use for advanced Paper 2 questions with 3 unknowns (a, b, c) or ratio expressions a : b : c where sequential substitution of multiple bracket roots or comparing coefficients across all powers produces a clean system.","interactive_demo_idea":"Domino Cascade visualizer where substituting x = -1 unlocks a, which then feeds into x = 0 to unlock b, and finally yields ratio a : b : c.","steps":[{"step_num":1,"action":"Identify all bracket roots or equate coefficients power by power.","example_html":"Given 2<i>x</i><sup>2</sup> &minus; 8<i>ax</i> + 3<i>b</i> &equiv; <i>x</i>(2<i>x</i> &minus; <i>b</i>) + 5<i>c</i>."},{"step_num":2,"action":"Extract equations linking pairs of constants.","example_html":"Compare <i>x</i>: &minus;8<i>a</i> = &minus;<i>b</i> &rArr; <i>b</i> = 8<i>a</i> &rArr; <i>a</i> : <i>b</i> = 1 : 8."},{"step_num":3,"action":"Express all constants in terms of one variable to form normalized ratio a : b : c.","example_html":"Compare constants: 3<i>b</i> = 5<i>c</i> &rArr; <i>a</i> : <i>b</i> : <i>c</i> = 5 : 40 : 24."}],"common_trap":"Setting up messy 3-variable simultaneous equations instead of picking zero-points or equating coefficients directly."}],"formulas":[{"formula_id":"F1","name":"Perfect Square Identity (Addition)","formula_html":"(<i>a</i> + <i>b</i>)<sup>2</sup> &equiv; <i>a</i><sup>2</sup> + 2<i>ab</i> + <i>b</i><sup>2</sup>","variables_and_conditions":"Valid for all real numbers or algebraic expressions <i>a</i> and <i>b</i>.","quick_tip":"Remember the middle term is +2ab, not ab."},{"formula_id":"F2","name":"Perfect Square Identity (Subtraction)","formula_html":"(<i>a</i> &minus; <i>b</i>)<sup>2</sup> &equiv; <i>a</i><sup>2</sup> &minus; 2<i>ab</i> + <i>b</i><sup>2</sup>","variables_and_conditions":"Valid for all real numbers or algebraic expressions <i>a</i> and <i>b</i>.","quick_tip":"The square term +b^2 is ALWAYS positive; only the middle term is -2ab."},{"formula_id":"F3","name":"Difference of Two Squares Identity","formula_html":"<i>a</i><sup>2</sup> &minus; <i>b</i><sup>2</sup> &equiv; (<i>a</i> + <i>b</i>)(<i>a</i> &minus; <i>b</i>)","variables_and_conditions":"Valid for all real numbers or algebraic expressions <i>a</i> and <i>b</i>.","quick_tip":"Useful both for expanding product brackets and for combining squared terms."},{"formula_id":"F4","name":"Fundamental Property of Identities","formula_html":"L.H.S. &equiv; R.H.S. for ALL values of <i>x</i>","variables_and_conditions":"Holds for any variable replacement x in R.","quick_tip":"You can substitute ANY value for x (e.g. x = 0, 1, -2) to create true equations for unknown constants."}],"questions":[{"id":"Q1","tier":"Tier 1","level_num":1,"linked_skill_id":"S1","target_answer_html":"5","acceptable_plain_answers":["5"],"answer_design_rule":"Direct expansion and coefficient comparison of x.","question_html":"Let <i>a</i> be a constant. If 4(2<i>x</i> &minus; 5) &minus; 3<i>x</i> &equiv; <i>ax</i> &minus; 20, find the value of <i>a</i>.","diagram_spec":null,"hint_html":"Expand the left-hand side and collect the <i>x</i> terms together.","common_error_note":"Student might forget to multiply 4 by 2x, getting 2x - 3x = -1.","worked_solution_steps_html":["L.H.S. = 8<i>x</i> &minus; 20 &minus; 3<i>x</i> = 5<i>x</i> &minus; 20.","Equating L.H.S. and R.H.S.: 5<i>x</i> &minus; 20 &equiv; <i>ax</i> &minus; 20.","Comparing coefficients of <i>x</i> on both sides: <i>a</i> = 5."],"audit_status":"VERIFIED"},{"id":"Q2","tier":"Tier 1","level_num":1,"linked_skill_id":"S1","target_answer_html":"4","acceptable_plain_answers":["4"],"answer_design_rule":"Match constant terms or x-coefficients.","question_html":"Let <i>k</i> be a constant. If (<i>x</i> + <i>k</i>)(<i>x</i> &minus; 3) &equiv; <i>x</i><sup>2</sup> + <i>x</i> &minus; 12, find the value of <i>k</i>.","diagram_spec":null,"hint_html":"Expand L.H.S. to get <i>x</i><sup>2</sup> + (<i>k</i> &minus; 3)<i>x</i> &minus; 3<i>k</i> and compare with R.H.S.","common_error_note":"Student might solve k - 3 = 1 correctly as 4, but make sign error on -3k = -12.","worked_solution_steps_html":["L.H.S. = <i>x</i><sup>2</sup> &minus; 3<i>x</i> + <i>kx</i> &minus; 3<i>k</i> = <i>x</i><sup>2</sup> + (<i>k</i> &minus; 3)<i>x</i> &minus; 3<i>k</i>.","Compare coefficients of <i>x</i>: <i>k</i> &minus; 3 = 1 &rArr; <i>k</i> = 4.","Verify with constant term: &minus;3(4) = &minus;12. Correct!"],"audit_status":"VERIFIED"},{"id":"Q3","tier":"Tier 1","level_num":1,"linked_skill_id":"S2","target_answer_html":"3","acceptable_plain_answers":["3"],"answer_design_rule":"Substitute x = 3 to eliminate (x - 3)^2 term instantly.","question_html":"Let <i>q</i> be a constant. If (<i>x</i> &minus; 5)(<i>x</i> &minus; 1) + 7 &equiv; (<i>x</i> &minus; 3)<sup>2</sup> + <i>q</i>, find the value of <i>q</i>.","diagram_spec":null,"hint_html":"Substitute <i>x</i> = 3 into both sides of the identity to kill the bracket (<i>x</i> &minus; 3).","common_error_note":"Student might forget to add +7 on the L.H.S. when substituting x = 3.","worked_solution_steps_html":["Substitute <i>x</i> = 3 into both sides of the identity.","L.H.S. = (3 &minus; 5)(3 &minus; 1) + 7 = (&minus;2)(2) + 7 = &minus;4 + 7 = 3.","R.H.S. = (3 &minus; 3)<sup>2</sup> + <i>q</i> = 0 + <i>q</i> = <i>q</i>.","Therefore, <i>q</i> = 3."],"audit_status":"VERIFIED"},{"id":"Q4","tier":"Tier 1","level_num":1,"linked_skill_id":"S1","target_answer_html":"7","acceptable_plain_answers":["7"],"answer_design_rule":"Perfect square expansion (2x + 3)^2 = 4x^2 + 12x + 9 minus 5x.","question_html":"Let <i>p</i> be a constant. If (2<i>x</i> + 3)<sup>2</sup> &minus; 5<i>x</i> &equiv; 4<i>x</i><sup>2</sup> + <i>px</i> + 9, find the value of <i>p</i>.","diagram_spec":null,"hint_html":"Expand (2<i>x</i> + 3)<sup>2</sup> using (<i>a</i> + <i>b</i>)<sup>2</sup> &equiv; <i>a</i><sup>2</sup> + 2<i>ab</i> + <i>b</i><sup>2</sup>.","common_error_note":"Student forgets middle term 2ab = 12x and expands as 4x^2 + 9 - 5x, getting p = -5.","worked_solution_steps_html":["Expand L.H.S.: (2<i>x</i> + 3)<sup>2</sup> &minus; 5<i>x</i> = (4<i>x</i><sup>2</sup> + 12<i>x</i> + 9) &minus; 5<i>x</i> = 4<i>x</i><sup>2</sup> + 7<i>x</i> + 9.","Equate to R.H.S.: 4<i>x</i><sup>2</sup> + 7<i>x</i> + 9 &equiv; 4<i>x</i><sup>2</sup> + <i>px</i> + 9.","Comparing coefficients of <i>x</i>: <i>p</i> = 7."],"audit_status":"VERIFIED"},{"id":"Q5","tier":"Tier 2","level_num":2,"linked_skill_id":"S1","target_answer_html":"a = 3, b = 4","acceptable_plain_answers":["a = 3, b = 4","3, 4","a=3, b=4","a=3,b=4"],"answer_design_rule":"Compare x^2 coefficient to get a, constant term to get b, verify x term.","question_html":"If <i>a</i> and <i>b</i> are constants such that (<i>ax</i> &minus; 3)(2<i>x</i> + <i>b</i>) &equiv; 6<i>x</i><sup>2</sup> + 6<i>x</i> &minus; 12, find <i>a</i> and <i>b</i>. State your answer in the format <i>a</i> = ..., <i>b</i> = ... .","diagram_spec":null,"hint_html":"Expand L.H.S. to 2<i>ax</i><sup>2</sup> + (<i>ab</i> &minus; 6)<i>x</i> &minus; 3<i>b</i>, then match coefficients of <i>x</i><sup>2</sup> and constant terms.","common_error_note":"Student sets -3b = -12 to get b = -4 due to sign error.","worked_solution_steps_html":["Expand L.H.S.: 2<i>ax</i><sup>2</sup> + <i>abx</i> &minus; 6<i>x</i> &minus; 3<i>b</i> = 2<i>ax</i><sup>2</sup> + (<i>ab</i> &minus; 6)<i>x</i> &minus; 3<i>b</i>.","Compare <i>x</i><sup>2</sup> coefficients: 2<i>a</i> = 6 &rArr; <i>a</i> = 3.","Compare constant terms: &minus;3<i>b</i> = &minus;12 &rArr; <i>b</i> = 4.","Check <i>x</i> coefficient: <i>ab</i> &minus; 6 = (3)(4) &minus; 6 = 6. Matches R.H.S.! Answer: <i>a</i> = 3, <i>b</i> = 4."],"audit_status":"VERIFIED"},{"id":"Q6","tier":"Tier 2","level_num":2,"linked_skill_id":"S2","target_answer_html":"-49","acceptable_plain_answers":["-49"],"answer_design_rule":"Substitute x = -5 to eliminate L.H.S. completely and get k = -(-7)^2 = -49.","question_html":"Let <i>h</i> and <i>k</i> be constants. If (<i>x</i> + 5)(<i>x</i> + <i>h</i>) &equiv; (<i>x</i> &minus; 2)<sup>2</sup> + <i>k</i>, find the value of <i>k</i>.","diagram_spec":null,"hint_html":"Put <i>x</i> = &minus;5 into both sides of the identity so L.H.S. becomes 0.","common_error_note":"Student calculates (-5 - 2)^2 = -49 instead of +49, arriving at k = +49.","worked_solution_steps_html":["Substitute <i>x</i> = &minus;5 into the identity:","L.H.S. = (&minus;5 + 5)(&minus;5 + <i>h</i>) = 0.","R.H.S. = (&minus;5 &minus; 2)<sup>2</sup> + <i>k</i> = (&minus;7)<sup>2</sup> + <i>k</i> = 49 + <i>k</i>.","Equating sides: 0 = 49 + <i>k</i> &rArr; <i>k</i> = &minus;49."],"audit_status":"VERIFIED"},{"id":"Q7","tier":"Tier 2","level_num":2,"linked_skill_id":"S3","target_answer_html":"p = 2, q = 4","acceptable_plain_answers":["p = 2, q = 4","2, 4","p=2, q=4","p=2,q=4"],"answer_design_rule":"x^2 coefficient matching yields p=2; substitute x = -3 yields q=4.","question_html":"If <i>p</i> and <i>q</i> are constants such that <i>p</i>(<i>x</i> + 3)<sup>2</sup> + <i>q</i>(<i>x</i> &minus; 2) &equiv; 2<i>x</i><sup>2</sup> + 16<i>x</i> + 10, find <i>p</i> and <i>q</i>. State your answer in the format <i>p</i> = ..., <i>q</i> = ... .","diagram_spec":null,"hint_html":"Match <i>x</i><sup>2</sup> coefficient first to find <i>p</i> immediately, then substitute <i>x</i> = &minus;3 to kill the (<i>x</i> + 3) bracket.","common_error_note":"Student expands incorrectly as p(x^2 + 9), missing 6px.","worked_solution_steps_html":["Expand L.H.S. leading term: <i>p</i>(<i>x</i><sup>2</sup> + 6<i>x</i> + 9) + <i>qx</i> &minus; 2<i>q</i> = <i>px</i><sup>2</sup> + (6<i>p</i> + <i>q</i>)<i>x</i> + (9<i>p</i> &minus; 2<i>q</i>).","Compare <i>x</i><sup>2</sup> coefficients: <i>p</i> = 2.","Substitute <i>x</i> = &minus;3 into identity: 0 + <i>q</i>(&minus;3 &minus; 2) = 2(&minus;3)<sup>2</sup> + 16(&minus;3) + 10.","&minus;5<i>q</i> = 18 &minus; 48 + 10 = &minus;20 &rArr; <i>q</i> = 4.","Answer: <i>p</i> = 2, <i>q</i> = 4."],"audit_status":"VERIFIED"},{"id":"Q8","tier":"Tier 2","level_num":2,"linked_skill_id":"S2","target_answer_html":"m = 4, n = 5","acceptable_plain_answers":["m = 4, n = 5","4, 5","m=4, n=5","m=4,n=5"],"answer_design_rule":"Compare x terms (2m - 3 = 5 => m = 4), then compare constant terms (-3m + n = -7 => n = 5).","question_html":"If <i>m</i> and <i>n</i> are constants such that (2<i>x</i> &minus; 3)(<i>x</i> + <i>m</i>) + <i>n</i> &equiv; 2<i>x</i><sup>2</sup> + 5<i>x</i> &minus; 7, find <i>m</i> and <i>n</i>. State your answer in the format <i>m</i> = ..., <i>n</i> = ... .","diagram_spec":null,"hint_html":"Expand L.H.S. to 2<i>x</i><sup>2</sup> + (2<i>m</i> &minus; 3)<i>x</i> &minus; 3<i>m</i> + <i>n</i> and compare coefficients step by step.","common_error_note":"Student misidentifies coefficient of x as m - 3 instead of 2m - 3.","worked_solution_steps_html":["L.H.S. = 2<i>x</i><sup>2</sup> + 2<i>mx</i> &minus; 3<i>x</i> &minus; 3<i>m</i> + <i>n</i> = 2<i>x</i><sup>2</sup> + (2<i>m</i> &minus; 3)<i>x</i> + (&minus;3<i>m</i> + <i>n</i>).","Compare <i>x</i> coefficients: 2<i>m</i> &minus; 3 = 5 &rArr; 2<i>m</i> = 8 &rArr; <i>m</i> = 4.","Compare constant terms: &minus;3(4) + <i>n</i> = &minus;7 &rArr; &minus;12 + <i>n</i> = &minus;7 &rArr; <i>n</i> = 5.","Answer: <i>m</i> = 4, <i>n</i> = 5."],"audit_status":"VERIFIED"},{"id":"Q9","tier":"Tier 3","level_num":3,"linked_skill_id":"S4","target_answer_html":"1 : 3 : 6","acceptable_plain_answers":["1 : 3 : 6","1:3:6"],"answer_design_rule":"Match x coefficients to get a : b, match constant terms to get b : c, merge into a : b : c.","question_html":"Let <i>a</i>, <i>b</i>, and <i>c</i> be non-zero constants such that 3<i>x</i><sup>2</sup> &minus; 6<i>ax</i> + 4<i>b</i> &equiv; <i>x</i>(3<i>x</i> &minus; 2<i>b</i>) + 2<i>c</i>. Find the ratio <i>a</i> : <i>b</i> : <i>c</i>.","diagram_spec":null,"hint_html":"Expand R.H.S. to 3<i>x</i><sup>2</sup> &minus; 2<i>bx</i> + 2<i>c</i>. Equate <i>x</i> coefficients and constant terms separately.","common_error_note":"Student forgets to combine ratios through the common variable b.","worked_solution_steps_html":["Expand R.H.S.: 3<i>x</i><sup>2</sup> &minus; 2<i>bx</i> + 2<i>c</i>.","Compare <i>x</i> coefficients: &minus;6<i>a</i> = &minus;2<i>b</i> &rArr; 3<i>a</i> = <i>b</i> &rArr; <i>a</i> : <i>b</i> = 1 : 3.","Compare constant terms: 4<i>b</i> = 2<i>c</i> &rArr; <i>c</i> = 2<i>b</i> &rArr; <i>b</i> : <i>c</i> = 1 : 2 = 3 : 6.","Combining ratios: <i>a</i> : <i>b</i> : <i>c</i> = 1 : 3 : 6."],"audit_status":"VERIFIED"},{"id":"Q10","tier":"Tier 3","level_num":3,"linked_skill_id":"S4","target_answer_html":"a = 3, b = 2, c = 12","acceptable_plain_answers":["a = 3, b = 2, c = 12","3, 2, 12","a=3, b=2, c=12","a=3,b=2,c=12"],"answer_design_rule":"Cascade extraction: a = 3 from x^2, 2a + b = 8 => b = 2, a - 2b + c = 11 => c = 12.","question_html":"If <i>a</i>, <i>b</i>, and <i>c</i> are constants such that <i>a</i>(<i>x</i> + 1)<sup>2</sup> + <i>b</i>(<i>x</i> &minus; 2) + <i>c</i> &equiv; 3<i>x</i><sup>2</sup> + 8<i>x</i> + 11, find <i>a</i>, <i>b</i>, and <i>c</i>. State your answer in the format <i>a</i> = ..., <i>b</i> = ..., <i>c</i> = ... .","diagram_spec":null,"hint_html":"Expand L.H.S. as <i>ax</i><sup>2</sup> + (2<i>a</i> + <i>b</i>)<i>x</i> + (<i>a</i> &minus; 2<i>b</i> + <i>c</i>) and solve in sequence from <i>x</i><sup>2</sup> down to constant term.","common_error_note":"Student neglects -2b in the constant term when expanding b(x - 2).","worked_solution_steps_html":["L.H.S. = <i>a</i>(<i>x</i><sup>2</sup> + 2<i>x</i> + 1) + <i>bx</i> &minus; 2<i>b</i> + <i>c</i> = <i>ax</i><sup>2</sup> + (2<i>a</i> + <i>b</i>)<i>x</i> + (<i>a</i> &minus; 2<i>b</i> + <i>c</i>).","Compare <i>x</i><sup>2</sup> coefficients: <i>a</i> = 3.","Compare <i>x</i> coefficients: 2(3) + <i>b</i> = 8 &rArr; 6 + <i>b</i> = 8 &rArr; <i>b</i> = 2.","Compare constant terms: 3 &minus; 2(2) + <i>c</i> = 11 &rArr; &minus;1 + <i>c</i> = 11 &rArr; <i>c</i> = 12.","Answer: <i>a</i> = 3, <i>b</i> = 2, <i>c</i> = 12."],"audit_status":"VERIFIED"},{"id":"Q11","tier":"Tier 3","level_num":3,"linked_skill_id":"S3","target_answer_html":"-16","acceptable_plain_answers":["-16"],"answer_design_rule":"Fast substitution shortcut: put x = 4 => k = (4 - 1)^2 - 25 = 9 - 25 = -16.","question_html":"Let <i>h</i> and <i>k</i> be constants. If (<i>x</i> + <i>h</i>)(<i>x</i> &minus; 4) + <i>k</i> &equiv; (<i>x</i> &minus; 1)<sup>2</sup> &minus; 25, find the value of <i>k</i>.","diagram_spec":null,"hint_html":"Use 'kill-the-bracket' method by substituting <i>x</i> = 4 into both sides of the identity.","common_error_note":"Student attempts to find h first by expanding, makes arithmetic error in -4h + k = -24.","worked_solution_steps_html":["Substitute <i>x</i> = 4 into the identity:","L.H.S. = (4 + <i>h</i>)(4 &minus; 4) + <i>k</i> = (4 + <i>h</i>)(0) + <i>k</i> = <i>k</i>.","R.H.S. = (4 &minus; 1)<sup>2</sup> &minus; 25 = 3<sup>2</sup> &minus; 25 = 9 &minus; 25 = &minus;16.","Therefore, <i>k</i> = &minus;16."],"audit_status":"VERIFIED"},{"id":"Q12","tier":"Tier 3","level_num":3,"linked_skill_id":"S4","target_answer_html":"u = -6, v = -23","acceptable_plain_answers":["u = -6, v = -23","-6, -23","u=-6, v=-23","u=-6,v=-23"],"answer_design_rule":"Match x coefficient: u - 6 = 2u => u = -6. Constant term: -(2u + v) = -8u - 13 => v = -23.","question_html":"If <i>u</i> and <i>v</i> are constants such that (<i>x</i> &minus; 2)(3<i>x</i> + <i>u</i>) &minus; <i>v</i> &equiv; 3<i>x</i><sup>2</sup> + 2<i>u</i>(<i>x</i> &minus; 4) &minus; 13, find <i>u</i> and <i>v</i>. State your answer in the format <i>u</i> = ..., <i>v</i> = ... .","diagram_spec":null,"hint_html":"Expand both sides completely: L.H.S. = 3<i>x</i><sup>2</sup> + (<i>u</i> &minus; 6)<i>x</i> &minus; (2<i>u</i> + <i>v</i>) and R.H.S. = 3<i>x</i><sup>2</sup> + 2<i>ux</i> &minus; (8<i>u</i> + 13).","common_error_note":"Student forgets to distribute -1 to both 2u and v on L.H.S., getting -2u + v.","worked_solution_steps_html":["L.H.S. = 3<i>x</i><sup>2</sup> + <i>ux</i> &minus; 6<i>x</i> &minus; 2<i>u</i> &minus; <i>v</i> = 3<i>x</i><sup>2</sup> + (<i>u</i> &minus; 6)<i>x</i> &minus; (2<i>u</i> + <i>v</i>).","R.H.S. = 3<i>x</i><sup>2</sup> + 2<i>ux</i> &minus; 8<i>u</i> &minus; 13 = 3<i>x</i><sup>2</sup> + 2<i>ux</i> &minus; (8<i>u</i> + 13).","Compare <i>x</i> coefficients: <i>u</i> &minus; 6 = 2<i>u</i> &rArr; <i>u</i> = &minus;6.","Compare constant terms: &minus;[2(&minus;6) + <i>v</i>] = &minus;8(&minus;6) &minus; 13 &rArr; &minus;(&minus;12 + <i>v</i>) = 48 &minus; 13 = 35.","12 &minus; <i>v</i> = 35 &rArr; <i>v</i> = &minus;23. Answer: <i>u</i> = &minus;6, <i>v</i> = &minus;23."],"audit_status":"VERIFIED"}],"teacher_audit_summary":{"ms_chan":"All 12 items are strictly aligned with HKDSE Section A(1) and Paper 2 MCQ syllabus boundaries. Excludes cubic identities, polynomial division, and remainder theorem, keeping focus entirely on identity strategies.","mr_cheung":"Every constant across Q1–Q12 has been rigorously verified by expanding both sides algebraically and testing zero-point substitutions. All target values are exact integers and free of mathematical ambiguity.","ms_wong":"All question texts, sub-skill mini-examples, and distractor/trap definitions feature 100% original numerical values, ensuring zero verbatim overlap with past DSE papers or textbook sources."}}</script>
+
+  <script src="../../assets/progress.js"></script>
+  <script src="../../assets/game-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const SLUG = '01a-identities';
+      const nsId = (qId) => `${SLUG}:${qId}`;
+
+      const Progress = window.MathHubProgress;
+      const GameCore = window.MathHubGameCore;
+
+      let topicData = JSON.parse(document.getElementById('topic-data').textContent);
+
+      const VALID_TABS = ['overview', 'skills', 'formulas', 'practice', 'game'];
+      let lang = Progress.getLanguage();
+      let activeTab = 'overview';
+      let practiceTierFilter = 'all';
+      let practiceSkillFilter = 'all';
+
+      /* Game State */
+      let currentLevel = 1;
+      let roundQuestions = [];
+      let qIndex = 0;
+      let checkpointPassed = false;
+      let activeSlotIndex = 0;
+      let slotInputs = [];
+      let trapWarnedMap = {};
+      let firstTryMap = {};
+      let roundTrapsMap = {};
+      let roundResults = [];
+      let roundXpEarned = 0;
+      let streak = 0;
+      let currentSolved = false;
+      let pendingSubmitAfterName = false;
+
+      /* Explorer State */
+      let expLevel = '1';
+      let expCompareOpen = false;
+      const expState = {
+        '1': { killed: new Set(), usedChips: new Set(), decoyHit: new Set(), solved: {}, logs: [], x2Used: false },
+        '2': { killed: new Set(), usedChips: new Set(), decoyHit: new Set(), solved: {}, logs: [], x2Used: false },
+        '3': { killed: new Set(), usedChips: new Set(), decoyHit: new Set(), solved: {}, logs: [], x2Used: false }
+      };
+
+      const UI_TEXT = {
+        en: {
+          backHub: '← Hub',
+          formulasBtn: 'Formulas',
+          tabOverview: 'Overview',
+          tabSkills: 'Skills & Explorer',
+          tabFormulas: 'Formulas (4)',
+          tabPractice: 'Practice (12)',
+          tabGame: 'Identity Decoder',
+          mobOverview: 'Overview',
+          mobSkills: 'Skills',
+          mobFormulas: 'Formulas',
+          mobPractice: 'Practice',
+          mobGame: 'Game',
+          examNoteHeading: 'HKDSE Exam Weight & Scope',
+          overviewTipTitle: '5-Second Decision Rule:',
+          overviewTipText: 'Have clean linear brackets like (x − 4) with a single outside constant? Kill the bracket with x = 4! Is the unknown trapped inside a square (2x + p)² or a fractional bracket (3x − 2)? Expand and compare like terms directly!',
+          auditSummaryToggle: 'Teacher Audit Board (12 / 12 Verified)',
+          masteryHeading: 'Live Module Mastery',
+          combinedMasteryLabel: 'Combined Mastery (Practice + Game)',
+          practiceGotItLbl: 'Practice Got It',
+          gameMasteredLbl: 'Game Mastered',
+          goSkillsBtn: 'Skills & Explorer',
+          goPracticeBtn: '12 Practice Qs',
+          goGameBtn: 'Play Identity Decoder',
+          skillsBadge: 'S1 – S4 Strategies & Workbench',
+          skillsHeading: 'Identity Sub-Skills & Zero-Out Explorer',
+          skillsLead: 'Contrast Factor-Zero Substitution with Comparing Like Terms using interactive identities, decoy checks, and the HKDSE 5-Second Decision Rule.',
+          explorerBadge: 'Interactive Lab',
+          explorerTitle: 'Factor-Substitution vs. Compare-Like-Terms Explorer',
+          toggleCompareBtn: 'Show Expand & Compare Like Terms',
+          hideCompareBtn: 'Hide Expand & Compare Like Terms',
+          expResetBtn: 'Reset',
+          expLv1Tab: 'Level 1 · HKDSE MCQ (2 Unknowns)',
+          expLv2Tab: 'Level 2 · 2-Factor Split',
+          expLv3Tab: 'Level 3 · 3-Unknown Cascade',
+          expWorkbenchTitle: 'Live Zero-Out Workbench',
+          expTapChipHint: 'Tap a value of x to substitute (watch zero-factors cross out):',
+          expLockedLbl: 'Solved Unknowns:',
+          compareMethodBadge: 'Expand & Compare Like Terms',
+          compareHintTitle: 'Compare Both Methods Side by Side:',
+          compareHintBody: 'Click “Show Expand & Compare Like Terms” above to inspect how polynomial expansion solves this exact identity by power matching — and see which approach saves time!',
+          rule5Summary: '5-Second Rule: When Compare Like Terms Wins (2 Worked Examples)',
+          rule5Ex1Badge: 'Case 1 · Unknown Inside a Square',
+          rule5Ex2Badge: 'Case 2 · Fractional Bracket Root',
+          subSkillsTitle: 'Sub-Skills S1 – S4',
+          whenToUseLbl: 'When to use:',
+          demoIdeaLbl: 'Interactive Idea:',
+          formulasHeading: 'Formula Reference Sheet (4 Core Identity Rules)',
+          formulasLead: 'Pure HTML identity formulas with variable conditions and HKDSE examiner tips.',
+          practiceHeading: 'Structured Practice Bank (12 Questions)',
+          practiceLead: 'Filter by Tier or Sub-Skill, reveal Hint, Common Trap, and Full Solution step by step, then mark Got It or Review Later.',
+          tierAll: 'All (12)',
+          tier1: 'Tier 1: Core (4)',
+          tier2: 'Tier 2: Standard (4)',
+          tier3: 'Tier 3: DSE Challenge (4)',
+          skillAll: 'All Skills',
+          skillReview: 'Review Later',
+          practiceEmpty: 'No practice questions match this filter combination.',
+          gotItBtn: 'Got It',
+          reviewLaterBtn: 'Review Later',
+          masteredTag: '✓ Game Mastered',
+          stage1: '1. Hint',
+          stage2: '2. Common Trap',
+          stage3: '3. Step-by-Step Solution & Answer',
+          finalAnsLbl: 'Final Answer:',
+          commonTrapLbl: 'Common Trap:',
+          examTipLbl: 'Quick Tip:',
+          conditionsLbl: 'Variables & Conditions:',
+          drawerTitle: 'Quick Formula Drawer (4)',
+          gameBadge: '3-Level · 12-Question Identity Game',
+          gameHeading: 'Identity Decoder Challenge',
+          gameLead: 'Pass the Tier-adapted Step 1 opening checkpoint first, then fill every unknown slot using the colon-enabled touch keypad.',
+          playerNameBtn: 'Player Name',
+          fieldGuideBtn: 'Field Guide',
+          l1Badge: 'L1 · Core (+20 XP)',
+          l1Title: 'Execution Moves (Q1–Q4)',
+          l2Badge: 'L2 · Standard (+35 XP)',
+          l2Title: '5-Second Rule & Dual Pairs (Q5–Q8)',
+          l3Badge: 'L3 · DSE Challenge (+50 XP)',
+          l3Title: 'Cascades & Ratios (Q9–Q12)',
+          answerStepTitle: 'Step 2 — Enter Answer (Keypad or Keyboard):',
+          stepLockBanner: 'Pass Step 1 on the left to unlock answer slots!',
+          keyClear: 'Clear',
+          nextSlotBtn: 'Next Slot',
+          submitBtn: 'Submit Answer',
+          hintBtn: 'Show Hint',
+          nextQBtn: 'Next Question →',
+          finishRoundBtn: 'View Diagnostic Dossier →',
+          dossierBadge: 'End-of-Round Diagnostic Dossier',
+          dossierTitle: 'Identity Decoder Summary',
+          dossierPlayer: 'Student',
+          dossierRank: 'Rank',
+          dossierAccuracy: 'Accuracy',
+          dossierXp: 'Round XP',
+          colQ: 'Question',
+          colBase: 'Checkpoint',
+          colResult: 'Diagnostic',
+          replayBtn: 'Replay Level',
+          nextLevelBtn: 'Next Level →',
+          nameModalTitle: 'Set Identity Decoder Player Name',
+          nameModalDesc: 'Enter your classroom display name (2–16 characters) to appear on your End-of-Round Diagnostic Dossier.',
+          saveNameBtn: 'Save & Continue',
+          guideTitle: 'Identity Decoder Field Guide',
+          guideRule1: 'L1 Core: +20 XP/Q · L2 Standard: +35 XP/Q · L3 Challenge: +50 XP/Q.',
+          guideRule2: 'First-try mastery bonus: +10 XP. Every 3-streak: +15 XP!',
+          guideRule3: 'Daily Review Cap: Re-playing already mastered questions awards +5 XP once per day.',
+          guideRule4: 'Level 3 unlocks automatically after scoring ≥3/4 in Level 2 (Q5–Q8).',
+          demoTitle: 'Teacher Demo Mode',
+          demoDesc: 'Preview Level 3 immediately without clearing Level 2 first.',
+          demoOn: 'Unlocked (Demo ON)',
+          demoOff: 'Locked (Normal)',
+          step1LockedErr: 'Complete Step 1 first by choosing the right opening move!',
+          fillAllSlotsMsg: 'Fill all unknown boxes',
+          syncLocal: 'Saved Locally',
+          syncSynced: 'Synced Online',
+          syncQueued: 'Queued Offline',
+          firstTryTag: 'First-Try Mastery',
+          solvedTag: 'Solved After Trap/Retry',
+          cpPassedPill: '✓ Step 1 Passed',
+          cpLockedPill: 'Step 1 Required',
+          cpTier1Tag: 'Step 1 · Execution Move Check',
+          cpTier2Tag: 'Step 1 · 5-Second Decision Rule',
+          cpTier3Tag: 'Step 1 · First Unlocked Link',
+          editingPrefix: 'Editing'
+        },
+        zh: {
+          backHub: '← 目錄',
+          formulasBtn: '公式表',
+          tabOverview: '概覽',
+          tabSkills: '技巧與探索器',
+          tabFormulas: '公式庫 (4)',
+          tabPractice: '階梯練習 (12)',
+          tabGame: 'Identity Decoder',
+          mobOverview: '概覽',
+          mobSkills: '技巧',
+          mobFormulas: '公式',
+          mobPractice: '練習',
+          mobGame: '遊戲',
+          examNoteHeading: 'HKDSE 考試比重與範圍',
+          overviewTipTitle: '5 秒決策法則：',
+          overviewTipText: '看見乾淨的一次括號（如 x − 4）配一個獨立常數？立即代入 x = 4「殺括號」！若未知數被困於完全平方 (2x + p)² 或分數括號 (3x − 2) 內？直接展開並比較同類項系數更快更穩！',
+          auditSummaryToggle: '教師審核委員會紀錄（12 / 12 題已驗證）',
+          masteryHeading: '模組即時掌握度',
+          combinedMasteryLabel: '綜合掌握度（練習 + 遊戲）',
+          practiceGotItLbl: '練習已掌握',
+          gameMasteredLbl: '遊戲通關題數',
+          goSkillsBtn: '技巧與探索器',
+          goPracticeBtn: '12 題練習庫',
+          goGameBtn: '玩 Identity Decoder',
+          skillsBadge: 'S1 – S4 策略與實驗室',
+          skillsHeading: '恆等式子技能與歸零探索器',
+          skillsLead: '對比「消括號代入法」與「比較同類項法」，實時點擊數值測試誘答陷阱並掌握 HKDSE 5 秒決策法則。',
+          explorerBadge: '互動數學實驗室',
+          explorerTitle: '代入消元 vs 比較同類項探索器',
+          toggleCompareBtn: '顯示展開與比較同類項對照',
+          hideCompareBtn: '隱藏展開與比較同類項對照',
+          expResetBtn: '重設',
+          expLv1Tab: '第 1 層 · HKDSE 選擇題（雙未知數）',
+          expLv2Tab: '第 2 層 · 雙因式拆分',
+          expLv3Tab: '第 3 層 · 三未知數連鎖解謎',
+          expWorkbenchTitle: '即時消括號工作台',
+          expTapChipHint: '點擊 x 數值進行代入（觀察變為 0 的因式自動劃掉）：',
+          expLockedLbl: '已解鎖未知數：',
+          compareMethodBadge: '展開與比較同類項對照',
+          compareHintTitle: '雙法並排對照：',
+          compareHintBody: '按上方「顯示展開與比較同類項對照」，比較展開多項式與直接代入哪種方法更慳時間！',
+          rule5Summary: '5 秒決策法則：何時「比較同類項」必勝（2 個實戰例子）',
+          rule5Ex1Badge: '情況 1 · 未知數被困於平方括號內',
+          rule5Ex2Badge: '情況 2 · 括號根為分數',
+          subSkillsTitle: '子技能 S1 – S4',
+          whenToUseLbl: '適用時機：',
+          demoIdeaLbl: '互動概念：',
+          formulasHeading: '課題公式參考表（4 條核心恆等式）',
+          formulasLead: '純 HTML 呈現恆等式公式、適用條件及 HKDSE 考官貼士。',
+          practiceHeading: '分層階梯操練庫（12 題）',
+          practiceLead: '按難度層級或子技能篩選，依序展開「提示 → 常見陷阱 → 完整步驟與答案」，並標記進度。',
+          tierAll: '全部 (12)',
+          tier1: '第 1 層：基礎 (4)',
+          tier2: '第 2 層：標準 (4)',
+          tier3: '第 3 層：DSE 挑戰 (4)',
+          skillAll: '全部子技能',
+          skillReview: '稍後重溫',
+          practiceEmpty: '沒有符合此篩選條件的練習題。',
+          gotItBtn: '已掌握',
+          reviewLaterBtn: '稍後重溫',
+          masteredTag: '✓ 遊戲已通關',
+          stage1: '1. 提示',
+          stage2: '2. 常見陷阱',
+          stage3: '3. 完整步驟與答案',
+          finalAnsLbl: '最終答案：',
+          commonTrapLbl: '常見陷阱：',
+          examTipLbl: '應試貼士：',
+          conditionsLbl: '變數與條件：',
+          drawerTitle: '隨身公式抽屜 (4)',
+          gameBadge: '3 關卡 · 12 題恆等式破譯挑戰',
+          gameHeading: 'Identity Decoder 挑戰賽',
+          gameLead: '先通過第 1 步策略／運算檢查點，再用含冒號鍵的數學鍵盤填妥所有未知數格。',
+          playerNameBtn: '設定名字',
+          fieldGuideBtn: '遊戲指南',
+          l1Badge: 'L1 · 基礎 (+20 XP)',
+          l1Title: '精準展開與代入（Q1–Q4）',
+          l2Badge: 'L2 · 標準 (+35 XP)',
+          l2Title: '5 秒法則與雙未知數（Q5–Q8）',
+          l3Badge: 'L3 · DSE 挑戰 (+50 XP)',
+          l3Title: '三未知數連鎖與比（Q9–Q12）',
+          answerStepTitle: '第 2 步 — 輸入答案（觸控或實體鍵盤）：',
+          stepLockBanner: '請先完成左側第 1 步檢查點以解鎖輸入格！',
+          keyClear: '清除',
+          nextSlotBtn: '下一格',
+          submitBtn: '提交答案',
+          hintBtn: '顯示提示',
+          nextQBtn: '下一題 →',
+          finishRoundBtn: '查看診斷報告 →',
+          dossierBadge: '回合診斷成績單',
+          dossierTitle: 'Identity Decoder 回合總結',
+          dossierPlayer: '學生姓名',
+          dossierRank: '等級頭銜',
+          dossierAccuracy: '準確率',
+          dossierXp: '本回獲得 XP',
+          colQ: '題目',
+          colBase: '開局檢查點',
+          colResult: '診斷結果',
+          replayBtn: '重玩本關',
+          nextLevelBtn: '前往下一關 →',
+          nameModalTitle: '設定 Identity Decoder 玩家名稱',
+          nameModalDesc: '請輸入課堂顯示名稱（2–16 字元），將會顯示於你的回合診斷報告。',
+          saveNameBtn: '儲存並繼續',
+          guideTitle: 'Identity Decoder 遊戲指南',
+          guideRule1: 'L1 基礎：+20 XP/題 · L2 標準：+35 XP/題 · L3 挑戰：+50 XP/題。',
+          guideRule2: '首次即對額外 +10 XP；每連對 3 題額外 +15 XP！',
+          guideRule3: '防刷分機制：已掌握題目每日重溫最多獲得一次 +5 XP。',
+          guideRule4: '於第 2 關 (Q5–Q8) 取得 ≥3/4 即可解鎖第 3 關。',
+          demoTitle: '教師示範模式',
+          demoDesc: '無需先通關 L2，立即解鎖預覽第 3 關挑戰。',
+          demoOn: '已解鎖（示範模式開啟）',
+          demoOff: '未解鎖（正常模式）',
+          step1LockedErr: '請先完成第 1 步開局檢查點！',
+          fillAllSlotsMsg: '請填寫所有未知數輸入框',
+          syncLocal: '已本機儲存',
+          syncSynced: '已同步上雲',
+          syncQueued: '離線排隊中',
+          firstTryTag: '一次過關',
+          solvedTag: '修正陷阱後答對',
+          cpPassedPill: '✓ 第 1 步通過',
+          cpLockedPill: '須先完成第 1 步',
+          cpTier1Tag: '第 1 步 · 核心運算檢查',
+          cpTier2Tag: '第 1 步 · 5 秒決策法則',
+          cpTier3Tag: '第 1 步 · 首個解鎖線索',
+          editingPrefix: '目前編輯'
+        }
+      };
+
+      const RULE5_EXTRA_I18N = {
+        en: {
+          rule5Ex1Why: 'No clean number kills the bracket because <i>p</i> is trapped inside (2<i>x</i> + <i>p</i>)<sup>2</sup>!',
+          rule5Ex1Work: 'Expand L.H.S. = 4<i>x</i><sup>2</sup> + 4<i>px</i> + (<i>p</i><sup>2</sup> + <i>q</i>). Match <i>x</i>: 4<i>p</i> = &minus;12 &rArr; <b><i>p</i> = &minus;3</b>. Match constants: (&minus;3)<sup>2</sup> + <i>q</i> = 15 &rArr; <b><i>q</i> = 6</b>!',
+          rule5Ex2Why: 'Killing (3<i>x</i> &minus; 2) needs <i>x</i> = <span class="frac"><span>2</span><span>3</span></span>, causing messy fraction arithmetic!',
+          rule5Ex2Work: 'Expand L.H.S. = 6<i>x</i><sup>2</sup> + (3<i>a</i> &minus; 4)<i>x</i> + (&minus;2<i>a</i> + <i>b</i>). Match <i>x</i>: 3<i>a</i> &minus; 4 = 11 &rArr; <b><i>a</i> = 5</b>. Match constants: &minus;2(5) + <i>b</i> = &minus;15 &rArr; <b><i>b</i> = &minus;5</b>!'
+        },
+        zh: {
+          rule5Ex1Why: '未知數 <i>p</i> 被困在平方括號 (2<i>x</i> + <i>p</i>)<sup>2</sup> 內，找不到簡單整數可消去括號！',
+          rule5Ex1Work: '展開左方 = 4<i>x</i><sup>2</sup> + 4<i>px</i> + (<i>p</i><sup>2</sup> + <i>q</i>)。比較 <i>x</i> 項：4<i>p</i> = &minus;12 &rArr; <b><i>p</i> = &minus;3</b>；比較常數項：(&minus;3)<sup>2</sup> + <i>q</i> = 15 &rArr; <b><i>q</i> = 6</b>！',
+          rule5Ex2Why: '消去 (3<i>x</i> &minus; 2) 需要代分數 <i>x</i> = <span class="frac"><span>2</span><span>3</span></span>，分數運算容易出錯！',
+          rule5Ex2Work: '展開左方 = 6<i>x</i><sup>2</sup> + (3<i>a</i> &minus; 4)<i>x</i> + (&minus;2<i>a</i> + <i>b</i>)。比較 <i>x</i> 項：3<i>a</i> &minus; 4 = 11 &rArr; <b><i>a</i> = 5</b>；比較常數項：&minus;2(5) + <i>b</i> = &minus;15 &rArr; <b><i>b</i> = &minus;5</b>！'
+        }
+      };
+
+      function t(k) {
+        return (UI_TEXT[lang] && UI_TEXT[lang][k]) || UI_TEXT.en[k] || k;
+      }
+
+      function pickText(val) {
+        if (val === null || val === undefined) return '';
+        if (typeof val === 'string') return val;
+        if (typeof val === 'object') return val[lang] || val.en || '';
+        return String(val);
+      }
+
+      /* 3-Level Explorer Workbench Specs */
+      const EXPLORER_SPECS = {
+        '1': {
+          unknowns: [{ name: 'p', val: '−12' }, { name: 'q', val: '6' }],
+          terms: [
+            { id: 'lhs-x', html: '<i>x</i>(<i>x</i> + 4)', killAt: [0, -4] },
+            { id: 'op1', html: ' + <i>p</i> &equiv; ' },
+            { id: 'rhs', html: '(<i>x</i> &minus; 2)(<i>x</i> + <i>q</i>)', killAt: [2] }
+          ],
+          hasX2Shortcut: false,
+          chips: [
+            {
+              val: 2,
+              label: 'x = 2',
+              decoy: false,
+              kills: ['rhs'],
+              apply: (st) => {
+                st.solved.p = '−12';
+                return {
+                  en: 'Substituted <b>x = 2</b>: R.H.S. bracket (<i>x</i> &minus; 2) turns to 0! L.H.S. = 2(6) + <i>p</i> = 0 &rArr; <b><i>p</i> = &minus;12</b>.',
+                  zh: '代入 <b>x = 2</b>：右方括號 (<i>x</i> &minus; 2) 變為 0！左方 = 2(6) + <i>p</i> = 0 &rArr; <b><i>p</i> = &minus;12</b>。'
+                };
+              }
+            },
+            {
+              val: 0,
+              label: 'x = 0',
+              decoy: false,
+              kills: ['lhs-x'],
+              apply: (st) => {
+                if (st.solved.p) {
+                  st.solved.q = '6';
+                  return {
+                    en: 'Substituted <b>x = 0</b>: <i>x</i>(<i>x</i> + 4) = 0, so <i>p</i> = &minus;2<i>q</i>. With <i>p</i> = &minus;12 &rArr; <b><i>q</i> = 6</b>!',
+                    zh: '代入 <b>x = 0</b>：<i>x</i>(<i>x</i> + 4) = 0，得 <i>p</i> = &minus;2<i>q</i>。代入已知 <i>p</i> = &minus;12 &rArr; <b><i>q</i> = 6</b>！'
+                  };
+                }
+                return {
+                  en: 'Substituted <b>x = 0</b>: <i>x</i>(<i>x</i> + 4) = 0 gives relation <i>p</i> = &minus;2<i>q</i>. Now tap <b>x = 2</b> to lock <i>p</i> first!',
+                  zh: '代入 <b>x = 0</b>：得關係式 <i>p</i> = &minus;2<i>q</i>。請再按 <b>x = 2</b> 先鎖定 <i>p</i>！'
+                };
+              }
+            },
+            {
+              val: -4,
+              label: 'x = −4',
+              decoy: false,
+              kills: ['lhs-x'],
+              apply: (st) => {
+                if (st.solved.p) {
+                  st.solved.q = '6';
+                  return {
+                    en: 'Substituted <b>x = &minus;4</b>: (<i>x</i> + 4) = 0, leaving <i>p</i> = &minus;6(&minus;4 + <i>q</i>). With <i>p</i> = &minus;12 &rArr; <b><i>q</i> = 6</b>!',
+                    zh: '代入 <b>x = &minus;4</b>：(<i>x</i> + 4) = 0，得 <i>p</i> = &minus;6(&minus;4 + <i>q</i>)。配合 <i>p</i> = &minus;12 &rArr; <b><i>q</i> = 6</b>！'
+                  };
+                }
+                return {
+                  en: 'Substituted <b>x = &minus;4</b>: (<i>x</i> + 4) = 0 gives <i>p</i> = 24 &minus; 6<i>q</i>. Tap <b>x = 2</b> to kill R.H.S. and lock <i>p</i>!',
+                  zh: '代入 <b>x = &minus;4</b>：得 <i>p</i> = 24 &minus; 6<i>q</i>。按 <b>x = 2</b> 可先消去右方鎖定 <i>p</i>！'
+                };
+              }
+            },
+            {
+              val: -2,
+              label: 'x = −2',
+              decoy: true,
+              decoyMsg: {
+                en: 'Wrong sign decoy! At <i>x</i> = &minus;2, (<i>x</i> &minus; 2) evaluates to &minus;4 &ne; 0, so no bracket dies. Set <i>x</i> &minus; 2 = 0 &rArr; use <b>x = 2</b>!',
+                zh: '正負號誘答！當 <i>x</i> = &minus;2 時，(<i>x</i> &minus; 2) = &minus;4 &ne; 0，無法消去括號。令 <i>x</i> &minus; 2 = 0 應代 <b>x = 2</b>！'
+              }
+            }
+          ],
+          compareHtml: {
+            en: `
+              <p style="margin:0 0 0.4rem; font-size:0.88rem;">Expand both sides into standard form:</p>
+              <div class="formula-box math-scroll" style="font-size:0.9rem;">L.H.S. = <i>x</i><sup>2</sup> + 4<i>x</i> + <i>p</i><br>R.H.S. = <i>x</i><sup>2</sup> + (<i>q</i> &minus; 2)<i>x</i> &minus; 2<i>q</i></div>
+              <table class="compare-table">
+                <tr><th>Power</th><th>Match Equation</th><th>Solved</th></tr>
+                <tr><td><i>x</i><sup>1</sup></td><td><i>q</i> &minus; 2 = 4</td><td><b><i>q</i> = 6</b></td></tr>
+                <tr><td>Constant</td><td><i>p</i> = &minus;2<i>q</i> = &minus;2(6)</td><td><b><i>p</i> = &minus;12</b></td></tr>
+              </table>
+              <p style="margin:0.45rem 0 0; font-size:0.82rem; color:var(--mint); font-weight:700;">Verdict: Both methods are fast here — x = 2 gives p immediately, while comparing like terms avoids even thinking about substitution!</p>
+            `,
+            zh: `
+              <p style="margin:0 0 0.4rem; font-size:0.88rem;">將兩邊展開為標準多項式：</p>
+              <div class="formula-box math-scroll" style="font-size:0.9rem;">左方 = <i>x</i><sup>2</sup> + 4<i>x</i> + <i>p</i><br>右方 = <i>x</i><sup>2</sup> + (<i>q</i> &minus; 2)<i>x</i> &minus; 2<i>q</i></div>
+              <table class="compare-table">
+                <tr><th>項次</th><th>比較係數方程</th><th>結果</th></tr>
+                <tr><td><i>x</i> 項</td><td><i>q</i> &minus; 2 = 4</td><td><b><i>q</i> = 6</b></td></tr>
+                <tr><td>常數項</td><td><i>p</i> = &minus;2<i>q</i> = &minus;2(6)</td><td><b><i>p</i> = &minus;12</b></td></tr>
+              </table>
+              <p style="margin:0.45rem 0 0; font-size:0.82rem; color:var(--mint); font-weight:700;">評語：此題雙法皆快——代 x = 2 秒殺 p，而展開比較同類項亦只需兩行心算！</p>
+            `
+          }
+        },
+        '2': {
+          unknowns: [{ name: 'p', val: '3' }, { name: 'q', val: '2' }],
+          terms: [
+            { id: 'lhs-p', html: '<i>px</i>(<i>x</i> &minus; 2)', killAt: [0, 2], x2: true },
+            { id: 'op1', html: ' + ' },
+            { id: 'lhs-q', html: '<i>q</i>(<i>x</i> + 3)', killAt: [-3] },
+            { id: 'op2', html: ' &equiv; ' },
+            { id: 'rhs-x2', html: '3<i>x</i><sup>2</sup>', x2: true },
+            { id: 'op3', html: ' &minus; 4<i>x</i> + 6' }
+          ],
+          hasX2Shortcut: true,
+          x2Label: { en: 'Hybrid x² Shortcut (p = 3)', zh: '混合法 x² 秒殺鍵 (p = 3)' },
+          applyX2: (st) => {
+            st.solved.p = '3';
+            return {
+              en: '<b>Hybrid <i>x</i><sup>2</sup> Shortcut:</b> Only <i>px</i>(<i>x</i> &minus; 2) produces an <i>x</i><sup>2</sup> term (<i>px</i><sup>2</sup>). Matching 3<i>x</i><sup>2</sup> locks <b><i>p</i> = 3</b> in 1 second!',
+              zh: '<b>混合法 <i>x</i><sup>2</sup> 捷徑：</b> 左方只有 <i>px</i>(<i>x</i> &minus; 2) 含 <i>x</i><sup>2</sup> 項 (<i>px</i><sup>2</sup>)，對比右方 3<i>x</i><sup>2</sup> 立即鎖定 <b><i>p</i> = 3</b>！'
+            };
+          },
+          chips: [
+            {
+              val: 0,
+              label: 'x = 0',
+              decoy: false,
+              kills: ['lhs-p'],
+              apply: (st) => {
+                st.solved.q = '2';
+                return {
+                  en: 'Substituted <b>x = 0</b>: <i>px</i>(<i>x</i> &minus; 2) dies cleanly! <i>q</i>(3) = 6 &rArr; <b><i>q</i> = 2</b>.',
+                  zh: '代入 <b>x = 0</b>：<i>px</i>(<i>x</i> &minus; 2) 變為 0！<i>q</i>(3) = 6 &rArr; <b><i>q</i> = 2</b>。'
+                };
+              }
+            },
+            {
+              val: -3,
+              label: 'x = −3',
+              decoy: false,
+              kills: ['lhs-q'],
+              apply: (st) => {
+                st.solved.p = '3';
+                return {
+                  en: 'Substituted <b>x = &minus;3</b>: <i>q</i>(<i>x</i> + 3) dies! <i>p</i>(&minus;3)(&minus;5) = 27 + 12 + 6 &rArr; 15<i>p</i> = 45 &rArr; <b><i>p</i> = 3</b>.',
+                  zh: '代入 <b>x = &minus;3</b>：<i>q</i>(<i>x</i> + 3) 變為 0！15<i>p</i> = 45 &rArr; <b><i>p</i> = 3</b>。'
+                };
+              }
+            },
+            {
+              val: 2,
+              label: 'x = 2',
+              decoy: false,
+              kills: ['lhs-p'],
+              apply: (st) => {
+                st.solved.q = '2';
+                return {
+                  en: 'Substituted <b>x = 2</b>: (<i>x</i> &minus; 2) dies! 5<i>q</i> = 12 &minus; 8 + 6 = 10 &rArr; <b><i>q</i> = 2</b>.',
+                  zh: '代入 <b>x = 2</b>：(<i>x</i> &minus; 2) 消去！5<i>q</i> = 10 &rArr; <b><i>q</i> = 2</b>。'
+                };
+              }
+            },
+            {
+              val: 3,
+              label: 'x = 3',
+              decoy: true,
+              decoyMsg: {
+                en: 'Wrong sign decoy! At <i>x</i> = 3, (<i>x</i> + 3) = 6 &ne; 0 and (<i>x</i> &minus; 2) = 1 &ne; 0. To kill (<i>x</i> + 3), use <b>x = &minus;3</b>!',
+                zh: '正負號誘答！當 <i>x</i> = 3 時，(<i>x</i> + 3) = 6 且 (<i>x</i> &minus; 2) = 1，兩邊都不為 0。消去 (<i>x</i> + 3) 應代 <b>x = &minus;3</b>！'
+              }
+            }
+          ],
+          compareHtml: {
+            en: `
+              <p style="margin:0 0 0.4rem; font-size:0.88rem;">Expand L.H.S.:</p>
+              <div class="formula-box math-scroll" style="font-size:0.9rem;">L.H.S. = <i>px</i><sup>2</sup> + (<i>q</i> &minus; 2<i>p</i>)<i>x</i> + 3<i>q</i></div>
+              <table class="compare-table">
+                <tr><th>Power</th><th>Match Equation</th><th>Solved</th></tr>
+                <tr><td><i>x</i><sup>2</sup></td><td><i>p</i> = 3</td><td><b><i>p</i> = 3</b></td></tr>
+                <tr><td>Constant</td><td>3<i>q</i> = 6</td><td><b><i>q</i> = 2</b></td></tr>
+                <tr><td>Check <i>x</i></td><td>2 &minus; 2(3) = &minus;4 ✓</td><td>Verified</td></tr>
+              </table>
+              <p style="margin:0.45rem 0 0; font-size:0.82rem; color:var(--mint); font-weight:700;">Verdict: Hybrid x² Shortcut (p = 3) + x = 0 (q = 2) wins cleanly with near-zero arithmetic!</p>
+            `,
+            zh: `
+              <p style="margin:0 0 0.4rem; font-size:0.88rem;">展開左方：</p>
+              <div class="formula-box math-scroll" style="font-size:0.9rem;">左方 = <i>px</i><sup>2</sup> + (<i>q</i> &minus; 2<i>p</i>)<i>x</i> + 3<i>q</i></div>
+              <table class="compare-table">
+                <tr><th>項次</th><th>比較係數方程</th><th>結果</th></tr>
+                <tr><td><i>x</i><sup>2</sup></td><td><i>p</i> = 3</td><td><b><i>p</i> = 3</b></td></tr>
+                <tr><td>常數項</td><td>3<i>q</i> = 6</td><td><b><i>q</i> = 2</b></td></tr>
+                <tr><td>覆核 <i>x</i></td><td>2 &minus; 2(3) = &minus;4 ✓</td><td>吻合</td></tr>
+              </table>
+              <p style="margin:0.45rem 0 0; font-size:0.82rem; color:var(--mint); font-weight:700;">評語：混合法 x² 直讀 (p = 3) 配代 x = 0 (q = 2) 零心算負擔！</p>
+            `
+          }
+        },
+        '3': {
+          unknowns: [{ name: 'A', val: '3' }, { name: 'B', val: '2' }, { name: 'C', val: '4' }],
+          terms: [
+            { id: 'lhs-a', html: '<i>A</i>(<i>x</i> &minus; 1)(<i>x</i> + 2)', killAt: [1, -2], x2: true },
+            { id: 'op1', html: ' + ' },
+            { id: 'lhs-b', html: '<i>B</i>(<i>x</i> &minus; 1)', killAt: [1] },
+            { id: 'op2', html: ' + <i>C</i> &equiv; ' },
+            { id: 'rhs-x2', html: '3<i>x</i><sup>2</sup>', x2: true },
+            { id: 'op3', html: ' + 5<i>x</i> &minus; 4' }
+          ],
+          hasX2Shortcut: true,
+          x2Label: { en: 'Hybrid x² Shortcut (A = 3)', zh: '混合法 x² 秒殺鍵 (A = 3)' },
+          applyX2: (st) => {
+            st.solved.A = '3';
+            let extra = '';
+            if (st.usedChips.has('chip:0') && st.solved.C && !st.solved.B) {
+              st.solved.B = '2';
+              extra = lang === 'zh' ? ' 同時結合先前的 <i>x</i> = 0 關係式，解鎖 <b><i>B</i> = 2</b>！' : ' Combined with your earlier <i>x</i> = 0 link, <b><i>B</i> = 2</b> unlocks too!';
+            }
+            return {
+              en: `<b>Hybrid <i>x</i><sup>2</sup> Shortcut:</b> Matching leading <i>x</i><sup>2</sup> terms gives <b><i>A</i> = 3</b> immediately.${extra}`,
+              zh: `<b>混合法 <i>x</i><sup>2</sup> 捷徑：</b> 直接對比最高次 <i>x</i><sup>2</sup> 項系數立即鎖定 <b><i>A</i> = 3</b>。${extra}`
+            };
+          },
+          chips: [
+            {
+              val: 1,
+              label: 'x = 1',
+              decoy: false,
+              kills: ['lhs-a', 'lhs-b'],
+              apply: (st) => {
+                st.solved.C = '4';
+                let extra = '';
+                if (st.solved.A && st.usedChips.has('chip:0') && !st.solved.B) {
+                  st.solved.B = '2';
+                  extra = lang === 'zh' ? ' 並配合 <i>x</i> = 0 連鎖解鎖 <b><i>B</i> = 2</b>！' : ' Plus your <i>x</i> = 0 link unlocks <b><i>B</i> = 2</b>!';
+                } else if (st.usedChips.has('chip:-2') && !st.solved.B) {
+                  st.solved.B = '2';
+                  extra = lang === 'zh' ? ' 並配合 <i>x</i> = &minus;2 連鎖解鎖 <b><i>B</i> = 2</b>！' : ' Plus your <i>x</i> = &minus;2 link unlocks <b><i>B</i> = 2</b>!';
+                }
+                return {
+                  en: `Substituted <b>x = 1</b>: KILLS BOTH <i>A</i> and <i>B</i> terms at once! 0 + 0 + <i>C</i> = 3 + 5 &minus; 4 &rArr; <b><i>C</i> = 4</b>!${extra}`,
+                  zh: `代入 <b>x = 1</b>：同時消去 <i>A</i> 與 <i>B</i> 兩項！0 + 0 + <i>C</i> = 3 + 5 &minus; 4 &rArr; <b><i>C</i> = 4</b>！${extra}`
+                };
+              }
+            },
+            {
+              val: -2,
+              label: 'x = −2',
+              decoy: false,
+              kills: ['lhs-a'],
+              apply: (st) => {
+                if (st.solved.C) {
+                  st.solved.B = '2';
+                  let extra = '';
+                  if (st.usedChips.has('chip:0') && !st.solved.A) {
+                    st.solved.A = '3';
+                    extra = lang === 'zh' ? ' 再配合 <i>x</i> = 0 解鎖 <b><i>A</i> = 3</b>！' : ' And your <i>x</i> = 0 relation unlocks <b><i>A</i> = 3</b>!';
+                  }
+                  return {
+                    en: `Substituted <b>x = &minus;2</b>: <i>A</i> term dies! &minus;3<i>B</i> + <i>C</i> = &minus;2. With <i>C</i> = 4 &rArr; <b><i>B</i> = 2</b>!${extra}`,
+                    zh: `代入 <b>x = &minus;2</b>：<i>A</i> 項歸零！&minus;3<i>B</i> + <i>C</i> = &minus;2，代 <i>C</i> = 4 &rArr; <b><i>B</i> = 2</b>！${extra}`
+                  };
+                }
+                return {
+                  en: 'Substituted <b>x = &minus;2</b>: <i>A</i> term dies, giving &minus;3<i>B</i> + <i>C</i> = &minus;2. Tap <b>x = 1</b> first to unlock <i>C</i>!',
+                  zh: '代入 <b>x = &minus;2</b>：得 &minus;3<i>B</i> + <i>C</i> = &minus;2。請先按 <b>x = 1</b> 鎖定 <i>C</i>！'
+                };
+              }
+            },
+            {
+              val: 0,
+              label: 'x = 0',
+              decoy: false,
+              kills: [],
+              apply: (st) => {
+                if (st.solved.B && st.solved.C) {
+                  st.solved.A = '3';
+                  return {
+                    en: 'Substituted <b>x = 0</b>: &minus;2<i>A</i> &minus; <i>B</i> + <i>C</i> = &minus;4. With <i>B</i> = 2, <i>C</i> = 4 &rArr; &minus;2<i>A</i> + 2 = &minus;4 &rArr; <b><i>A</i> = 3</b>!',
+                    zh: '代入 <b>x = 0</b>：&minus;2<i>A</i> &minus; <i>B</i> + <i>C</i> = &minus;4。代入 <i>B</i> = 2, <i>C</i> = 4 &rArr; <b><i>A</i> = 3</b>！'
+                  };
+                }
+                if (st.solved.A && st.solved.C) {
+                  st.solved.B = '2';
+                  return {
+                    en: 'Substituted <b>x = 0</b>: &minus;2(3) &minus; <i>B</i> + 4 = &minus;4 &rArr; <b><i>B</i> = 2</b>!',
+                    zh: '代入 <b>x = 0</b>：&minus;2(3) &minus; <i>B</i> + 4 = &minus;4 &rArr; <b><i>B</i> = 2</b>！'
+                  };
+                }
+                if (st.solved.A && st.solved.B) {
+                  st.solved.C = '4';
+                  return {
+                    en: 'Substituted <b>x = 0</b>: &minus;2(3) &minus; 2 + <i>C</i> = &minus;4 &rArr; <b><i>C</i> = 4</b>!',
+                    zh: '代入 <b>x = 0</b>：&minus;2(3) &minus; 2 + <i>C</i> = &minus;4 &rArr; <b><i>C</i> = 4</b>！'
+                  };
+                }
+                return {
+                  en: 'Substituted <b>x = 0</b>: Gives link &minus;2<i>A</i> &minus; <i>B</i> + <i>C</i> = &minus;4. Kill brackets via <b>x = 1</b> &amp; <b>x = &minus;2</b> (or Hybrid <i>x</i><sup>2</sup>) to trigger the cascade!',
+                  zh: '代入 <b>x = 0</b>：得關係式 &minus;2<i>A</i> &minus; <i>B</i> + <i>C</i> = &minus;4。按 <b>x = 1</b> 與 <b>x = &minus;2</b>（或混合法 x²）即可連鎖破譯！'
+                };
+              }
+            },
+            {
+              val: -1,
+              label: 'x = −1',
+              decoy: true,
+              decoyMsg: {
+                en: 'Wrong sign decoy! At <i>x</i> = &minus;1, (<i>x</i> &minus; 1) = &minus;2 and (<i>x</i> + 2) = 1 — neither factor becomes 0! Use <b>x = 1</b> or <b>x = &minus;2</b>.',
+                zh: '正負號誘答！代 <i>x</i> = &minus;1 時 (<i>x</i> &minus; 1) = &minus;2 且 (<i>x</i> + 2) = 1，沒有任何括號變零！應改用 <b>x = 1</b> 或 <b>x = &minus;2</b>。'
+              }
+            }
+          ],
+          compareHtml: {
+            en: `
+              <p style="margin:0 0 0.4rem; font-size:0.88rem;">Expand L.H.S.:</p>
+              <div class="formula-box math-scroll" style="font-size:0.9rem;">L.H.S. = <i>Ax</i><sup>2</sup> + (<i>A</i> + <i>B</i>)<i>x</i> + (&minus;2<i>A</i> &minus; <i>B</i> + <i>C</i>)</div>
+              <table class="compare-table">
+                <tr><th>Power</th><th>Match Equation</th><th>Solved</th></tr>
+                <tr><td><i>x</i><sup>2</sup></td><td><i>A</i> = 3</td><td><b><i>A</i> = 3</b></td></tr>
+                <tr><td><i>x</i><sup>1</sup></td><td><i>A</i> + <i>B</i> = 5 &rArr; 3 + <i>B</i> = 5</td><td><b><i>B</i> = 2</b></td></tr>
+                <tr><td>Constant</td><td>&minus;2(3) &minus; 2 + <i>C</i> = &minus;4</td><td><b><i>C</i> = 4</b></td></tr>
+              </table>
+              <p style="margin:0.45rem 0 0; font-size:0.82rem; color:var(--mint); font-weight:700;">Verdict: Notice how BOTH Cascade Substitution (x=1, x=−2, x=0) and Hybrid x² + Compare Terms reach A=3, B=2, C=4 cleanly!</p>
+            `,
+            zh: `
+              <p style="margin:0 0 0.4rem; font-size:0.88rem;">展開左方：</p>
+              <div class="formula-box math-scroll" style="font-size:0.9rem;">左方 = <i>Ax</i><sup>2</sup> + (<i>A</i> + <i>B</i>)<i>x</i> + (&minus;2<i>A</i> &minus; <i>B</i> + <i>C</i>)</div>
+              <table class="compare-table">
+                <tr><th>項次</th><th>比較係數方程</th><th>結果</th></tr>
+                <tr><td><i>x</i><sup>2</sup></td><td><i>A</i> = 3</td><td><b><i>A</i> = 3</b></td></tr>
+                <tr><td><i>x</i><sup>1</sup></td><td><i>A</i> + <i>B</i> = 5 &rArr; 3 + <i>B</i> = 5</td><td><b><i>B</i> = 2</b></td></tr>
+                <tr><td>常數項</td><td>&minus;2(3) &minus; 2 + <i>C</i> = &minus;4</td><td><b><i>C</i> = 4</b></td></tr>
+              </table>
+              <p style="margin:0.45rem 0 0; font-size:0.82rem; color:var(--mint); font-weight:700;">評語：連鎖代入法（x=1, −2, 0）與混合 x² 比較法皆能完美得出 A=3, B=2, C=4！</p>
+            `
+          }
+        }
+      };
+
+      /* Identity Decoder Upgrades 1–5 Spec Tables */
+      const OPENING_CHECKS = {
+        Q1: {
+          tierTagKey: 'cpTier1Tag',
+          prompt: {
+            en: 'Which terms combine on the L.H.S. to match <i>ax</i>?',
+            zh: '左方展開後，哪兩個項會合併以對應 <i>ax</i>？'
+          },
+          options: [
+            { id: 'c', html: '8<i>x</i> &minus; 3<i>x</i> = 5<i>x</i>', correct: true },
+            { id: 'd1', html: '8<i>x</i> + 3<i>x</i> = 11<i>x</i>', correct: false, msg: { en: 'Check the sign in front of 3x: it is subtraction (−3x)!', zh: '檢查 3x 前的符號：應是減號 (−3x)！' } },
+            { id: 'd2', html: '2<i>x</i> &minus; 3<i>x</i> = &minus;<i>x</i>', correct: false, msg: { en: 'Remember to distribute 4 onto 2x: 4 × 2x = 8x!', zh: '記得將 4 乘入括號內的 2x：4 × 2x = 8x！' } }
+          ]
+        },
+        Q2: {
+          tierTagKey: 'cpTier1Tag',
+          prompt: {
+            en: 'Expanding (<i>x</i> + <i>k</i>)(<i>x</i> &minus; 3) gives which <i>x</i>-coefficient?',
+            zh: '展開 (<i>x</i> + <i>k</i>)(<i>x</i> &minus; 3) 後，<i>x</i> 的係數是什麼？'
+          },
+          options: [
+            { id: 'd1', html: '<i>k</i> + 3', correct: false, msg: { en: 'Outer term is −3x and inner term is +kx, so combine (k − 3)!', zh: '外項為 −3x 而內項為 +kx，合併係數應為 (k − 3)！' } },
+            { id: 'c', html: '<i>k</i> &minus; 3', correct: true },
+            { id: 'd2', html: '&minus;3<i>k</i>', correct: false, msg: { en: '−3k is the constant term, not the coefficient of x!', zh: '−3k 是常數項，不是 x 的係數！' } }
+          ]
+        },
+        Q3: {
+          tierTagKey: 'cpTier1Tag',
+          prompt: {
+            en: 'Which <i>x</i>-value kills (<i>x</i> &minus; 3)<sup>2</sup> immediately?',
+            zh: '代入哪一個 <i>x</i> 值可立即消去 (<i>x</i> &minus; 3)<sup>2</sup>？'
+          },
+          options: [
+            { id: 'd1', html: '<i>x</i> = &minus;3', correct: false, msg: { en: 'Putting x = −3 gives (−6)² = 36 ≠ 0! Set x − 3 = 0.', zh: '代 x = −3 會得 (−6)² = 36 ≠ 0！應令 x − 3 = 0。' } },
+            { id: 'c', html: '<i>x</i> = 3', correct: true },
+            { id: 'd2', html: '<i>x</i> = 0', correct: false, msg: { en: 'Putting x = 0 leaves (−3)² = 9. Pick the root of (x − 3)!', zh: '代 x = 0 會留下 (−3)² = 9，應選擇括號的根 x = 3！' } }
+          ]
+        },
+        Q4: {
+          tierTagKey: 'cpTier1Tag',
+          prompt: {
+            en: 'What is the middle term when expanding (2<i>x</i> + 3)<sup>2</sup>?',
+            zh: '展開 (2<i>x</i> + 3)<sup>2</sup> 時，中間項 (2<i>ab</i>) 是什麼？'
+          },
+          options: [
+            { id: 'd1', html: '+6<i>x</i>', correct: false, msg: { en: 'Careful: 2ab = 2(2x)(3), not 2x × 3!', zh: '小心：中間項為 2ab = 2(2x)(3)，不只是 2x × 3！' } },
+            { id: 'c', html: '+12<i>x</i>', correct: true },
+            { id: 'd2', html: '+9<i>x</i>', correct: false, msg: { en: '+9 is the constant 3², while 2ab = 2(2x)(3) = +12x.', zh: '+9 是常數項 3²，中間項應為 2(2x)(3) = +12x。' } }
+          ]
+        },
+        Q5: {
+          tierTagKey: 'cpTier2Tag',
+          prompt: {
+            en: '5-Second Decision Rule: What is the best opening move for (<i>ax</i> &minus; 3)(2<i>x</i> + <i>b</i>) &equiv; 6<i>x</i><sup>2</sup> + 6<i>x</i> &minus; 12?',
+            zh: '5 秒決策法則：面對 (<i>ax</i> &minus; 3)(2<i>x</i> + <i>b</i>) &equiv; 6<i>x</i><sup>2</sup> + 6<i>x</i> &minus; 12，最佳起手式是？'
+          },
+          options: [
+            { id: 'd1', html: 'Substitute fractional root <i>x</i> = <span class="frac"><span>3</span><span><i>a</i></span></span>', correct: false, msg: { en: 'a is unknown in (ax − 3), so substitution cannot eliminate it cleanly!', zh: '括號內含未知數 a，無法用數字代入消元！' } },
+            { id: 'c', html: 'Compare like terms directly', correct: true },
+            { id: 'd2', html: 'Substitute <i>x</i> = &minus;<i>b</i>', correct: false, msg: { en: 'b is unknown — expanding L.H.S. gives 2ax² and −3b directly!', zh: 'b 亦是未知數——直接展開比較 x² 項與常數項最快！' } }
+          ]
+        },
+        Q6: {
+          tierTagKey: 'cpTier2Tag',
+          prompt: {
+            en: '5-Second Decision Rule: What is the best opening move for (<i>x</i> + 5)(<i>x</i> + <i>h</i>) &equiv; (<i>x</i> &minus; 2)<sup>2</sup> + <i>k</i>?',
+            zh: '5 秒決策法則：面對 (<i>x</i> + 5)(<i>x</i> + <i>h</i>) &equiv; (<i>x</i> &minus; 2)<sup>2</sup> + <i>k</i>，最佳起手式是？'
+          },
+          options: [
+            { id: 'c', html: 'Substitute <i>x</i> = &minus;5', correct: true },
+            { id: 'd1', html: 'Substitute <i>x</i> = 5', correct: false, msg: { en: 'x = 5 makes (x + 5) = 10 ≠ 0! Kill (x + 5) using x = −5.', zh: '代 x = 5 只會得到 10 ≠ 0！應代入 x = −5 消去 (x + 5)。' } },
+            { id: 'd2', html: 'Expand both sides and solve for <i>h</i> first', correct: false, msg: { en: 'The question only asks for k! Substitution at x = −5 kills h in 1 step!', zh: '題目只求 k！代 x = −5 可無須先求 h，一步鎖定 k！' } }
+          ]
+        },
+        Q7: {
+          tierTagKey: 'cpTier2Tag',
+          prompt: {
+            en: '5-Second Decision Rule: What is the best opening move for <i>p</i>(<i>x</i> + 3)<sup>2</sup> + <i>q</i>(<i>x</i> &minus; 2) &equiv; 2<i>x</i><sup>2</sup> + 16<i>x</i> + 10?',
+            zh: '5 秒決策法則：面對 <i>p</i>(<i>x</i> + 3)<sup>2</sup> + <i>q</i>(<i>x</i> &minus; 2) &equiv; 2<i>x</i><sup>2</sup> + 16<i>x</i> + 10，最佳起手式是？'
+          },
+          options: [
+            { id: 'd1', html: 'Substitute <i>x</i> = 3 first', correct: false, msg: { en: 'x = 3 kills neither (x + 3) nor (x − 2)! Inspect the leading x² term first.', zh: 'x = 3 無法消去任何括號！應先直讀最高次 x² 項係數。' } },
+            { id: 'c', html: 'Read leading <i>x</i><sup>2</sup> term first', correct: true },
+            { id: 'd2', html: 'Assume <i>p</i> = 1 and substitute <i>x</i> = 0', correct: false, msg: { en: 'Never assume p = 1! Match px² with 2x² on the R.H.S. first.', zh: '切勿假設 p = 1！請先對比左方 px² 與右方 2x²。' } }
+          ]
+        },
+        Q8: {
+          tierTagKey: 'cpTier2Tag',
+          prompt: {
+            en: '5-Second Decision Rule: What is the best opening move for (2<i>x</i> &minus; 3)(<i>x</i> + <i>m</i>) + <i>n</i> &equiv; 2<i>x</i><sup>2</sup> + 5<i>x</i> &minus; 7?',
+            zh: '5 秒決策法則：面對 (2<i>x</i> &minus; 3)(<i>x</i> + <i>m</i>) + <i>n</i> &equiv; 2<i>x</i><sup>2</sup> + 5<i>x</i> &minus; 7，最佳起手式是？'
+          },
+          options: [
+            { id: 'd1', html: 'Substitute <i>x</i> = <span class="frac"><span>3</span><span>2</span></span>', correct: false, msg: { en: 'Wait! Substituting x = 3/2 uses fractions just to isolate n. Compare like terms directly to avoid fractions!', zh: '代入 3/2 需處理分數才能求 n，直接展開比較同類項全整數運算更快！' } },
+            { id: 'd2', html: 'Substitute <i>x</i> = &minus;<i>m</i>', correct: false, msg: { en: 'Substituting x = −m leaves two unknowns (m and n) mixed in one equation!', zh: '代 x = −m 會令 m 與 n 混在同一條方程！' } },
+            { id: 'c', html: 'Compare like terms directly', correct: true }
+          ]
+        },
+        Q9: {
+          tierTagKey: 'cpTier3Tag',
+          prompt: {
+            en: 'Comparing <i>x</i>-terms (&minus;6<i>a</i> = &minus;2<i>b</i>) gives which ratio?',
+            zh: '比較 <i>x</i> 項係數 (&minus;6<i>a</i> = &minus;2<i>b</i>)，可得哪個比例？'
+          },
+          options: [
+            { id: 'c', html: '<i>a</i> : <i>b</i> = 1 : 3', correct: true },
+            { id: 'd1', html: '<i>a</i> : <i>b</i> = 3 : 1', correct: false, msg: { en: 'Inverted ratio! If 3a = b, substitute a = 1 ⇒ b = 3, so a : b = 1 : 3!', zh: '比例倒轉了！由 3a = b，設 a = 1 則 b = 3，故 a : b = 1 : 3！' } },
+            { id: 'd2', html: '<i>a</i> : <i>b</i> = 1 : 6', correct: false, msg: { en: 'Divide both sides of −6a = −2b by −2: 3a = b, so a : b = 1 : 3.', zh: '將 −6a = −2b 兩邊同除 −2 得 3a = b，所以 a : b = 1 : 3。' } }
+          ]
+        },
+        Q10: {
+          tierTagKey: 'cpTier3Tag',
+          prompt: {
+            en: 'Which unknown unlocks first from the <i>x</i><sup>2</sup> term?',
+            zh: '從最高次 <i>x</i><sup>2</sup> 項可最先解鎖哪個未知數？'
+          },
+          options: [
+            { id: 'd1', html: '<i>b</i> = 8', correct: false, msg: { en: 'b comes from the linear b(x − 2) term, not x²! Look at a(x + 1)².', zh: 'b 來自一次項 b(x − 2) 而非 x²！請先看 a(x + 1)² 的 x² 項。' } },
+            { id: 'c', html: '<i>a</i> = 3', correct: true },
+            { id: 'd2', html: '<i>c</i> = 11', correct: false, msg: { en: 'Constant term combines a − 2b + c = 11, so unlock a from x² first!', zh: '常數項包含 a − 2b + c = 11，須先從 x² 項解鎖 a = 3！' } }
+          ]
+        },
+        Q11: {
+          tierTagKey: 'cpTier3Tag',
+          prompt: {
+            en: 'Which substitution eliminates (<i>x</i> + <i>h</i>)(<i>x</i> &minus; 4) without finding <i>h</i>?',
+            zh: '代入哪個數值可無需先求 <i>h</i>，直接消去 (<i>x</i> + <i>h</i>)(<i>x</i> &minus; 4)？'
+          },
+          options: [
+            { id: 'd1', html: '<i>x</i> = &minus;4', correct: false, msg: { en: 'At x = −4, (x − 4) = −8 ≠ 0! Choose the root of (x − 4).', zh: '代 x = −4 會得 (−8) ≠ 0！應選擇括號 (x − 4) 的根。' } },
+            { id: 'c', html: '<i>x</i> = 4', correct: true },
+            { id: 'd2', html: '<i>x</i> = 1', correct: false, msg: { en: 'x = 1 kills the R.H.S. square (x − 1)², leaving h inside (1 + h)(−3)!', zh: 'x = 1 只消去右方平方項，左方仍會殘留未知數 h！' } }
+          ]
+        },
+        Q12: {
+          tierTagKey: 'cpTier3Tag',
+          prompt: {
+            en: 'Comparing <i>x</i>-terms (<i>u</i> &minus; 6 = 2<i>u</i>) gives which value first?',
+            zh: '比較 <i>x</i> 項係數 (<i>u</i> &minus; 6 = 2<i>u</i>)，最先求得哪個數值？'
+          },
+          options: [
+            { id: 'd1', html: '<i>u</i> = 6', correct: false, msg: { en: 'Sign slip: u − 6 = 2u ⇒ −6 = 2u − u ⇒ u = −6!', zh: '正負號出錯：u − 6 = 2u ⇒ −6 = u，即 u = −6！' } },
+            { id: 'c', html: '<i>u</i> = &minus;6', correct: true },
+            { id: 'd2', html: '<i>u</i> = &minus;2', correct: false, msg: { en: 'Collect u on the R.H.S.: −6 = 2u − u = u, not 3u!', zh: '移項後是 2u − u = u，不是 3u！' } }
+          ]
+        }
+      };
+
+      const QUESTION_SLOTS = {
+        Q1: [{ varName: 'a', label: 'a =', placeholder: 'e.g. 5' }],
+        Q2: [{ varName: 'k', label: 'k =', placeholder: 'e.g. 4' }],
+        Q3: [{ varName: 'q', label: 'q =', placeholder: 'e.g. 3' }],
+        Q4: [{ varName: 'p', label: 'p =', placeholder: 'e.g. 7' }],
+        Q5: [{ varName: 'a', label: 'a =', placeholder: '?' }, { varName: 'b', label: 'b =', placeholder: '?' }],
+        Q6: [{ varName: 'k', label: 'k =', placeholder: 'e.g. -49' }],
+        Q7: [{ varName: 'p', label: 'p =', placeholder: '?' }, { varName: 'q', label: 'q =', placeholder: '?' }],
+        Q8: [{ varName: 'm', label: 'm =', placeholder: '?' }, { varName: 'n', label: 'n =', placeholder: '?' }],
+        Q9: [{ varName: 'ratio', label: 'a : b : c =', placeholder: 'e.g. 1 : 3 : 6' }],
+        Q10: [{ varName: 'a', label: 'a =', placeholder: '?' }, { varName: 'b', label: 'b =', placeholder: '?' }, { varName: 'c', label: 'c =', placeholder: '?' }],
+        Q11: [{ varName: 'k', label: 'k =', placeholder: 'e.g. -16' }],
+        Q12: [{ varName: 'u', label: 'u =', placeholder: '?' }, { varName: 'v', label: 'v =', placeholder: '?' }]
+      };
+
+      /* Targeted HKDSE Trap Signatures (Warning shown BEFORE streak loss) */
+      const TRAP_CHECKS = {
+        Q1: [{ match: ['-1', '11', '-11'], note: { en: 'Check distribution: 4(2x − 5) − 3x = 8x − 20 − 3x!', zh: '檢查分配律：4(2x − 5) − 3x = 8x − 20 − 3x！' } }],
+        Q2: [{ match: ['-4'], note: { en: 'Watch the sign: k − 3 = 1 ⇒ k = 4 (and −3(4) = −12).', zh: '留意正負號：k − 3 = 1 ⇒ k = 4。' } }],
+        Q3: [{ match: ['-4', '4', '-3'], note: { en: 'Remember both L.H.S. terms at x = 3: (−2)(2) + 7 = −4 + 7!', zh: '代 x = 3 時記得加上左方的 +7：(−2)(2) + 7！' } }],
+        Q4: [{ match: ['-5', '1', '19'], note: { en: 'Classic middle-term trap! (2x + 3)² = 4x² + 12x + 9, then −5x!', zh: '經典漏中間項陷阱！(2x + 3)² = 4x² + 12x + 9，再減 5x！' } }],
+        Q5: [{ match: ['a=3,b=-4', '3,-4'], note: { en: 'Constant term sign trap! −3b = −12 ⇒ b = +4, not −4!', zh: '常數項負號陷阱！−3b = −12 得正數 b = 4！' } }],
+        Q6: [{ match: ['49', '+49'], note: { en: 'Paper 2 classic trap! (−5 − 2)² = (−7)² = +49, so 0 = 49 + k ⇒ k = −49!', zh: '卷二經典符號陷阱！(−5 − 2)² = +49，移項後 0 = 49 + k 得 k = −49！' } }],
+        Q7: [{ match: ['p=2,q=-4', '2,-4'], note: { en: 'Check the sign on q(−3 − 2) = −5q = −20 ⇒ q = +4.', zh: '核對符號：−5q = −20，兩邊除 −5 得正數 q = 4。' } }],
+        Q8: [{ match: ['m=8,n=17', '8,17'], note: { en: 'L.H.S. x-term is 2m − 3 = 5 (not m − 3 = 5)!', zh: '左方 x 項係數是 2m − 3 = 5（而非 m − 3）！' } }],
+        Q9: [{ match: ['6:3:1', '3:1:2', '1:2:6', '1:3:2'], note: { en: 'Ratio alignment / inversion trap! 3a = b ⇒ a:b = 1:3, and 2b = c ⇒ b:c = 1:2 = 3:6.', zh: '比例倒轉／未通分陷阱！由 3a = b 得 a:b = 1:3；由 2b = c 得 b:c = 3:6。' } }],
+        Q10: [{ match: ['a=3,b=2,c=8', '3,2,8'], note: { en: 'Don’t forget −2b from b(x − 2) in the constant term: a − 2b + c = 11.', zh: '展開 b(x − 2) 的常數是 −2b：a − 2b + c = 11！' } }],
+        Q11: [{ match: ['16', '-24', '24'], note: { en: 'Plug x = 4 into BOTH sides: k = (4 − 1)² − 25 = 9 − 25.', zh: '將 x = 4 代入左右兩邊：k = (4 − 1)² − 25 = 9 − 25！' } }],
+        Q12: [{ match: ['u=-6,v=23', '-6,23', 'u=6,v=23', '6,23'], note: { en: 'Bracket minus-sign trap! −(2u + v) = −2u − v on the L.H.S.!', zh: '負號分配陷阱！左方是 −(2u + v) = −2u − v！' } }]
+      };
+
+      /* Upgrade 2: Whitespace-Free & Unicode-Safe Normalization */
+      function normalizeIdentityAnswer(str) {
+        return String(str ?? '')
+          .normalize('NFKC')
+          .replace(/[−–—]/g, '-')
+          .replace(/\s+/g, '')
+          .toLowerCase();
+      }
+
+      function sanitizeSlotValue(val) {
+        return String(val ?? '')
+          .normalize('NFKC')
+          .replace(/[−–—]/g, '-')
+          .replace(/-{2,}/g, '-')
+          .replace(/:{2,}/g, ':');
+      }
+
+      /* HUD & Overview */
+      function refreshHudAndOverview() {
+        const profile = GameCore.getProfile();
+        const rank = GameCore.getRankInfo(profile.xp);
+        const progress = Progress.getTopicProgress(SLUG);
+        const totalQs = topicData.questions.length;
+        const pct = Progress.getTopicMasteryPercent(SLUG, totalQs);
+
+        document.getElementById('hud-player-name').textContent = profile.name || (lang === 'zh' ? '同學' : 'Guest');
+        document.getElementById('hud-rank-xp').textContent = `Lv.${rank.level} · ${rank.currentXp} XP`;
+
+        document.getElementById('overview-title').textContent = pickText(topicData.title);
+        document.getElementById('overview-subtitle').textContent = pickText(topicData.subtitle);
+        document.getElementById('overview-exam-note').textContent = pickText(topicData.exam_weight_note);
+
+        const tagsHost = document.getElementById('overview-tags');
+        tagsHost.innerHTML = '';
+        (topicData.tags || []).forEach((tag) => {
+          const span = document.createElement('span');
+          span.className = 'status-badge badge-lilac';
+          span.textContent = tag;
+          tagsHost.appendChild(span);
+        });
+
+        const auditHost = document.getElementById('overview-audit-body');
+        auditHost.innerHTML = '';
+        const audit = topicData.teacher_audit_summary || {};
+        const reviewers = [
+          { key: 'ms_chan', name: 'Ms. Chan', role: lang === 'zh' ? '課程審核' : 'Syllabus Alignment' },
+          { key: 'mr_cheung', name: 'Mr. Cheung', role: lang === 'zh' ? '數學校對' : 'Algebraic Verification' },
+          { key: 'ms_wong', name: 'Ms. Wong', role: lang === 'zh' ? '原創檢核' : 'Originality Audit' }
+        ];
+        reviewers.forEach((r) => {
+          if (!audit[r.key]) return;
+          const div = document.createElement('div');
+          div.style.marginBottom = '0.45rem';
+          div.innerHTML = `<strong>${r.name}</strong> (${r.role}) — <span class="status-badge badge-active">VERIFIED</span><div style="color:var(--ink-soft); margin-top:0.18rem;">${audit[r.key]}</div>`;
+          auditHost.appendChild(div);
+        });
+
+        document.getElementById('overview-mastery-pct').textContent = `${pct}%`;
+        document.getElementById('overview-mastery-bar').style.width = `${pct}%`;
+        document.getElementById('overview-mastery-track').setAttribute('aria-valuenow', String(pct));
+
+        let gotItCount = 0;
+        let gameMasteredCount = 0;
+        const masteredCounts = { 1: 0, 2: 0, 3: 0 };
+        const levelTotals = { 1: 0, 2: 0, 3: 0 };
+
+        topicData.questions.forEach((q) => {
+          const key = nsId(q.id);
+          const lv = Number(q.level_num || 1);
+          levelTotals[lv] = (levelTotals[lv] || 0) + 1;
+          if (progress.practice[key] === 'got_it') gotItCount += 1;
+          if (progress.mastered[key]) {
+            gameMasteredCount += 1;
+            masteredCounts[lv] = (masteredCounts[lv] || 0) + 1;
+          }
+        });
+
+        document.getElementById('overview-practice-count').textContent = `${gotItCount} / ${totalQs}`;
+        document.getElementById('overview-game-count').textContent = `${gameMasteredCount} / ${totalQs}`;
+
+        const l3Unlocked = Progress.isLevel3Unlocked(SLUG);
+        const demoOn = Progress.isDemoUnlocked(SLUG);
+
+        document.getElementById('l1-best-lbl').textContent = lang === 'zh'
+          ? `已通關：${masteredCounts[1]} / ${levelTotals[1]} · 最佳：${progress.levelBest['1'] || 0} / 4`
+          : `Mastered: ${masteredCounts[1]} / ${levelTotals[1]} · Best: ${progress.levelBest['1'] || 0} / 4`;
+        document.getElementById('l2-best-lbl').textContent = lang === 'zh'
+          ? `已通關：${masteredCounts[2]} / ${levelTotals[2]} · 最佳：${progress.levelBest['2'] || 0} / 4`
+          : `Mastered: ${masteredCounts[2]} / ${levelTotals[2]} · Best: ${progress.levelBest['2'] || 0} / 4`;
+        document.getElementById('l3-best-lbl').textContent = l3Unlocked
+          ? (lang === 'zh'
+              ? `已解鎖 · ${masteredCounts[3]} / ${levelTotals[3]} · 最佳：${progress.levelBest['3'] || 0} / 4`
+              : `Unlocked · ${masteredCounts[3]} / ${levelTotals[3]} · Best: ${progress.levelBest['3'] || 0} / 4`)
+          : (lang === 'zh' ? '解鎖條件：L2 取得 ≥3/4' : 'Unlock: ≥3/4 in L2');
+
+        document.getElementById('btn-level-3').disabled = !l3Unlocked;
+        const hudL3Btn = document.querySelector('.hud-lvl-btn[data-hud-level="3"]');
+        if (hudL3Btn) hudL3Btn.disabled = !l3Unlocked;
+
+        const demoBtn = document.getElementById('btn-toggle-demo');
+        demoBtn.setAttribute('aria-pressed', demoOn ? 'true' : 'false');
+        demoBtn.textContent = demoOn ? t('demoOn') : t('demoOff');
+      }
+
+      /* Interactive Explorer Renderer */
+      function renderExplorer() {
+        const spec = EXPLORER_SPECS[expLevel];
+        const st = expState[expLevel];
+
+        document.querySelectorAll('.exp-lvl-btn').forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-exp-level') === expLevel ? 'true' : 'false');
+        });
+
+        const compareBtn = document.getElementById('btn-exp-compare');
+        compareBtn.setAttribute('aria-pressed', expCompareOpen ? 'true' : 'false');
+        compareBtn.textContent = expCompareOpen ? t('hideCompareBtn') : t('toggleCompareBtn');
+        document.getElementById('exp-compare-card').classList.toggle('hidden', !expCompareOpen);
+        document.getElementById('exp-compare-placeholder').classList.toggle('hidden', expCompareOpen);
+        document.getElementById('exp-compare-body').innerHTML = spec.compareHtml[lang];
+
+        // Render equation stage with killed / highlighted terms
+        const eqHost = document.getElementById('exp-eq-stage');
+        eqHost.innerHTML = spec.terms.map((term) => {
+          if (!term.killAt && !term.x2) return `<span>${term.html}</span>`;
+          const killed = st.killed.has(term.id);
+          const hi = st.x2Used && term.x2;
+          const cls = ['eq-term', killed ? 'is-killed' : '', hi ? 'is-highlight' : ''].filter(Boolean).join(' ');
+          const badge = killed ? '<span class="eq-zero-tag">= 0</span>' : '';
+          return `<span class="${cls}">${term.html}${badge}</span>`;
+        }).join('');
+
+        // Render x chips + Hybrid x^2 Shortcut
+        const chipsHost = document.getElementById('exp-chips-host');
+        chipsHost.innerHTML = '';
+        spec.chips.forEach((chip) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const chipKey = `chip:${chip.val}`;
+          const cls = ['x-chip'];
+          if (st.usedChips.has(chipKey)) cls.push('is-used');
+          if (st.decoyHit.has(chipKey)) cls.push('is-decoy-hit');
+          btn.className = cls.join(' ');
+          btn.textContent = chip.label;
+          btn.addEventListener('click', () => handleExplorerChip(chip));
+          chipsHost.appendChild(btn);
+        });
+
+        if (spec.hasX2Shortcut) {
+          const x2Btn = document.createElement('button');
+          x2Btn.type = 'button';
+          x2Btn.className = `x-chip${st.x2Used ? ' is-used' : ''}`;
+          x2Btn.style.borderColor = st.x2Used ? 'var(--mint)' : 'var(--lilac)';
+          x2Btn.style.color = st.x2Used ? 'var(--mint)' : 'var(--lilac)';
+          x2Btn.textContent = spec.x2Label[lang];
+          x2Btn.addEventListener('click', handleExplorerX2);
+          chipsHost.appendChild(x2Btn);
+        }
+
+        // Render solved unknown badges
+        const unkHost = document.getElementById('exp-unknowns-host');
+        unkHost.innerHTML = '';
+        spec.unknowns.forEach((u) => {
+          const lockedVal = st.solved[u.name];
+          const pill = document.createElement('span');
+          pill.className = `unknown-badge${lockedVal ? ' is-locked' : ''}`;
+          pill.textContent = lockedVal
+            ? `✓ ${u.name} = ${lockedVal}`
+            : `${u.name} = ?`;
+          unkHost.appendChild(pill);
+        });
+
+        // Render substitution log
+        const logHost = document.getElementById('exp-log-list');
+        logHost.innerHTML = '';
+        st.logs.forEach((item) => {
+          const li = document.createElement('li');
+          li.innerHTML = typeof item === 'function' ? item() : pickText(item);
+          logHost.appendChild(li);
+        });
+      }
+
+      function handleExplorerChip(chip) {
+        const spec = EXPLORER_SPECS[expLevel];
+        const st = expState[expLevel];
+        const chipKey = `chip:${chip.val}`;
+        const alertEl = document.getElementById('exp-alert');
+
+        if (chip.decoy) {
+          st.decoyHit.add(chipKey);
+          st.killed.clear();
+          st.x2Used = false;
+          alertEl.className = 'feedback-banner feedback-warn';
+          alertEl.innerHTML = chip.decoyMsg[lang];
+          alertEl.classList.remove('hidden');
+          renderExplorer();
+          return;
+        }
+
+        st.usedChips.add(chipKey);
+        st.killed = new Set(chip.kills || []);
+        st.x2Used = false;
+        const msgObj = chip.apply(st);
+        alertEl.className = 'feedback-banner feedback-ok';
+        alertEl.innerHTML = msgObj[lang];
+        alertEl.classList.remove('hidden');
+        st.logs.unshift(msgObj);
+        st.logs = st.logs.slice(0, 5);
+        renderExplorer();
+      }
+
+      function handleExplorerX2() {
+        const spec = EXPLORER_SPECS[expLevel];
+        const st = expState[expLevel];
+        if (!spec.hasX2Shortcut) return;
+        st.killed.clear();
+        st.x2Used = true;
+        const msgObj = spec.applyX2(st);
+        const alertEl = document.getElementById('exp-alert');
+        alertEl.className = 'feedback-banner feedback-ok';
+        alertEl.innerHTML = msgObj[lang];
+        alertEl.classList.remove('hidden');
+        st.logs.unshift(msgObj);
+        st.logs = st.logs.slice(0, 5);
+        renderExplorer();
+      }
+
+      function renderRule5Examples() {
+        const ex = RULE5_EXTRA_I18N[lang] || RULE5_EXTRA_I18N.en;
+        document.querySelector('[data-i18n="rule5Ex1Why"]').innerHTML = ex.rule5Ex1Why;
+        document.querySelector('[data-i18n="rule5Ex1Work"]').innerHTML = ex.rule5Ex1Work;
+        document.querySelector('[data-i18n="rule5Ex2Why"]').innerHTML = ex.rule5Ex2Why;
+        document.querySelector('[data-i18n="rule5Ex2Work"]').innerHTML = ex.rule5Ex2Work;
+      }
+
+      function renderSkills() {
+        const host = document.getElementById('skills-cards');
+        host.innerHTML = '';
+        topicData.sub_skills.forEach((sk) => {
+          const card = document.createElement('article');
+          card.className = 'card';
+
+          const badge = document.createElement('span');
+          badge.className = 'topic-code';
+          badge.textContent = sk.skill_id;
+
+          const title = document.createElement('h3');
+          title.style.margin = '0.45rem 0 0.3rem';
+          title.textContent = pickText(sk.skill_title);
+
+          const whenUse = document.createElement('p');
+          whenUse.style.margin = '0 0 0.55rem';
+          whenUse.style.color = 'var(--ink-soft)';
+          whenUse.style.fontSize = '0.9rem';
+          whenUse.innerHTML = `<strong>${t('whenToUseLbl')}</strong> ${pickText(sk.when_to_use)}`;
+
+          const ol = document.createElement('ol');
+          ol.className = 'step-list';
+          (sk.steps || []).forEach((st) => {
+            const li = document.createElement('li');
+            const act = document.createElement('div');
+            act.innerHTML = st.action || '';
+            li.appendChild(act);
+            if (st.example_html) {
+              const ex = document.createElement('div');
+              ex.className = 'formula-box math-scroll';
+              ex.style.fontSize = '0.92rem';
+              ex.style.margin = '0.35rem 0 0.5rem';
+              ex.innerHTML = st.example_html;
+              li.appendChild(ex);
+            }
+            ol.appendChild(li);
+          });
+
+          const trap = document.createElement('div');
+          trap.className = 'callout-trap';
+          trap.innerHTML = `<strong>${t('commonTrapLbl')}</strong> ${pickText(sk.common_trap)}`;
+
+          card.append(badge, title, whenUse, ol, trap);
+
+          if (sk.interactive_demo_idea) {
+            const idea = document.createElement('div');
+            idea.className = 'callout-tip';
+            idea.innerHTML = `<strong>${t('demoIdeaLbl')}</strong> ${pickText(sk.interactive_demo_idea)}`;
+            card.appendChild(idea);
+          }
+
+          host.appendChild(card);
+        });
+      }
+
+      function renderFormulas() {
+        const grid = document.getElementById('formulas-grid');
+        const drawerList = document.getElementById('drawer-formula-list');
+        grid.innerHTML = '';
+        drawerList.innerHTML = '';
+
+        topicData.formulas.forEach((f, idx) => {
+          const fCode = f.formula_id || `F${idx + 1}`;
+          const card = document.createElement('article');
+          card.className = 'card';
+
+          const badge = document.createElement('span');
+          badge.className = 'topic-code';
+          badge.textContent = fCode;
+
+          const title = document.createElement('h3');
+          title.style.margin = '0.45rem 0 0.4rem';
+          title.textContent = pickText(f.name);
+
+          const box = document.createElement('div');
+          box.className = 'formula-box math-scroll';
+          box.innerHTML = f.formula_html || '';
+
+          const cond = document.createElement('p');
+          cond.style.fontSize = '0.88rem';
+          cond.style.margin = '0.45rem 0';
+          cond.innerHTML = `<strong>${t('conditionsLbl')}</strong> ${pickText(f.variables_and_conditions)}`;
+
+          const tip = document.createElement('div');
+          tip.className = 'callout-tip';
+          tip.innerHTML = `<strong>${t('examTipLbl')}</strong> ${pickText(f.quick_tip)}`;
+
+          card.append(badge, title, box, cond, tip);
+          grid.appendChild(card);
+
+          const mini = document.createElement('div');
+          mini.className = 'card';
+          mini.style.marginBottom = '0.7rem';
+          mini.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <strong>${pickText(f.name)}</strong>
+              <span class="topic-code">${fCode}</span>
+            </div>
+            <div class="formula-box math-scroll">${f.formula_html || ''}</div>
+            <div style="font-size:0.84rem; color:var(--ink-soft);">${pickText(f.quick_tip)}</div>
+          `;
+          drawerList.appendChild(mini);
+        });
+      }
+
+      /* Practice Section (12 Questions, Namespaced Mastery 01a-identities:Q1..Q12) */
+      function renderPractice() {
+        const list = document.getElementById('practice-list');
+        const emptyEl = document.getElementById('practice-empty');
+        list.innerHTML = '';
+        const progress = Progress.getTopicProgress(SLUG);
+
+        const filtered = topicData.questions.filter((q) => {
+          const lv = String(q.level_num || 1);
+          const sk = q.linked_skill_id || 'S1';
+          const key = nsId(q.id);
+          if (practiceTierFilter !== 'all' && lv !== String(practiceTierFilter)) return false;
+          if (practiceSkillFilter === 'review') {
+            return progress.practice[key] === 'review_later';
+          }
+          if (practiceSkillFilter !== 'all' && sk !== practiceSkillFilter) return false;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+
+        filtered.forEach((q) => {
+          const key = nsId(q.id);
+          const card = document.createElement('article');
+          card.className = 'card';
+          card.setAttribute('data-q-id', q.id);
+
+          const head = document.createElement('div');
+          head.style.display = 'flex';
+          head.style.justifyContent = 'space-between';
+          head.style.alignItems = 'center';
+          head.style.gap = '0.5rem';
+          head.style.flexWrap = 'wrap';
+
+          const leftBadge = document.createElement('span');
+          leftBadge.className = 'topic-code';
+          leftBadge.textContent = `${q.id} · ${q.tier} · ${q.linked_skill_id}`;
+          head.appendChild(leftBadge);
+
+          if (progress.mastered[key]) {
+            const mBadge = document.createElement('span');
+            mBadge.className = 'status-badge badge-active';
+            mBadge.textContent = t('masteredTag');
+            head.appendChild(mBadge);
+          }
+
+          const qText = document.createElement('p');
+          qText.style.fontWeight = '650';
+          qText.style.margin = '0.65rem 0';
+          qText.innerHTML = q.question_html;
+
+          card.append(head, qText);
+
+          const d1 = document.createElement('details');
+          d1.className = 'reveal-stage';
+          const s1 = document.createElement('summary');
+          s1.textContent = t('stage1');
+          const p1 = document.createElement('p');
+          p1.style.margin = '0.25rem 0 0';
+          p1.innerHTML = q.hint_html;
+          d1.append(s1, p1);
+
+          const d2 = document.createElement('details');
+          d2.className = 'reveal-stage';
+          const s2 = document.createElement('summary');
+          s2.textContent = t('stage2');
+          const p2 = document.createElement('div');
+          p2.className = 'callout-trap';
+          p2.style.marginTop = '0.35rem';
+          p2.innerHTML = q.common_error_note;
+          d2.append(s2, p2);
+
+          const d3 = document.createElement('details');
+          d3.className = 'reveal-stage';
+          const s3 = document.createElement('summary');
+          s3.textContent = t('stage3');
+          const ol3 = document.createElement('ol');
+          ol3.className = 'step-list';
+          (q.worked_solution_steps_html || []).forEach((st) => {
+            const li = document.createElement('li');
+            li.innerHTML = st;
+            ol3.appendChild(li);
+          });
+          const ans3 = document.createElement('div');
+          ans3.className = 'callout-mint';
+          ans3.innerHTML = `<strong>${t('finalAnsLbl')}</strong> ${q.target_answer_html}`;
+          d3.append(s3, ol3, ans3);
+
+          const actions = document.createElement('div');
+          actions.style.display = 'flex';
+          actions.style.gap = '0.5rem';
+          actions.style.marginTop = '0.8rem';
+          actions.style.flexWrap = 'wrap';
+
+          const curStatus = progress.practice[key] || null;
+          const gotItBtn = document.createElement('button');
+          gotItBtn.type = 'button';
+          gotItBtn.className = 'btn btn-sm btn-mint';
+          gotItBtn.textContent = `✓ ${t('gotItBtn')}`;
+          gotItBtn.setAttribute('aria-pressed', curStatus === 'got_it' ? 'true' : 'false');
+
+          const reviewBtn = document.createElement('button');
+          reviewBtn.type = 'button';
+          reviewBtn.className = 'btn btn-sm';
+          reviewBtn.textContent = `⚑ ${t('reviewLaterBtn')}`;
+          reviewBtn.setAttribute('aria-pressed', curStatus === 'review_later' ? 'true' : 'false');
+
+          gotItBtn.addEventListener('click', () => {
+            const next = Progress.getTopicProgress(SLUG).practice[key] === 'got_it' ? null : 'got_it';
+            Progress.setPracticeStatus(SLUG, key, next);
+            renderPractice();
+            refreshHudAndOverview();
+          });
+
+          reviewBtn.addEventListener('click', () => {
+            const next = Progress.getTopicProgress(SLUG).practice[key] === 'review_later' ? null : 'review_later';
+            Progress.setPracticeStatus(SLUG, key, next);
+            renderPractice();
+            refreshHudAndOverview();
+          });
+
+          actions.append(gotItBtn, reviewBtn);
+          card.append(d1, d2, d3, actions);
+          list.appendChild(card);
+        });
+      }
+
+      /* Game: Identity Decoder */
+      function setActiveSlot(idx) {
+        if (!slotInputs.length) return;
+        activeSlotIndex = ((idx % slotInputs.length) + slotInputs.length) % slotInputs.length;
+        const rows = document.querySelectorAll('#game-slots-host .slot-row');
+        rows.forEach((row, rIdx) => {
+          row.classList.toggle('is-active-slot', rIdx === activeSlotIndex);
+        });
+        const slotVar = slotInputs[activeSlotIndex].getAttribute('data-var-name') || '';
+        const editingLbl = slotVar === 'ratio' ? 'a : b : c' : slotVar;
+        document.getElementById('editing-slot-pill').textContent = `${t('editingPrefix')}: ${editingLbl}`;
+      }
+
+      function focusActiveSlot() {
+        const el = slotInputs[activeSlotIndex];
+        if (el && !el.disabled) {
+          el.focus({ preventScroll: true });
+        }
+      }
+
+      function updateKeypadLockState() {
+        const dock = document.getElementById('keypad-dock');
+        const lockBanner = document.getElementById('step-lock-banner');
+        const unlocked = checkpointPassed && !currentSolved;
+
+        dock.classList.toggle('is-locked', !checkpointPassed);
+        lockBanner.classList.toggle('hidden', checkpointPassed);
+        slotInputs.forEach((inp) => {
+          inp.disabled = !unlocked;
+        });
+        document.getElementById('btn-submit-answer').disabled = !unlocked;
+
+        const cpPill = document.getElementById('checkpoint-status-pill');
+        cpPill.className = `status-badge ${checkpointPassed ? 'badge-active' : 'badge-soon'}`;
+        cpPill.textContent = checkpointPassed ? t('cpPassedPill') : t('cpLockedPill');
+      }
+
+      function renderSlotsForQuestion(q) {
+        const host = document.getElementById('game-slots-host');
+        host.innerHTML = '';
+        slotInputs = [];
+        const defs = QUESTION_SLOTS[q.id] || [{ varName: 'ans', label: 'Answer =', placeholder: '?' }];
+
+        defs.forEach((def, idx) => {
+          const row = document.createElement('label');
+          row.className = `slot-row${idx === 0 ? ' is-active-slot' : ''}`;
+          row.setAttribute('for', `slot-input-${idx}`);
+
+          const lbl = document.createElement('span');
+          lbl.className = 'slot-var-label';
+          lbl.textContent = def.label;
+
+          const inp = document.createElement('input');
+          inp.id = `slot-input-${idx}`;
+          inp.className = 'slot-input';
+          inp.type = 'text';
+          inp.setAttribute('inputmode', 'none');
+          inp.setAttribute('autocomplete', 'off');
+          inp.setAttribute('spellcheck', 'false');
+          inp.setAttribute('data-var-name', def.varName);
+          inp.placeholder = def.placeholder;
+          inp.disabled = !checkpointPassed;
+
+          inp.addEventListener('focus', () => setActiveSlot(idx));
+          row.addEventListener('click', () => {
+            setActiveSlot(idx);
+            focusActiveSlot();
+          });
+          inp.addEventListener('input', () => {
+            const clean = sanitizeSlotValue(inp.value);
+            if (clean !== inp.value) inp.value = clean;
+          });
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
+              e.preventDefault();
+              handleSubmitAnswer();
+            }
+          });
+
+          row.append(lbl, inp);
+          host.appendChild(row);
+          slotInputs.push(inp);
+        });
+
+        setActiveSlot(0);
+      }
+
+      function renderCheckpoint(q) {
+        const cp = OPENING_CHECKS[q.id];
+        document.getElementById('checkpoint-tier-tag').textContent = t(cp.tierTagKey);
+        document.getElementById('checkpoint-prompt').innerHTML = cp.prompt[lang];
+
+        const host = document.getElementById('checkpoint-options');
+        host.innerHTML = '';
+
+        cp.options.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'checkpoint-btn';
+          btn.innerHTML = opt.html;
+          btn.addEventListener('click', () => {
+            if (checkpointPassed || currentSolved) return;
+            host.querySelectorAll('.checkpoint-btn').forEach((b) => b.classList.remove('is-wrong'));
+
+            if (opt.correct) {
+              checkpointPassed = true;
+              btn.classList.add('is-correct');
+              host.querySelectorAll('.checkpoint-btn').forEach((b) => {
+                b.disabled = true;
+              });
+              GameCore.SoundFX.playCorrect();
+              const fb = document.getElementById('game-feedback');
+              fb.classList.add('hidden');
+              updateKeypadLockState();
+              focusActiveSlot();
+            } else {
+              btn.classList.add('is-wrong');
+              firstTryMap[q.id] = false;
+              const errMsg = opt.msg ? opt.msg[lang] : t('step1LockedErr');
+              roundTrapsMap[q.id] = roundTrapsMap[q.id] || [];
+              roundTrapsMap[q.id].push(errMsg);
+              streak = 0;
+              document.getElementById('game-streak-badge').textContent = lang === 'zh' ? `連對：${streak}` : `Streak: ${streak}`;
+              GameCore.SoundFX.playWrong();
+              showGameFeedback('feedback-err', errMsg);
+            }
+          });
+          host.appendChild(btn);
+        });
+      }
+
+      function startRound(level) {
+        if (level === 3 && !Progress.isLevel3Unlocked(SLUG)) {
+          return;
+        }
+        currentLevel = level;
+        roundQuestions = topicData.questions.filter((q) => Number(q.level_num) === level);
+        qIndex = 0;
+        checkpointPassed = false;
+        firstTryMap = {};
+        trapWarnedMap = {};
+        roundTrapsMap = {};
+        roundResults = [];
+        roundXpEarned = 0;
+        streak = 0;
+        currentSolved = false;
+
+        document.querySelectorAll('#game-level-cards .level-btn').forEach((btn) => {
+          btn.classList.toggle('is-current', Number(btn.getAttribute('data-level')) === level);
+        });
+        document.querySelectorAll('.hud-lvl-btn').forEach((btn) => {
+          btn.setAttribute('aria-pressed', Number(btn.getAttribute('data-hud-level')) === level ? 'true' : 'false');
+        });
+
+        document.getElementById('game-dossier').classList.add('hidden');
+        document.getElementById('game-stage').classList.remove('hidden');
+        renderCurrentQuestion();
+      }
+
+      function renderCurrentQuestion() {
+        const q = roundQuestions[qIndex];
+        if (!q) return;
+
+        currentSolved = false;
+        checkpointPassed = false;
+        if (typeof firstTryMap[q.id] === 'undefined') {
+          firstTryMap[q.id] = true;
+        }
+
+        document.getElementById('game-q-badge').textContent = `L${currentLevel} · ${q.id} (${qIndex + 1} / ${roundQuestions.length})`;
+        document.getElementById('game-skill-badge').textContent = q.linked_skill_id;
+        document.getElementById('game-streak-badge').textContent = lang === 'zh' ? `連對：${streak}` : `Streak: ${streak}`;
+        document.getElementById('game-question-text').innerHTML = q.question_html;
+
+        const fb = document.getElementById('game-feedback');
+        fb.classList.add('hidden');
+        fb.className = 'feedback-banner hidden';
+        fb.innerHTML = '';
+
+        document.getElementById('game-next-wrap').classList.add('hidden');
+        document.getElementById('game-hint-box').classList.add('hidden');
+
+        renderCheckpoint(q);
+        renderSlotsForQuestion(q);
+        updateKeypadLockState();
+      }
+
+      function showGameFeedback(kind, htmlMsg) {
+        const fb = document.getElementById('game-feedback');
+        fb.className = `feedback-banner ${kind}`;
+        fb.innerHTML = htmlMsg;
+        fb.classList.remove('hidden');
+      }
+
+      function buildAssembledCandidates(q, rawValues) {
+        const defs = QUESTION_SLOTS[q.id] || [];
+        if (defs.length <= 1) {
+          const single = normalizeIdentityAnswer(rawValues[0] || '');
+          const vName = defs[0] ? defs[0].varName : '';
+          const alt = vName && vName !== 'ratio' && single.startsWith(`${vName}=`)
+            ? single.slice(vName.length + 1)
+            : single;
+          return single === alt ? [single] : [single, alt];
+        }
+        const cleanVals = rawValues.map((v, i) => {
+          const norm = normalizeIdentityAnswer(v);
+          const varN = defs[i] ? defs[i].varName : '';
+          return varN && norm.startsWith(`${varN}=`) ? norm.slice(varN.length + 1) : norm;
+        });
+        const labeled = defs.map((d, i) => `${d.varName}=${cleanVals[i]}`).join(',');
+        const positional = cleanVals.join(',');
+        return [labeled, positional];
+      }
+
+      function checkTrapBeforeStreakLoss(q, candidates) {
+        const traps = TRAP_CHECKS[q.id] || [];
+        for (const trap of traps) {
+          const hitSet = trap.match.map(normalizeIdentityAnswer);
+          if (candidates.some((c) => hitSet.includes(c))) {
+            return {
+              matched: true,
+              msg: `${trap.note[lang]} ${q.common_error_note ? `<div style="margin-top:0.25rem; font-weight:500;">${q.common_error_note}</div>` : ''}`
+            };
+          }
+        }
+        return { matched: false };
+      }
+
+      function handleSubmitAnswer() {
+        const q = roundQuestions[qIndex];
+        if (!q || currentSolved) return;
+
+        const profile = GameCore.getProfile();
+        if (!profile.name) {
+          pendingSubmitAfterName = true;
+          openNameDialog();
+          return;
+        }
+
+        if (!checkpointPassed) {
+          GameCore.SoundFX.playWrong();
+          showGameFeedback('feedback-warn', t('step1LockedErr'));
+          return;
+        }
+
+        // Upgrade 4: If any slot is empty, focus first empty slot without penalty
+        for (let i = 0; i < slotInputs.length; i += 1) {
+          if (!String(slotInputs[i].value || '').trim()) {
+            setActiveSlot(i);
+            focusActiveSlot();
+            showGameFeedback('feedback-warn', t('fillAllSlotsMsg'));
+            return;
+          }
+        }
+
+        const rawValues = slotInputs.map((inp) => inp.value);
+        const candidates = buildAssembledCandidates(q, rawValues);
+        const accepted = (q.acceptable_plain_answers || []).map(normalizeIdentityAnswer);
+        const isCorrect = candidates.some((c) => c && accepted.includes(c));
+
+        if (!isCorrect) {
+          firstTryMap[q.id] = false;
+          const trapCheck = checkTrapBeforeStreakLoss(q, candidates);
+          if (trapCheck.matched && !trapWarnedMap[q.id]) {
+            trapWarnedMap[q.id] = true;
+            roundTrapsMap[q.id] = roundTrapsMap[q.id] || [];
+            roundTrapsMap[q.id].push(q.common_error_note || trapCheck.msg);
+            GameCore.SoundFX.playWrong();
+            showGameFeedback('feedback-warn', trapCheck.msg);
+            return;
+          }
+
+          streak = 0;
+          document.getElementById('game-streak-badge').textContent = lang === 'zh' ? `連對：${streak}` : `Streak: ${streak}`;
+          const errHtml = trapCheck.matched
+            ? trapCheck.msg
+            : (lang === 'zh'
+                ? `未中目標，請檢查展開步驟與正負號！${q.common_error_note ? `<div style="margin-top:0.25rem; font-weight:500;">提示：${q.common_error_note}</div>` : ''}`
+                : `Not quite — double-check your signs and terms!${q.common_error_note ? `<div style="margin-top:0.25rem; font-weight:500;">Tip: ${q.common_error_note}</div>` : ''}`);
+          roundTrapsMap[q.id] = roundTrapsMap[q.id] || [];
+          roundTrapsMap[q.id].push(q.common_error_note || 'Calculation slip');
+          GameCore.SoundFX.playWrong();
+          showGameFeedback('feedback-err', errHtml);
+          return;
+        }
+
+        // Correct! Record with namespaced ID 01a-identities:Q...
+        currentSolved = true;
+        streak += 1;
+        const wasFirstTry = Boolean(firstTryMap[q.id]);
+        const key = nsId(q.id);
+        const award = GameCore.awardCorrectAnswer({
+          slug: SLUG,
+          question: Object.assign({}, q, { id: key }),
+          firstTryInRound: wasFirstTry,
+          currentStreak: streak
+        });
+        roundXpEarned += award.earned;
+
+        const cpPromptText = OPENING_CHECKS[q.id].options.find((o) => o.correct).html;
+        roundResults.push({
+          id: q.id,
+          nsId: key,
+          skill: q.linked_skill_id,
+          checkpoint: cpPromptText,
+          firstTry: wasFirstTry,
+          traps: roundTrapsMap[q.id] || [],
+          xp: award.earned
+        });
+
+        if (award.leveledUp) {
+          GameCore.SoundFX.playLevelUp();
+        } else {
+          GameCore.SoundFX.playCorrect();
+        }
+
+        const xpNotice = award.breakdown.capped
+          ? (lang === 'zh' ? '（今日已領重溫 XP）' : '(Daily review XP cap reached)')
+          : `+${award.earned} XP`;
+
+        const okMsg = lang === 'zh' ? '完全正確！成功破譯恆等式。' : 'Spot on! Identity decoded.';
+        showGameFeedback('feedback-ok', `${okMsg} <strong>${xpNotice}</strong>`);
+        document.getElementById('game-streak-badge').textContent = lang === 'zh' ? `連對：${streak}` : `Streak: ${streak}`;
+        updateKeypadLockState();
+
+        const nextBtn = document.getElementById('btn-next-q');
+        nextBtn.textContent = qIndex + 1 < roundQuestions.length ? t('nextQBtn') : t('finishRoundBtn');
+        document.getElementById('game-next-wrap').classList.remove('hidden');
+
+        refreshHudAndOverview();
+        renderPractice();
+      }
+
+      async function finishRoundAndShowDossier() {
+        const correctCount = roundResults.length;
+        const totalCount = roundQuestions.length;
+        const firstTryCount = roundResults.filter((r) => r.firstTry).length;
+        const accuracyPct = totalCount > 0 ? Math.round((firstTryCount / totalCount) * 100) : 100;
+
+        Progress.updateLevelScore(SLUG, currentLevel, correctCount);
+        refreshHudAndOverview();
+
+        const profile = GameCore.getProfile();
+        const rank = GameCore.getRankInfo(profile.xp);
+
+        document.getElementById('game-stage').classList.add('hidden');
+        const dossier = document.getElementById('game-dossier');
+        dossier.classList.remove('hidden');
+
+        document.getElementById('dossier-player').textContent = profile.name || 'Guest';
+        document.getElementById('dossier-rank').textContent = `Lv.${rank.level} ${rank.title[lang]}`;
+        document.getElementById('dossier-accuracy').textContent = `${firstTryCount}/${totalCount} (${accuracyPct}%)`;
+        document.getElementById('dossier-xp').textContent = `+${roundXpEarned} XP`;
+
+        const tbody = document.getElementById('dossier-tbody');
+        tbody.innerHTML = '';
+        roundResults.forEach((r) => {
+          const tr = document.createElement('tr');
+          const tdQ = document.createElement('td');
+          tdQ.textContent = `${r.nsId} (${r.skill})`;
+          const tdCp = document.createElement('td');
+          tdCp.innerHTML = r.checkpoint;
+          const tdRes = document.createElement('td');
+          tdRes.innerHTML = r.firstTry
+            ? `<span class="status-badge badge-mint">${t('firstTryTag')} (+${r.xp} XP)</span>`
+            : `<span class="status-badge badge-amber">${t('solvedTag')}</span><div style="font-size:0.8rem; color:var(--ink-soft); margin-top:0.25rem;">${r.traps[0] || ''}</div>`;
+          tr.append(tdQ, tdCp, tdRes);
+          tbody.appendChild(tr);
+        });
+
+        const nextLvlBtn = document.getElementById('btn-next-level');
+        const canNext = currentLevel < 3 && (currentLevel === 1 || Progress.isLevel3Unlocked(SLUG));
+        nextLvlBtn.classList.toggle('hidden', !canNext);
+
+        const syncRes = await GameCore.syncRecordOnline({
+          topic: SLUG,
+          questionIds: roundResults.map((r) => r.nsId),
+          level: currentLevel,
+          playerName: profile.name || 'Guest',
+          rankLevel: rank.level,
+          correctCount: firstTryCount,
+          totalCount,
+          accuracyPct,
+          xpEarned: roundXpEarned
+        });
+
+        const syncPill = document.getElementById('sync-status-pill');
+        syncPill.setAttribute('data-status', syncRes.status);
+        syncPill.textContent = syncRes.status === 'synced'
+          ? t('syncSynced')
+          : syncRes.status === 'queued'
+            ? t('syncQueued')
+            : t('syncLocal');
+      }
+
+      /* Dialog Helpers */
+      function openDialog(dlg) {
+        if (typeof dlg.showModal === 'function') {
+          if (!dlg.open) dlg.showModal();
+        } else {
+          dlg.setAttribute('open', 'open');
+        }
+      }
+
+      function closeDialog(dlg) {
+        if (typeof dlg.close === 'function') {
+          if (dlg.open) dlg.close();
+        } else {
+          dlg.removeAttribute('open');
+        }
+      }
+
+      function openNameDialog() {
+        const dlg = document.getElementById('name-dialog');
+        const input = document.getElementById('name-modal-input');
+        const msg = document.getElementById('name-modal-msg');
+        input.value = GameCore.getProfile().name || '';
+        msg.textContent = '';
+        openDialog(dlg);
+      }
+
+      /* Routing & I18N */
+      function switchTab(tabName, updateHash = true) {
+        const clean = VALID_TABS.includes(tabName) ? tabName : 'overview';
+        activeTab = clean;
+
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+          panel.classList.toggle('hidden', panel.getAttribute('data-panel') !== clean);
+        });
+
+        document.querySelectorAll('[data-tab]').forEach((btn) => {
+          btn.setAttribute('aria-selected', btn.getAttribute('data-tab') === clean ? 'true' : 'false');
+        });
+
+        if (updateHash && window.location.hash !== `#${clean}`) {
+          history.replaceState(null, '', `#${clean}`);
+        }
+      }
+
+      function applyI18n() {
+        document.documentElement.lang = lang === 'zh' ? 'zh-HK' : 'en';
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          el.textContent = t(k);
+        });
+        renderRule5Examples();
+        document.getElementById('btn-lang').textContent = lang === 'en' ? 'EN / 繁中' : '繁中 / EN';
+
+        const muted = GameCore.SoundFX.isMuted();
+        const muteBtn = document.getElementById('btn-mute');
+        muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+        muteBtn.textContent = muted ? '🔇' : '🔊';
+
+        refreshHudAndOverview();
+        renderExplorer();
+        renderSkills();
+        renderFormulas();
+        renderPractice();
+        if (roundQuestions.length > 0 && !document.getElementById('game-stage').classList.contains('hidden')) {
+          const q = roundQuestions[qIndex];
+          if (q) {
+            document.getElementById('checkpoint-tier-tag').textContent = t(OPENING_CHECKS[q.id].tierTagKey);
+            document.getElementById('checkpoint-prompt').innerHTML = OPENING_CHECKS[q.id].prompt[lang];
+            document.getElementById('game-streak-badge').textContent = lang === 'zh' ? `連對：${streak}` : `Streak: ${streak}`;
+            updateKeypadLockState();
+            setActiveSlot(activeSlotIndex);
+          }
+        }
+      }
+
+      /* Event Wiring */
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'), true));
+      });
+
+      document.querySelectorAll('[data-jump-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-jump-tab'), true));
+      });
+
+      document.getElementById('btn-lang').addEventListener('click', () => {
+        lang = Progress.setLanguage(lang === 'en' ? 'zh' : 'en');
+        applyI18n();
+      });
+
+      document.getElementById('btn-mute').addEventListener('click', () => {
+        GameCore.SoundFX.setMuted(!GameCore.SoundFX.isMuted());
+        applyI18n();
+      });
+
+      // Explorer Controls
+      document.querySelectorAll('.exp-lvl-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          expLevel = btn.getAttribute('data-exp-level') || '1';
+          document.getElementById('exp-alert').classList.add('hidden');
+          renderExplorer();
+        });
+      });
+
+      document.getElementById('btn-exp-compare').addEventListener('click', () => {
+        expCompareOpen = !expCompareOpen;
+        renderExplorer();
+      });
+
+      document.getElementById('btn-exp-reset').addEventListener('click', () => {
+        expState[expLevel] = { killed: new Set(), usedChips: new Set(), decoyHit: new Set(), solved: {}, logs: [], x2Used: false };
+        document.getElementById('exp-alert').classList.add('hidden');
+        renderExplorer();
+      });
+
+      // Formula Drawer
+      const formulaDrawer = document.getElementById('formula-drawer');
+      document.getElementById('btn-formula-drawer').addEventListener('click', () => openDialog(formulaDrawer));
+      document.getElementById('btn-close-drawer').addEventListener('click', () => closeDialog(formulaDrawer));
+
+      // Name Modal
+      const nameDialog = document.getElementById('name-dialog');
+      document.getElementById('hud-player-pill').addEventListener('click', openNameDialog);
+      document.getElementById('btn-set-name').addEventListener('click', openNameDialog);
+      document.getElementById('btn-close-name').addEventListener('click', () => {
+        pendingSubmitAfterName = false;
+        closeDialog(nameDialog);
+      });
+
+      const nameModalInput = document.getElementById('name-modal-input');
+      nameModalInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && (e.isComposing || e.keyCode === 229)) {
+          e.preventDefault();
+        }
+      });
+
+      document.getElementById('name-modal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const res = GameCore.setPlayerName(nameModalInput.value);
+        const msgEl = document.getElementById('name-modal-msg');
+        msgEl.textContent = res.message[lang];
+        msgEl.style.color = res.ok ? 'var(--mint)' : 'var(--danger)';
+        if (res.ok) {
+          refreshHudAndOverview();
+          closeDialog(nameDialog);
+          if (pendingSubmitAfterName) {
+            pendingSubmitAfterName = false;
+            handleSubmitAnswer();
+          }
+        }
+      });
+
+      // Field Guide & Teacher Demo Toggle
+      const guideDialog = document.getElementById('field-guide-dialog');
+      document.getElementById('btn-field-guide').addEventListener('click', () => openDialog(guideDialog));
+      document.getElementById('btn-close-guide').addEventListener('click', () => closeDialog(guideDialog));
+      document.getElementById('btn-toggle-demo').addEventListener('click', () => {
+        Progress.setDemoUnlock(SLUG, !Progress.isDemoUnlocked(SLUG));
+        refreshHudAndOverview();
+      });
+
+      // Practice Filters
+      document.querySelectorAll('.prac-tier-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          practiceTierFilter = btn.getAttribute('data-tier') || 'all';
+          document.querySelectorAll('.prac-tier-btn').forEach((o) => o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'));
+          renderPractice();
+        });
+      });
+
+      document.querySelectorAll('.prac-skill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          practiceSkillFilter = btn.getAttribute('data-skill') || 'all';
+          document.querySelectorAll('.prac-skill-btn').forEach((o) => o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'));
+          renderPractice();
+        });
+      });
+
+      // Game Level Buttons
+      document.querySelectorAll('#game-level-cards .level-btn').forEach((btn) => {
+        btn.addEventListener('click', () => startRound(Number(btn.getAttribute('data-level'))));
+      });
+
+      document.querySelectorAll('.hud-lvl-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchTab('game', true);
+          startRound(Number(btn.getAttribute('data-hud-level')));
+        });
+      });
+
+      // Custom Colon Touch Keypad
+      document.getElementById('math-keypad').addEventListener('click', (e) => {
+        const keyBtn = e.target.closest('button[data-key]');
+        if (!keyBtn) return;
+        const key = keyBtn.getAttribute('data-key');
+
+        if (key === 'HINT') {
+          const q = roundQuestions[qIndex];
+          if (q) {
+            const box = document.getElementById('game-hint-box');
+            box.innerHTML = q.hint_html;
+            box.classList.remove('hidden');
+          }
+          return;
+        }
+
+        if (key === 'SUBMIT') {
+          handleSubmitAnswer();
+          return;
+        }
+
+        if (!checkpointPassed || currentSolved || !slotInputs.length) {
+          if (!checkpointPassed) {
+            GameCore.SoundFX.playWrong();
+            showGameFeedback('feedback-warn', t('step1LockedErr'));
+          }
+          return;
+        }
+
+        if (key === 'NEXT_SLOT') {
+          GameCore.SoundFX.playTap();
+          setActiveSlot(activeSlotIndex + 1);
+          focusActiveSlot();
+          return;
+        }
+
+        const targetEl = slotInputs[activeSlotIndex];
+        if (!targetEl) return;
+
+        GameCore.SoundFX.playTap();
+        if (key === 'BACKSPACE') {
+          targetEl.value = targetEl.value.slice(0, -1);
+        } else if (key === 'CLEAR') {
+          targetEl.value = '';
+        } else {
+          targetEl.value = sanitizeSlotValue(`${targetEl.value}${key}`);
+        }
+        focusActiveSlot();
+      });
+
+      document.getElementById('btn-next-q').addEventListener('click', () => {
+        if (qIndex + 1 < roundQuestions.length) {
+          qIndex += 1;
+          renderCurrentQuestion();
+        } else {
+          finishRoundAndShowDossier();
+        }
+      });
+
+      document.getElementById('btn-replay-level').addEventListener('click', () => startRound(currentLevel));
+      document.getElementById('btn-next-level').addEventListener('click', () => {
+        if (currentLevel < 3) startRound(currentLevel + 1);
+      });
+
+      window.addEventListener('hashchange', () => {
+        const h = (window.location.hash || '#overview').replace('#', '');
+        switchTab(h, false);
+      });
+
+      // Initial Boot
+      const initialHash = (window.location.hash || '#overview').replace('#', '');
+      switchTab(initialHash, false);
+      startRound(1);
+      applyI18n();
+
+      // Optional non-blocking sync from JSON file if hosted over HTTP
+      if (window.location.protocol.startsWith('http')) {
+        fetch('../../data/01a-identities.json')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((remote) => {
+            if (remote && remote.schema_version && JSON.stringify(remote) !== JSON.stringify(topicData)) {
+              topicData = remote;
+              applyI18n();
+            }
+          })
+          .catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
