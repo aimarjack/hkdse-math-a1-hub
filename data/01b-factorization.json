@@ -1,0 +1,2268 @@
+{
+  "schema_version": "1.0",
+  "code": "A1-01B",
+  "slug": "01b-factorization",
+  "title": "Factorization",
+  "subtitle": "HKDSE Paper 1 Section A(1) & Paper 2 MCQ Complete Factorization Mastery",
+  "tags": [
+    "Factorization",
+    "HKDSE",
+    "Section A1",
+    "Common Factors",
+    "Identities",
+    "Cross Method"
+  ],
+  "exam_weight_note": "Appears annually in Paper 1 Section A(1) (3–4 marks) and Paper 2 MCQ (1–2 questions). Total weighting: 4%–6% of overall HKDSE Mathematics score.",
+  "sub_skills": [
+    {
+      "skill_id": "S1",
+      "skill_title": "Monomial Common Factors & 4-Term Grouping",
+      "when_to_use": "Use when terms share a common numerical or variable factor, or when facing a 4-term polynomial with no single factor common to all terms.",
+      "interactive_demo_idea": "Drag terms into 2x2 bucket pairs to highlight partial common factors, then extract the matching binomial bracket.",
+      "steps": [
+        {
+          "step_num": 1,
+          "action": "Identify the HCF of coefficients and variables across terms.",
+          "example_html": "8<i>a</i><sup>2</sup> &minus; 12<i>ab</i> = 4<i>a</i>(2<i>a</i> &minus; 3<i>b</i>)"
+        },
+        {
+          "step_num": 2,
+          "action": "Watch out for the 'hidden 1' trap when an entire term is extracted.",
+          "example_html": "6<i>x</i><sup>2</sup> &minus; 6<i>x</i> = 6<i>x</i>(<i>x</i> &minus; 1)"
+        },
+        {
+          "step_num": 3,
+          "action": "Group 4 terms into pairs (2+2) sharing common factors.",
+          "example_html": "<i>ax</i> + 3<i>a</i> &minus; 2<i>bx</i> &minus; 6<i>b</i> = <i>a</i>(<i>x</i> + 3) &minus; 2<i>b</i>(<i>x</i> + 3) = (<i>x</i> + 3)(<i>a</i> &minus; 2<i>b</i>)"
+        }
+      ],
+      "common_trap": "Forgetting the internal '1' when factorizing terms like 4a^2 - 4a = 4a(a - 1), incorrectly writing 4a(a)."
+    },
+    {
+      "skill_id": "S2",
+      "skill_title": "Bracket Common Factors & Sign-Distribution Traps",
+      "when_to_use": "Use when expressions contain multi-term brackets raised to powers or sign-flipped binomials like (q - p).",
+      "interactive_demo_idea": "Toggle a sign-flip button to see (b - a) transform into -(a - b), highlighting matching brackets in real-time.",
+      "steps": [
+        {
+          "step_num": 1,
+          "action": "Extract the lowest power of common bracketed expressions.",
+          "example_html": "(<i>a</i> + 2)<sup>3</sup> &minus; 5(<i>a</i> + 2)<sup>2</sup> = (<i>a</i> + 2)<sup>2</sup>[(<i>a</i> + 2) &minus; 5] = (<i>a</i> + 2)<sup>2</sup>(<i>a</i> &minus; 3)"
+        },
+        {
+          "step_num": 2,
+          "action": "Flip signs of opposite binomials using (q - p) = -(p - q).",
+          "example_html": "3<i>x</i>(<i>y</i> &minus; 2) + 4(2 &minus; <i>y</i>) = 3<i>x</i>(<i>y</i> &minus; 2) &minus; 4(<i>y</i> &minus; 2) = (<i>y</i> &minus; 2)(3<i>x</i> &minus; 4)"
+        },
+        {
+          "step_num": 3,
+          "action": "Carefully distribute negative signs inside remaining square brackets.",
+          "example_html": "9(<i>n</i> + 2) &minus; (<i>n</i> + 2)<sup>2</sup> = (<i>n</i> + 2)[9 &minus; (<i>n</i> + 2)] = (<i>n</i> + 2)(7 &minus; <i>n</i>)"
+        }
+      ],
+      "common_trap": "Failing to distribute the minus sign to the second term inside brackets, e.g., writing 9 - (n + 2) = 9 - n + 2 = 11 - n instead of 7 - n."
+    },
+    {
+      "skill_id": "S3",
+      "skill_title": "Cross-Method Quadratics & Identities",
+      "when_to_use": "Use for 3-term quadratics (ax^2+bx+c or ax^2+bxy+cy^2) or identity forms (A^2 - B^2, (A +/- B)^2).",
+      "interactive_demo_idea": "Interactive cross-multiplication matrix with real-time outer+inner product sum checker for quadratic coefficients.",
+      "steps": [
+        {
+          "step_num": 1,
+          "action": "Apply difference of squares identity A^2 - B^2 = (A + B)(A - B).",
+          "example_html": "9<i>p</i><sup>2</sup> &minus; 16<i>q</i><sup>2</sup> = (3<i>p</i> + 4<i>q</i>)(3<i>p</i> &minus; 4<i>q</i>)"
+        },
+        {
+          "step_num": 2,
+          "action": "Apply perfect square identities (A +/- B)^2 = A^2 +/- 2AB + B^2.",
+          "example_html": "25<i>x</i><sup>2</sup> &minus; 20<i>xy</i> + 4<i>y</i><sup>2</sup> = (5<i>x</i> &minus; 2<i>y</i>)<sup>2</sup>"
+        },
+        {
+          "step_num": 3,
+          "action": "Use cross-multiplication for 2-variable quadratics.",
+          "example_html": "6<i>u</i><sup>2</sup> + 11<i>uv</i> &minus; 10<i>v</i><sup>2</sup> = (2<i>u</i> + 5<i>v</i>)(3<i>u</i> &minus; 2<i>v</i>)"
+        }
+      ],
+      "common_trap": "Leaving a common constant coefficient unextracted, e.g., factorizing 2x^2 - 8 as (2x + 4)(x - 2) instead of 2(x + 2)(x - 2)."
+    },
+    {
+      "skill_id": "S4",
+      "skill_title": "Two-Part (a)/(b) Factorization Chains",
+      "when_to_use": "Use for standard HKDSE Paper 1 Section A(1) 3-mark or 4-mark questions where part (b) explicitly relies on part (a) results.",
+      "interactive_demo_idea": "Two-stage step revealing tool that highlights how part (a)'s factored result replaces terms in part (b).",
+      "steps": [
+        {
+          "step_num": 1,
+          "action": "Factorize part (a) using quadratic cross-method or identity.",
+          "example_html": "(a) 9<i>r</i><sup>2</sup> &minus; 16<i>s</i><sup>2</sup> = (3<i>r</i> + 4<i>s</i>)(3<i>r</i> &minus; 4<i>s</i>)"
+        },
+        {
+          "step_num": 2,
+          "action": "Group remaining terms in part (b) and extract common factor or sign.",
+          "example_html": "(b) 9<i>r</i><sup>2</sup> &minus; 16<i>s</i><sup>2</sup> &minus; 6<i>r</i> &minus; 8<i>s</i> = (3<i>r</i> + 4<i>s</i>)(3<i>r</i> &minus; 4<i>s</i>) &minus; 2(3<i>r</i> + 4<i>s</i>)"
+        },
+        {
+          "step_num": 3,
+          "action": "Extract the common binomial factor from part (a) to combine remaining terms.",
+          "example_html": "= (3<i>r</i> + 4<i>s</i>)(3<i>r</i> &minus; 4<i>s</i> &minus; 2)"
+        }
+      ],
+      "common_trap": "Re-expanding part (a) in part (b) instead of directly substituting the factored form, losing the structure."
+    }
+  ],
+  "formulas": [
+    {
+      "formula_id": "F1",
+      "name": "Difference of Squares Identity",
+      "formula_html": "<i>A</i><sup>2</sup> &minus; <i>B</i><sup>2</sup> = (<i>A</i> + <i>B</i>)(<i>A</i> &minus; <i>B</i>)",
+      "variables_and_conditions": "A and B can be single variables, numbers, or bracketed expressions.",
+      "quick_tip": "Express terms as complete squares first, e.g., 16x^2 = (4x)^2."
+    },
+    {
+      "formula_id": "F2",
+      "name": "Perfect Square Identities",
+      "formula_html": "<i>A</i><sup>2</sup> &plusmn; 2<i>AB</i> + <i>B</i><sup>2</sup> = (<i>A</i> &plusmn; <i>B</i>)<sup>2</sup>",
+      "variables_and_conditions": "Check if the middle term equals +/- 2 * sqrt(term1) * sqrt(term3).",
+      "quick_tip": "If leading coefficient is negative, factor out -1 first: -x^2 + 6x - 9 = -(x - 3)^2."
+    },
+    {
+      "formula_id": "F3",
+      "name": "Quadratic Cross-Method (Two Variables)",
+      "formula_html": "<i>ax</i><sup>2</sup> + <i>bxy</i> + <i>cy</i><sup>2</sup> = (<i>px</i> + <i>qy</i>)(<i>rx</i> + <i>sy</i>)",
+      "variables_and_conditions": "Where p * r = a, q * s = c, and ps + qr = b.",
+      "quick_tip": "Use HKDSE calculator Formula 01 to find rational roots quickly."
+    },
+    {
+      "formula_id": "F4",
+      "name": "Binomial Sign-Flip Identity",
+      "formula_html": "(<i>q</i> &minus; <i>p</i>) = &minus;(<i>p</i> &minus; <i>q</i>)",
+      "variables_and_conditions": "Used when matching opposite-sign binomial terms.",
+      "quick_tip": "Flipping (q - p) to -(p - q) flips the preceding sign between terms."
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "5<i>ab</i>(3<i>a</i> &minus; 1)",
+      "acceptable_plain_answers": [
+        "5ab(3a-1)",
+        "5ab(3a - 1)",
+        "(3a-1)(5ab)",
+        "-5ab(1-3a)"
+      ],
+      "answer_design_rule": "Requires full extraction of monomial HCF 5ab including the hidden -1 constant.",
+      "question_html": "Factorize 15<i>a</i><sup>2</sup><i>b</i> &minus; 5<i>ab</i>.",
+      "diagram_spec": null,
+      "hint_html": "Identify the HCF of 15<i>a</i><sup>2</sup><i>b</i> and 5<i>ab</i>, which is 5<i>ab</i>. Do not forget the 1 when dividing 5<i>ab</i> by 5<i>ab</i>.",
+      "common_error_note": "Writing 5ab(3a) and dropping the -1 term when 5ab is completely factored out.",
+      "worked_solution_steps_html": [
+        "Step 1: HCF of 15<i>a</i><sup>2</sup><i>b</i> and 5<i>ab</i> is 5<i>ab</i>.",
+        "Step 2: 15<i>a</i><sup>2</sup><i>b</i> &minus; 5<i>ab</i> = 5<i>ab</i>(3<i>a</i>) &minus; 5<i>ab</i>(1) = 5<i>ab</i>(3<i>a</i> &minus; 1)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q2",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "(<i>x</i> &minus; 2<i>y</i>)(3<i>p</i> + 2<i>q</i>)",
+      "acceptable_plain_answers": [
+        "(x-2y)(3p+2q)",
+        "(3p+2q)(x-2y)",
+        "(x - 2y)(3p + 2q)",
+        "(3p + 2q)(x - 2y)"
+      ],
+      "answer_design_rule": "Group terms into pairs to factorize out common binomial (x - 2y).",
+      "question_html": "Factorize 3<i>px</i> &minus; 6<i>py</i> + 2<i>qx</i> &minus; 4<i>qy</i>.",
+      "diagram_spec": null,
+      "hint_html": "Group the first two terms and last two terms: 3<i>p</i>(<i>x</i> &minus; 2<i>y</i>) + 2<i>q</i>(<i>x</i> &minus; 2<i>y</i>).",
+      "common_error_note": "Sign mistakes when factoring out coefficients from the second group.",
+      "worked_solution_steps_html": [
+        "Step 1: Group in pairs: (3<i>px</i> &minus; 6<i>py</i>) + (2<i>qx</i> &minus; 4<i>qy</i>).",
+        "Step 2: Take common factors: 3<i>p</i>(<i>x</i> &minus; 2<i>y</i>) + 2<i>q</i>(<i>x</i> &minus; 2<i>y</i>).",
+        "Step 3: Extract (<i>x</i> &minus; 2<i>y</i>): (<i>x</i> &minus; 2<i>y</i>)(3<i>p</i> + 2<i>q</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q3",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "8<i>uv</i>(3<i>u</i> &minus; 1)",
+      "acceptable_plain_answers": [
+        "8uv(3u-1)",
+        "8uv(3u - 1)",
+        "(3u-1)(8uv)"
+      ],
+      "answer_design_rule": "Extract monomial HCF 8uv completely, retaining the internal -1 term.",
+      "question_html": "Factorize 24<i>u</i><sup>2</sup><i>v</i> &minus; 8<i>uv</i>.",
+      "diagram_spec": null,
+      "hint_html": "Identify the HCF of 24<i>u</i><sup>2</sup><i>v</i> and 8<i>uv</i>, which is 8<i>uv</i>.",
+      "common_error_note": "Writing 8uv(3u) and dropping the -1 term when 8uv is completely factored out.",
+      "worked_solution_steps_html": [
+        "Step 1: HCF = 8<i>uv</i>.",
+        "Step 2: 8<i>uv</i>(3<i>u</i> &minus; 1)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q4",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "(<i>x</i> &minus; 3<i>y</i>)(5<i>a</i> + 2<i>b</i>)",
+      "acceptable_plain_answers": [
+        "(x-3y)(5a+2b)",
+        "(5a+2b)(x-3y)",
+        "(x - 3y)(5a + 2b)"
+      ],
+      "answer_design_rule": "Group 4 terms into pairs: 5a(x - 3y) + 2b(x - 3y).",
+      "question_html": "Factorize 5<i>ax</i> &minus; 15<i>ay</i> + 2<i>bx</i> &minus; 6<i>by</i>.",
+      "diagram_spec": null,
+      "hint_html": "Group the first two terms and last two terms: 5<i>a</i>(<i>x</i> &minus; 3<i>y</i>) + 2<i>b</i>(<i>x</i> &minus; 3<i>y</i>).",
+      "common_error_note": "Sign errors when factoring out constants.",
+      "worked_solution_steps_html": [
+        "Step 1: Group in pairs: (5<i>ax</i> &minus; 15<i>ay</i>) + (2<i>bx</i> &minus; 6<i>by</i>).",
+        "Step 2: Take common factors: 5<i>a</i>(<i>x</i> &minus; 3<i>y</i>) + 2<i>b</i>(<i>x</i> &minus; 3<i>y</i>).",
+        "Step 3: Extract (<i>x</i> &minus; 3<i>y</i>): (<i>x</i> &minus; 3<i>y</i>)(5<i>a</i> + 2<i>b</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q5",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "4<i>xy</i>(3<i>x</i> &minus; 1)",
+      "acceptable_plain_answers": [
+        "4xy(3x-1)",
+        "4xy(3x - 1)",
+        "(3x-1)(4xy)"
+      ],
+      "answer_design_rule": "Extract HCF 4xy, ensuring hidden -1 is included.",
+      "question_html": "Factorize 12<i>x</i><sup>2</sup><i>y</i> &minus; 4<i>xy</i>.",
+      "diagram_spec": null,
+      "hint_html": "Find HCF of 12<i>x</i><sup>2</sup><i>y</i> and 4<i>xy</i>.",
+      "common_error_note": "Forgetting -1 when factoring 4xy out.",
+      "worked_solution_steps_html": [
+        "Step 1: HCF = 4<i>xy</i>.",
+        "Step 2: 4<i>xy</i>(3<i>x</i> &minus; 1)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q6",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "6<i>mn</i>(3<i>m</i> &minus; 1)",
+      "acceptable_plain_answers": [
+        "6mn(3m-1)",
+        "6mn(3m - 1)",
+        "(3m-1)(6mn)"
+      ],
+      "answer_design_rule": "Extract HCF 6mn.",
+      "question_html": "Factorize 18<i>m</i><sup>2</sup><i>n</i> &minus; 6<i>mn</i>.",
+      "diagram_spec": null,
+      "hint_html": "Find HCF of 18<i>m</i><sup>2</sup><i>n</i> and 6<i>mn</i>.",
+      "common_error_note": "Writing 6mn(3m).",
+      "worked_solution_steps_html": [
+        "Step 1: HCF = 6<i>mn</i>.",
+        "Step 2: 6<i>mn</i>(3<i>m</i> &minus; 1)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q7",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "7<i>pq</i>(2<i>p</i> &minus; 1)",
+      "acceptable_plain_answers": [
+        "7pq(2p-1)",
+        "7pq(2p - 1)",
+        "(2p-1)(7pq)"
+      ],
+      "answer_design_rule": "Extract HCF 7pq.",
+      "question_html": "Factorize 14<i>p</i><sup>2</sup><i>q</i> &minus; 7<i>pq</i>.",
+      "diagram_spec": null,
+      "hint_html": "HCF is 7<i>pq</i>.",
+      "common_error_note": "Writing 7pq(2p).",
+      "worked_solution_steps_html": [
+        "Step 1: HCF = 7<i>pq</i>.",
+        "Step 2: 7<i>pq</i>(2<i>p</i> &minus; 1)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q8",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "5<i>rs</i>(4<i>r</i> &minus; 1)",
+      "acceptable_plain_answers": [
+        "5rs(4r-1)",
+        "5rs(4r - 1)",
+        "(4r-1)(5rs)"
+      ],
+      "answer_design_rule": "Extract HCF 5rs.",
+      "question_html": "Factorize 20<i>r</i><sup>2</sup><i>s</i> &minus; 5<i>rs</i>.",
+      "diagram_spec": null,
+      "hint_html": "HCF is 5<i>rs</i>.",
+      "common_error_note": "Writing 5rs(4r).",
+      "worked_solution_steps_html": [
+        "Step 1: HCF = 5<i>rs</i>.",
+        "Step 2: 5<i>rs</i>(4<i>r</i> &minus; 1)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q9",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "4<i>a</i><sup>2</sup>(4<i>a</i> &minus; 1)",
+      "acceptable_plain_answers": [
+        "4a^2(4a-1)",
+        "4a^2(4a - 1)",
+        "(4a-1)(4a^2)"
+      ],
+      "answer_design_rule": "Extract HCF 4a^2.",
+      "question_html": "Factorize 16<i>a</i><sup>3</sup> &minus; 4<i>a</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "HCF is 4<i>a</i><sup>2</sup>.",
+      "common_error_note": "Writing 4a^2(4a).",
+      "worked_solution_steps_html": [
+        "Step 1: HCF = 4<i>a</i><sup>2</sup>.",
+        "Step 2: 4<i>a</i><sup>2</sup>(4<i>a</i> &minus; 1)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q10",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "3<i>xy</i>(3<i>xy</i> &minus; 1)",
+      "acceptable_plain_answers": [
+        "3xy(3xy-1)",
+        "3xy(3xy - 1)",
+        "(3xy-1)(3xy)"
+      ],
+      "answer_design_rule": "Extract HCF 3xy.",
+      "question_html": "Factorize 9<i>x</i><sup>2</sup><i>y</i><sup>2</sup> &minus; 3<i>xy</i>.",
+      "diagram_spec": null,
+      "hint_html": "HCF is 3<i>xy</i>.",
+      "common_error_note": "Writing 3xy(3xy).",
+      "worked_solution_steps_html": [
+        "Step 1: HCF = 3<i>xy</i>.",
+        "Step 2: 3<i>xy</i>(3<i>xy</i> &minus; 1)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q11",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "7<i>km</i>(3<i>k</i> &minus; 1)",
+      "acceptable_plain_answers": [
+        "7km(3k-1)",
+        "7km(3k - 1)",
+        "(3k-1)(7km)"
+      ],
+      "answer_design_rule": "Extract HCF 7km.",
+      "question_html": "Factorize 21<i>k</i><sup>2</sup><i>m</i> &minus; 7<i>km</i>.",
+      "diagram_spec": null,
+      "hint_html": "HCF is 7<i>km</i>.",
+      "common_error_note": "Writing 7km(3k).",
+      "worked_solution_steps_html": [
+        "Step 1: HCF = 7<i>km</i>.",
+        "Step 2: 7<i>km</i>(3<i>k</i> &minus; 1)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q12",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "2<i>cd</i>(5<i>c</i> &minus; 1)",
+      "acceptable_plain_answers": [
+        "2cd(5c-1)",
+        "2cd(5c - 1)",
+        "(5c-1)(2cd)"
+      ],
+      "answer_design_rule": "Extract HCF 2cd.",
+      "question_html": "Factorize 10<i>c</i><sup>2</sup><i>d</i> &minus; 2<i>cd</i>.",
+      "diagram_spec": null,
+      "hint_html": "HCF is 2<i>cd</i>.",
+      "common_error_note": "Writing 2cd(5c).",
+      "worked_solution_steps_html": [
+        "Step 1: HCF = 2<i>cd</i>.",
+        "Step 2: 2<i>cd</i>(5<i>c</i> &minus; 1)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q13",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "(<i>x</i> + 3<i>y</i>)(4<i>u</i> &minus; 3<i>v</i>)",
+      "acceptable_plain_answers": [
+        "(x+3y)(4u-3v)",
+        "(4u-3v)(x+3y)",
+        "(x + 3y)(4u - 3v)"
+      ],
+      "answer_design_rule": "Group in pairs 4u(x+3y) - 3v(x+3y).",
+      "question_html": "Factorize 4<i>ux</i> + 12<i>uy</i> &minus; 3<i>vx</i> &minus; 9<i>vy</i>.",
+      "diagram_spec": null,
+      "hint_html": "Group: 4<i>u</i>(<i>x</i> + 3<i>y</i>) &minus; 3<i>v</i>(<i>x</i> + 3<i>y</i>).",
+      "common_error_note": "Sign errors on second pair.",
+      "worked_solution_steps_html": [
+        "Step 1: 4<i>u</i>(<i>x</i> + 3<i>y</i>) &minus; 3<i>v</i>(<i>x</i> + 3<i>y</i>).",
+        "Step 2: (<i>x</i> + 3<i>y</i>)(4<i>u</i> &minus; 3<i>v</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q14",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "(<i>m</i> &minus; 4<i>n</i>)(2<i>p</i> + 3<i>q</i>)",
+      "acceptable_plain_answers": [
+        "(m-4n)(2p+3q)",
+        "(2p+3q)(m-4n)",
+        "(m - 4n)(2p + 3q)"
+      ],
+      "answer_design_rule": "Group in pairs 2p(m - 4n) + 3q(m - 4n).",
+      "question_html": "Factorize 2<i>pm</i> &minus; 8<i>pn</i> + 3<i>qm</i> &minus; 12<i>qn</i>.",
+      "diagram_spec": null,
+      "hint_html": "Group terms with p and q.",
+      "common_error_note": "Incorrect common factor extraction.",
+      "worked_solution_steps_html": [
+        "Step 1: 2<i>p</i>(<i>m</i> &minus; 4<i>n</i>) + 3<i>q</i>(<i>m</i> &minus; 4<i>n</i>).",
+        "Step 2: (<i>m</i> &minus; 4<i>n</i>)(2<i>p</i> + 3<i>q</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q15",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "(2<i>b</i> &minus; 3<i>c</i>)(3<i>a</i> + 2<i>d</i>)",
+      "acceptable_plain_answers": [
+        "(2b-3c)(3a+2d)",
+        "(3a+2d)(2b-3c)",
+        "(2b - 3c)(3a + 2d)"
+      ],
+      "answer_design_rule": "Group: 3a(2b - 3c) + 2d(2b - 3c).",
+      "question_html": "Factorize 6<i>ab</i> &minus; 9<i>ac</i> + 4<i>db</i> &minus; 6<i>dc</i>.",
+      "diagram_spec": null,
+      "hint_html": "Group first two and last two.",
+      "common_error_note": "Factoring wrong numbers.",
+      "worked_solution_steps_html": [
+        "Step 1: 3<i>a</i>(2<i>b</i> &minus; 3<i>c</i>) + 2<i>d</i>(2<i>b</i> &minus; 3<i>c</i>).",
+        "Step 2: (2<i>b</i> &minus; 3<i>c</i>)(3<i>a</i> + 2<i>d</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q16",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "(<i>y</i> + 2<i>z</i>)(7<i>x</i> &minus; 2<i>y</i>)",
+      "acceptable_plain_answers": [
+        "(y+2z)(7x-2y)",
+        "(7x-2y)(y+2z)",
+        "(y + 2z)(7x - 2y)"
+      ],
+      "answer_design_rule": "Group 7x(y + 2z) - 2y(y + 2z).",
+      "question_html": "Factorize 7<i>xy</i> + 14<i>xz</i> &minus; 2<i>y</i><sup>2</sup> &minus; 4<i>yz</i>.",
+      "diagram_spec": null,
+      "hint_html": "Group 7<i>x</i> terms and &minus;2<i>y</i> terms.",
+      "common_error_note": "Sign errors on -2y(y + 2z).",
+      "worked_solution_steps_html": [
+        "Step 1: 7<i>x</i>(<i>y</i> + 2<i>z</i>) &minus; 2<i>y</i>(<i>y</i> + 2<i>z</i>).",
+        "Step 2: (<i>y</i> + 2<i>z</i>)(7<i>x</i> &minus; 2<i>y</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q17",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "(<i>x</i> &minus; <i>y</i>)(<i>a</i> &minus; <i>b</i>)",
+      "acceptable_plain_answers": [
+        "(x-y)(a-b)",
+        "(a-b)(x-y)",
+        "(y-x)(b-a)"
+      ],
+      "answer_design_rule": "Group a(x - y) - b(x - y).",
+      "question_html": "Factorize <i>ax</i> &minus; <i>ay</i> &minus; <i>bx</i> + <i>by</i>.",
+      "diagram_spec": null,
+      "hint_html": "Group first two and last two with minus sign.",
+      "common_error_note": "Sign error on -b(x - y) = -bx + by.",
+      "worked_solution_steps_html": [
+        "Step 1: <i>a</i>(<i>x</i> &minus; <i>y</i>) &minus; <i>b</i>(<i>x</i> &minus; <i>y</i>).",
+        "Step 2: (<i>x</i> &minus; <i>y</i>)(<i>a</i> &minus; <i>b</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q18",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "(<i>x</i> &minus; 2<i>y</i>)(3<i>m</i> &minus; 2<i>n</i>)",
+      "acceptable_plain_answers": [
+        "(x-2y)(3m-2n)",
+        "(3m-2n)(x-2y)"
+      ],
+      "answer_design_rule": "Group 3m(x - 2y) - 2n(x - 2y).",
+      "question_html": "Factorize 3<i>mx</i> &minus; 6<i>my</i> &minus; 2<i>nx</i> + 4<i>ny</i>.",
+      "diagram_spec": null,
+      "hint_html": "Group first two and last two.",
+      "common_error_note": "Writing -2n(x + 2y).",
+      "worked_solution_steps_html": [
+        "Step 1: 3<i>m</i>(<i>x</i> &minus; 2<i>y</i>) &minus; 2<i>n</i>(<i>x</i> &minus; 2<i>y</i>).",
+        "Step 2: (<i>x</i> &minus; 2<i>y</i>)(3<i>m</i> &minus; 2<i>n</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q19",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "(<i>r</i> &minus; 2<i>s</i>)(5<i>p</i> &minus; 3<i>q</i>)",
+      "acceptable_plain_answers": [
+        "(r-2s)(5p-3q)",
+        "(5p-3q)(r-2s)"
+      ],
+      "answer_design_rule": "Group 5p(r - 2s) - 3q(r - 2s).",
+      "question_html": "Factorize 5<i>pr</i> &minus; 10<i>ps</i> &minus; 3<i>qr</i> + 6<i>qs</i>.",
+      "diagram_spec": null,
+      "hint_html": "Group terms.",
+      "common_error_note": "Sign error on -3q term.",
+      "worked_solution_steps_html": [
+        "Step 1: 5<i>p</i>(<i>r</i> &minus; 2<i>s</i>) &minus; 3<i>q</i>(<i>r</i> &minus; 2<i>s</i>).",
+        "Step 2: (<i>r</i> &minus; 2<i>s</i>)(5<i>p</i> &minus; 3<i>q</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q20",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "(<i>c</i> &minus; 2<i>d</i>)(4<i>a</i> &minus; 3<i>b</i>)",
+      "acceptable_plain_answers": [
+        "(c-2d)(4a-3b)",
+        "(4a-3b)(c-2d)"
+      ],
+      "answer_design_rule": "Group 4a(c - 2d) - 3b(c - 2d).",
+      "question_html": "Factorize 4<i>ac</i> &minus; 8<i>ad</i> &minus; 3<i>bc</i> + 6<i>bd</i>.",
+      "diagram_spec": null,
+      "hint_html": "Group terms.",
+      "common_error_note": "Sign error.",
+      "worked_solution_steps_html": [
+        "Step 1: 4<i>a</i>(<i>c</i> &minus; 2<i>d</i>) &minus; 3<i>b</i>(<i>c</i> &minus; 2<i>d</i>).",
+        "Step 2: (<i>c</i> &minus; 2<i>d</i>)(4<i>a</i> &minus; 3<i>b</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q21",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "(2<i>x</i> + 3<i>y</i>)(4<i>k</i> &minus; 3<i>m</i>)",
+      "acceptable_plain_answers": [
+        "(2x+3y)(4k-3m)",
+        "(4k-3m)(2x+3y)"
+      ],
+      "answer_design_rule": "Group 4k(2x + 3y) - 3m(2x + 3y).",
+      "question_html": "Factorize 8<i>kx</i> + 12<i>ky</i> &minus; 6<i>mx</i> &minus; 9<i>my</i>.",
+      "diagram_spec": null,
+      "hint_html": "Group terms with k and m.",
+      "common_error_note": "Sign error on -3m.",
+      "worked_solution_steps_html": [
+        "Step 1: 4<i>k</i>(2<i>x</i> + 3<i>y</i>) &minus; 3<i>m</i>(2<i>x</i> + 3<i>y</i>).",
+        "Step 2: (2<i>x</i> + 3<i>y</i>)(4<i>k</i> &minus; 3<i>m</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q22",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "(3<i>a</i> &minus; 4<i>b</i>)(5<i>b</i> + 2<i>c</i>)",
+      "acceptable_plain_answers": [
+        "(3a-4b)(5b+2c)",
+        "(5b+2c)(3a-4b)"
+      ],
+      "answer_design_rule": "Group 5b(3a - 4b) + 2c(3a - 4b).",
+      "question_html": "Factorize 15<i>ab</i> + 6<i>ac</i> &minus; 20<i>b</i><sup>2</sup> &minus; 8<i>bc</i>.",
+      "diagram_spec": null,
+      "hint_html": "Group first and third terms (15<i>ab</i> &minus; 20<i>b</i><sup>2</sup>), and second and fourth terms (6<i>ac</i> &minus; 8<i>bc</i>).",
+      "common_error_note": "Rearranging terms incorrectly.",
+      "worked_solution_steps_html": [
+        "Step 1: 5<i>b</i>(3<i>a</i> &minus; 4<i>b</i>) + 2<i>c</i>(3<i>a</i> &minus; 4<i>b</i>).",
+        "Step 2: (3<i>a</i> &minus; 4<i>b</i>)(5<i>b</i> + 2<i>c</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q23",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "(2<i>x</i> &minus; 3<i>y</i>)(7<i>u</i> &minus; 5<i>v</i>)",
+      "acceptable_plain_answers": [
+        "(2x-3y)(7u-5v)",
+        "(7u-5v)(2x-3y)"
+      ],
+      "answer_design_rule": "Group 7u(2x - 3y) - 5v(2x - 3y).",
+      "question_html": "Factorize 14<i>ux</i> &minus; 21<i>uy</i> &minus; 10<i>vx</i> + 15<i>vy</i>.",
+      "diagram_spec": null,
+      "hint_html": "Group terms with u and v.",
+      "common_error_note": "Sign error on -5v.",
+      "worked_solution_steps_html": [
+        "Step 1: 7<i>u</i>(2<i>x</i> &minus; 3<i>y</i>) &minus; 5<i>v</i>(2<i>x</i> &minus; 3<i>y</i>).",
+        "Step 2: (2<i>x</i> &minus; 3<i>y</i>)(7<i>u</i> &minus; 5<i>v</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q24",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "(3<i>x</i> &minus; 2<i>y</i>)(6<i>p</i> &minus; 5<i>q</i>)",
+      "acceptable_plain_answers": [
+        "(3x-2y)(6p-5q)",
+        "(6p-5q)(3x-2y)"
+      ],
+      "answer_design_rule": "Group 6p(3x - 2y) - 5q(3x - 2y).",
+      "question_html": "Factorize 18<i>px</i> &minus; 12<i>py</i> &minus; 15<i>qx</i> + 10<i>qy</i>.",
+      "diagram_spec": null,
+      "hint_html": "Group terms with p and q.",
+      "common_error_note": "Sign error on -5q.",
+      "worked_solution_steps_html": [
+        "Step 1: 6<i>p</i>(3<i>x</i> &minus; 2<i>y</i>) &minus; 5<i>q</i>(3<i>x</i> &minus; 2<i>y</i>).",
+        "Step 2: (3<i>x</i> &minus; 2<i>y</i>)(6<i>p</i> &minus; 5<i>q</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q25",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S1",
+      "target_answer_html": "(2<i>a</i> &minus; 3<i>c</i>)(6<i>a</i> &minus; 5<i>b</i>)",
+      "acceptable_plain_answers": [
+        "(2a-3c)(6a-5b)",
+        "(6a-5b)(2a-3c)"
+      ],
+      "answer_design_rule": "Group 6a(2a - 3c) - 5b(2a - 3c).",
+      "question_html": "Factorize 12<i>a</i><sup>2</sup> &minus; 18<i>ac</i> &minus; 10<i>ab</i> + 15<i>bc</i>.",
+      "diagram_spec": null,
+      "hint_html": "Group first two and last two terms.",
+      "common_error_note": "Missing common factors.",
+      "worked_solution_steps_html": [
+        "Step 1: 6<i>a</i>(2<i>a</i> &minus; 3<i>c</i>) &minus; 5<i>b</i>(2<i>a</i> &minus; 3<i>c</i>).",
+        "Step 2: (2<i>a</i> &minus; 3<i>c</i>)(6<i>a</i> &minus; 5<i>b</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q26",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(<i>m</i> &minus; 3<i>n</i>)(4<i>u</i> + <i>v</i>)",
+      "acceptable_plain_answers": [
+        "(m-3n)(4u+v)",
+        "(4u+v)(m-3n)",
+        "(m - 3n)(4u + v)"
+      ],
+      "answer_design_rule": "Recognize sign-flip identity (3n - m) = -(m - 3n) to change minus to plus.",
+      "question_html": "Factorize 4<i>u</i>(<i>m</i> &minus; 3<i>n</i>) &minus; <i>v</i>(3<i>n</i> &minus; <i>m</i>).",
+      "diagram_spec": null,
+      "hint_html": "Rewrite (3<i>n</i> &minus; <i>m</i>) as &minus;(<i>m</i> &minus; 3<i>n</i>). Thus &minus;<i>v</i>(3<i>n</i> &minus; <i>m</i>) becomes +<i>v</i>(<i>m</i> &minus; 3<i>n</i>).",
+      "common_error_note": "Failing to flip the middle sign, writing (m - 3n)(4u - v).",
+      "worked_solution_steps_html": [
+        "Step 1: Recognize (3<i>n</i> &minus; <i>m</i>) = &minus;(<i>m</i> &minus; 3<i>n</i>).",
+        "Step 2: 4<i>u</i>(<i>m</i> &minus; 3<i>n</i>) + <i>v</i>(<i>m</i> &minus; 3<i>n</i>).",
+        "Step 3: Extract common factor: (<i>m</i> &minus; 3<i>n</i>)(4<i>u</i> + <i>v</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q27",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(<i>x</i> + 2)(4 &minus; <i>x</i>)",
+      "acceptable_plain_answers": [
+        "(x+2)(4-x)",
+        "(4-x)(x+2)",
+        "-(x+2)(x-4)"
+      ],
+      "answer_design_rule": "Extract common bracket (x+2) and distribute negative sign correctly in [6 - (x+2)].",
+      "question_html": "Factorize 6(<i>x</i> + 2) &minus; (<i>x</i> + 2)<sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Factor out (<i>x</i> + 2) to get (<i>x</i> + 2)[6 &minus; (<i>x</i> + 2)]. Remember to distribute the minus sign to both <i>x</i> and 2.",
+      "common_error_note": "Writing 6 - x + 2 = 8 - x inside the bracket due to missing negative sign distribution.",
+      "worked_solution_steps_html": [
+        "Step 1: Take out common bracket (<i>x</i> + 2): (<i>x</i> + 2)[6 &minus; (<i>x</i> + 2)].",
+        "Step 2: Remove inner parentheses: (<i>x</i> + 2)(6 &minus; <i>x</i> &minus; 2).",
+        "Step 3: Simplify numbers: (<i>x</i> + 2)(4 &minus; <i>x</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q28",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(2<i>p</i> &minus; 5<i>q</i>)(7<i>m</i> &minus; 3<i>n</i>)",
+      "acceptable_plain_answers": [
+        "(2p-5q)(7m-3n)",
+        "(7m-3n)(2p-5q)",
+        "(5q-2p)(3n-7m)"
+      ],
+      "answer_design_rule": "Apply sign flip (5q - 2p) = -(2p - 5q) to match binomial brackets.",
+      "question_html": "Factorize 7<i>m</i>(2<i>p</i> &minus; 5<i>q</i>) + 3<i>n</i>(5<i>q</i> &minus; 2<i>p</i>).",
+      "diagram_spec": null,
+      "hint_html": "Rewrite (5<i>q</i> &minus; 2<i>p</i>) as &minus;(2<i>p</i> &minus; 5<i>q</i>).",
+      "common_error_note": "Failing to flip the plus sign to minus.",
+      "worked_solution_steps_html": [
+        "Step 1: 7<i>m</i>(2<i>p</i> &minus; 5<i>q</i>) &minus; 3<i>n</i>(2<i>p</i> &minus; 5<i>q</i>).",
+        "Step 2: (2<i>p</i> &minus; 5<i>q</i>)(7<i>m</i> &minus; 3<i>n</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q29",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(<i>k</i> + 3)(5 &minus; <i>k</i>)",
+      "acceptable_plain_answers": [
+        "(k+3)(5-k)",
+        "(5-k)(k+3)",
+        "-(k+3)(k-5)"
+      ],
+      "answer_design_rule": "Extract (k+3) and distribute negative sign inside [8 - (k+3)] to obtain (5 - k).",
+      "question_html": "Factorize 8(<i>k</i> + 3) &minus; (<i>k</i> + 3)<sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Extract common factor (<i>k</i> + 3).",
+      "common_error_note": "Writing 8 - k + 3 = 11 - k.",
+      "worked_solution_steps_html": [
+        "Step 1: (<i>k</i> + 3)[8 &minus; (<i>k</i> + 3)] = (<i>k</i> + 3)(8 &minus; <i>k</i> &minus; 3) = (<i>k</i> + 3)(5 &minus; <i>k</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q30",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S2",
+      "target_answer_html": "<i>y</i>(<i>y</i> + 3)(<i>y</i> + 6)",
+      "acceptable_plain_answers": [
+        "y(y+3)(y+6)",
+        "(y+3)y(y+6)",
+        "y(y+6)(y+3)"
+      ],
+      "answer_design_rule": "Extract (y+3) first, then apply difference of squares A^2 - B^2 to (y+3)^2 - 3^2.",
+      "question_html": "Factorize (<i>y</i> + 3)<sup>3</sup> &minus; 9(<i>y</i> + 3).",
+      "diagram_spec": null,
+      "hint_html": "Extract (<i>y</i> + 3) to get (<i>y</i> + 3)[(<i>y</i> + 3)<sup>2</sup> &minus; 3<sup>2</sup>].",
+      "common_error_note": "Stopping at (y + 3)(y^2 + 6y) without extracting y.",
+      "worked_solution_steps_html": [
+        "Step 1: (<i>y</i> + 3)[(<i>y</i> + 3)<sup>2</sup> &minus; 9].",
+        "Step 2: (<i>y</i> + 3)[(<i>y</i> + 3 + 3)(<i>y</i> + 3 &minus; 3)].",
+        "Step 3: <i>y</i>(<i>y</i> + 3)(<i>y</i> + 6)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q31",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S2",
+      "target_answer_html": "<i>z</i>(<i>z</i> + 4)(<i>z</i> + 8)",
+      "acceptable_plain_answers": [
+        "z(z+4)(z+8)",
+        "(z+4)z(z+8)",
+        "z(z+8)(z+4)"
+      ],
+      "answer_design_rule": "Extract lowest power (z+4) first, then apply A^2 - B^2 to (z+4)^2 - 4^2.",
+      "question_html": "Factorize (<i>z</i> + 4)<sup>3</sup> &minus; 16(<i>z</i> + 4).",
+      "diagram_spec": null,
+      "hint_html": "Extract (<i>z</i> + 4) to get (<i>z</i> + 4)[(<i>z</i> + 4)<sup>2</sup> &minus; 4<sup>2</sup>].",
+      "common_error_note": "Forgetting to factorize the quadratic part.",
+      "worked_solution_steps_html": [
+        "Step 1: (<i>z</i> + 4)[(<i>z</i> + 4)<sup>2</sup> &minus; 16].",
+        "Step 2: (<i>z</i> + 4)(<i>z</i> + 4 + 4)(<i>z</i> + 4 &minus; 4) = <i>z</i>(<i>z</i> + 4)(<i>z</i> + 8)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q32",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(2<i>x</i> &minus; <i>y</i>)(5<i>a</i> &minus; 3<i>b</i>)",
+      "acceptable_plain_answers": [
+        "(2x-y)(5a-3b)",
+        "(5a-3b)(2x-y)"
+      ],
+      "answer_design_rule": "Apply sign flip (y - 2x) = -(2x - y).",
+      "question_html": "Factorize 5<i>a</i>(2<i>x</i> &minus; <i>y</i>) + 3<i>b</i>(<i>y</i> &minus; 2<i>x</i>).",
+      "diagram_spec": null,
+      "hint_html": "Flip the second bracket sign.",
+      "common_error_note": "Writing +3b inside.",
+      "worked_solution_steps_html": [
+        "Step 1: 5<i>a</i>(2<i>x</i> &minus; <i>y</i>) &minus; 3<i>b</i>(2<i>x</i> &minus; <i>y</i>).",
+        "Step 2: (2<i>x</i> &minus; <i>y</i>)(5<i>a</i> &minus; 3<i>b</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q33",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(<i>p</i> &minus; 4<i>q</i>)(7<i>k</i> + 2<i>m</i>)",
+      "acceptable_plain_answers": [
+        "(p-4q)(7k+2m)",
+        "(7k+2m)(p-4q)"
+      ],
+      "answer_design_rule": "Apply sign flip (4q - p) = -(p - 4q).",
+      "question_html": "Factorize 7<i>k</i>(<i>p</i> &minus; 4<i>q</i>) &minus; 2<i>m</i>(4<i>q</i> &minus; <i>p</i>).",
+      "diagram_spec": null,
+      "hint_html": "Flip (4q - p).",
+      "common_error_note": "Writing -2m.",
+      "worked_solution_steps_html": [
+        "Step 1: 7<i>k</i>(<i>p</i> &minus; 4<i>q</i>) + 2<i>m</i>(<i>p</i> &minus; 4<i>q</i>).",
+        "Step 2: (<i>p</i> &minus; 4<i>q</i>)(7<i>k</i> + 2<i>m</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q34",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(<i>a</i> &minus; 2)(11 &minus; <i>a</i>)",
+      "acceptable_plain_answers": [
+        "(a-2)(11-a)",
+        "(11-a)(a-2)",
+        "-(a-2)(a-11)"
+      ],
+      "answer_design_rule": "Extract (a-2) and simplify [9 - (a-2)] = (11 - a).",
+      "question_html": "Factorize 9(<i>a</i> &minus; 2) &minus; (<i>a</i> &minus; 2)<sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Extract (<i>a</i> &minus; 2).",
+      "common_error_note": "Writing 9 - a - 2 = 7 - a.",
+      "worked_solution_steps_html": [
+        "Step 1: (<i>a</i> &minus; 2)[9 &minus; (<i>a</i> &minus; 2)] = (<i>a</i> &minus; 2)(9 &minus; <i>a</i> + 2) = (<i>a</i> &minus; 2)(11 &minus; <i>a</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q35",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(<i>x</i> + 3)(2 &minus; <i>x</i>)",
+      "acceptable_plain_answers": [
+        "(x+3)(2-x)",
+        "(2-x)(x+3)",
+        "-(x+3)(x-2)"
+      ],
+      "answer_design_rule": "Extract (x+3) and simplify [5 - (x+3)] = (2 - x).",
+      "question_html": "Factorize 5(<i>x</i> + 3) &minus; (<i>x</i> + 3)<sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Extract (<i>x</i> + 3).",
+      "common_error_note": "Writing 5 - x + 3 = 8 - x.",
+      "worked_solution_steps_html": [
+        "Step 1: (<i>x</i> + 3)[5 &minus; (<i>x</i> + 3)] = (<i>x</i> + 3)(5 &minus; <i>x</i> &minus; 3) = (<i>x</i> + 3)(2 &minus; <i>x</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q36",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(<i>m</i> + 1)(6 &minus; <i>m</i>)",
+      "acceptable_plain_answers": [
+        "(m+1)(6-m)",
+        "(6-m)(m+1)",
+        "-(m+1)(m-6)"
+      ],
+      "answer_design_rule": "Extract (m+1) and simplify [7 - (m+1)] = (6 - m).",
+      "question_html": "Factorize 7(<i>m</i> + 1) &minus; (<i>m</i> + 1)<sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Extract (<i>m</i> + 1).",
+      "common_error_note": "Writing 7 - m + 1 = 8 - m.",
+      "worked_solution_steps_html": [
+        "Step 1: (<i>m</i> + 1)[7 &minus; (<i>m</i> + 1)] = (<i>m</i> + 1)(7 &minus; <i>m</i> &minus; 1) = (<i>m</i> + 1)(6 &minus; <i>m</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q37",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(<i>k</i> + 2)(<i>k</i> &minus; 3)(<i>k</i> + 7)",
+      "acceptable_plain_answers": [
+        "(k+2)(k-3)(k+7)",
+        "(k+2)(k+7)(k-3)"
+      ],
+      "answer_design_rule": "Extract (k+2) then difference of squares (k+2)^2 - 5^2.",
+      "question_html": "Factorize (<i>k</i> + 2)<sup>3</sup> &minus; 25(<i>k</i> + 2).",
+      "diagram_spec": null,
+      "hint_html": "Extract (<i>k</i> + 2).",
+      "common_error_note": "Stopping before factoring quadratic.",
+      "worked_solution_steps_html": [
+        "Step 1: (<i>k</i> + 2)[(<i>k</i> + 2)<sup>2</sup> &minus; 25] = (<i>k</i> + 2)(<i>k</i> + 2 + 5)(<i>k</i> + 2 &minus; 5) = (<i>k</i> + 2)(<i>k</i> + 7)(<i>k</i> &minus; 3)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q38",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(<i>m</i> &minus; 1)(<i>m</i> &minus; 3)(<i>m</i> + 1)",
+      "acceptable_plain_answers": [
+        "(m-1)(m-3)(m+1)",
+        "(m-1)(m+1)(m-3)"
+      ],
+      "answer_design_rule": "Extract (m-1) then difference of squares (m-1)^2 - 2^2.",
+      "question_html": "Factorize (<i>m</i> &minus; 1)<sup>3</sup> &minus; 4(<i>m</i> &minus; 1).",
+      "diagram_spec": null,
+      "hint_html": "Extract (<i>m</i> &minus; 1).",
+      "common_error_note": "Not completing factorization.",
+      "worked_solution_steps_html": [
+        "Step 1: (<i>m</i> &minus; 1)[(<i>m</i> &minus; 1)<sup>2</sup> &minus; 4] = (<i>m</i> &minus; 1)(<i>m</i> &minus; 1 + 2)(<i>m</i> &minus; 1 &minus; 2) = (<i>m</i> &minus; 1)(<i>m</i> + 1)(<i>m</i> &minus; 3)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q39",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(<i>a</i> + 5)(<i>a</i> &minus; 1)(<i>a</i> + 11)",
+      "acceptable_plain_answers": [
+        "(a+5)(a-1)(a+11)",
+        "(a+5)(a+11)(a-1)"
+      ],
+      "answer_design_rule": "Extract (a+5) then difference of squares (a+5)^2 - 6^2.",
+      "question_html": "Factorize (<i>a</i> + 5)<sup>3</sup> &minus; 36(<i>a</i> + 5).",
+      "diagram_spec": null,
+      "hint_html": "Extract (<i>a</i> + 5).",
+      "common_error_note": "Stopping early.",
+      "worked_solution_steps_html": [
+        "Step 1: (<i>a</i> + 5)[(<i>a</i> + 5)<sup>2</sup> &minus; 36] = (<i>a</i> + 5)(<i>a</i> + 5 + 6)(<i>a</i> + 5 &minus; 6) = (<i>a</i> + 5)(<i>a</i> + 11)(<i>a</i> &minus; 1)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q40",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(3<i>a</i> &minus; <i>b</i>)(4<i>x</i> + 5<i>y</i>)",
+      "acceptable_plain_answers": [
+        "(3a-b)(4x+5y)",
+        "(4x+5y)(3a-b)"
+      ],
+      "answer_design_rule": "Sign flip (b - 3a) = -(3a - b).",
+      "question_html": "Factorize 4<i>x</i>(3<i>a</i> &minus; <i>b</i>) &minus; 5<i>y</i>(<i>b</i> &minus; 3<i>a</i>).",
+      "diagram_spec": null,
+      "hint_html": "Flip (b - 3a).",
+      "common_error_note": "Writing -5y.",
+      "worked_solution_steps_html": [
+        "Step 1: 4<i>x</i>(3<i>a</i> &minus; <i>b</i>) + 5<i>y</i>(3<i>a</i> &minus; <i>b</i>) = (3<i>a</i> &minus; <i>b</i>)(4<i>x</i> + 5<i>y</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q41",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(<i>m</i> &minus; 2<i>n</i>)(6<i>p</i> &minus; 7<i>q</i>)",
+      "acceptable_plain_answers": [
+        "(m-2n)(6p-7q)",
+        "(6p-7q)(m-2n)"
+      ],
+      "answer_design_rule": "Sign flip (2n - m) = -(m - 2n).",
+      "question_html": "Factorize 6<i>p</i>(<i>m</i> &minus; 2<i>n</i>) + 7<i>q</i>(2<i>n</i> &minus; <i>m</i>).",
+      "diagram_spec": null,
+      "hint_html": "Flip second bracket.",
+      "common_error_note": "Writing +7q.",
+      "worked_solution_steps_html": [
+        "Step 1: 6<i>p</i>(<i>m</i> &minus; 2<i>n</i>) &minus; 7<i>q</i>(<i>m</i> &minus; 2<i>n</i>) = (<i>m</i> &minus; 2<i>n</i>)(6<i>p</i> &minus; 7<i>q</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q42",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(<i>u</i> + 4)(6 &minus; <i>u</i>)",
+      "acceptable_plain_answers": [
+        "(u+4)(6-u)",
+        "(6-u)(u+4)",
+        "-(u+4)(u-6)"
+      ],
+      "answer_design_rule": "Extract (u+4) and simplify [10 - (u+4)].",
+      "question_html": "Factorize 10(<i>u</i> + 4) &minus; (<i>u</i> + 4)<sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Extract (<i>u</i> + 4).",
+      "common_error_note": "Sign error.",
+      "worked_solution_steps_html": [
+        "Step 1: (<i>u</i> + 4)[10 &minus; (<i>u</i> + 4)] = (<i>u</i> + 4)(10 &minus; <i>u</i> &minus; 4) = (<i>u</i> + 4)(6 &minus; <i>u</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q43",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(<i>v</i> &minus; 1)(13 &minus; <i>v</i>)",
+      "acceptable_plain_answers": [
+        "(v-1)(13-v)",
+        "(13-v)(v-1)",
+        "-(v-1)(v-13)"
+      ],
+      "answer_design_rule": "Extract (v-1) and simplify [12 - (v-1)].",
+      "question_html": "Factorize 12(<i>v</i> &minus; 1) &minus; (<i>v</i> &minus; 1)<sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Extract (<i>v</i> &minus; 1).",
+      "common_error_note": "Sign error inside bracket.",
+      "worked_solution_steps_html": [
+        "Step 1: (<i>v</i> &minus; 1)[12 &minus; (<i>v</i> &minus; 1)] = (<i>v</i> &minus; 1)(12 &minus; <i>v</i> + 1) = (<i>v</i> &minus; 1)(13 &minus; <i>v</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q44",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S2",
+      "target_answer_html": "<i>x</i>(<i>x</i> + 1)(<i>x</i> + 2)",
+      "acceptable_plain_answers": [
+        "x(x+1)(x+2)",
+        "(x+1)x(x+2)"
+      ],
+      "answer_design_rule": "Extract (x+1) then difference of squares (x+1)^2 - 1^2.",
+      "question_html": "Factorize (<i>x</i> + 1)<sup>3</sup> &minus; (<i>x</i> + 1).",
+      "diagram_spec": null,
+      "hint_html": "Extract (<i>x</i> + 1).",
+      "common_error_note": "Forgetting to factorize further.",
+      "worked_solution_steps_html": [
+        "Step 1: (<i>x</i> + 1)[(<i>x</i> + 1)<sup>2</sup> &minus; 1] = (<i>x</i> + 1)(<i>x</i> + 1 + 1)(<i>x</i> + 1 &minus; 1) = <i>x</i>(<i>x</i> + 1)(<i>x</i> + 2)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q45",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(<i>p</i> &minus; 3)(<i>p</i> &minus; 5)(<i>p</i> &minus; 1)",
+      "acceptable_plain_answers": [
+        "(p-3)(p-5)(p-1)",
+        "(p-3)(p-1)(p-5)"
+      ],
+      "answer_design_rule": "Extract (p-3) then difference of squares (p-3)^2 - 2^2.",
+      "question_html": "Factorize (<i>p</i> &minus; 3)<sup>3</sup> &minus; 4(<i>p</i> &minus; 3).",
+      "diagram_spec": null,
+      "hint_html": "Extract (<i>p</i> &minus; 3).",
+      "common_error_note": "Stopping early.",
+      "worked_solution_steps_html": [
+        "Step 1: (<i>p</i> &minus; 3)[(<i>p</i> &minus; 3)<sup>2</sup> &minus; 4] = (<i>p</i> &minus; 3)(<i>p</i> &minus; 3 + 2)(<i>p</i> &minus; 3 &minus; 2) = (<i>p</i> &minus; 3)(<i>p</i> &minus; 1)(<i>p</i> &minus; 5)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q46",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(4<i>x</i> &minus; 5<i>y</i>)(3<i>a</i> + 2<i>b</i>)",
+      "acceptable_plain_answers": [
+        "(4x-5y)(3a+2b)",
+        "(3a+2b)(4x-5y)"
+      ],
+      "answer_design_rule": "Sign flip (5y - 4x) = -(4x - 5y).",
+      "question_html": "Factorize 3<i>a</i>(4<i>x</i> &minus; 5<i>y</i>) &minus; 2<i>b</i>(5<i>y</i> &minus; 4<i>x</i>).",
+      "diagram_spec": null,
+      "hint_html": "Flip (5y - 4x).",
+      "common_error_note": "Sign error.",
+      "worked_solution_steps_html": [
+        "Step 1: 3<i>a</i>(4<i>x</i> &minus; 5<i>y</i>) + 2<i>b</i>(4<i>x</i> &minus; 5<i>y</i>) = (4<i>x</i> &minus; 5<i>y</i>)(3<i>a</i> + 2<i>b</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q47",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(<i>p</i> &minus; 3<i>q</i>)(8<i>m</i> &minus; 5<i>n</i>)",
+      "acceptable_plain_answers": [
+        "(p-3q)(8m-5n)",
+        "(8m-5n)(p-3q)"
+      ],
+      "answer_design_rule": "Sign flip (3q - p) = -(p - 3q).",
+      "question_html": "Factorize 8<i>m</i>(<i>p</i> &minus; 3<i>q</i>) + 5<i>n</i>(3<i>q</i> &minus; <i>p</i>).",
+      "diagram_spec": null,
+      "hint_html": "Flip second bracket.",
+      "common_error_note": "Writing +5n.",
+      "worked_solution_steps_html": [
+        "Step 1: 8<i>m</i>(<i>p</i> &minus; 3<i>q</i>) &minus; 5<i>n</i>(<i>p</i> &minus; 3<i>q</i>) = (<i>p</i> &minus; 3<i>q</i>)(8<i>m</i> &minus; 5<i>n</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q48",
+      "tier": "Tier 1",
+      "level_num": 1,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(<i>z</i> + 2)(13 &minus; <i>z</i>)",
+      "acceptable_plain_answers": [
+        "(z+2)(13-z)",
+        "(13-z)(z+2)",
+        "-(z+2)(z-13)"
+      ],
+      "answer_design_rule": "Extract (z+2) and simplify [15 - (z+2)].",
+      "question_html": "Factorize 15(<i>z</i> + 2) &minus; (<i>z</i> + 2)<sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Extract (<i>z</i> + 2).",
+      "common_error_note": "Sign distribution error.",
+      "worked_solution_steps_html": [
+        "Step 1: (<i>z</i> + 2)[15 &minus; (<i>z</i> + 2)] = (<i>z</i> + 2)(15 &minus; <i>z</i> &minus; 2) = (<i>z</i> + 2)(13 &minus; <i>z</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q49",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(<i>u</i> + 3)(<i>u</i> &minus; 4)(<i>u</i> + 10)",
+      "acceptable_plain_answers": [
+        "(u+3)(u-4)(u+10)",
+        "(u+3)(u+10)(u-4)"
+      ],
+      "answer_design_rule": "Extract (u+3) then difference of squares (u+3)^2 - 7^2.",
+      "question_html": "Factorize (<i>u</i> + 3)<sup>3</sup> &minus; 49(<i>u</i> + 3).",
+      "diagram_spec": null,
+      "hint_html": "Extract (<i>u</i> + 3).",
+      "common_error_note": "Stopping early.",
+      "worked_solution_steps_html": [
+        "Step 1: (<i>u</i> + 3)[(<i>u</i> + 3)<sup>2</sup> &minus; 49] = (<i>u</i> + 3)(<i>u</i> + 3 + 7)(<i>u</i> + 3 &minus; 7) = (<i>u</i> + 3)(<i>u</i> + 10)(<i>u</i> &minus; 4)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q50",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S2",
+      "target_answer_html": "(<i>v</i> &minus; 2)(<i>v</i> &minus; 5)(<i>v</i> + 1)",
+      "acceptable_plain_answers": [
+        "(v-2)(v-5)(v+1)",
+        "(v-2)(v+1)(v-5)"
+      ],
+      "answer_design_rule": "Extract (v-2) then difference of squares (v-2)^2 - 3^2.",
+      "question_html": "Factorize (<i>v</i> &minus; 2)<sup>3</sup> &minus; 9(<i>v</i> &minus; 2).",
+      "diagram_spec": null,
+      "hint_html": "Extract (<i>v</i> &minus; 2).",
+      "common_error_note": "Stopping early.",
+      "worked_solution_steps_html": [
+        "Step 1: (<i>v</i> &minus; 2)[(<i>v</i> &minus; 2)<sup>2</sup> &minus; 9] = (<i>v</i> &minus; 2)(<i>v</i> &minus; 2 + 3)(<i>v</i> &minus; 2 &minus; 3) = (<i>v</i> &minus; 2)(<i>v</i> + 1)(<i>v</i> &minus; 5)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q51",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(4<i>x</i> + <i>y</i>)(<i>x</i> &minus; 3<i>y</i>)",
+      "acceptable_plain_answers": [
+        "(4x+y)(x-3y)",
+        "(x-3y)(4x+y)"
+      ],
+      "answer_design_rule": "Use cross-multiplication method for two-variable quadratic expressions.",
+      "question_html": "Factorize 4<i>x</i><sup>2</sup> &minus; 11<i>xy</i> &minus; 3<i>y</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Find factor pairs of 4 (4 * 1) and -3 (-3 * 1) such that cross products sum to -11.",
+      "common_error_note": "Swapping signs to get (4x - y)(x + 3y) which yields +11xy.",
+      "worked_solution_steps_html": [
+        "Step 1: Split 4<i>x</i><sup>2</sup> into 4<i>x</i> &times; <i>x</i> and &minus;3<i>y</i><sup>2</sup> into <i>y</i> &times; (&minus;3<i>y</i>).",
+        "Step 2: Cross check: 4<i>x</i>(&minus;3<i>y</i>) + <i>x</i>(<i>y</i>) = &minus;11<i>xy</i>.",
+        "Step 3: (4<i>x</i> + <i>y</i>)(<i>x</i> &minus; 3<i>y</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q52",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(5 + 3<i>a</i> &minus; 2<i>b</i>)(5 &minus; 3<i>a</i> + 2<i>b</i>)",
+      "acceptable_plain_answers": [
+        "(5+3a-2b)(5-3a+2b)",
+        "(5-3a+2b)(5+3a-2b)"
+      ],
+      "answer_design_rule": "Apply difference of two squares identity A^2 - B^2 = (A+B)(A-B) with negative distribution on B.",
+      "question_html": "Factorize 25 &minus; (3<i>a</i> &minus; 2<i>b</i>)<sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Treat 25 as 5<sup>2</sup>. Apply A<sup>2</sup> &minus; B<sup>2</sup> = (A + B)(A &minus; B) with A = 5 and B = (3<i>a</i> &minus; 2<i>b</i>).",
+      "common_error_note": "Writing 5 - (3a - 2b) = 5 - 3a - 2b without changing the sign of -2b.",
+      "worked_solution_steps_html": [
+        "Step 1: 5<sup>2</sup> &minus; (3<i>a</i> &minus; 2<i>b</i>)<sup>2</sup>.",
+        "Step 2: [5 + (3<i>a</i> &minus; 2<i>b</i>)][5 &minus; (3<i>a</i> &minus; 2<i>b</i>)].",
+        "Step 3: (5 + 3<i>a</i> &minus; 2<i>b</i>)(5 &minus; 3<i>a</i> + 2<i>b</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q53",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "&minus;(3<i>m</i> &minus; 4<i>n</i>)<sup>2</sup>",
+      "acceptable_plain_answers": [
+        "-(3m-4n)^2",
+        "-(4n-3m)^2",
+        "-1(3m-4n)^2"
+      ],
+      "answer_design_rule": "Factor out -1 first to form positive leading term perfect square identity -(3m - 4n)^2.",
+      "question_html": "Factorize &minus;9<i>m</i><sup>2</sup> + 24<i>mn</i> &minus; 16<i>n</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Factor out &minus;1 first: &minus;(9<i>m</i><sup>2</sup> &minus; 24<i>mn</i> + 16<i>n</i><sup>2</sup>).",
+      "common_error_note": "Ignoring negative sign on 9m^2 and writing (3m + 4n)^2.",
+      "worked_solution_steps_html": [
+        "Step 1: &minus;(9<i>m</i><sup>2</sup> &minus; 24<i>mn</i> + 16<i>n</i><sup>2</sup>).",
+        "Step 2: &minus;[(3<i>m</i>)<sup>2</sup> &minus; 2(3<i>m</i>)(4<i>n</i>) + (4<i>n</i>)<sup>2</sup>].",
+        "Step 3: &minus;(3<i>m</i> &minus; 4<i>n</i>)<sup>2</sup>."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q54",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(5<i>x</i> + 2<i>y</i>)(<i>x</i> &minus; 3<i>y</i>)",
+      "acceptable_plain_answers": [
+        "(5x+2y)(x-3y)",
+        "(x-3y)(5x+2y)"
+      ],
+      "answer_design_rule": "Use cross-multiplication for 2-variable quadratic.",
+      "question_html": "Factorize 5<i>x</i><sup>2</sup> &minus; 13<i>xy</i> &minus; 6<i>y</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Split 5<i>x</i><sup>2</sup> into 5<i>x</i> &times; <i>x</i> and &minus;6<i>y</i><sup>2</sup> into 2<i>y</i> &times; (&minus;3<i>y</i>).",
+      "common_error_note": "Sign assignment errors.",
+      "worked_solution_steps_html": [
+        "Step 1: 5<i>x</i>(&minus;3<i>y</i>) + <i>x</i>(2<i>y</i>) = &minus;13<i>xy</i>.",
+        "Step 2: (5<i>x</i> + 2<i>y</i>)(<i>x</i> &minus; 3<i>y</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q55",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(6 + 4<i>u</i> &minus; 3<i>v</i>)(6 &minus; 4<i>u</i> + 3<i>v</i>)",
+      "acceptable_plain_answers": [
+        "(6+4u-3v)(6-4u+3v)",
+        "(6-4u+3v)(6+4u-3v)"
+      ],
+      "answer_design_rule": "Apply difference of squares 6^2 - (4u - 3v)^2.",
+      "question_html": "Factorize 36 &minus; (4<i>u</i> &minus; 3<i>v</i>)<sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Treat 36 as 6<sup>2</sup>.",
+      "common_error_note": "Sign distribution error on second bracket.",
+      "worked_solution_steps_html": [
+        "Step 1: [6 + (4<i>u</i> &minus; 3<i>v</i>)][6 &minus; (4<i>u</i> &minus; 3<i>v</i>)] = (6 + 4<i>u</i> &minus; 3<i>v</i>)(6 &minus; 4<i>u</i> + 3<i>v</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q56",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "&minus;(4<i>a</i> &minus; 5<i>b</i>)<sup>2</sup>",
+      "acceptable_plain_answers": [
+        "-(4a-5b)^2",
+        "-(5b-4a)^2"
+      ],
+      "answer_design_rule": "Factor out -1 first before applying perfect square identity.",
+      "question_html": "Factorize &minus;16<i>a</i><sup>2</sup> + 40<i>ab</i> &minus; 25<i>b</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Factor out &minus;1: &minus;(16<i>a</i><sup>2</sup> &minus; 40<i>ab</i> + 25<i>b</i><sup>2</sup>).",
+      "common_error_note": "Writing (4a - 5b)^2 without minus sign.",
+      "worked_solution_steps_html": [
+        "Step 1: &minus;(16<i>a</i><sup>2</sup> &minus; 40<i>ab</i> + 25<i>b</i><sup>2</sup>) = &minus;(4<i>a</i> &minus; 5<i>b</i>)<sup>2</sup>."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q57",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(2<i>u</i> + 3<i>v</i>)(3<i>u</i> &minus; <i>v</i>)",
+      "acceptable_plain_answers": [
+        "(2u+3v)(3u-v)",
+        "(3u-v)(2u+3v)"
+      ],
+      "answer_design_rule": "Cross method split 6u^2 into 2u * 3u.",
+      "question_html": "Factorize 6<i>u</i><sup>2</sup> + 7<i>uv</i> &minus; 3<i>v</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Find split for 6 and -3.",
+      "common_error_note": "Incorrect middle term.",
+      "worked_solution_steps_html": [
+        "Step 1: 2<i>u</i>(&minus;<i>v</i>) + 3<i>u</i>(3<i>v</i>) = 7<i>uv</i>.",
+        "Step 2: (2<i>u</i> + 3<i>v</i>)(3<i>u</i> &minus; <i>v</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q58",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(3<i>a</i> &minus; 2<i>b</i>)(<i>a</i> + 4<i>b</i>)",
+      "acceptable_plain_answers": [
+        "(3a-2b)(a+4b)",
+        "(a+4b)(3a-2b)"
+      ],
+      "answer_design_rule": "Cross method for 3a^2 + 10ab - 8b^2.",
+      "question_html": "Factorize 3<i>a</i><sup>2</sup> + 10<i>ab</i> &minus; 8<i>b</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Split 3 into 3*1 and -8 into -2*4.",
+      "common_error_note": "Sign assignment errors.",
+      "worked_solution_steps_html": [
+        "Step 1: 3<i>a</i>(4<i>b</i>) + <i>a</i>(&minus;2<i>b</i>) = 10<i>ab</i>.",
+        "Step 2: (3<i>a</i> &minus; 2<i>b</i>)(<i>a</i> + 4<i>b</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q59",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(2<i>m</i> &minus; 5<i>n</i>)(<i>m</i> &minus; 2<i>n</i>)",
+      "acceptable_plain_answers": [
+        "(2m-5n)(m-2n)",
+        "(m-2n)(2m-5n)"
+      ],
+      "answer_design_rule": "Cross method for 2m^2 - 9mn + 10n^2.",
+      "question_html": "Factorize 2<i>m</i><sup>2</sup> &minus; 9<i>mn</i> + 10<i>n</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Split 2 into 2*1 and 10 into -5*-2.",
+      "common_error_note": "Wrong signs.",
+      "worked_solution_steps_html": [
+        "Step 1: 2<i>m</i>(&minus;2<i>n</i>) + <i>m</i>(&minus;5<i>n</i>) = &minus;9<i>mn</i>.",
+        "Step 2: (2<i>m</i> &minus; 5<i>n</i>)(<i>m</i> &minus; 2<i>n</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q60",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(4<i>p</i> &minus; 5<i>q</i>)(<i>p</i> + 3<i>q</i>)",
+      "acceptable_plain_answers": [
+        "(4p-5q)(p+3q)",
+        "(p+3q)(4p-5q)"
+      ],
+      "answer_design_rule": "Cross method for 4p^2 + 7pq - 15q^2.",
+      "question_html": "Factorize 4<i>p</i><sup>2</sup> + 7<i>pq</i> &minus; 15<i>q</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Split 4 into 4*1 and -15 into -5*3.",
+      "common_error_note": "Cross product sum check.",
+      "worked_solution_steps_html": [
+        "Step 1: 4<i>p</i>(3<i>q</i>) + <i>p</i>(&minus;5<i>q</i>) = 7<i>pq</i>.",
+        "Step 2: (4<i>p</i> &minus; 5<i>q</i>)(<i>p</i> + 3<i>q</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q61",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(2<i>x</i> &minus; 5<i>y</i>)(3<i>x</i> &minus; 2<i>y</i>)",
+      "acceptable_plain_answers": [
+        "(2x-5y)(3x-2y)",
+        "(3x-2y)(2x-5y)"
+      ],
+      "answer_design_rule": "Cross method for 6x^2 - 19xy + 10y^2.",
+      "question_html": "Factorize 6<i>x</i><sup>2</sup> &minus; 19<i>xy</i> + 10<i>y</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Split 6 into 2*3 and 10 into -5*-2.",
+      "common_error_note": "Sign assignment error.",
+      "worked_solution_steps_html": [
+        "Step 1: 2<i>x</i>(&minus;2<i>y</i>) + 3<i>x</i>(&minus;5<i>y</i>) = &minus;19<i>xy</i>.",
+        "Step 2: (2<i>x</i> &minus; 5<i>y</i>)(3<i>x</i> &minus; 2<i>y</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q62",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(2<i>u</i> &minus; <i>v</i>)(4<i>u</i> + 3<i>v</i>)",
+      "acceptable_plain_answers": [
+        "(2u-v)(4u+3v)",
+        "(4u+3v)(2u-v)"
+      ],
+      "answer_design_rule": "Cross method for 8u^2 + 2uv - 3v^2.",
+      "question_html": "Factorize 8<i>u</i><sup>2</sup> + 2<i>uv</i> &minus; 3<i>v</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Split 8 into 2*4 and -3 into -1*3.",
+      "common_error_note": "Sign assignment error.",
+      "worked_solution_steps_html": [
+        "Step 1: 2<i>u</i>(3<i>v</i>) + 4<i>u</i>(&minus;<i>v</i>) = 2<i>uv</i>.",
+        "Step 2: (2<i>u</i> &minus; <i>v</i>)(4<i>u</i> + 3<i>v</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q63",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(7 + 2<i>x</i> + 5<i>y</i>)(7 &minus; 2<i>x</i> &minus; 5<i>y</i>)",
+      "acceptable_plain_answers": [
+        "(7+2x+5y)(7-2x-5y)",
+        "(7-2x-5y)(7+2x+5y)"
+      ],
+      "answer_design_rule": "Difference of squares 7^2 - (2x + 5y)^2.",
+      "question_html": "Factorize 49 &minus; (2<i>x</i> + 5<i>y</i>)<sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Treat 49 as 7<sup>2</sup>.",
+      "common_error_note": "Sign distribution error on second bracket.",
+      "worked_solution_steps_html": [
+        "Step 1: [7 + (2<i>x</i> + 5<i>y</i>)][7 &minus; (2<i>x</i> + 5<i>y</i>)] = (7 + 2<i>x</i> + 5<i>y</i>)(7 &minus; 2<i>x</i> &minus; 5<i>y</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q64",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(4 + 5<i>m</i> &minus; 3<i>n</i>)(4 &minus; 5<i>m</i> + 3<i>n</i>)",
+      "acceptable_plain_answers": [
+        "(4+5m-3n)(4-5m+3n)",
+        "(4-5m+3n)(4+5m-3n)"
+      ],
+      "answer_design_rule": "Difference of squares 4^2 - (5m - 3n)^2.",
+      "question_html": "Factorize 16 &minus; (5<i>m</i> &minus; 3<i>n</i>)<sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Treat 16 as 4<sup>2</sup>.",
+      "common_error_note": "Sign distribution error.",
+      "worked_solution_steps_html": [
+        "Step 1: [4 + (5<i>m</i> &minus; 3<i>n</i>)][4 &minus; (5<i>m</i> &minus; 3<i>n</i>)] = (4 + 5<i>m</i> &minus; 3<i>n</i>)(4 &minus; 5<i>m</i> + 3<i>n</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q65",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(2<i>x</i> + 3<i>y</i> + 7<i>z</i>)(2<i>x</i> + 3<i>y</i> &minus; 7<i>z</i>)",
+      "acceptable_plain_answers": [
+        "(2x+3y+7z)(2x+3y-7z)",
+        "(2x+3y-7z)(2x+3y+7z)"
+      ],
+      "answer_design_rule": "Difference of squares A^2 - B^2 with A = (2x + 3y) and B = 7z.",
+      "question_html": "Factorize (2<i>x</i> + 3<i>y</i>)<sup>2</sup> &minus; 49<i>z</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Treat 49<i>z</i><sup>2</sup> as (7<i>z</i>)<sup>2</sup>.",
+      "common_error_note": "Factoring incorrectly.",
+      "worked_solution_steps_html": [
+        "Step 1: [(2<i>x</i> + 3<i>y</i>) + 7<i>z</i>][(2<i>x</i> + 3<i>y</i>) &minus; 7<i>z</i>] = (2<i>x</i> + 3<i>y</i> + 7<i>z</i>)(2<i>x</i> + 3<i>y</i> &minus; 7<i>z</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q66",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(4<i>a</i> &minus; <i>b</i> + 5<i>c</i>)(4<i>a</i> &minus; <i>b</i> &minus; 5<i>c</i>)",
+      "acceptable_plain_answers": [
+        "(4a-b+5c)(4a-b-5c)",
+        "(4a-b-5c)(4a-b+5c)"
+      ],
+      "answer_design_rule": "Difference of squares A^2 - B^2 with A = (4a - b) and B = 5c.",
+      "question_html": "Factorize (4<i>a</i> &minus; <i>b</i>)<sup>2</sup> &minus; 25<i>c</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Treat 25<i>c</i><sup>2</sup> as (5<i>c</i>)<sup>2</sup>.",
+      "common_error_note": "Bracket distribution.",
+      "worked_solution_steps_html": [
+        "Step 1: [(4<i>a</i> &minus; <i>b</i>) + 5<i>c</i>][(4<i>a</i> &minus; <i>b</i>) &minus; 5<i>c</i>] = (4<i>a</i> &minus; <i>b</i> + 5<i>c</i>)(4<i>a</i> &minus; <i>b</i> &minus; 5<i>c</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q67",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "&minus;(5<i>x</i> &minus; 3<i>y</i>)<sup>2</sup>",
+      "acceptable_plain_answers": [
+        "-(5x-3y)^2",
+        "-(3y-5x)^2"
+      ],
+      "answer_design_rule": "Factor out -1 first to get -(25x^2 - 30xy + 9y^2) = -(5x - 3y)^2.",
+      "question_html": "Factorize &minus;25<i>x</i><sup>2</sup> + 30<i>xy</i> &minus; 9<i>y</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Factor out &minus;1.",
+      "common_error_note": "Forgetting minus sign.",
+      "worked_solution_steps_html": [
+        "Step 1: &minus;(25<i>x</i><sup>2</sup> &minus; 30<i>xy</i> + 9<i>y</i><sup>2</sup>) = &minus;(5<i>x</i> &minus; 3<i>y</i>)<sup>2</sup>."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q68",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "&minus;(2<i>p</i> &minus; 7<i>q</i>)<sup>2</sup>",
+      "acceptable_plain_answers": [
+        "-(2p-7q)^2",
+        "-(7q-2p)^2"
+      ],
+      "answer_design_rule": "Factor out -1 first to get -(4p^2 - 28pq + 49q^2).",
+      "question_html": "Factorize &minus;4<i>p</i><sup>2</sup> + 28<i>pq</i> &minus; 49<i>q</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Factor out &minus;1.",
+      "common_error_note": "Sign error.",
+      "worked_solution_steps_html": [
+        "Step 1: &minus;(4<i>p</i><sup>2</sup> &minus; 28<i>pq</i> + 49<i>q</i><sup>2</sup>) = &minus;(2<i>p</i> &minus; 7<i>q</i>)<sup>2</sup>."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q69",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "&minus;(6<i>u</i> &minus; 7<i>v</i>)<sup>2</sup>",
+      "acceptable_plain_answers": [
+        "-(6u-7v)^2",
+        "-(7v-6u)^2"
+      ],
+      "answer_design_rule": "Factor out -1 first to get -(36u^2 - 84uv + 49v^2).",
+      "question_html": "Factorize &minus;36<i>u</i><sup>2</sup> + 84<i>uv</i> &minus; 49<i>v</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Factor out &minus;1.",
+      "common_error_note": "Sign error.",
+      "worked_solution_steps_html": [
+        "Step 1: &minus;(36<i>u</i><sup>2</sup> &minus; 84<i>uv</i> + 49<i>v</i><sup>2</sup>) = &minus;(6<i>u</i> &minus; 7<i>v</i>)<sup>2</sup>."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q70",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(7<i>x</i> &minus; 2<i>y</i>)(<i>x</i> + 3<i>y</i>)",
+      "acceptable_plain_answers": [
+        "(7x-2y)(x+3y)",
+        "(x+3y)(7x-2y)"
+      ],
+      "answer_design_rule": "Cross method for 7x^2 + 19xy - 6y^2.",
+      "question_html": "Factorize 7<i>x</i><sup>2</sup> + 19<i>xy</i> &minus; 6<i>y</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Split 7 into 7*1 and -6 into -2*3.",
+      "common_error_note": "Check cross product.",
+      "worked_solution_steps_html": [
+        "Step 1: 7<i>x</i>(3<i>y</i>) + <i>x</i>(&minus;2<i>y</i>) = 19<i>xy</i>.",
+        "Step 2: (7<i>x</i> &minus; 2<i>y</i>)(<i>x</i> + 3<i>y</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q71",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(3<i>a</i> &minus; 5<i>b</i>)<sup>2</sup>",
+      "acceptable_plain_answers": [
+        "(3a-5b)^2",
+        "(5b-3a)^2"
+      ],
+      "answer_design_rule": "Perfect square identity (A - B)^2.",
+      "question_html": "Factorize 9<i>a</i><sup>2</sup> &minus; 30<i>ab</i> + 25<i>b</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Recognize (3<i>a</i>)<sup>2</sup> &minus; 2(3<i>a</i>)(5<i>b</i>) + (5<i>b</i>)<sup>2</sup>.",
+      "common_error_note": "Writing (3a + 5b)^2.",
+      "worked_solution_steps_html": [
+        "Step 1: (3<i>a</i>)<sup>2</sup> &minus; 2(3<i>a</i>)(5<i>b</i>) + (5<i>b</i>)<sup>2</sup> = (3<i>a</i> &minus; 5<i>b</i>)<sup>2</sup>."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q72",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(4<i>m</i> + 7<i>n</i>)<sup>2</sup>",
+      "acceptable_plain_answers": [
+        "(4m+7n)^2",
+        "(4m + 7n)^2"
+      ],
+      "answer_design_rule": "Perfect square identity (A + B)^2.",
+      "question_html": "Factorize 16<i>m</i><sup>2</sup> + 56<i>mn</i> + 49<i>n</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Recognize (4<i>m</i>)<sup>2</sup> + 2(4<i>m</i>)(7<i>n</i>) + (7<i>n</i>)<sup>2</sup>.",
+      "common_error_note": "Writing (4m - 7n)^2.",
+      "worked_solution_steps_html": [
+        "Step 1: (4<i>m</i>)<sup>2</sup> + 2(4<i>m</i>)(7<i>n</i>) + (7<i>n</i>)<sup>2</sup> = (4<i>m</i> + 7<i>n</i>)<sup>2</sup>."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q73",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(9 + 3<i>p</i> &minus; 4<i>q</i>)(9 &minus; 3<i>p</i> + 4<i>q</i>)",
+      "acceptable_plain_answers": [
+        "(9+3p-4q)(9-3p+4q)",
+        "(9-3p+4q)(9+3p-4q)"
+      ],
+      "answer_design_rule": "Difference of squares 9^2 - (3p - 4q)^2.",
+      "question_html": "Factorize 81 &minus; (3<i>p</i> &minus; 4<i>q</i>)<sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Treat 81 as 9<sup>2</sup>.",
+      "common_error_note": "Sign distribution error.",
+      "worked_solution_steps_html": [
+        "Step 1: [9 + (3<i>p</i> &minus; 4<i>q</i>)][9 &minus; (3<i>p</i> &minus; 4<i>q</i>)] = (9 + 3<i>p</i> &minus; 4<i>q</i>)(9 &minus; 3<i>p</i> + 4<i>q</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q74",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "(5<i>u</i> + 2<i>v</i> + 8<i>w</i>)(5<i>u</i> + 2<i>v</i> &minus; 8<i>w</i>)",
+      "acceptable_plain_answers": [
+        "(5u+2v+8w)(5u+2v-8w)",
+        "(5u+2v-8w)(5u+2v+8w)"
+      ],
+      "answer_design_rule": "Difference of squares (5u + 2v)^2 - (8w)^2.",
+      "question_html": "Factorize (5<i>u</i> + 2<i>v</i>)<sup>2</sup> &minus; 64<i>w</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Treat 64<i>w</i><sup>2</sup> as (8<i>w</i>)<sup>2</sup>.",
+      "common_error_note": "Factoring incorrectly.",
+      "worked_solution_steps_html": [
+        "Step 1: [(5<i>u</i> + 2<i>v</i>) + 8<i>w</i>][(5<i>u</i> + 2<i>v</i>) &minus; 8<i>w</i>] = (5<i>u</i> + 2<i>v</i> + 8<i>w</i>)(5<i>u</i> + 2<i>v</i> &minus; 8<i>w</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q75",
+      "tier": "Tier 2",
+      "level_num": 2,
+      "linked_skill_id": "S3",
+      "target_answer_html": "&minus;(7<i>x</i> &minus; 5<i>y</i>)<sup>2</sup>",
+      "acceptable_plain_answers": [
+        "-(7x-5y)^2",
+        "-(5y-7x)^2"
+      ],
+      "answer_design_rule": "Factor out -1 first to get -(49x^2 - 70xy + 25y^2).",
+      "question_html": "Factorize &minus;49<i>x</i><sup>2</sup> + 70<i>xy</i> &minus; 25<i>y</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "Factor out &minus;1.",
+      "common_error_note": "Sign error.",
+      "worked_solution_steps_html": [
+        "Step 1: &minus;(49<i>x</i><sup>2</sup> &minus; 70<i>xy</i> + 25<i>y</i><sup>2</sup>) = &minus;(7<i>x</i> &minus; 5<i>y</i>)<sup>2</sup>."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q76",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) (2<i>x</i> &minus; 3<i>y</i>)(3<i>x</i> + <i>y</i>), (b) (2<i>x</i> &minus; 3<i>y</i>)(3<i>x</i> + <i>y</i> &minus; 2)",
+      "acceptable_plain_answers": [
+        "(a) (2x-3y)(3x+y), (b) (2x-3y)(3x+y-2)",
+        "(2x-3y)(3x+y), (2x-3y)(3x+y-2)",
+        "(a) (3x+y)(2x-3y), (b) (2x-3y)(3x+y-2)"
+      ],
+      "answer_design_rule": "Specify both parts (a) and (b). Part (b) groups -4x + 6y as -2(2x - 3y) to extract common factor from (a).",
+      "question_html": "Factorize<br>(a) 6<i>x</i><sup>2</sup> &minus; 7<i>xy</i> &minus; 3<i>y</i><sup>2</sup>,<br>(b) 6<i>x</i><sup>2</sup> &minus; 7<i>xy</i> &minus; 3<i>y</i><sup>2</sup> &minus; 4<i>x</i> + 6<i>y</i>.",
+      "diagram_spec": null,
+      "hint_html": "For (a), use cross-multiplication. For (b), substitute part (a) and group the last two terms as &minus;2(2<i>x</i> &minus; 3<i>y</i>).",
+      "common_error_note": "In part (b), factoring -4x + 6y as +2(-2x + 3y) without extracting negative sign.",
+      "worked_solution_steps_html": [
+        "(a) 6<i>x</i><sup>2</sup> &minus; 7<i>xy</i> &minus; 3<i>y</i><sup>2</sup> = (2<i>x</i> &minus; 3<i>y</i>)(3<i>x</i> + <i>y</i>).",
+        "(b) (2<i>x</i> &minus; 3<i>y</i>)(3<i>x</i> + <i>y</i>) &minus; 2(2<i>x</i> &minus; 3<i>y</i>) = (2<i>x</i> &minus; 3<i>y</i>)(3<i>x</i> + <i>y</i> &minus; 2)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q77",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) (4<i>p</i> + 5<i>q</i>)(4<i>p</i> &minus; 5<i>q</i>), (b) (4<i>p</i> &minus; 5<i>q</i>)(4<i>p</i> + 5<i>q</i> &minus; 3)",
+      "acceptable_plain_answers": [
+        "(a) (4p+5q)(4p-5q), (b) (4p-5q)(4p+5q-3)",
+        "(4p+5q)(4p-5q), (4p-5q)(4p+5q-3)"
+      ],
+      "answer_design_rule": "Part (a) uses difference of squares. Part (b) groups -12p + 15q as -3(4p - 5q).",
+      "question_html": "Factorize<br>(a) 16<i>p</i><sup>2</sup> &minus; 25<i>q</i><sup>2</sup>,<br>(b) 16<i>p</i><sup>2</sup> &minus; 25<i>q</i><sup>2</sup> &minus; 12<i>p</i> + 15<i>q</i>.",
+      "diagram_spec": null,
+      "hint_html": "Part (a) uses A<sup>2</sup> &minus; B<sup>2</sup>. In part (b), factor out &minus;3 from (&minus;12<i>p</i> + 15<i>q</i>).",
+      "common_error_note": "Factoring -12p + 15q as +3(-4p + 5q) without extracting -1.",
+      "worked_solution_steps_html": [
+        "(a) 16<i>p</i><sup>2</sup> &minus; 25<i>q</i><sup>2</sup> = (4<i>p</i> + 5<i>q</i>)(4<i>p</i> &minus; 5<i>q</i>).",
+        "(b) (4<i>p</i> + 5<i>q</i>)(4<i>p</i> &minus; 5<i>q</i>) &minus; 3(4<i>p</i> &minus; 5<i>q</i>) = (4<i>p</i> &minus; 5<i>q</i>)(4<i>p</i> + 5<i>q</i> &minus; 3)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q78",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) (5<i>u</i> &minus; 3<i>v</i>)<sup>2</sup>, (b) (<i>w</i> + 5<i>u</i> &minus; 3<i>v</i> + 2)(<i>w</i> &minus; 5<i>u</i> + 3<i>v</i> + 2)",
+      "acceptable_plain_answers": [
+        "(a) (5u-3v)^2, (b) (w+5u-3v+2)(w-5u+3v+2)",
+        "(5u-3v)^2, (w+5u-3v+2)(w-5u+3v+2)"
+      ],
+      "answer_design_rule": "Part (a) is perfect square. Part (b) groups tail as -(5u - 3v)^2, then applies difference of squares.",
+      "question_html": "Factorize<br>(a) 25<i>u</i><sup>2</sup> &minus; 30<i>uv</i> + 9<i>v</i><sup>2</sup>,<br>(b) (<i>w</i> + 2)<sup>2</sup> &minus; 25<i>u</i><sup>2</sup> + 30<i>uv</i> &minus; 9<i>v</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), factor out &minus;1 from the last three terms to get &minus;(25<i>u</i><sup>2</sup> &minus; 30<i>uv</i> + 9<i>v</i><sup>2</sup>).",
+      "common_error_note": "Failing to flip signs when grouping the negative tail.",
+      "worked_solution_steps_html": [
+        "(a) 25<i>u</i><sup>2</sup> &minus; 30<i>uv</i> + 9<i>v</i><sup>2</sup> = (5<i>u</i> &minus; 3<i>v</i>)<sup>2</sup>.",
+        "(b) (<i>w</i> + 2)<sup>2</sup> &minus; (5<i>u</i> &minus; 3<i>v</i>)<sup>2</sup> = [(<i>w</i> + 2) + (5<i>u</i> &minus; 3<i>v</i>)][(<i>w</i> + 2) &minus; (5<i>u</i> &minus; 3<i>v</i>)] = (<i>w</i> + 5<i>u</i> &minus; 3<i>v</i> + 2)(<i>w</i> &minus; 5<i>u</i> + 3<i>v</i> + 2)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q79",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) 2<i>m</i><sup>2</sup>(<i>m</i> &minus; 4<i>n</i>), (b) (<i>m</i> &minus; 4<i>n</i>)(2<i>m</i><sup>2</sup> &minus; 1)",
+      "acceptable_plain_answers": [
+        "(a) 2m^2(m-4n), (b) (m-4n)(2m^2-1)",
+        "2m^2(m-4n), (m-4n)(2m^2-1)"
+      ],
+      "answer_design_rule": "Part (a) extracts 2m^2. Part (b) groups tail -m + 4n as -(m - 4n).",
+      "question_html": "Factorize<br>(a) 2<i>m</i><sup>3</sup> &minus; 8<i>m</i><sup>2</sup><i>n</i>,<br>(b) 2<i>m</i><sup>3</sup> &minus; 8<i>m</i><sup>2</sup><i>n</i> &minus; <i>m</i> + 4<i>n</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), group &minus;<i>m</i> + 4<i>n</i> as &minus;(<i>m</i> &minus; 4<i>n</i>).",
+      "common_error_note": "Writing -m + 4n as -(m + 4n).",
+      "worked_solution_steps_html": [
+        "(a) 2<i>m</i><sup>3</sup> &minus; 8<i>m</i><sup>2</sup><i>n</i> = 2<i>m</i><sup>2</sup>(<i>m</i> &minus; 4<i>n</i>).",
+        "(b) 2<i>m</i><sup>2</sup>(<i>m</i> &minus; 4<i>n</i>) &minus; (<i>m</i> &minus; 4<i>n</i>) = (<i>m</i> &minus; 4<i>n</i>)(2<i>m</i><sup>2</sup> &minus; 1)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q80",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) (2<i>x</i> &minus; 5<i>y</i>)(4<i>x</i> + 3<i>y</i>), (b) (2<i>x</i> &minus; 5<i>y</i>)(4<i>x</i> + 3<i>y</i> &minus; 3)",
+      "acceptable_plain_answers": [
+        "(a) (2x-5y)(4x+3y), (b) (2x-5y)(4x+3y-3)",
+        "(2x-5y)(4x+3y), (2x-5y)(4x+3y-3)"
+      ],
+      "answer_design_rule": "Part (a) cross-method. Part (b) groups -6x + 15y as -3(2x - 5y).",
+      "question_html": "Factorize<br>(a) 8<i>x</i><sup>2</sup> &minus; 14<i>xy</i> &minus; 15<i>y</i><sup>2</sup>,<br>(b) 8<i>x</i><sup>2</sup> &minus; 14<i>xy</i> &minus; 15<i>y</i><sup>2</sup> &minus; 6<i>x</i> + 15<i>y</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), group last two terms as &minus;3(2<i>x</i> &minus; 5<i>y</i>).",
+      "common_error_note": "Sign errors on -6x + 15y.",
+      "worked_solution_steps_html": [
+        "(a) 8<i>x</i><sup>2</sup> &minus; 14<i>xy</i> &minus; 15<i>y</i><sup>2</sup> = (2<i>x</i> &minus; 5<i>y</i>)(4<i>x</i> + 3<i>y</i>).",
+        "(b) (2<i>x</i> &minus; 5<i>y</i>)(4<i>x</i> + 3<i>y</i>) &minus; 3(2<i>x</i> &minus; 5<i>y</i>) = (2<i>x</i> &minus; 5<i>y</i>)(4<i>x</i> + 3<i>y</i> &minus; 3)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q81",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) 9<i>r</i>(3<i>p</i> &minus; 2<i>q</i>), (b) (3<i>p</i> + 2<i>q</i>)(3<i>p</i> &minus; 2<i>q</i>), (c) (3<i>p</i> &minus; 2<i>q</i>)(3<i>p</i> + 2<i>q</i> &minus; 9<i>r</i>)",
+      "acceptable_plain_answers": [
+        "(a) 9r(3p-2q), (b) (3p+2q)(3p-2q), (c) (3p-2q)(3p+2q-9r)",
+        "9r(3p-2q), (3p+2q)(3p-2q), (3p-2q)(3p+2q-9r)"
+      ],
+      "answer_design_rule": "Three-part chain: (a) monomial HCF, (b) difference of squares, (c) combine by extracting common bracket.",
+      "question_html": "Factorize<br>(a) 27<i>pr</i> &minus; 18<i>qr</i>,<br>(b) 9<i>p</i><sup>2</sup> &minus; 4<i>q</i><sup>2</sup>,<br>(c) 9<i>p</i><sup>2</sup> &minus; 4<i>q</i><sup>2</sup> &minus; 27<i>pr</i> + 18<i>qr</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (c), rewrite as (b) &minus; (a) and extract (3<i>p</i> &minus; 2<i>q</i>).",
+      "common_error_note": "Failing to combine (a) and (b) in part (c).",
+      "worked_solution_steps_html": [
+        "(a) 9<i>r</i>(3<i>p</i> &minus; 2<i>q</i>).",
+        "(b) (3<i>p</i> + 2<i>q</i>)(3<i>p</i> &minus; 2<i>q</i>).",
+        "(c) (3<i>p</i> + 2<i>q</i>)(3<i>p</i> &minus; 2<i>q</i>) &minus; 9<i>r</i>(3<i>p</i> &minus; 2<i>q</i>) = (3<i>p</i> &minus; 2<i>q</i>)(3<i>p</i> + 2<i>q</i> &minus; 9<i>r</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q82",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) (3<i>a</i> + 7<i>b</i>)(3<i>a</i> &minus; 7<i>b</i>), (b) (3<i>a</i> &minus; 7<i>b</i>)(3<i>a</i> + 7<i>b</i> &minus; 5)",
+      "acceptable_plain_answers": [
+        "(a) (3a+7b)(3a-7b), (b) (3a-7b)(3a+7b-5)",
+        "(3a+7b)(3a-7b), (3a-7b)(3a+7b-5)"
+      ],
+      "answer_design_rule": "Part (a) difference of squares. Part (b) groups -15a + 35b = -5(3a - 7b).",
+      "question_html": "Factorize<br>(a) 9<i>a</i><sup>2</sup> &minus; 49<i>b</i><sup>2</sup>,<br>(b) 9<i>a</i><sup>2</sup> &minus; 49<i>b</i><sup>2</sup> &minus; 15<i>a</i> + 35<i>b</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), group &minus;15<i>a</i> + 35<i>b</i> as &minus;5(3<i>a</i> &minus; 7<i>b</i>).",
+      "common_error_note": "Sign error on -15a + 35b.",
+      "worked_solution_steps_html": [
+        "(a) (3<i>a</i> + 7<i>b</i>)(3<i>a</i> &minus; 7<i>b</i>).",
+        "(b) (3<i>a</i> + 7<i>b</i>)(3<i>a</i> &minus; 7<i>b</i>) &minus; 5(3<i>a</i> &minus; 7<i>b</i>) = (3<i>a</i> &minus; 7<i>b</i>)(3<i>a</i> + 7<i>b</i> &minus; 5)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q83",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) (5<i>u</i> + 4<i>v</i>)(5<i>u</i> &minus; 4<i>v</i>), (b) (5<i>u</i> &minus; 4<i>v</i>)(5<i>u</i> + 4<i>v</i> &minus; 4)",
+      "acceptable_plain_answers": [
+        "(a) (5u+4v)(5u-4v), (b) (5u-4v)(5u+4v-4)",
+        "(5u+4v)(5u-4v), (5u-4v)(5u+4v-4)"
+      ],
+      "answer_design_rule": "Part (a) difference of squares. Part (b) groups -20u + 16v = -4(5u - 4v).",
+      "question_html": "Factorize<br>(a) 25<i>u</i><sup>2</sup> &minus; 16<i>v</i><sup>2</sup>,<br>(b) 25<i>u</i><sup>2</sup> &minus; 16<i>v</i><sup>2</sup> &minus; 20<i>u</i> + 16<i>v</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), group &minus;20<i>u</i> + 16<i>v</i> as &minus;4(5<i>u</i> &minus; 4<i>v</i>).",
+      "common_error_note": "Sign error.",
+      "worked_solution_steps_html": [
+        "(a) (5<i>u</i> + 4<i>v</i>)(5<i>u</i> &minus; 4<i>v</i>).",
+        "(b) (5<i>u</i> + 4<i>v</i>)(5<i>u</i> &minus; 4<i>v</i>) &minus; 4(5<i>u</i> &minus; 4<i>v</i>) = (5<i>u</i> &minus; 4<i>v</i>)(5<i>u</i> + 4<i>v</i> &minus; 4)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q84",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) (2<i>x</i> &minus; 3<i>y</i>)(5<i>x</i> + 2<i>y</i>), (b) (2<i>x</i> &minus; 3<i>y</i>)(5<i>x</i> + 2<i>y</i> &minus; 3)",
+      "acceptable_plain_answers": [
+        "(a) (2x-3y)(5x+2y), (b) (2x-3y)(5x+2y-3)",
+        "(2x-3y)(5x+2y), (2x-3y)(5x+2y-3)"
+      ],
+      "answer_design_rule": "Part (a) cross method. Part (b) groups -6x + 9y = -3(2x - 3y).",
+      "question_html": "Factorize<br>(a) 10<i>x</i><sup>2</sup> &minus; 11<i>xy</i> &minus; 6<i>y</i><sup>2</sup>,<br>(b) 10<i>x</i><sup>2</sup> &minus; 11<i>xy</i> &minus; 6<i>y</i><sup>2</sup> &minus; 6<i>x</i> + 9<i>y</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), group &minus;6<i>x</i> + 9<i>y</i> as &minus;3(2<i>x</i> &minus; 3<i>y</i>).",
+      "common_error_note": "Sign error on -6x + 9y.",
+      "worked_solution_steps_html": [
+        "(a) (2<i>x</i> &minus; 3<i>y</i>)(5<i>x</i> + 2<i>y</i>).",
+        "(b) (2<i>x</i> &minus; 3<i>y</i>)(5<i>x</i> + 2<i>y</i>) &minus; 3(2<i>x</i> &minus; 3<i>y</i>) = (2<i>x</i> &minus; 3<i>y</i>)(5<i>x</i> + 2<i>y</i> &minus; 3)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q85",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) (4<i>x</i> &minus; 3<i>y</i>)<sup>2</sup>, (b) (<i>k</i> + 4<i>x</i> &minus; 3<i>y</i> + 3)(<i>k</i> &minus; 4<i>x</i> + 3<i>y</i> + 3)",
+      "acceptable_plain_answers": [
+        "(a) (4x-3y)^2, (b) (k+4x-3y+3)(k-4x+3y+3)",
+        "(4x-3y)^2, (k+4x-3y+3)(k-4x+3y+3)"
+      ],
+      "answer_design_rule": "Part (a) perfect square. Part (b) groups tail as -(4x - 3y)^2 then difference of squares.",
+      "question_html": "Factorize<br>(a) 16<i>x</i><sup>2</sup> &minus; 24<i>xy</i> + 9<i>y</i><sup>2</sup>,<br>(b) (<i>k</i> + 3)<sup>2</sup> &minus; 16<i>x</i><sup>2</sup> + 24<i>xy</i> &minus; 9<i>y</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), factor out &minus;1 from last 3 terms.",
+      "common_error_note": "Sign error inside square bracket.",
+      "worked_solution_steps_html": [
+        "(a) (4<i>x</i> &minus; 3<i>y</i>)<sup>2</sup>.",
+        "(b) (<i>k</i> + 3)<sup>2</sup> &minus; (4<i>x</i> &minus; 3<i>y</i>)<sup>2</sup> = (<i>k</i> + 4<i>x</i> &minus; 3<i>y</i> + 3)(<i>k</i> &minus; 4<i>x</i> + 3<i>y</i> + 3)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q86",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) 3<i>p</i><sup>2</sup>(<i>p</i> &minus; 4<i>q</i>), (b) (<i>p</i> &minus; 4<i>q</i>)(3<i>p</i><sup>2</sup> &minus; 1)",
+      "acceptable_plain_answers": [
+        "(a) 3p^2(p-4q), (b) (p-4q)(3p^2-1)",
+        "3p^2(p-4q), (p-4q)(3p^2-1)"
+      ],
+      "answer_design_rule": "Part (a) monomial HCF 3p^2. Part (b) groups -p + 4q = -(p - 4q).",
+      "question_html": "Factorize<br>(a) 3<i>p</i><sup>3</sup> &minus; 12<i>p</i><sup>2</sup><i>q</i>,<br>(b) 3<i>p</i><sup>3</sup> &minus; 12<i>p</i><sup>2</sup><i>q</i> &minus; <i>p</i> + 4<i>q</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), group &minus;<i>p</i> + 4<i>q</i> as &minus;(<i>p</i> &minus; 4<i>q</i>).",
+      "common_error_note": "Sign error.",
+      "worked_solution_steps_html": [
+        "(a) 3<i>p</i><sup>2</sup>(<i>p</i> &minus; 4<i>q</i>).",
+        "(b) 3<i>p</i><sup>2</sup>(<i>p</i> &minus; 4<i>q</i>) &minus; (<i>p</i> &minus; 4<i>q</i>) = (<i>p</i> &minus; 4<i>q</i>)(3<i>p</i><sup>2</sup> &minus; 1)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q87",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) 10<i>a</i>(2<i>x</i> &minus; 3<i>y</i>), (b) (2<i>x</i> + 3<i>y</i>)(2<i>x</i> &minus; 3<i>y</i>), (c) (2<i>x</i> &minus; 3<i>y</i>)(2<i>x</i> + 3<i>y</i> &minus; 10<i>a</i>)",
+      "acceptable_plain_answers": [
+        "(a) 10a(2x-3y), (b) (2x+3y)(2x-3y), (c) (2x-3y)(2x+3y-10a)",
+        "10a(2x-3y), (2x+3y)(2x-3y), (2x-3y)(2x+3y-10a)"
+      ],
+      "answer_design_rule": "Three-part chain: (a) monomial HCF, (b) difference of squares, (c) combine.",
+      "question_html": "Factorize<br>(a) 20<i>ax</i> &minus; 30<i>ay</i>,<br>(b) 4<i>x</i><sup>2</sup> &minus; 9<i>y</i><sup>2</sup>,<br>(c) 4<i>x</i><sup>2</sup> &minus; 9<i>y</i><sup>2</sup> &minus; 20<i>ax</i> + 30<i>ay</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (c), rewrite as (b) &minus; (a) and extract (2<i>x</i> &minus; 3<i>y</i>).",
+      "common_error_note": "Failing to combine (a) and (b).",
+      "worked_solution_steps_html": [
+        "(a) 10<i>a</i>(2<i>x</i> &minus; 3<i>y</i>).",
+        "(b) (2<i>x</i> + 3<i>y</i>)(2<i>x</i> &minus; 3<i>y</i>).",
+        "(c) (2<i>x</i> + 3<i>y</i>)(2<i>x</i> &minus; 3<i>y</i>) &minus; 10<i>a</i>(2<i>x</i> &minus; 3<i>y</i>) = (2<i>x</i> &minus; 3<i>y</i>)(2<i>x</i> + 3<i>y</i> &minus; 10<i>a</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q88",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) (2<i>a</i> + 5<i>b</i>)(2<i>a</i> &minus; 5<i>b</i>), (b) (2<i>a</i> &minus; 5<i>b</i>)(2<i>a</i> + 5<i>b</i> &minus; 3)",
+      "acceptable_plain_answers": [
+        "(a) (2a+5b)(2a-5b), (b) (2a-5b)(2a+5b-3)",
+        "(2a+5b)(2a-5b), (2a-5b)(2a+5b-3)"
+      ],
+      "answer_design_rule": "Part (a) difference of squares. Part (b) groups -6a + 15b = -3(2a - 5b).",
+      "question_html": "Factorize<br>(a) 4<i>a</i><sup>2</sup> &minus; 25<i>b</i><sup>2</sup>,<br>(b) 4<i>a</i><sup>2</sup> &minus; 25<i>b</i><sup>2</sup> &minus; 6<i>a</i> + 15<i>b</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), group &minus;6<i>a</i> + 15<i>b</i> as &minus;3(2<i>a</i> &minus; 5<i>b</i>).",
+      "common_error_note": "Sign error.",
+      "worked_solution_steps_html": [
+        "(a) (2<i>a</i> + 5<i>b</i>)(2<i>a</i> &minus; 5<i>b</i>).",
+        "(b) (2<i>a</i> + 5<i>b</i>)(2<i>a</i> &minus; 5<i>b</i>) &minus; 3(2<i>a</i> &minus; 5<i>b</i>) = (2<i>a</i> &minus; 5<i>b</i>)(2<i>a</i> + 5<i>b</i> &minus; 3)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q89",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) (6<i>m</i> + 7<i>n</i>)(6<i>m</i> &minus; 7<i>n</i>), (b) (6<i>m</i> &minus; 7<i>n</i>)(6<i>m</i> + 7<i>n</i> &minus; 4)",
+      "acceptable_plain_answers": [
+        "(a) (6m+7n)(6m-7n), (b) (6m-7n)(6m+7n-4)",
+        "(6m+7n)(6m-7n), (6m-7n)(6m+7n-4)"
+      ],
+      "answer_design_rule": "Part (a) difference of squares. Part (b) groups -24m + 28n = -4(6m - 7n).",
+      "question_html": "Factorize<br>(a) 36<i>m</i><sup>2</sup> &minus; 49<i>n</i><sup>2</sup>,<br>(b) 36<i>m</i><sup>2</sup> &minus; 49<i>n</i><sup>2</sup> &minus; 24<i>m</i> + 28<i>n</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), group &minus;24<i>m</i> + 28<i>n</i> as &minus;4(6<i>m</i> &minus; 7<i>n</i>).",
+      "common_error_note": "Sign error.",
+      "worked_solution_steps_html": [
+        "(a) (6<i>m</i> + 7<i>n</i>)(6<i>m</i> &minus; 7<i>n</i>).",
+        "(b) (6<i>m</i> + 7<i>n</i>)(6<i>m</i> &minus; 7<i>n</i>) &minus; 4(6<i>m</i> &minus; 7<i>n</i>) = (6<i>m</i> &minus; 7<i>n</i>)(6<i>m</i> + 7<i>n</i> &minus; 4)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q90",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) (4<i>x</i> + <i>y</i>)(3<i>x</i> &minus; 5<i>y</i>), (b) (4<i>x</i> + <i>y</i>)(3<i>x</i> &minus; 5<i>y</i> &minus; 3)",
+      "acceptable_plain_answers": [
+        "(a) (4x+y)(3x-5y), (b) (4x+y)(3x-5y-3)",
+        "(4x+y)(3x-5y), (4x+y)(3x-5y-3)"
+      ],
+      "answer_design_rule": "Part (a) cross method. Part (b) groups -12x - 3y = -3(4x + y).",
+      "question_html": "Factorize<br>(a) 12<i>x</i><sup>2</sup> &minus; 17<i>xy</i> &minus; 5<i>y</i><sup>2</sup>,<br>(b) 12<i>x</i><sup>2</sup> &minus; 17<i>xy</i> &minus; 5<i>y</i><sup>2</sup> &minus; 12<i>x</i> &minus; 3<i>y</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), group &minus;12<i>x</i> &minus; 3<i>y</i> as &minus;3(4<i>x</i> + <i>y</i>).",
+      "common_error_note": "Sign error.",
+      "worked_solution_steps_html": [
+        "(a) (4<i>x</i> + <i>y</i>)(3<i>x</i> &minus; 5<i>y</i>).",
+        "(b) (4<i>x</i> + <i>y</i>)(3<i>x</i> &minus; 5<i>y</i>) &minus; 3(4<i>x</i> + <i>y</i>) = (4<i>x</i> + <i>y</i>)(3<i>x</i> &minus; 5<i>y</i> &minus; 3)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q91",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) (7<i>u</i> &minus; 5<i>v</i>)<sup>2</sup>, (b) (<i>z</i> + 7<i>u</i> &minus; 5<i>v</i> + 4)(<i>z</i> &minus; 7<i>u</i> + 5<i>v</i> + 4)",
+      "acceptable_plain_answers": [
+        "(a) (7u-5v)^2, (b) (z+7u-5v+4)(z-7u+5v+4)",
+        "(7u-5v)^2, (z+7u-5v+4)(z-7u+5v+4)"
+      ],
+      "answer_design_rule": "Part (a) perfect square. Part (b) difference of squares with (z+4)^2.",
+      "question_html": "Factorize<br>(a) 49<i>u</i><sup>2</sup> &minus; 70<i>uv</i> + 25<i>v</i><sup>2</sup>,<br>(b) (<i>z</i> + 4)<sup>2</sup> &minus; 49<i>u</i><sup>2</sup> + 70<i>uv</i> &minus; 25<i>v</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), factor out &minus;1 from last 3 terms.",
+      "common_error_note": "Sign error.",
+      "worked_solution_steps_html": [
+        "(a) (7<i>u</i> &minus; 5<i>v</i>)<sup>2</sup>.",
+        "(b) (<i>z</i> + 4)<sup>2</sup> &minus; (7<i>u</i> &minus; 5<i>v</i>)<sup>2</sup> = (<i>z</i> + 7<i>u</i> &minus; 5<i>v</i> + 4)(<i>z</i> &minus; 7<i>u</i> + 5<i>v</i> + 4)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q92",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) 5<i>r</i><sup>2</sup>(<i>r</i> &minus; 4<i>s</i>), (b) (<i>r</i> &minus; 4<i>s</i>)(5<i>r</i><sup>2</sup> &minus; 1)",
+      "acceptable_plain_answers": [
+        "(a) 5r^2(r-4s), (b) (r-4s)(5r^2-1)",
+        "5r^2(r-4s), (r-4s)(5r^2-1)"
+      ],
+      "answer_design_rule": "Part (a) monomial HCF 5r^2. Part (b) groups -r + 4s = -(r - 4s).",
+      "question_html": "Factorize<br>(a) 5<i>r</i><sup>3</sup> &minus; 20<i>r</i><sup>2</sup><i>s</i>,<br>(b) 5<i>r</i><sup>3</sup> &minus; 20<i>r</i><sup>2</sup><i>s</i> &minus; <i>r</i> + 4<i>s</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), group &minus;<i>r</i> + 4<i>s</i> as &minus;(<i>r</i> &minus; 4<i>s</i>).",
+      "common_error_note": "Sign error.",
+      "worked_solution_steps_html": [
+        "(a) 5<i>r</i><sup>2</sup>(<i>r</i> &minus; 4<i>s</i>).",
+        "(b) 5<i>r</i><sup>2</sup>(<i>r</i> &minus; 4<i>s</i>) &minus; (<i>r</i> &minus; 4<i>s</i>) = (<i>r</i> &minus; 4<i>s</i>)(5<i>r</i><sup>2</sup> &minus; 1)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q93",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) 7<i>m</i>(2<i>x</i> &minus; 3<i>y</i>), (b) (2<i>x</i> + 3<i>y</i>)(2<i>x</i> &minus; 3<i>y</i>), (c) (2<i>x</i> &minus; 3<i>y</i>)(2<i>x</i> + 3<i>y</i> &minus; 7<i>m</i>)",
+      "acceptable_plain_answers": [
+        "(a) 7m(2x-3y), (b) (2x+3y)(2x-3y), (c) (2x-3y)(2x+3y-7m)",
+        "7m(2x-3y), (2x+3y)(2x-3y), (2x-3y)(2x+3y-7m)"
+      ],
+      "answer_design_rule": "Three-part chain: (a) monomial HCF, (b) difference of squares, (c) combine.",
+      "question_html": "Factorize<br>(a) 14<i>mx</i> &minus; 21<i>my</i>,<br>(b) 4<i>x</i><sup>2</sup> &minus; 9<i>y</i><sup>2</sup>,<br>(c) 4<i>x</i><sup>2</sup> &minus; 9<i>y</i><sup>2</sup> &minus; 14<i>mx</i> + 21<i>my</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (c), rewrite as (b) &minus; (a).",
+      "common_error_note": "Failing to combine.",
+      "worked_solution_steps_html": [
+        "(a) 7<i>m</i>(2<i>x</i> &minus; 3<i>y</i>).",
+        "(b) (2<i>x</i> + 3<i>y</i>)(2<i>x</i> &minus; 3<i>y</i>).",
+        "(c) (2<i>x</i> + 3<i>y</i>)(2<i>x</i> &minus; 3<i>y</i>) &minus; 7<i>m</i>(2<i>x</i> &minus; 3<i>y</i>) = (2<i>x</i> &minus; 3<i>y</i>)(2<i>x</i> + 3<i>y</i> &minus; 7<i>m</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q94",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) (8<i>p</i> + 9<i>q</i>)(8<i>p</i> &minus; 9<i>q</i>), (b) (8<i>p</i> &minus; 9<i>q</i>)(8<i>p</i> + 9<i>q</i> &minus; 2)",
+      "acceptable_plain_answers": [
+        "(a) (8p+9q)(8p-9q), (b) (8p-9q)(8p+9q-2)",
+        "(8p+9q)(8p-9q), (8p-9q)(8p+9q-2)"
+      ],
+      "answer_design_rule": "Part (a) difference of squares. Part (b) groups -16p + 18q = -2(8p - 9q).",
+      "question_html": "Factorize<br>(a) 64<i>p</i><sup>2</sup> &minus; 81<i>q</i><sup>2</sup>,<br>(b) 64<i>p</i><sup>2</sup> &minus; 81<i>q</i><sup>2</sup> &minus; 16<i>p</i> + 18<i>q</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), group &minus;16<i>p</i> + 18<i>q</i> as &minus;2(8<i>p</i> &minus; 9<i>q</i>).",
+      "common_error_note": "Sign error.",
+      "worked_solution_steps_html": [
+        "(a) (8<i>p</i> + 9<i>q</i>)(8<i>p</i> &minus; 9<i>q</i>).",
+        "(b) (8<i>p</i> + 9<i>q</i>)(8<i>p</i> &minus; 9<i>q</i>) &minus; 2(8<i>p</i> &minus; 9<i>q</i>) = (8<i>p</i> &minus; 9<i>q</i>)(8<i>p</i> + 9<i>q</i> &minus; 2)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q95",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) (5<i>a</i> + 7<i>b</i>)(3<i>a</i> &minus; 2<i>b</i>), (b) (5<i>a</i> + 7<i>b</i>)(3<i>a</i> &minus; 2<i>b</i> &minus; 2)",
+      "acceptable_plain_answers": [
+        "(a) (5a+7b)(3a-2b), (b) (5a+7b)(3a-2b-2)",
+        "(5a+7b)(3a-2b), (5a+7b)(3a-2b-2)"
+      ],
+      "answer_design_rule": "Part (a) cross method. Part (b) groups -10a - 14b = -2(5a + 7b).",
+      "question_html": "Factorize<br>(a) 15<i>a</i><sup>2</sup> + 11<i>ab</i> &minus; 14<i>b</i><sup>2</sup>,<br>(b) 15<i>a</i><sup>2</sup> + 11<i>ab</i> &minus; 14<i>b</i><sup>2</sup> &minus; 10<i>a</i> &minus; 14<i>b</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), group &minus;10<i>a</i> &minus; 14<i>b</i> as &minus;2(5<i>a</i> + 7<i>b</i>).",
+      "common_error_note": "Sign error.",
+      "worked_solution_steps_html": [
+        "(a) (5<i>a</i> + 7<i>b</i>)(3<i>a</i> &minus; 2<i>b</i>).",
+        "(b) (5<i>a</i> + 7<i>b</i>)(3<i>a</i> &minus; 2<i>b</i>) &minus; 2(5<i>a</i> + 7<i>b</i>) = (5<i>a</i> + 7<i>b</i>)(3<i>a</i> &minus; 2<i>b</i> &minus; 2)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q96",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) (8<i>x</i> &minus; 5<i>y</i>)<sup>2</sup>, (b) (<i>m</i> + 8<i>x</i> &minus; 5<i>y</i> + 5)(<i>m</i> &minus; 8<i>x</i> + 5<i>y</i> + 5)",
+      "acceptable_plain_answers": [
+        "(a) (8x-5y)^2, (b) (m+8x-5y+5)(m-8x+5y+5)",
+        "(8x-5y)^2, (m+8x-5y+5)(m-8x+5y+5)"
+      ],
+      "answer_design_rule": "Part (a) perfect square. Part (b) difference of squares with (m+5)^2.",
+      "question_html": "Factorize<br>(a) 64<i>x</i><sup>2</sup> &minus; 80<i>xy</i> + 25<i>y</i><sup>2</sup>,<br>(b) (<i>m</i> + 5)<sup>2</sup> &minus; 64<i>x</i><sup>2</sup> + 80<i>xy</i> &minus; 25<i>y</i><sup>2</sup>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), factor out &minus;1.",
+      "common_error_note": "Sign error.",
+      "worked_solution_steps_html": [
+        "(a) (8<i>x</i> &minus; 5<i>y</i>)<sup>2</sup>.",
+        "(b) (<i>m</i> + 5)<sup>2</sup> &minus; (8<i>x</i> &minus; 5<i>y</i>)<sup>2</sup> = (<i>m</i> + 8<i>x</i> &minus; 5<i>y</i> + 5)(<i>m</i> &minus; 8<i>x</i> + 5<i>y</i> + 5)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q97",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) 4<i>k</i><sup>2</sup>(<i>k</i> &minus; 4<i>m</i>), (b) (<i>k</i> &minus; 4<i>m</i>)(2<i>k</i> + 1)(2<i>k</i> &minus; 1)",
+      "acceptable_plain_answers": [
+        "(a) 4k^2(k-4m), (b) (k-4m)(2k+1)(2k-1)",
+        "(a) 4k^2(k-4m), (b) (k-4m)(2k-1)(2k+1)",
+        "4k^2(k-4m), (k-4m)(2k+1)(2k-1)",
+        "4k^2(k-4m), (k-4m)(2k-1)(2k+1)"
+      ],
+      "answer_design_rule": "Part (a) monomial HCF 4k^2. Part (b) groups -k + 4m = -(k - 4m), extracts (k - 4m), then factors 4k^2 - 1 = (2k + 1)(2k - 1).",
+      "question_html": "Factorize<br>(a) 4<i>k</i><sup>3</sup> &minus; 16<i>k</i><sup>2</sup><i>m</i>,<br>(b) 4<i>k</i><sup>3</sup> &minus; 16<i>k</i><sup>2</sup><i>m</i> &minus; <i>k</i> + 4<i>m</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), group &minus;<i>k</i> + 4<i>m</i> as &minus;(<i>k</i> &minus; 4<i>m</i>) to get (<i>k</i> &minus; 4<i>m</i>)(4<i>k</i><sup>2</sup> &minus; 1), then factorize 4<i>k</i><sup>2</sup> &minus; 1 using <i>A</i><sup>2</sup> &minus; <i>B</i><sup>2</sup>.",
+      "common_error_note": "Stopping early at (k - 4m)(4k^2 - 1) without factorizing 4k^2 - 1 = (2k + 1)(2k - 1).",
+      "worked_solution_steps_html": [
+        "(a) 4<i>k</i><sup>2</sup>(<i>k</i> &minus; 4<i>m</i>).",
+        "(b) 4<i>k</i><sup>2</sup>(<i>k</i> &minus; 4<i>m</i>) &minus; (<i>k</i> &minus; 4<i>m</i>) = (<i>k</i> &minus; 4<i>m</i>)(4<i>k</i><sup>2</sup> &minus; 1) = (<i>k</i> &minus; 4<i>m</i>)(2<i>k</i> + 1)(2<i>k</i> &minus; 1)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q98",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) 9<i>p</i>(2<i>x</i> &minus; 3<i>y</i>), (b) (2<i>x</i> + 3<i>y</i>)(2<i>x</i> &minus; 3<i>y</i>), (c) (2<i>x</i> &minus; 3<i>y</i>)(2<i>x</i> + 3<i>y</i> &minus; 9<i>p</i>)",
+      "acceptable_plain_answers": [
+        "(a) 9p(2x-3y), (b) (2x+3y)(2x-3y), (c) (2x-3y)(2x+3y-9p)",
+        "9p(2x-3y), (2x+3y)(2x-3y), (2x-3y)(2x+3y-9p)"
+      ],
+      "answer_design_rule": "Three-part chain: (a) monomial HCF, (b) difference of squares, (c) combine.",
+      "question_html": "Factorize<br>(a) 18<i>px</i> &minus; 27<i>py</i>,<br>(b) 4<i>x</i><sup>2</sup> &minus; 9<i>y</i><sup>2</sup>,<br>(c) 4<i>x</i><sup>2</sup> &minus; 9<i>y</i><sup>2</sup> &minus; 18<i>px</i> + 27<i>py</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (c), rewrite as (b) &minus; (a).",
+      "common_error_note": "Failing to combine.",
+      "worked_solution_steps_html": [
+        "(a) 9<i>p</i>(2<i>x</i> &minus; 3<i>y</i>).",
+        "(b) (2<i>x</i> + 3<i>y</i>)(2<i>x</i> &minus; 3<i>y</i>).",
+        "(c) (2<i>x</i> + 3<i>y</i>)(2<i>x</i> &minus; 3<i>y</i>) &minus; 9<i>p</i>(2<i>x</i> &minus; 3<i>y</i>) = (2<i>x</i> &minus; 3<i>y</i>)(2<i>x</i> + 3<i>y</i> &minus; 9<i>p</i>)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q99",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) (10<i>u</i> + 3<i>v</i>)(10<i>u</i> &minus; 3<i>v</i>), (b) (10<i>u</i> &minus; 3<i>v</i>)(10<i>u</i> + 3<i>v</i> &minus; 3)",
+      "acceptable_plain_answers": [
+        "(a) (10u+3v)(10u-3v), (b) (10u-3v)(10u+3v-3)",
+        "(10u+3v)(10u-3v), (10u-3v)(10u+3v-3)"
+      ],
+      "answer_design_rule": "Part (a) difference of squares. Part (b) groups -30u + 9v = -3(10u - 3v).",
+      "question_html": "Factorize<br>(a) 100<i>u</i><sup>2</sup> &minus; 9<i>v</i><sup>2</sup>,<br>(b) 100<i>u</i><sup>2</sup> &minus; 9<i>v</i><sup>2</sup> &minus; 30<i>u</i> + 9<i>v</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), group &minus;30<i>u</i> + 9<i>v</i> as &minus;3(10<i>u</i> &minus; 3<i>v</i>).",
+      "common_error_note": "Sign error.",
+      "worked_solution_steps_html": [
+        "(a) (10<i>u</i> + 3<i>v</i>)(10<i>u</i> &minus; 3<i>v</i>).",
+        "(b) (10<i>u</i> + 3<i>v</i>)(10<i>u</i> &minus; 3<i>v</i>) &minus; 3(10<i>u</i> &minus; 3<i>v</i>) = (10<i>u</i> &minus; 3<i>v</i>)(10<i>u</i> + 3<i>v</i> &minus; 3)."
+      ],
+      "audit_status": "VERIFIED"
+    },
+    {
+      "id": "Q100",
+      "tier": "Tier 3",
+      "level_num": 3,
+      "linked_skill_id": "S4",
+      "target_answer_html": "(a) (7<i>x</i> + <i>y</i>)(2<i>x</i> &minus; 3<i>y</i>), (b) (7<i>x</i> + <i>y</i>)(2<i>x</i> &minus; 3<i>y</i> &minus; 2)",
+      "acceptable_plain_answers": [
+        "(a) (7x+y)(2x-3y), (b) (7x+y)(2x-3y-2)",
+        "(7x+y)(2x-3y), (7x+y)(2x-3y-2)"
+      ],
+      "answer_design_rule": "Part (a) cross method. Part (b) groups -14x - 2y = -2(7x + y).",
+      "question_html": "Factorize<br>(a) 14<i>x</i><sup>2</sup> &minus; 19<i>xy</i> &minus; 3<i>y</i><sup>2</sup>,<br>(b) 14<i>x</i><sup>2</sup> &minus; 19<i>xy</i> &minus; 3<i>y</i><sup>2</sup> &minus; 14<i>x</i> &minus; 2<i>y</i>.",
+      "diagram_spec": null,
+      "hint_html": "In (b), group &minus;14<i>x</i> &minus; 2<i>y</i> as &minus;2(7<i>x</i> + <i>y</i>).",
+      "common_error_note": "Sign error.",
+      "worked_solution_steps_html": [
+        "(a) (7<i>x</i> + <i>y</i>)(2<i>x</i> &minus; 3<i>y</i>).",
+        "(b) (7<i>x</i> + <i>y</i>)(2<i>x</i> &minus; 3<i>y</i>) &minus; 2(7<i>x</i> + <i>y</i>) = (7<i>x</i> + <i>y</i>)(2<i>x</i> &minus; 3<i>y</i> &minus; 2)."
+      ],
+      "audit_status": "VERIFIED"
+    }
+  ],
+  "teacher_audit_summary": {
+    "ms_chan": "All 100 items (41 Tier 1, 34 Tier 2, 25 Tier 3) strictly align with HKDSE Paper 1 Section A(1) and Paper 2 MCQ factorization scope and require complete factorization (including Q97 difference of squares follow-up).",
+    "mr_cheung": "All 100 target answers and all acceptable_plain_answers were symbolically expanded and verified for 100% algebraic equivalence and irreducibility (Q22 coefficient fixed from 10ac to 6ac; Q97 completed to (k-4m)(2k+1)(2k-1)).",
+    "ms_wong": "All sub-skill mini-examples (S1-S4) are strictly distinct from Q1-Q100 with zero spoilers, pure HTML math typography, and zero LaTeX delimiters.",
+    "overall_status": "VERIFIED_100_PERCENT",
+    "total_questions_audited": 100
+  }
+}
