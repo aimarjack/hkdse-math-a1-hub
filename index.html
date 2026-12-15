@@ -237,6 +237,7 @@
           statusSoon: 'Coming Soon',
           masteryLabel: 'Mastery',
           studyBtn: 'Study Notes',
+          studioBtn: 'Sentence-to-Equation Studio',
           playBtn: 'Play Boutique Ledger',
           soonBtn: 'Module in Preparation',
           profileTitle: 'Player Profile & Leaderboard',
@@ -270,6 +271,7 @@
           statusSoon: '即將推出',
           masteryLabel: '掌握度',
           studyBtn: '溫習筆記',
+          studioBtn: '語句轉方程互動教室',
           playBtn: '玩精品帳簿',
           soonBtn: '課題製作中',
           profileTitle: '玩家檔案與排行榜',
@@ -424,12 +426,18 @@
             studyLink.href = `topics/${topic.slug}/index.html#overview`;
             studyLink.textContent = t('studyBtn');
 
+            const studioLink = document.createElement('a');
+            studioLink.className = 'btn btn-mint';
+            studioLink.href = `topics/${topic.slug}/translator.html`;
+            studioLink.textContent = t('studioBtn');
+
             const playLink = document.createElement('a');
             playLink.className = 'btn btn-primary';
             playLink.href = `topics/${topic.slug}/index.html#game`;
             playLink.textContent = t('playBtn');
 
             actions.appendChild(studyLink);
+            actions.appendChild(studioLink);
             actions.appendChild(playLink);
           } else {
             const soonBtn = document.createElement('button');

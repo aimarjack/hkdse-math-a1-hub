@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>A1-02 Sentence-to-Equation Studio | HKDSE Percentages &amp; Compound Interest</title>
+  <meta name="description" content="Interactive bilingual HKDSE Mathematics A1-02 study dashboard teaching English sentence-to-algebraic equation translation for Percentages, Retail Price Bridges, and Compound Interest.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%2338bdf8' font-family='sans-serif' font-size='13' font-weight='bold'%3EA2%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --navy-3: #334155;
+      --canvas: #f1f5f9;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --muted: #64748b;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-sky: #38bdf8;
+      --blue-soft: #eff6ff;
+      --mint: #059669;
+      --mint-bright: #10b981;
+      --mint-soft: #ecfdf5;
+      --coral: #e11d48;
+      --coral-soft: #fff1f2;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --border: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(37, 99, 235, 0.28);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.09);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+      --font-sans: "Inter", "Avenir Next", "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      --font-math: "STIX Two Math", "Cambria Math", "Times New Roman", Georgia, serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+      font-family: var(--font-sans);
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      overflow-x: clip;
+      overscroll-behavior: contain;
+      background: var(--canvas);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Textbook Math Typography (Zero CDN) */
+    .math {
+      font-family: var(--font-math);
+      font-size: 1.06em;
+      letter-spacing: 0.01em;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      white-space: nowrap;
+      margin: 0 0.16em;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .frac > span:first-child,
+    .frac .num {
+      display: block;
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.28em 0.08em;
+      text-align: center;
+    }
+
+    .frac > span:last-child,
+    .frac .den {
+      display: block;
+      padding: 0.1em 0.28em 0;
+      text-align: center;
+    }
+
+    sup, sub {
+      line-height: 0;
+      font-size: 0.74em;
+    }
+
+    .math-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 0.2rem;
+    }
+
+    .num-tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Sticky Slate Navy Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
+    }
+
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.6rem 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      overflow-x: auto;
+      max-width: 100%;
+      padding: 0.15rem 0;
+    }
+
+    .nav-pill,
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      max-width: 100%;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 650;
+      font-size: 0.88rem;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      white-space: normal;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .top-bar .btn,
+    .nav-pill {
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface);
+      border-color: var(--blue);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 0.35rem 0.78rem;
+      font-size: 0.83rem;
+    }
+
+    .btn-navy {
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      border-color: rgba(148, 163, 184, 0.3);
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-3);
+      color: #ffffff;
+      border-color: var(--blue-sky);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-mint {
+      background: var(--mint-soft);
+      color: var(--mint);
+      border-color: rgba(5, 150, 105, 0.32);
+    }
+
+    .btn-mint:hover {
+      background: #d1fae5;
+    }
+
+    .nav-pill {
+      min-height: 36px;
+      padding: 0.3rem 0.72rem;
+      background: transparent;
+      color: #cbd5e1;
+      border-color: rgba(148, 163, 184, 0.22);
+      font-size: 0.82rem;
+    }
+
+    .nav-pill:hover {
+      background: rgba(56, 189, 248, 0.14);
+      color: #ffffff;
+      border-color: var(--blue-sky);
+    }
+
+    .progress-pill {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 62%, #1e3a8a 100%);
+      color: #f8fafc;
+      padding: 1.65rem 0 1.85rem;
+      border-bottom: 3px solid var(--blue);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #7dd3fc;
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-banner h1 {
+      margin: 0.55rem 0 0.4rem;
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-lead {
+      margin: 0;
+      color: #cbd5e1;
+      max-width: 72ch;
+      font-size: 0.96rem;
+    }
+
+    .weight-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-top: 1.1rem;
+    }
+
+    @media (min-width: 700px) {
+      .weight-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .weight-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+    }
+
+    .weight-card strong {
+      display: block;
+      color: #38bdf8;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .weight-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0.18rem 0;
+      color: #ffffff;
+    }
+
+    .weight-desc {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .objectives-row {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .obj-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      font-weight: 650;
+    }
+
+    .obj-badge.is-done {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #10b981;
+      color: #a7f3d0;
+    }
+
+    /* Main Sections & Cards */
+    main {
+      padding: 1.5rem 0 3rem;
+    }
+
+    .section-block {
+      margin-bottom: 1.75rem;
+      scroll-margin-top: 76px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-num {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--border-strong);
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.28rem;
+      line-height: 1.25;
+      color: var(--navy);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .split-grid > *,
+    .grid-2 > * {
+      min-width: 0;
+    }
+
+    @media (min-width: 820px) {
+      .split-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Badges & Callouts */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.22rem 0.62rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 750;
+    }
+
+    .badge-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(37, 99, 235, 0.24); }
+    .badge-mint { background: var(--mint-soft); color: var(--mint); border: 1px solid rgba(5, 150, 105, 0.24); }
+    .badge-coral { background: var(--coral-soft); color: var(--coral); border: 1px solid rgba(225, 29, 72, 0.24); }
+    .badge-navy { background: var(--navy); color: #f8fafc; }
+
+    .callout-blue {
+      border-left: 4px solid var(--blue);
+      background: var(--blue-soft);
+      padding: 0.75rem 0.95rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.9rem;
+    }
+
+    .callout-mint {
+      border-left: 4px solid var(--mint);
+      background: var(--mint-soft);
+      padding: 0.75rem 0.95rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.9rem;
+    }
+
+    .callout-trap {
+      border-left: 4px solid var(--coral);
+      background: var(--coral-soft);
+      padding: 0.75rem 0.95rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.9rem;
+      color: #881337;
+    }
+
+    /* Filter Chips */
+    .filter-row {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .chip {
+      min-height: 40px;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink-soft);
+      font-weight: 650;
+      font-size: 0.84rem;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    /* Dictionary Table */
+    .dict-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 620px;
+    }
+
+    .dict-table th {
+      background: var(--navy);
+      color: #f8fafc;
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
+    }
+
+    .dict-table th:first-child { border-radius: 10px 0 0 0; }
+    .dict-table th:last-child { border-radius: 0 10px 0 0; }
+
+    .dict-table td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .dict-table tr:hover td {
+      background: var(--surface);
+    }
+
+    .kw-code {
+      display: inline-block;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 750;
+      padding: 0.16rem 0.48rem;
+      border-radius: 6px;
+    }
+
+    /* Widget 1: Sentence-to-Equation Translator */
+    .scenario-tabs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .sentence-stage {
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      line-height: 1.8;
+    }
+
+    .frag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 650;
+      font-size: 0.96rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.14s ease;
+    }
+
+    .frag-btn:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .frag-btn.is-anchor {
+      border-color: var(--blue);
+      background: #dbeafe;
+      color: #1e3a8a;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+    }
+
+    .frag-btn.is-selected {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .frag-btn.is-anchor.is-selected {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    .anchor-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.1rem 0.4rem;
+      border-radius: var(--radius-pill);
+      background: var(--blue);
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+
+    .frag-btn.is-selected .anchor-tag {
+      background: #ffffff;
+      color: var(--blue);
+    }
+
+    .equation-console {
+      background: var(--navy);
+      color: #f8fafc;
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      margin-top: 0.85rem;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+    }
+
+    .console-label {
+      font-size: 0.75rem;
+      font-weight: 750;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 0.35rem;
+    }
+
+    .console-eq {
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+
+    /* Controls & Readouts */
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 0.78rem;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .slider-row input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .field-select,
+    .quiz-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      font-size: max(16px, 1rem);
+      color: var(--ink);
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    .readout-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.75rem;
+    }
+
+    .readout-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .readout-val {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .formula-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.9rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0.5rem 0;
+    }
+
+    /* Timeline Pills */
+    .timeline-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+      padding: 0.65rem;
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .tl-node {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tl-op {
+      color: var(--mint);
+      font-weight: 800;
+      font-size: 0.76rem;
+    }
+
+    /* Quiz Cards (Widget 4) */
+    .quiz-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mcq-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      margin: 0.7rem 0;
+    }
+
+    @media (min-width: 520px) {
+      .mcq-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .mcq-btn {
+      min-height: 44px;
+      padding: 0.5rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      font-weight: 650;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .mcq-btn[aria-pressed="true"] {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .feedback-box {
+      margin-top: 0.7rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 650;
+    }
+
+    .fb-ok {
+      background: var(--mint-soft);
+      color: #065f46;
+      border: 1px solid rgba(5, 150, 105, 0.35);
+    }
+
+    .fb-trap {
+      background: var(--coral-soft);
+      color: #881337;
+      border: 1px solid rgba(225, 29, 72, 0.35);
+    }
+
+    /* Collapsible Worked Drawers */
+    details.drawer {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      padding: 0.6rem 0.85rem;
+      margin-top: 0.65rem;
+    }
+
+    details.drawer summary {
+      cursor: pointer;
+      font-weight: 750;
+      color: var(--blue);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    details.drawer[open] summary {
+      color: var(--navy);
+      margin-bottom: 0.45rem;
+    }
+
+    .step-list {
+      margin: 0.45rem 0;
+      padding-left: 1.25rem;
+    }
+
+    .step-list li {
+      margin: 0.35rem 0;
+    }
+
+    .svg-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Print Cheat-Sheet (PDF) Layout */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      .top-bar,
+      .no-print,
+      .scenario-tabs,
+      .filter-row,
+      .slider-row,
+      .mcq-options,
+      .quiz-controls {
+        display: none !important;
+      }
+      .hero-banner {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border-bottom: 2px solid #0f172a;
+        padding: 0.5rem 0 0.75rem;
+      }
+      .hero-lead,
+      .weight-desc,
+      .weight-val,
+      .weight-card strong {
+        color: #0f172a !important;
+      }
+      .card,
+      .quiz-card {
+        box-shadow: none !important;
+        border: 1px solid #94a3b8 !important;
+        break-inside: avoid;
+      }
+      details.drawer {
+        break-inside: avoid;
+      }
+      details.drawer:not([open]) > *:not(summary) {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="nav-group">
+        <a id="back-topic-link" href="index.html" class="btn btn-sm btn-navy" data-i18n="backTopic">← A1-02 Hub</a>
+        <a id="back-central-link" href="../../index.html" class="btn btn-sm btn-navy" data-i18n="backCentral">Central Hub</a>
+      </div>
+
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#dictionary" class="nav-pill" data-i18n="navDict">Dictionary</a>
+        <a href="#skill-1" class="nav-pill" data-i18n="navS1">Skill 1: Anchoring</a>
+        <a href="#skill-2" class="nav-pill" data-i18n="navS2">Skill 2: Price Bridge</a>
+        <a href="#skill-3" class="nav-pill" data-i18n="navS3">Skill 3: Compounding</a>
+        <a href="#practice" class="nav-pill" data-i18n="navPrac">Practice Quiz</a>
+      </nav>
+
+      <div class="nav-group">
+        <span id="hdr-progress-pill" class="progress-pill">0 / 10</span>
+        <button id="btn-lang" type="button" class="btn btn-sm btn-navy" aria-label="Toggle language">EN / 繁中</button>
+        <button id="btn-print" type="button" class="btn btn-sm btn-blue no-print" data-i18n="printPdf">Print Cheat-Sheet (PDF)</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-banner">
+    <div class="container">
+      <span class="hero-eyebrow" data-i18n="heroEyebrow">HKDSE Mathematics Compulsory Part · A1-02</span>
+      <h1 data-i18n="heroTitle">Percentages &amp; Compound Interest: Sentence-to-Equation Studio</h1>
+      <p class="hero-lead" data-i18n="heroLead">
+        Train yourself to decode HKDSE wording into exact algebraic equations instantly — locking in the 100% base anchor, linking Cost–Selling–Marked Price bridges, and converting compounding periods cleanly.
+      </p>
+
+      <div class="weight-grid">
+        <div class="weight-card">
+          <strong data-i18n="w1Title">Paper 1 Section A(1)</strong>
+          <div class="weight-val" data-i18n="w1Val">3 – 5 Marks</div>
+          <div class="weight-desc" data-i18n="w1Desc">Almost every year: percentage comparisons or marked price / cost / profit chains.</div>
+        </div>
+        <div class="weight-card">
+          <strong data-i18n="w2Title">Paper 2 Section A</strong>
+          <div class="weight-val" data-i18n="w2Val">2 – 3 MCQs</div>
+          <div class="weight-desc" data-i18n="w2Desc">Weighted subgroups, successive geometric changes, equal-selling-price &amp; compound interest traps.</div>
+        </div>
+        <div class="weight-card">
+          <strong data-i18n="w3Title">#1 Exam Pitfall</strong>
+          <div class="weight-val" data-i18n="w3Val">Base &amp; Period Drift</div>
+          <div class="weight-desc" data-i18n="w3Desc">Dividing by the wrong 100% anchor or forgetting to scale r%/k and kt together.</div>
+        </div>
+      </div>
+
+      <div class="objectives-row" aria-label="Learning objectives">
+        <span id="obj-1" class="obj-badge" data-i18n="obj1">1. Anchor the 100% Base After "than / from / on"</span>
+        <span id="obj-2" class="obj-badge" data-i18n="obj2">2. Equate Selling Price S Across Cost &amp; Marked Price</span>
+        <span id="obj-3" class="obj-badge" data-i18n="obj3">3. Convert Period Rate r%/k &amp; Clear Exam Traps</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- SECTION 1: CORE TRANSLATION DICTIONARY -->
+    <section id="dictionary" class="section-block" aria-labelledby="dict-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-num">SECTION 01</span>
+          <h2 id="dict-heading" data-i18n="sec1Title">The Core Translation Dictionary (English ⇄ Algebra ⇄ 繁中)</h2>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="filter-row no-print" role="group" aria-label="Dictionary category filter">
+          <button type="button" class="chip dict-filter-btn" data-cat="all" aria-pressed="true" data-i18n="catAll">All (11)</button>
+          <button type="button" class="chip dict-filter-btn" data-cat="base" aria-pressed="false" data-i18n="catBase">Base &amp; Comparison</button>
+          <button type="button" class="chip dict-filter-btn" data-cat="retail" aria-pressed="false" data-i18n="catRetail">Retail Pricing</button>
+          <button type="button" class="chip dict-filter-btn" data-cat="interest" aria-pressed="false" data-i18n="catInterest">Interest &amp; Decay</button>
+        </div>
+
+        <div class="math-scroll">
+          <table class="dict-table">
+            <thead>
+              <tr>
+                <th data-i18n="colEn">English Exam Phrase</th>
+                <th data-i18n="colZh">Traditional Chinese Term</th>
+                <th data-i18n="colOp">Math Operator / Rule</th>
+                <th data-i18n="colEx">Algebraic Translation</th>
+              </tr>
+            </thead>
+            <tbody id="dict-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SKILL 1 & WIDGET 1 -->
+    <section id="skill-1" class="section-block" aria-labelledby="s1-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-num">SECTION 02 · SKILL 1</span>
+          <h2 id="s1-heading" data-i18n="sec2Title">Base Anchoring ("A is x% more/less than B")</h2>
+        </div>
+        <span class="badge badge-blue" data-i18n="widget1Badge">Widget 1: Sentence-to-Equation Translator</span>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="split-grid">
+          <div class="callout-blue">
+            <strong data-i18n="s1RuleTitle">The 100% Anchor Rule:</strong>
+            <div style="margin-top:0.35rem;" data-i18n="s1RuleBody">
+              In English, the quantity immediately following <strong>"than"</strong>, <strong>"from"</strong>, or <strong>"of"</strong> (e.g. "on cost", "on marked price") is ALWAYS the <strong>100% Anchor</strong>! Multiply that anchor by <span class="math">(1 + <i>x</i>%)</span> or <span class="math">(1 &minus; <i>x</i>%)</span>.
+            </div>
+          </div>
+          <div class="callout-trap">
+            <strong data-i18n="s1TrapTitle">Symmetric Comparison Trap:</strong>
+            <div style="margin-top:0.35rem;" data-i18n="s1TrapBody">
+              If <i>P</i> is 25% more than <i>Q</i> (<span class="math"><i>P</i> = 1.25<i>Q</i></span>), <i>Q</i> is NOT 25% less than <i>P</i>! Dividing <span class="math"><span class="frac"><span>0.25<i>Q</i></span><span>1.25<i>Q</i></span></span></span> gives <strong>20% less</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WIDGET 1: Interactive Sentence-to-Equation Translator -->
+      <div class="card">
+        <div class="scenario-tabs no-print" id="w1-scenario-tabs" role="group" aria-label="Sentence scenarios"></div>
+
+        <p style="margin:0 0 0.5rem; font-size:0.86rem; font-weight:700; color:var(--ink-soft);" data-i18n="w1Prompt">
+          Click any sentence fragment below to inspect its algebraic translation and highlight the 100% base anchor:
+        </p>
+
+        <div id="w1-sentence-stage" class="sentence-stage" aria-live="polite"></div>
+
+        <div class="split-grid" style="margin-top:0.85rem;">
+          <div>
+            <div id="w1-token-card" class="callout-blue" style="margin-bottom:0.7rem;"></div>
+            <div id="w1-trap-card" class="callout-trap"></div>
+          </div>
+
+          <div>
+            <div class="equation-console">
+              <div class="console-label" data-i18n="w1ConsoleLbl">Live Algebraic Equation Console</div>
+              <div id="w1-console-eq" class="console-eq math math-scroll"></div>
+              <div id="w1-console-note" style="font-size:0.82rem; color:#cbd5e1; margin-top:0.35rem;"></div>
+            </div>
+            <div class="no-print" style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.65rem;">
+              <button type="button" id="w1-btn-step" class="btn btn-sm btn-blue" data-i18n="w1StepBtn">Step Through Fragments →</button>
+              <button type="button" id="w1-btn-reveal" class="btn btn-sm btn-mint" data-i18n="w1RevealBtn">Reveal Full Equation</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Base-Anchor Customizer -->
+        <div class="card no-print" style="background:var(--surface); margin-top:0.95rem; padding:0.9rem;">
+          <div style="font-size:0.86rem; font-weight:800; color:var(--navy); margin-bottom:0.55rem;" data-i18n="w1CustomTitle">
+            Live Base-Anchor Customizer — Test Any Percentage Sentence
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:0.65rem; align-items:end;">
+            <div>
+              <label for="w1-cust-dir" style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:0.25rem;" data-i18n="w1DirLbl">Comparison Direction</label>
+              <select id="w1-cust-dir" class="field-select">
+                <option value="more">is x% more than (高 x%)</option>
+                <option value="less">is x% less than (低 x%)</option>
+              </select>
+            </div>
+            <div>
+              <label for="w1-cust-pct" style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:700; margin-bottom:0.25rem;">
+                <span data-i18n="w1PctLbl">Percentage (x%)</span>
+                <span id="w1-cust-pct-val" class="num-tabular">20%</span>
+              </label>
+              <input id="w1-cust-pct" type="range" min="5" max="80" step="5" value="20" style="width:100%; min-height:38px; accent-color:var(--blue);">
+            </div>
+            <div>
+              <label for="w1-cust-base" style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:0.25rem;" data-i18n="w1AnchorLbl">100% Anchor Symbol</label>
+              <select id="w1-cust-base" class="field-select">
+                <option value="B">B (Base Quantity 基準量)</option>
+                <option value="C">C (Cost Price 成本)</option>
+                <option value="M">M (Marked Price 標價)</option>
+              </select>
+            </div>
+          </div>
+          <div class="readout-grid" style="margin-top:0.7rem;">
+            <div class="readout-tile">
+              <div class="readout-label" data-i18n="w1ForwardLbl">Forward Equation</div>
+              <div class="readout-val math" id="w1-cust-forward">A = 1.2B</div>
+            </div>
+            <div class="readout-tile">
+              <div class="readout-label" data-i18n="w1ReverseLbl">Reverse Solve for Anchor</div>
+              <div class="readout-val math" id="w1-cust-reverse">B = A / 1.2</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SKILL 2 & WIDGET 2 -->
+    <section id="skill-2" class="section-block" aria-labelledby="s2-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-num">SECTION 03 · SKILL 2</span>
+          <h2 id="s2-heading" data-i18n="sec3Title">Selling Problems Bridge (<span class="math"><i>C</i> &harr; <i>S</i> &harr; <i>M</i></span>)</h2>
+        </div>
+        <span class="badge badge-blue" data-i18n="widget2Badge">Widget 2: Cost–Selling–Marked Price Flow</span>
+      </div>
+
+      <div class="card">
+        <div class="callout-mint" style="margin-bottom:0.9rem;">
+          <strong data-i18n="s2BridgeTitle">The Shared Junction Rule:</strong>
+          <span data-i18n="s2BridgeBody">Selling Price (<i>S</i>) is the ONLY bridge connecting Cost (<i>C</i>) and Marked Price (<i>M</i>):</span>
+          <span class="math" style="font-weight:800; margin-left:0.35rem;"><i>C</i>(1 &plusmn; Profit/Loss%) = <i>S</i> = <i>M</i>(1 &minus; Discount%)</span>.
+        </div>
+
+        <div class="split-grid">
+          <!-- Left: Interactive Bridge SVG + Live Formula -->
+          <div>
+            <div class="svg-wrap math-scroll">
+              <svg id="w2-bridge-svg" viewBox="0 0 680 185" role="img" aria-label="Interactive Cost Selling Marked Price bridge diagram"></svg>
+            </div>
+            <div class="formula-box math-scroll math" id="w2-eq-readout"></div>
+            <div id="w2-trap-readout" class="callout-trap"></div>
+          </div>
+
+          <!-- Right: Sliders & Mode Toggle -->
+          <div class="card no-print" style="background:var(--surface);">
+            <div class="filter-row" role="group" aria-label="Anchor price mode">
+              <button type="button" class="chip w2-mode-btn" data-mode="marked" aria-pressed="true" data-i18n="w2FixMarked">Fix Marked Price (M)</button>
+              <button type="button" class="chip w2-mode-btn" data-mode="cost" aria-pressed="false" data-i18n="w2FixCost">Fix Cost Price (C)</button>
+            </div>
+
+            <div class="slider-row">
+              <label class="slider-label" for="w2-anchor-slider">
+                <span id="w2-anchor-lbl">Marked Price (M)</span>
+                <span id="w2-anchor-val" class="num-tabular">$600</span>
+              </label>
+              <input id="w2-anchor-slider" type="range" min="200" max="2000" step="20" value="600">
+            </div>
+
+            <div class="slider-row">
+              <label class="slider-label" for="w2-profit-slider">
+                <span data-i18n="w2ProfitLbl">Profit (+) / Loss (−) on Cost (%)</span>
+                <span id="w2-profit-val" class="num-tabular">+20%</span>
+              </label>
+              <input id="w2-profit-slider" type="range" min="-40" max="80" step="5" value="20">
+            </div>
+
+            <div class="slider-row">
+              <label class="slider-label" for="w2-discount-slider">
+                <span data-i18n="w2DiscountLbl">Discount on Marked Price (%)</span>
+                <span id="w2-discount-val" class="num-tabular">10%</span>
+              </label>
+              <input id="w2-discount-slider" type="range" min="0" max="60" step="5" value="10">
+            </div>
+
+            <button type="button" id="w2-btn-preset" class="btn btn-sm btn-blue" data-i18n="w2PresetBtn">
+              Load HKDSE Preset (M=$600, −10%, +20%)
+            </button>
+
+            <div class="readout-grid">
+              <div class="readout-tile">
+                <div class="readout-label">Cost [C]</div>
+                <div class="readout-val" id="w2-out-c">$450</div>
+              </div>
+              <div class="readout-tile">
+                <div class="readout-label">Selling Price [S]</div>
+                <div class="readout-val" id="w2-out-s">$540</div>
+              </div>
+              <div class="readout-tile">
+                <div class="readout-label">Marked Price [M]</div>
+                <div class="readout-val" id="w2-out-m">$600</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SKILL 3 & WIDGET 3 -->
+    <section id="skill-3" class="section-block" aria-labelledby="s3-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-num">SECTION 04 · SKILL 3</span>
+          <h2 id="s3-heading" data-i18n="sec4Title">Compounding Period Conversion &amp; Growth Curves</h2>
+        </div>
+        <span class="badge badge-blue" data-i18n="widget3Badge">Widget 3: Period Rate &amp; Curve Generator</span>
+      </div>
+
+      <!-- Formulas Strip -->
+      <div class="grid-2" style="margin-bottom:1rem;">
+        <article class="card">
+          <span class="badge badge-navy" data-i18n="fSimpleTag">Simple Interest</span>
+          <div class="formula-box math math-scroll">
+            <i>I</i> = <i>P</i> &times; <i>r</i>% &times; <i>t</i> &nbsp;&nbsp;|&nbsp;&nbsp; <i>A</i> = <i>P</i>(1 + <i>r</i>% &times; <i>t</i>)
+          </div>
+          <p style="margin:0; font-size:0.86rem; color:var(--ink-soft);" data-i18n="fSimpleNote">
+            Interest grows linearly only on original Principal <i>P</i>. Convert <i>m</i> months to <span class="frac"><span><i>m</i></span><span>12</span></span> years.
+          </p>
+        </article>
+        <article class="card">
+          <span class="badge badge-mint" data-i18n="fCompoundTag">Compound Interest (<i>k</i> Periods/Year)</span>
+          <div class="formula-box math math-scroll">
+            <i>A</i> = <i>P</i>(1 + <span class="frac"><span><i>r</i>%</span><span><i>k</i></span></span>)<sup><i>k</i><i>t</i></sup> &nbsp;&nbsp;|&nbsp;&nbsp; <i>I</i> = <i>A</i> &minus; <i>P</i>
+          </div>
+          <p style="margin:0; font-size:0.86rem; color:var(--ink-soft);" data-i18n="fCompoundNote">
+            Divide annual rate by <i>k</i> and multiply years by <i>k</i>. Keep full precision until the very last rounding step.
+          </p>
+        </article>
+      </div>
+
+      <!-- WIDGET 3: Period Rate, Timeline & Comparison Graph -->
+      <div class="card">
+        <div class="split-grid">
+          <!-- Controls & Readouts -->
+          <div>
+            <div class="slider-row">
+              <label class="slider-label" for="w3-principal">
+                <span data-i18n="w3PrincipalLbl">Principal (P)</span>
+                <span id="w3-principal-val" class="num-tabular">$32,000</span>
+              </label>
+              <input id="w3-principal" type="range" min="5000" max="100000" step="1000" value="32000">
+            </div>
+
+            <div class="slider-row">
+              <label class="slider-label" for="w3-rate">
+                <span data-i18n="w3RateLbl">Annual Rate (r% p.a.)</span>
+                <span id="w3-rate-val" class="num-tabular">6%</span>
+              </label>
+              <input id="w3-rate" type="range" min="2" max="15" step="0.5" value="6">
+            </div>
+
+            <div class="slider-row">
+              <label class="slider-label" for="w3-years">
+                <span data-i18n="w3YearsLbl">Duration t (Years)</span>
+                <span id="w3-years-val" class="num-tabular">2 yrs</span>
+              </label>
+              <input id="w3-years" type="range" min="1" max="10" step="1" value="2">
+            </div>
+
+            <div style="margin-bottom:0.8rem;">
+              <label for="w3-freq-select" style="display:block; font-size:0.88rem; font-weight:700; margin-bottom:0.3rem;" data-i18n="w3FreqLbl">
+                Compounding Frequency (k)
+              </label>
+              <select id="w3-freq-select" class="field-select">
+                <option value="1">Yearly (每年一結 · k = 1)</option>
+                <option value="2">Half-Yearly (每半年一結 · k = 2)</option>
+                <option value="4" selected>Quarterly (每季一結 · k = 4)</option>
+                <option value="12">Monthly (每月一結 · k = 12)</option>
+              </select>
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-tile">
+                <div class="readout-label" data-i18n="w3PeriodRateLbl">Period Rate (r% / k)</div>
+                <div class="readout-val" id="w3-out-prate" style="color:var(--blue);">1.5%</div>
+              </div>
+              <div class="readout-tile">
+                <div class="readout-label" data-i18n="w3PeriodsLbl">Total Periods (n = k × t)</div>
+                <div class="readout-val" id="w3-out-periods" style="color:var(--blue);">8</div>
+              </div>
+              <div class="readout-tile">
+                <div class="readout-label" data-i18n="w3CompAmtLbl">Compound Amount (A)</div>
+                <div class="readout-val" id="w3-out-camt">$36,047.76</div>
+              </div>
+              <div class="readout-tile">
+                <div class="readout-label" data-i18n="w3CompIntLbl">Compound Interest (I_c)</div>
+                <div class="readout-val" id="w3-out-cint" style="color:var(--mint);">$4,047.76</div>
+              </div>
+              <div class="readout-tile">
+                <div class="readout-label" data-i18n="w3SimpIntLbl">Simple Interest (I_s)</div>
+                <div class="readout-val" id="w3-out-sint">$3,840.00</div>
+              </div>
+              <div class="readout-tile">
+                <div class="readout-label" data-i18n="w3BonusLbl">Extra Compound Gain</div>
+                <div class="readout-val" id="w3-out-bonus" style="color:var(--mint);">+$207.76</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Graph & Timeline -->
+          <div>
+            <div class="svg-wrap math-scroll">
+              <svg id="w3-curve-svg" viewBox="0 0 640 260" role="img" aria-label="Simple vs Compound Interest comparison curve"></svg>
+            </div>
+            <div id="w3-timeline" class="timeline-strip" aria-label="Generated compounding timeline"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PRACTICE ARENA, QUIZ & WORKED TRANSLATION DRAWERS -->
+    <section id="practice" class="section-block" aria-labelledby="s5-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-num">SECTION 05 · EXAM ARENA</span>
+          <h2 id="s5-heading" data-i18n="sec5Title">Practice Arena: HKDSE Exam Trap Quiz &amp; Worked Translations</h2>
+        </div>
+        <span class="badge badge-coral" data-i18n="widget4Badge">Widget 4: Answer-First Trap Quiz (6 Qs)</span>
+      </div>
+
+      <div id="w4-quiz-grid" class="grid-2"></div>
+
+      <h3 style="margin:1.35rem 0 0.65rem; color:var(--navy);" data-i18n="workedTitle">
+        Collapsible Worked Translation Drawers (Step-by-Step Sentence → Equation)
+      </h3>
+      <div id="worked-drawers-grid" class="grid-2"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Safe LocalStorage Tracker */
+      const memStore = new Map();
+      const PROGRESS_KEY = 'mathHub_translator_a102';
+      const LANG_KEY = 'mathHub_lang';
+
+      function safeGet(key, fallback = null) {
+        try {
+          if (typeof window.localStorage !== 'undefined') {
+            const val = window.localStorage.getItem(key);
+            if (val !== null) return val;
+          }
+        } catch (_e) {}
+        return memStore.has(key) ? memStore.get(key) : fallback;
+      }
+
+      function safeSet(key, val) {
+        const str = typeof val === 'string' ? val : JSON.stringify(val);
+        memStore.set(key, str);
+        try {
+          if (typeof window.localStorage !== 'undefined') {
+            window.localStorage.setItem(key, str);
+          }
+        } catch (_e) {}
+      }
+
+      function loadState() {
+        try {
+          const parsed = JSON.parse(safeGet(PROGRESS_KEY, '{}') || '{}');
+          return {
+            exploredScenarios: Array.isArray(parsed.exploredScenarios) ? parsed.exploredScenarios : [],
+            usedBridge: Boolean(parsed.usedBridge),
+            usedCompound: Boolean(parsed.usedCompound),
+            solvedQuizIds: Array.isArray(parsed.solvedQuizIds) ? parsed.solvedQuizIds : []
+          };
+        } catch (_e) {
+          return { exploredScenarios: [], usedBridge: false, usedCompound: false, solvedQuizIds: [] };
+        }
+      }
+
+      let state = loadState();
+      function saveState() {
+        safeSet(PROGRESS_KEY, JSON.stringify(state));
+        updateProgressUI();
+      }
+
+      let lang = safeGet(LANG_KEY, 'en') === 'zh' ? 'zh' : 'en';
+      let dictCategory = 'all';
+
+      /* Bilingual UI Dictionary */
+      const UI = {
+        en: {
+          backTopic: '← A1-02 Hub',
+          backCentral: 'Central Hub',
+          navDict: 'Dictionary',
+          navS1: 'Skill 1: Anchoring',
+          navS2: 'Skill 2: Price Bridge',
+          navS3: 'Skill 3: Compounding',
+          navPrac: 'Practice Quiz',
+          printPdf: 'Print Cheat-Sheet (PDF)',
+          heroEyebrow: 'HKDSE Mathematics Compulsory Part · A1-02',
+          heroTitle: 'Percentages & Compound Interest: Sentence-to-Equation Studio',
+          heroLead: 'Train yourself to decode HKDSE wording into exact algebraic equations instantly — locking in the 100% base anchor, linking Cost–Selling–Marked Price bridges, and converting compounding periods cleanly.',
+          w1Title: 'Paper 1 Section A(1)',
+          w1Val: '3 – 5 Marks',
+          w1Desc: 'Almost every year: percentage comparisons or marked price / cost / profit chains.',
+          w2Title: 'Paper 2 Section A',
+          w2Val: '2 – 3 MCQs',
+          w2Desc: 'Weighted subgroups, successive geometric changes, equal-selling-price & compound interest traps.',
+          w3Title: '#1 Exam Pitfall',
+          w3Val: 'Base & Period Drift',
+          w3Desc: 'Dividing by the wrong 100% anchor or forgetting to scale r%/k and kt together.',
+          obj1: '1. Anchor the 100% Base After "than / from / on"',
+          obj2: '2. Equate Selling Price S Across Cost & Marked Price',
+          obj3: '3. Convert Period Rate r%/k & Clear Exam Traps',
+          sec1Title: 'The Core Translation Dictionary (English ⇄ Algebra ⇄ 繁中)',
+          catAll: 'All (11)',
+          catBase: 'Base & Comparison',
+          catRetail: 'Retail Pricing',
+          catInterest: 'Interest & Decay',
+          colEn: 'English Exam Phrase',
+          colZh: 'Traditional Chinese Term',
+          colOp: 'Math Operator / Rule',
+          colEx: 'Algebraic Translation',
+          sec2Title: 'Base Anchoring ("A is x% more/less than B")',
+          widget1Badge: 'Widget 1: Sentence-to-Equation Translator',
+          s1RuleTitle: 'The 100% Anchor Rule:',
+          s1RuleBody: 'In English, the quantity immediately following <strong>"than"</strong>, <strong>"from"</strong>, or <strong>"of"</strong> (e.g. "on cost", "on marked price") is ALWAYS the <strong>100% Anchor</strong>! Multiply that anchor by <span class="math">(1 + <i>x</i>%)</span> or <span class="math">(1 &minus; <i>x</i>%)</span>.',
+          s1TrapTitle: 'Symmetric Comparison Trap:',
+          s1TrapBody: 'If <i>P</i> is 25% more than <i>Q</i> (<span class="math"><i>P</i> = 1.25<i>Q</i></span>), <i>Q</i> is NOT 25% less than <i>P</i>! Dividing <span class="math"><span class="frac"><span>0.25<i>Q</i></span><span>1.25<i>Q</i></span></span></span> gives <strong>20% less</strong>.',
+          w1Prompt: 'Click any sentence fragment below to inspect its algebraic translation and highlight the 100% base anchor:',
+          w1ConsoleLbl: 'Live Algebraic Equation Console',
+          w1StepBtn: 'Step Through Fragments →',
+          w1RevealBtn: 'Reveal Full Equation',
+          w1CustomTitle: 'Live Base-Anchor Customizer — Test Any Percentage Sentence',
+          w1DirLbl: 'Comparison Direction',
+          w1PctLbl: 'Percentage (x%)',
+          w1AnchorLbl: '100% Anchor Symbol',
+          w1ForwardLbl: 'Forward Equation',
+          w1ReverseLbl: 'Reverse Solve for Anchor',
+          sec3Title: 'Selling Problems Bridge (C ↔ S ↔ M)',
+          widget2Badge: 'Widget 2: Cost–Selling–Marked Price Flow',
+          s2BridgeTitle: 'The Shared Junction Rule:',
+          s2BridgeBody: 'Selling Price (<i>S</i>) is the ONLY bridge connecting Cost (<i>C</i>) and Marked Price (<i>M</i>):',
+          w2FixMarked: 'Fix Marked Price (M)',
+          w2FixCost: 'Fix Cost Price (C)',
+          w2ProfitLbl: 'Profit (+) / Loss (−) on Cost (%)',
+          w2DiscountLbl: 'Discount on Marked Price (%)',
+          w2PresetBtn: 'Load HKDSE Preset (M=$600, −10%, +20%)',
+          sec4Title: 'Compounding Period Conversion & Growth Curves',
+          widget3Badge: 'Widget 3: Period Rate & Curve Generator',
+          fSimpleTag: 'Simple Interest',
+          fSimpleNote: 'Interest grows linearly only on original Principal <i>P</i>. Convert <i>m</i> months to <span class="frac"><span><i>m</i></span><span>12</span></span> years.',
+          fCompoundTag: 'Compound Interest (k Periods/Year)',
+          fCompoundNote: 'Divide annual rate by <i>k</i> and multiply years by <i>k</i>. Keep full precision until the very last rounding step.',
+          w3PrincipalLbl: 'Principal (P)',
+          w3RateLbl: 'Annual Rate (r% p.a.)',
+          w3YearsLbl: 'Duration t (Years)',
+          w3FreqLbl: 'Compounding Frequency (k)',
+          w3PeriodRateLbl: 'Period Rate (r% / k)',
+          w3PeriodsLbl: 'Total Periods (n = k × t)',
+          w3CompAmtLbl: 'Compound Amount (A)',
+          w3CompIntLbl: 'Compound Interest (I_c)',
+          w3SimpIntLbl: 'Simple Interest (I_s)',
+          w3BonusLbl: 'Extra Compound Gain',
+          sec5Title: 'Practice Arena: HKDSE Exam Trap Quiz & Worked Translations',
+          widget4Badge: 'Widget 4: Answer-First Trap Quiz (6 Qs)',
+          workedTitle: 'Collapsible Worked Translation Drawers (Step-by-Step Sentence → Equation)',
+          checkAnsBtn: 'Check Answer',
+          showStepsSummary: 'Step-by-Step Equation Translation'
+        },
+        zh: {
+          backTopic: '← 返回 A1-02',
+          backCentral: '總目錄',
+          navDict: '翻譯詞典',
+          navS1: '技巧 1：錨定基準',
+          navS2: '技巧 2：售價橋樑',
+          navS3: '技巧 3：複利換算',
+          navPrac: '實戰測驗',
+          printPdf: '列印精簡筆記 (PDF)',
+          heroEyebrow: 'HKDSE 數學必修部分 · A1-02',
+          heroTitle: '百分數與複利息：英文語句轉代數方程互動教室',
+          heroLead: '訓練將 HKDSE 英文題目字眼即時翻譯成準確代數方程——鎖定「100% 基準錨」、打通「成本－售價－標價」雙橋，並正確換算複利結算期數。',
+          w1Title: '卷一甲部(1)',
+          w1Val: '3 – 5 分',
+          w1Desc: '幾乎每年必考：百分數比較或標價／成本／盈利連環題。',
+          w2Title: '卷二甲部',
+          w2Val: '2 – 3 題選擇題',
+          w2Desc: '加權分組、連續幾何變化、同售價盈虧陷阱及多期複利息。',
+          w3Title: '頭號失分陷阱',
+          w3Val: '基準與期數錯位',
+          w3Desc: '除錯 100% 基準，或忘記同步換算每期利率 r%/k 與總期數 kt。',
+          obj1: '1. 鎖定「than / from / on」後的 100% 基準',
+          obj2: '2. 以售價 S 串聯成本與標價方程',
+          obj3: '3. 換算複利每期利率 r%/k 並避開常見陷阱',
+          sec1Title: '核心翻譯詞典（英文試題用語 ⇄ 代數式 ⇄ 繁中術語）',
+          catAll: '全部 (11)',
+          catBase: '基準與比較',
+          catRetail: '定價與盈虧',
+          catInterest: '利息與折舊',
+          colEn: '英文試題關鍵詞',
+          colZh: '繁體中文數學詞彙',
+          colOp: '數學運算／法則',
+          colEx: '代數式範例',
+          sec2Title: '基準錨定法（"A is x% more/less than B"）',
+          widget1Badge: '互動組件 1：語句轉方程翻譯器',
+          s1RuleTitle: '100% 基準錨定法則：',
+          s1RuleBody: '英文題中緊接在 <strong>"than"</strong>、<strong>"from"</strong> 或 <strong>"of"</strong>（如 "on cost"、"on marked price"）後方的量永遠是 <strong>100% 基準</strong>！將該基準乘以 <span class="math">(1 + <i>x</i>%)</span> 或 <span class="math">(1 &minus; <i>x</i>%)</span>。',
+          s1TrapTitle: '對稱比較陷阱：',
+          s1TrapBody: '若 <i>P</i> 比 <i>Q</i> 高 25%（<span class="math"><i>P</i> = 1.25<i>Q</i></span>），<i>Q</i> 絕不是比 <i>P</i> 低 25%！計算 <span class="math"><span class="frac"><span>0.25<i>Q</i></span><span>1.25<i>Q</i></span></span></span> 實為 <strong>低 20%</strong>。',
+          w1Prompt: '點擊下方任意英文句子片段，即時查看對應代數翻譯並標亮 100% 基準錨：',
+          w1ConsoleLbl: '即時翻譯代數方程控制台',
+          w1StepBtn: '逐步拆解片段 →',
+          w1RevealBtn: '顯示完整方程',
+          w1CustomTitle: '即時基準自訂模擬器 — 測試任意百分數語句',
+          w1DirLbl: '比較方向',
+          w1PctLbl: '百分率 (x%)',
+          w1AnchorLbl: '100% 基準符號',
+          w1ForwardLbl: '順向方程',
+          w1ReverseLbl: '逆求基準方程',
+          sec3Title: '買賣售價雙橋法（C ↔ S ↔ M）',
+          widget2Badge: '互動組件 2：成本－售價－標價流程圖',
+          s2BridgeTitle: '共享橋樑法則：',
+          s2BridgeBody: '售價 (<i>S</i>) 是唯一連接成本 (<i>C</i>) 與標價 (<i>M</i>) 的橋樑：',
+          w2FixMarked: '固定標價 (M)',
+          w2FixCost: '固定成本 (C)',
+          w2ProfitLbl: '按成本計算之盈(+)／虧(−)率 (%)',
+          w2DiscountLbl: '按標價計算之折扣率 (%)',
+          w2PresetBtn: '載入 HKDSE 經典例題 (M=$600, −10%, +20%)',
+          sec4Title: '複利結算期數換算與增長曲線',
+          widget3Badge: '互動組件 3：每期利率與時間軸生成器',
+          fSimpleTag: '單利息 Simple Interest',
+          fSimpleNote: '利息只按原本金 <i>P</i> 線性增長。若年期為 <i>m</i> 個月，須先換算為 <span class="frac"><span><i>m</i></span><span>12</span></span> 年。',
+          fCompoundTag: '複利息（每年結算 k 次）',
+          fCompoundNote: '年利率除以 <i>k</i>，年期乘以 <i>k</i>。計算次方時保留全小數位，最後一步才捨入。',
+          w3PrincipalLbl: '本金 (P)',
+          w3RateLbl: '年利率 (r% p.a.)',
+          w3YearsLbl: '年期 t (年)',
+          w3FreqLbl: '複利結算頻率 (k)',
+          w3PeriodRateLbl: '每期利率 (r% / k)',
+          w3PeriodsLbl: '總期數 (n = k × t)',
+          w3CompAmtLbl: '複利本利和 (A)',
+          w3CompIntLbl: '複利息 (I_c)',
+          w3SimpIntLbl: '單利息 (I_s)',
+          w3BonusLbl: '複利額外收益',
+          sec5Title: '實戰練習場：HKDSE 陷阱測驗與分步翻譯卡片',
+          widget4Badge: '互動組件 4：先答題後解析測驗 (6 題)',
+          workedTitle: '可展開分步翻譯精解（英文語句 → 代數方程）',
+          checkAnsBtn: '核對答案',
+          showStepsSummary: '分步語句轉方程詳解'
+        }
+      };
+
+      function t(k) {
+        return (UI[lang] && UI[lang][k]) || UI.en[k] || k;
+      }
+
+      /* Section 1: Dictionary Data */
+      const DICT_ROWS = [
+        { cat: 'base', en: '"is" / "becomes" / "is equal to"', zh: '「是」／「相等於」', op: '<span class="math">=</span>', ex: '<span class="math"><i>A</i> = ...</span>' },
+        { cat: 'base', en: '"than [B]" / "from [Old]"', zh: '「比 [B]」／「由 [原值]」', op: '<span class="badge badge-blue">100% Anchor</span>', ex: 'Denominator / Base = <span class="math"><i>B</i></span>' },
+        { cat: 'base', en: '"<i>x</i>% more than <i>B</i>"', zh: '「比 <i>B</i> 多 <i>x</i>%」', op: '<span class="math">&times; (1 + <i>x</i>%)</span>', ex: '<span class="math"><i>A</i> = <i>B</i>(1 + <i>x</i>%)</span>' },
+        { cat: 'base', en: '"<i>x</i>% less / fewer than <i>B</i>"', zh: '「比 <i>B</i> 少 <i>x</i>%」', op: '<span class="math">&times; (1 &minus; <i>x</i>%)</span>', ex: '<span class="math"><i>A</i> = <i>B</i>(1 &minus; <i>x</i>%)</span>' },
+        { cat: 'retail', en: '"profit of <i>p</i>% (on cost <i>C</i>)"', zh: '「盈利 <i>p</i>%（按成本）」', op: '<span class="math"><i>C</i> &times; (1 + <i>p</i>%)</span>', ex: '<span class="math"><i>S</i> = <i>C</i>(1 + <i>p</i>%)</span>' },
+        { cat: 'retail', en: '"loss of <i>l</i>% (on cost <i>C</i>)"', zh: '「虧蝕 <i>l</i>%（按成本）」', op: '<span class="math"><i>C</i> &times; (1 &minus; <i>l</i>%)</span>', ex: '<span class="math"><i>S</i> = <i>C</i>(1 &minus; <i>l</i>%)</span>' },
+        { cat: 'retail', en: '"discount of <i>d</i>% on marked price <i>M</i>"', zh: '「按標價 <i>M</i> 打 (100&minus;<i>d</i>)% 折」', op: '<span class="math"><i>M</i> &times; (1 &minus; <i>d</i>%)</span>', ex: '<span class="math"><i>S</i> = <i>M</i>(1 &minus; <i>d</i>%)</span>' },
+        { cat: 'retail', en: '"marked <i>p</i>% above cost <i>C</i>"', zh: '「標價比成本高 <i>p</i>%」', op: '<span class="math"><i>C</i> &times; (1 + <i>p</i>%)</span>', ex: '<span class="math"><i>M</i> = <i>C</i>(1 + <i>p</i>%)</span>' },
+        { cat: 'interest', en: '"simple interest <i>r</i>% p.a. for <i>t</i> years"', zh: '「年利率 <i>r</i>% 單利息存 <i>t</i> 年」', op: '<span class="math"><i>P</i> &times; <i>r</i>% &times; <i>t</i></span>', ex: '<span class="math"><i>I</i> = <i>P</i><i>r</i>%<i>t</i></span>' },
+        { cat: 'interest', en: '"compounded <i>k</i> times/yr for <i>t</i> years"', zh: '「每年複利 <i>k</i> 次共 <i>t</i> 年」', op: '<span class="math">rate = <span class="frac"><span><i>r</i>%</span><span><i>k</i></span></span>, &nbsp;<i>n</i> = <i>k</i><i>t</i></span>', ex: '<span class="math"><i>A</i> = <i>P</i>(1 + <span class="frac"><span><i>r</i>%</span><span><i>k</i></span></span>)<sup><i>k</i><i>t</i></sup></span>' },
+        { cat: 'interest', en: '"depreciates by <i>r</i>% each year for <i>n</i> years"', zh: '「每年折舊 <i>r</i>% 共 <i>n</i> 年」', op: '<span class="math">&times; (1 &minus; <i>r</i>%)<sup><i>n</i></sup></span>', ex: '<span class="math"><i>V</i> = <i>V</i><sub>0</sub>(1 &minus; <i>r</i>%)<sup><i>n</i></sup></span>' }
+      ];
+
+      function renderDictionary() {
+        const tbody = document.getElementById('dict-tbody');
+        tbody.innerHTML = '';
+        DICT_ROWS.filter((r) => dictCategory === 'all' || r.cat === dictCategory).forEach((row) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><span class="kw-code">${row.en}</span></td>
+            <td>${row.zh}</td>
+            <td>${row.op}</td>
+            <td>${row.ex}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      /* Widget 1: Interactive Sentence-to-Equation Translator */
+      const W1_SCENARIOS = [
+        {
+          id: 'less',
+          label: { en: 'is 20% less than', zh: '低 20%' },
+          fragments: [
+            {
+              text: 'The weight of Box A',
+              isAnchor: false,
+              meaning: { en: 'Target subject → assign variable <i>A</i>.', zh: '目標主語 → 設變數為 <i>A</i>。' },
+              math: '<i>A</i>'
+            },
+            {
+              text: 'is 20% less than',
+              isAnchor: false,
+              meaning: { en: '"is" becomes =; "20% less" becomes multiplier × (1 − 20%) = × 0.8.', zh: '「is」轉為 =；「少 20%」轉為乘數 × (1 − 20%) = × 0.8。' },
+              math: '= (1 &minus; 20%) &times;'
+            },
+            {
+              text: 'Box B',
+              isAnchor: true,
+              meaning: { en: '⚓ 100% BASE ANCHOR! Immediately follows "than" → assign <i>B</i> = 100%.', zh: '⚓ 100% 基準錨！緊接在 "than" 後面 → 設 <i>B</i> 為基準 100%。' },
+              math: '<i>B</i>'
+            }
+          ],
+          fullEq: '<i>A</i> = <i>B</i>(1 &minus; 20%) = 0.8<i>B</i>',
+          note: { en: 'To solve backward for B when A is known: B = A ÷ 0.8 = 1.25A (B is 25% more than A!).', zh: '已知 A 逆求 B 時：B = A ÷ 0.8 = 1.25A（B 比 A 高 25%！）。' },
+          trap: { en: 'Never say "B is 20% more than A"! A × 1.20 ≠ B.', zh: '切勿說「B 比 A 高 20%」！A × 1.20 ≠ B。' }
+        },
+        {
+          id: 'more',
+          label: { en: 'is 35% more than', zh: '高 35%' },
+          fragments: [
+            {
+              text: 'Adult runners (A)',
+              isAnchor: false,
+              meaning: { en: 'Target variable <i>A</i>.', zh: '目標變數 <i>A</i>。' },
+              math: '<i>A</i>'
+            },
+            {
+              text: 'is 35% more than',
+              isAnchor: false,
+              meaning: { en: '"is" becomes =; "35% more" becomes × (1 + 35%) = × 1.35.', zh: '「is」轉為 =；「多 35%」轉為 × (1 + 35%) = × 1.35。' },
+              math: '= 1.35 &times;'
+            },
+            {
+              text: 'student runners (s)',
+              isAnchor: true,
+              meaning: { en: '⚓ 100% BASE ANCHOR after "than" → let <i>s</i> be 100%.', zh: '⚓ 緊接 "than" 的 100% 基準錨 → 設 <i>s</i> 為 100%。' },
+              math: '<i>s</i>'
+            },
+            {
+              text: ', and their difference is 56',
+              isAnchor: false,
+              meaning: { en: 'Difference translates to 1.35<i>s</i> − <i>s</i> = 56 → 0.35<i>s</i> = 56.', zh: '兩者相差即 1.35<i>s</i> − <i>s</i> = 56 → 0.35<i>s</i> = 56。' },
+              math: '1.35<i>s</i> &minus; <i>s</i> = 56'
+            }
+          ],
+          fullEq: '<i>A</i> = 1.35<i>s</i>, &nbsp; 1.35<i>s</i> &minus; <i>s</i> = 56 &rArr; <i>s</i> = 160, &nbsp; <i>A</i> = 216',
+          note: { en: 'HKDSE Question Q5: Always check whether the question asks for the anchor s (160) or target A (216).', zh: '對應題目 Q5：最後務必核對題目問基準 s (160) 還是成人數目 A (216)。' },
+          trap: { en: 'Stopping at s = 160 instead of computing A = 160 × 1.35 = 216!', zh: '算出 s = 160 就停筆，忘記再求 <i>A</i> = 216！' }
+        },
+        {
+          id: 'discount',
+          label: { en: 'discount of 15% on marked price', zh: '按標價 15% 折扣' },
+          fragments: [
+            {
+              text: 'Selling price (S)',
+              isAnchor: false,
+              meaning: { en: 'Final transaction price paid by customer → <i>S</i>.', zh: '顧客實際支付的售價 → <i>S</i>。' },
+              math: '<i>S</i>'
+            },
+            {
+              text: 'is sold at a discount of 15%',
+              isAnchor: false,
+              meaning: { en: 'Discount reduces price by 15% → multiply by (1 − 15%) = 0.85.', zh: '折扣減去 15% → 乘以 (1 − 15%) = 0.85。' },
+              math: '= (1 &minus; 15%) &times;'
+            },
+            {
+              text: 'on marked price ($640)',
+              isAnchor: true,
+              meaning: { en: '⚓ 100% BASE ANCHOR! "on marked price" means <i>M</i> ($640) is 100%.', zh: '⚓ 100% 基準錨！「按標價」即以標價 <i>M</i> ($640) 作 100%。' },
+              math: '<i>M</i>'
+            }
+          ],
+          fullEq: '<i>S</i> = <i>M</i>(1 &minus; 15%) = $640 &times; 0.85 = $544',
+          note: { en: 'Reverse Discount Rule: If S is known instead, divide S by (1 − 15%) = 0.85 to recover M.', zh: '逆求標價法則：若已知售價 S，須將 S 除以 (1 − 15%) = 0.85 還原標價 M。' },
+          trap: { en: 'Discount % NEVER acts on Cost Price C — it ALWAYS acts on Marked Price M.', zh: '折扣百分率絕非以成本 C 作基準，永遠以標價 M 作 100%！' }
+        },
+        {
+          id: 'profit',
+          label: { en: 'profit of 20% on cost', zh: '按成本獲利 20%' },
+          fragments: [
+            {
+              text: 'Selling price (S)',
+              isAnchor: false,
+              meaning: { en: 'Selling price bridges Cost and Marked Price.', zh: '售價 S 連接成本與標價。' },
+              math: '<i>S</i>'
+            },
+            {
+              text: 'yields a profit of 20%',
+              isAnchor: false,
+              meaning: { en: 'Profit adds 20% → multiply by (1 + 20%) = 1.2.', zh: '盈利加 20% → 乘以 (1 + 20%) = 1.2。' },
+              math: '= 1.2 &times;'
+            },
+            {
+              text: 'on cost (C)',
+              isAnchor: true,
+              meaning: { en: '⚓ 100% BASE ANCHOR! Profit% & Loss% ALWAYS use Cost <i>C</i> as 100%.', zh: '⚓ 100% 基準錨！盈虧百分率永遠以成本 <i>C</i> 為 100%。' },
+              math: '<i>C</i>'
+            }
+          ],
+          fullEq: '<i>S</i> = <i>C</i>(1 + 20%) = 1.2<i>C</i> &rArr; <i>C</i> = <span class="frac"><span><i>S</i></span><span>1.2</span></span>',
+          note: { en: 'When S = $540 (from M = $600 at 10% off), C = $540 ÷ 1.2 = $450.', zh: '當售價 S = $540，成本 C = $540 ÷ 1.2 = $450。' },
+          trap: { en: 'Multiplying $540 by 0.8 ($432) instead of dividing by 1.2 ($450)!', zh: '誤把 $540 × 0.8 得 $432，正確應除以 1.2 得 $450！' }
+        },
+        {
+          id: 'quarterly',
+          label: { en: 'compounded quarterly for 3 years', zh: '每季複利 3 年' },
+          fragments: [
+            {
+              text: 'Principal $P at 8% p.a.',
+              isAnchor: true,
+              meaning: { en: '⚓ INITIAL BASE <i>P</i> (100% starting capital); nominal annual rate <i>r</i>% = 8%.', zh: '⚓ 初始本金 <i>P</i>；名義年利率 <i>r</i>% = 8%。' },
+              math: '<i>P</i>'
+            },
+            {
+              text: 'compounded quarterly',
+              isAnchor: false,
+              meaning: { en: 'Quarterly means <i>k</i> = 4 periods/yr → period rate = <span class="frac"><span>8%</span><span>4</span></span> = 2%.', zh: '每季複利即 <i>k</i> = 4 → 每期利率 = <span class="frac"><span>8%</span><span>4</span></span> = 2%。' },
+              math: '(1 + <span class="frac"><span>8%</span><span>4</span></span>)'
+            },
+            {
+              text: 'for 3 years',
+              isAnchor: false,
+              meaning: { en: 'Total compounding periods <i>n</i> = <i>k</i> × <i>t</i> = 4 × 3 = 12.', zh: '總複利期數 <i>n</i> = <i>k</i> × <i>t</i> = 4 × 3 = 12。' },
+              math: '<sup>4 &times; 3</sup> = <sup>12</sup>'
+            }
+          ],
+          fullEq: '<i>A</i> = <i>P</i>(1 + 2%)<sup>12</sup>, &nbsp; <i>I</i> = <i>A</i> &minus; <i>P</i>',
+          note: { en: 'Scale rate DOWN (÷k) and scale period count UP (×k) together!', zh: '記住口訣：利率除 k、期數乘 k，兩者必須同步轉換！' },
+          trap: { en: 'Forgetting to divide 8% by 4, or using exponent 3 instead of 12.', zh: '忘記將年利率除以 4，或次方錯用 3 年而非 12 季！' }
+        },
+        {
+          id: 'depreciate',
+          label: { en: 'depreciates by 20% each year', zh: '每年折舊 20%' },
+          fragments: [
+            {
+              text: 'Original van value (V)',
+              isAnchor: true,
+              meaning: { en: '⚓ INITIAL BASE <i>V</i> (Year 0 value).', zh: '⚓ 初始價值 <i>V</i>（第 0 年新車價）。' },
+              math: '<i>V</i>'
+            },
+            {
+              text: 'depreciates by 20% each year',
+              isAnchor: false,
+              meaning: { en: 'Each year keeps (1 − 20%) = 0.8 of the previous year’s value.', zh: '每年只保留上一年價值的 (1 − 20%) = 0.8 倍。' },
+              math: '&times; (1 &minus; 20%)'
+            },
+            {
+              text: 'for 3 years to $153 600',
+              isAnchor: false,
+              meaning: { en: 'Apply 0.8 three times: <i>V</i> × 0.8<sup>3</sup> = 153 600 → 0.512<i>V</i> = 153 600.', zh: '連續乘以三次 0.8：<i>V</i> × 0.8<sup>3</sup> = 153 600 → 0.512<i>V</i> = 153 600。' },
+              math: '<sup>3</sup> = 153 600'
+            }
+          ],
+          fullEq: '<i>V</i>(0.8)<sup>3</sup> = 153 600 &rArr; <i>V</i> = <span class="frac"><span>153 600</span><span>0.512</span></span> = $300 000',
+          note: { en: 'HKDSE Question Q12: Percentage depreciation compounds multiplicatively, never linearly.', zh: '對應題目 Q12：按固定百分率折舊屬於指數連乘，絕非直線扣減。' },
+          trap: { en: 'Using 1 − 3 × 20% = 0.40 (getting $384 000) instead of 0.8³ = 0.512!', zh: '誤用線性折舊 1 − 60% = 40%（得 $384 000），應為 0.8³ = 0.512！' }
+        }
+      ];
+
+      let w1Idx = 0;
+      let w1FragIdx = 0;
+      let w1ShowFull = false;
+
+      function renderW1() {
+        const tabs = document.getElementById('w1-scenario-tabs');
+        tabs.innerHTML = '';
+        W1_SCENARIOS.forEach((sc, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip';
+          btn.setAttribute('aria-pressed', idx === w1Idx ? 'true' : 'false');
+          btn.textContent = sc.label[lang];
+          btn.addEventListener('click', () => {
+            w1Idx = idx;
+            w1FragIdx = 0;
+            w1ShowFull = false;
+            if (!state.exploredScenarios.includes(sc.id)) {
+              state.exploredScenarios.push(sc.id);
+              saveState();
+            }
+            renderW1();
+          });
+          tabs.appendChild(btn);
+        });
+
+        const sc = W1_SCENARIOS[w1Idx];
+        if (!state.exploredScenarios.includes(sc.id)) {
+          state.exploredScenarios.push(sc.id);
+          saveState();
+        }
+
+        const stage = document.getElementById('w1-sentence-stage');
+        stage.innerHTML = '';
+        sc.fragments.forEach((frag, fIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'frag-btn';
+          if (frag.isAnchor) btn.classList.add('is-anchor');
+          if (fIdx === w1FragIdx) btn.classList.add('is-selected');
+          btn.textContent = frag.text;
+          if (frag.isAnchor) {
+            const tag = document.createElement('span');
+            tag.className = 'anchor-tag';
+            tag.textContent = lang === 'zh' ? '⚓ 100% 基準' : '⚓ 100% BASE';
+            btn.appendChild(tag);
+          }
+          btn.addEventListener('click', () => {
+            w1FragIdx = fIdx;
+            w1ShowFull = false;
+            renderW1();
+          });
+          stage.appendChild(btn);
+        });
+
+        const activeFrag = sc.fragments[w1FragIdx] || sc.fragments[0];
+        document.getElementById('w1-token-card').innerHTML = `
+          <div><strong>${activeFrag.text}</strong></div>
+          <div style="margin-top:0.25rem;">${activeFrag.meaning[lang]}</div>
+          <div style="margin-top:0.3rem; font-weight:750;" class="math">&rarr; ${activeFrag.math}</div>
+        `;
+        document.getElementById('w1-trap-card').innerHTML = `<strong>${lang === 'zh' ? '常見陷阱：' : 'Exam Trap:'}</strong> ${sc.trap[lang]}`;
+
+        const partialEq = sc.fragments.slice(0, w1FragIdx + 1).map((f) => f.math).join(' ');
+        document.getElementById('w1-console-eq').innerHTML = w1ShowFull ? sc.fullEq : partialEq;
+        document.getElementById('w1-console-note').textContent = sc.note[lang];
+      }
+
+      function updateW1Customizer() {
+        const dir = document.getElementById('w1-cust-dir').value;
+        const pct = Number(document.getElementById('w1-cust-pct').value);
+        const sym = document.getElementById('w1-cust-base').value;
+        const factor = dir === 'more' ? (1 + pct / 100) : (1 - pct / 100);
+        const fStr = Number(factor.toFixed(2));
+        document.getElementById('w1-cust-pct-val').textContent = `${pct}%`;
+        document.getElementById('w1-cust-forward').innerHTML = `<i>A</i> = ${fStr}<i>${sym}</i>`;
+        document.getElementById('w1-cust-reverse').innerHTML = `<i>${sym}</i> = <span class="frac"><span><i>A</i></span><span>${fStr}</span></span>`;
+      }
+
+      /* Widget 2: Cost-Selling-Marked Price Bridge SVG */
+      function svgEl(tag, attrs = {}, text = null) {
+        const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          node.setAttribute(k, String(v));
+        }
+        if (text !== null) node.textContent = text;
+        return node;
+      }
+
+      let w2Mode = 'marked';
+
+      function updateW2() {
+        const anchorVal = Number(document.getElementById('w2-anchor-slider').value);
+        const profitPct = Number(document.getElementById('w2-profit-slider').value);
+        const discountPct = Number(document.getElementById('w2-discount-slider').value);
+
+        const pMult = Math.max(0.1, 1 + profitPct / 100);
+        const dMult = Math.max(0.1, 1 - discountPct / 100);
+
+        let cost, selling, marked;
+        if (w2Mode === 'marked') {
+          marked = anchorVal;
+          selling = marked * dMult;
+          cost = selling / pMult;
+        } else {
+          cost = anchorVal;
+          selling = cost * pMult;
+          marked = selling / dMult;
+        }
+
+        const fmt = (n) => `$${Number(n.toFixed(2)).toLocaleString('en-US')}`;
+        document.getElementById('w2-anchor-lbl').textContent = w2Mode === 'marked'
+          ? (lang === 'zh' ? '標價 (M)' : 'Marked Price (M)')
+          : (lang === 'zh' ? '成本 (C)' : 'Cost Price (C)');
+        document.getElementById('w2-anchor-val').textContent = fmt(anchorVal);
+        document.getElementById('w2-profit-val').textContent = `${profitPct >= 0 ? '+' : '−'}${Math.abs(profitPct)}%`;
+        document.getElementById('w2-discount-val').textContent = `${discountPct}%`;
+
+        document.getElementById('w2-out-c').textContent = fmt(cost);
+        document.getElementById('w2-out-s').textContent = fmt(selling);
+        document.getElementById('w2-out-m').textContent = fmt(marked);
+
+        // Render 3-node SVG bridge
+        const svg = document.getElementById('w2-bridge-svg');
+        svg.innerHTML = '';
+        svg.appendChild(svgEl('rect', { x: 2, y: 2, width: 676, height: 181, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1.2 }));
+
+        const isProfit = profitPct >= 0;
+        const pColor = isProfit ? '#059669' : '#e11d48';
+        const pBg = isProfit ? '#ecfdf5' : '#fff1f2';
+
+        // Cost Box
+        svg.appendChild(svgEl('rect', { x: 18, y: 42, width: 160, height: 96, rx: 12, fill: pBg, stroke: pColor, 'stroke-width': 2 }));
+        svg.appendChild(svgEl('text', { x: 98, y: 69, 'text-anchor': 'middle', fill: '#475569', 'font-size': 12.5, 'font-weight': 700 }, 'Cost [C]'));
+        svg.appendChild(svgEl('text', { x: 98, y: 102, 'text-anchor': 'middle', fill: pColor, 'font-size': 20, 'font-weight': 800 }, fmt(cost)));
+        svg.appendChild(svgEl('text', { x: 98, y: 124, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 11, 'font-weight': 700 }, '100% Profit Base'));
+
+        // Selling Box
+        svg.appendChild(svgEl('rect', { x: 260, y: 34, width: 160, height: 112, rx: 12, fill: '#0f172a', stroke: '#38bdf8', 'stroke-width': 2.2 }));
+        svg.appendChild(svgEl('text', { x: 340, y: 64, 'text-anchor': 'middle', fill: '#38bdf8', 'font-size': 12.5, 'font-weight': 750 }, 'Selling Price [S]'));
+        svg.appendChild(svgEl('text', { x: 340, y: 100, 'text-anchor': 'middle', fill: '#6ee7b7', 'font-size': 21, 'font-weight': 800 }, fmt(selling)));
+        svg.appendChild(svgEl('text', { x: 340, y: 125, 'text-anchor': 'middle', fill: '#cbd5e1', 'font-size': 11, 'font-weight': 700 }, 'Shared Bridge'));
+
+        // Marked Box
+        svg.appendChild(svgEl('rect', { x: 502, y: 42, width: 160, height: 96, rx: 12, fill: '#eff6ff', stroke: '#2563eb', 'stroke-width': 2 }));
+        svg.appendChild(svgEl('text', { x: 582, y: 69, 'text-anchor': 'middle', fill: '#475569', 'font-size': 12.5, 'font-weight': 700 }, 'Marked Price [M]'));
+        svg.appendChild(svgEl('text', { x: 582, y: 102, 'text-anchor': 'middle', fill: '#2563eb', 'font-size': 20, 'font-weight': 800 }, fmt(marked)));
+        svg.appendChild(svgEl('text', { x: 582, y: 124, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 11, 'font-weight': 700 }, '100% Discount Base'));
+
+        // Arrow C -> S
+        svg.appendChild(svgEl('line', { x1: 180, y1: 90, x2: 249, y2: 90, stroke: pColor, 'stroke-width': 2.5 }));
+        svg.appendChild(svgEl('polygon', { points: '257,90 247,85 247,95', fill: pColor }));
+        svg.appendChild(svgEl('text', { x: 218, y: 76, 'text-anchor': 'middle', fill: pColor, 'font-size': 12, 'font-weight': 800 }, `${profitPct >= 0 ? '+' : '−'}${Math.abs(profitPct)}%`));
+
+        // Arrow M -> S (pointing left)
+        svg.appendChild(svgEl('line', { x1: 500, y1: 90, x2: 431, y2: 90, stroke: '#2563eb', 'stroke-width': 2.5 }));
+        svg.appendChild(svgEl('polygon', { points: '423,90 433,85 433,95', fill: '#2563eb' }));
+        svg.appendChild(svgEl('text', { x: 462, y: 76, 'text-anchor': 'middle', fill: '#2563eb', 'font-size': 12, 'font-weight': 800 }, `−${discountPct}%`));
+
+        // Live Bridge Equations
+        const eqHost = document.getElementById('w2-eq-readout');
+        if (w2Mode === 'marked') {
+          eqHost.innerHTML = `
+            <i>S</i> = ${fmt(marked)} &times; ${Number(dMult.toFixed(2))} = <strong>${fmt(selling)}</strong>
+            &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
+            <i>C</i> = <span class="frac"><span>${fmt(selling)}</span><span>${Number(pMult.toFixed(2))}</span></span> = <strong>${fmt(cost)}</strong>
+          `;
+        } else {
+          eqHost.innerHTML = `
+            <i>S</i> = ${fmt(cost)} &times; ${Number(pMult.toFixed(2))} = <strong>${fmt(selling)}</strong>
+            &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
+            <i>M</i> = <span class="frac"><span>${fmt(selling)}</span><span>${Number(dMult.toFixed(2))}</span></span> = <strong>${fmt(marked)}</strong>
+          `;
+        }
+
+        const markupPct = cost > 0 ? ((marked - cost) / cost) * 100 : 0;
+        document.getElementById('w2-trap-readout').innerHTML = lang === 'zh'
+          ? `<strong>基準提醒：</strong> 標價比成本高 <strong>+${markupPct.toFixed(1)}%</strong>，折扣為 <strong>−${discountPct}%</strong>（按 M 計），實際盈虧為 <strong>${profitPct >= 0 ? '+' : '−'}${Math.abs(profitPct)}%</strong>（按 C 計）——兩者絕不可直接相減！`
+          : `<strong>Base Check:</strong> Markup on Cost is <strong>+${markupPct.toFixed(1)}%</strong> and Discount on Marked Price is <strong>−${discountPct}%</strong>, giving true Profit/Loss <strong>${profitPct >= 0 ? '+' : '−'}${Math.abs(profitPct)}%</strong> on Cost — never subtract percentages across different bases!`;
+      }
+
+      /* Widget 3: Compound Period Rate, Timeline & Comparison Curve SVG */
+      function updateW3() {
+        const P = Number(document.getElementById('w3-principal').value);
+        const r = Number(document.getElementById('w3-rate').value);
+        const tYrs = Number(document.getElementById('w3-years').value);
+        const k = Number(document.getElementById('w3-freq-select').value);
+
+        const pRate = r / k;
+        const n = k * tYrs;
+        const cAmt = P * Math.pow(1 + pRate / 100, n);
+        const cInt = cAmt - P;
+        const sInt = P * (r / 100) * tYrs;
+        const sAmt = P + sInt;
+        const bonus = cInt - sInt;
+
+        const fmtUsd = (v) => `$${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        document.getElementById('w3-principal-val').textContent = `$${P.toLocaleString('en-US')}`;
+        document.getElementById('w3-rate-val').textContent = `${r}%`;
+        document.getElementById('w3-years-val').textContent = lang === 'zh' ? `${tYrs} 年` : `${tYrs} yrs`;
+
+        document.getElementById('w3-out-prate').textContent = `${Number(pRate.toFixed(4))}%`;
+        document.getElementById('w3-out-periods').textContent = `${n}`;
+        document.getElementById('w3-out-camt').textContent = fmtUsd(cAmt);
+        document.getElementById('w3-out-cint').textContent = fmtUsd(cInt);
+        document.getElementById('w3-out-sint').textContent = fmtUsd(sInt);
+        document.getElementById('w3-out-bonus').textContent = `+${fmtUsd(bonus)}`;
+
+        // Timeline strip
+        const tl = document.getElementById('w3-timeline');
+        tl.innerHTML = '';
+        const multStr = `×(1 + ${Number(pRate.toFixed(4))}%)`;
+        const showCount = Math.min(n, 6);
+        for (let i = 0; i <= showCount; i += 1) {
+          if (i > 0) {
+            const op = document.createElement('span');
+            op.className = 'tl-op';
+            op.textContent = multStr;
+            tl.appendChild(op);
+          }
+          const node = document.createElement('span');
+          node.className = 'tl-node';
+          const valAt = P * Math.pow(1 + pRate / 100, i);
+          node.textContent = i === 0 ? `P₀: $${P.toLocaleString('en-US')}` : `P${i}: $${Math.round(valAt).toLocaleString('en-US')}`;
+          tl.appendChild(node);
+        }
+        if (n > 6) {
+          const dots = document.createElement('span');
+          dots.className = 'tl-op';
+          dots.textContent = `… (${n - 6} more periods) …`;
+          const endNode = document.createElement('span');
+          endNode.className = 'tl-node';
+          endNode.style.borderColor = '#059669';
+          endNode.style.color = '#059669';
+          endNode.textContent = `P${n}: $${Math.round(cAmt).toLocaleString('en-US')}`;
+          tl.append(dots, endNode);
+        }
+
+        // Comparison Curve SVG (Simple vs Compound)
+        const svg = document.getElementById('w3-curve-svg');
+        svg.innerHTML = '';
+        const padL = 68, padR = 168, padT = 26, padB = 38;
+        const W = 640, H = 260;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const minY = P;
+        const maxY = Math.max(cAmt * 1.04, sAmt * 1.04, P * 1.05);
+        const xFor = (yr) => padL + (yr / tYrs) * plotW;
+        const yFor = (val) => padT + plotH - ((val - minY) / (maxY - minY)) * plotH;
+
+        svg.appendChild(svgEl('rect', { x: 2, y: 2, width: W - 4, height: H - 4, rx: 12, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1 }));
+
+        // Horizontal Grid & Y-axis ticks (3 steps)
+        for (let g = 0; g <= 3; g += 1) {
+          const frac = g / 3;
+          const val = minY + frac * (maxY - minY);
+          const gy = yFor(val);
+          svg.appendChild(svgEl('line', { x1: padL, y1: gy, x2: padL + plotW, y2: gy, stroke: '#e2e8f0', 'stroke-width': 1 }));
+          svg.appendChild(svgEl('text', { x: padL - 8, y: gy + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': 11, 'font-weight': 650 }, `$${Math.round(val).toLocaleString('en-US')}`));
+        }
+
+        // Axes
+        svg.appendChild(svgEl('line', { x1: padL, y1: padT, x2: padL, y2: padT + plotH, stroke: '#334155', 'stroke-width': 1.5 }));
+        svg.appendChild(svgEl('line', { x1: padL, y1: padT + plotH, x2: padL + plotW, y2: padT + plotH, stroke: '#334155', 'stroke-width': 1.5 }));
+
+        // X-axis year ticks
+        const xStep = tYrs <= 6 ? 1 : 2;
+        for (let yr = 0; yr <= tYrs; yr += xStep) {
+          const tx = xFor(yr);
+          svg.appendChild(svgEl('text', { x: tx, y: padT + plotH + 18, 'text-anchor': 'middle', fill: '#475569', 'font-size': 11, 'font-weight': 700 }, `Yr ${yr}`));
+        }
+
+        // Sample points along curves
+        const samples = Math.max(20, tYrs * 6);
+        const compPts = [];
+        const simpPts = [];
+        for (let s = 0; s <= samples; s += 1) {
+          const yr = (s / samples) * tYrs;
+          const cx = xFor(yr);
+          const cVal = P * Math.pow(1 + pRate / 100, k * yr);
+          const sVal = P * (1 + (r / 100) * yr);
+          compPts.push([cx, yFor(cVal)]);
+          simpPts.push([cx, yFor(sVal)]);
+        }
+
+        // Advantage Shaded Polygon
+        const areaPts = [...compPts, ...simpPts.slice().reverse()].map((pt) => `${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(' ');
+        svg.appendChild(svgEl('polygon', { points: areaPts, fill: 'rgba(16, 185, 129, 0.16)' }));
+
+        // Simple Interest Line
+        svg.appendChild(svgEl('polyline', {
+          points: simpPts.map((pt) => `${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(' '),
+          fill: 'none', stroke: '#2563eb', 'stroke-width': 2.5, 'stroke-dasharray': '6 4'
+        }));
+
+        // Compound Interest Curve
+        svg.appendChild(svgEl('polyline', {
+          points: compPts.map((pt) => `${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(' '),
+          fill: 'none', stroke: '#059669', 'stroke-width': 3
+        }));
+
+        // Endpoint Dots & Labels (prevent overlap between Compound and Simple labels)
+        const endX = xFor(tYrs);
+        const endCY = yFor(cAmt);
+        let endSY = yFor(sAmt);
+        svg.appendChild(svgEl('circle', { cx: endX, cy: endCY, r: 5, fill: '#059669', stroke: '#ffffff', 'stroke-width': 2 }));
+        svg.appendChild(svgEl('circle', { cx: endX, cy: endSY, r: 4.5, fill: '#2563eb', stroke: '#ffffff', 'stroke-width': 2 }));
+
+        const labelCY = Math.max(20, endCY - 4);
+        let labelSY = endSY + 12;
+        if (labelSY - labelCY < 22) labelSY = labelCY + 24;
+
+        svg.appendChild(svgEl('text', { x: endX + 10, y: labelCY, fill: '#059669', 'font-size': 11, 'font-weight': 800 }, `Compound: $${Math.round(cAmt).toLocaleString('en-US')}`));
+        svg.appendChild(svgEl('text', { x: endX + 10, y: labelSY, fill: '#2563eb', 'font-size': 11, 'font-weight': 750 }, `Simple: $${Math.round(sAmt).toLocaleString('en-US')}`));
+      }
+
+      /* Widget 4: Answer-First HKDSE Exam Trap Quiz (6 Questions) */
+      const QUIZ_QUESTIONS = [
+        {
+          id: 'TQ1',
+          type: 'mcq',
+          tag: 'Paper 2 MCQ · Base Anchor',
+          prompt: {
+            en: 'The weight of Box <i>P</i> is 60% more than the weight of Box <i>Q</i>. By what percentage is Box <i>Q</i> lighter than Box <i>P</i>?',
+            zh: '箱子 <i>P</i> 的重量比箱子 <i>Q</i> 重 60%。問箱子 <i>Q</i> 比箱子 <i>P</i> 輕百分之幾？'
+          },
+          options: [
+            { key: 'A', label: 'A. 60%' },
+            { key: 'B', label: 'B. 40%' },
+            { key: 'C', label: 'C. 37.5%' },
+            { key: 'D', label: 'D. 36%' }
+          ],
+          correctKey: 'C',
+          trapByKey: {
+            A: { en: 'Base-Switch Trap! "60% more than Q" uses Q (100) as base, whereas "lighter than P" uses P (160) as base.', zh: '基準切換陷阱！以 Q (100) 為基準高 60%，但比較誰比 P (160) 輕時分母必須是 160！' },
+            B: { en: 'Check the denominator: 60 ÷ 160 = 0.375 = 37.5%, not 40%.', zh: '請檢查分母：60 ÷ 160 = 0.375 = 37.5%，並非 40%。' },
+            D: { en: 'Notice 60 ÷ 160 = 3/8 = 37.5%.', zh: '計算 60 ÷ 160 = 3/8 = 37.5%。' }
+          },
+          steps: [
+            'Let Box <i>Q</i> = 100 units &rArr; Box <i>P</i> = 100(1 + 60%) = 160 units.',
+            'Percentage lighter than <i>P</i> = <span class="frac"><span>160 &minus; 100</span><span>160</span></span> &times; 100% = <strong>37.5%</strong>.'
+          ]
+        },
+        {
+          id: 'TQ2',
+          type: 'short',
+          tag: 'Paper 1 A(1) · Price Bridge',
+          prompt: {
+            en: 'A wireless keyboard is marked at $600 and sold at a discount of 10%. If the shop makes a profit of 20%, find the cost (in $).',
+            zh: '一個無線鍵盤標價為 $600，現以 10% 折扣售出。若商店賺取 20% 盈利，求該鍵盤的成本（以 $ 表示）。'
+          },
+          accepted: ['450', '$450', 'hk$450'],
+          traps: {
+            '432': { en: 'Reverse-Percentage Trap! You multiplied Selling Price ($540) by 0.8 instead of dividing by 1.2.', zh: '逆向陷阱！你把售價 $540 乘以 0.8（得 $432），應除以 1.2 得 $450！' },
+            '540': { en: '$540 is the Selling Price! Now divide $540 by (1 + 20%) = 1.2 to recover Cost.', zh: '$540 只是售價！請把 $540 除以 1.2 求成本。' }
+          },
+          fallbackTrap: { en: 'Use Selling Price as bridge: S = $600 × 0.9 = $540, then C = $540 ÷ 1.2.', zh: '先求售價 S = $600 × 0.9 = $540，再計算成本 C = $540 ÷ 1.2。' },
+          steps: [
+            'Selling price <i>S</i> = $600 &times; (1 &minus; 10%) = $540.',
+            'Cost <i>C</i> = <span class="frac"><span>$540</span><span>1 + 20%</span></span> = <span class="frac"><span>$540</span><span>1.2</span></span> = <strong>$450</strong>.'
+          ]
+        },
+        {
+          id: 'TQ3',
+          type: 'mcq',
+          tag: 'Paper 2 MCQ · Equal Selling Price',
+          prompt: {
+            en: 'Two pairs of headphones are sold for $1920 each. The store gains 20% on one and loses 20% on the other. Find the overall percentage change.',
+            zh: '商店以每副 $1920 售出兩副耳機，其中一副獲利 20%，另一副虧蝕 20%。求兩宗交易的整體百分變化。'
+          },
+          options: [
+            { key: 'A', label: 'A. 0% (No gain no loss)' },
+            { key: 'B', label: 'B. Loss of 4% (−4%)' },
+            { key: 'C', label: 'C. Gain of 4% (+4%)' },
+            { key: 'D', label: 'D. Loss of 8% (−8%)' }
+          ],
+          correctKey: 'B',
+          trapByKey: {
+            A: { en: 'Equal-Selling-Price Trap! The two items had DIFFERENT costs ($1600 vs $2400), so +20% and −20% do not cancel!', zh: '同售價陷阱！兩副耳機成本不同（$1600 與 $2400），+20% 與 −20% 並不會互相抵銷！' },
+            C: { en: 'Total cost ($4000) exceeds total selling price ($3840), so it is a net LOSS.', zh: '總成本（$4000）高於總售價（$3840），故整體為虧蝕。' },
+            D: { en: 'Loss is $160 out of Total Cost $4000: 160 ÷ 4000 = 4%.', zh: '虧蝕 $160 須除以總成本 $4000：160 ÷ 4000 = 4%。' }
+          },
+          steps: [
+            'Cost<sub>1</sub> = <span class="frac"><span>1920</span><span>1.2</span></span> = $1600; Cost<sub>2</sub> = <span class="frac"><span>1920</span><span>0.8</span></span> = $2400 &rArr; Total Cost = $4000.',
+            'Total Selling = $3840 &rArr; Change = <span class="frac"><span>3840 &minus; 4000</span><span>4000</span></span> &times; 100% = <strong>&minus;4% (Loss of 4%)</strong>.'
+          ]
+        },
+        {
+          id: 'TQ4',
+          type: 'short',
+          tag: 'Paper 1 A(1) · Quarterly Compounding',
+          prompt: {
+            en: 'A sum of $32 000 is deposited at 6% p.a. for 2 years, compounded quarterly. Find the compound interest earned (correct to the nearest dollar).',
+            zh: '把 $32 000 以年利率 6% 投資 2 年，每季複利一次。求所得複利息（準確至最接近的元）。'
+          },
+          accepted: ['4048', '$4048', 'hk$4048'],
+          traps: {
+            '36048': { en: 'Amount vs. Interest Trap! $36 048 is the Total Amount A — subtract Principal $32 000!', zh: '本利和陷阱！$36 048 是本利和 A，題目只求利息 I = A − $32 000！' },
+            '3840': { en: '$3840 is Simple Interest. Use quarterly rate 1.5% for 8 periods: 32000(1.015^8 − 1).', zh: '$3840 是單利息！須以每季利率 1.5% 計 8 期複利。' },
+            '4047': { en: 'Rounding Trap! $4047.7628... rounds UP to $4048.', zh: '捨入陷阱！$4047.7628... 應四捨五入為 $4048！' }
+          },
+          fallbackTrap: { en: 'Quarterly k=4: period rate = 1.5%, periods n = 8, I = 32000(1.015⁸ − 1).', zh: '每季 k=4：每期 1.5%、共 8 期，I = 32000(1.015⁸ − 1)。' },
+          steps: [
+            'Quarterly rate = <span class="frac"><span>6%</span><span>4</span></span> = 1.5%; quarters <i>n</i> = 2 &times; 4 = 8.',
+            '<i>A</i> = $32 000 &times; (1.015)<sup>8</sup> &approx; $36 047.7628 &rArr; <i>I</i> = <strong>$4048</strong>.'
+          ]
+        },
+        {
+          id: 'TQ5',
+          type: 'mcq',
+          tag: 'Paper 2 MCQ · Weighted Subgroups',
+          prompt: {
+            en: 'In a club, 60% of members are adults and the rest are juniors. If 45% of adults and 70% of juniors play badminton, find the overall percentage who play badminton.',
+            zh: '某學會 60% 會員為成人，其餘為青少年。若 45% 成人及 70% 青少年打羽毛球，求打羽毛球會員的整體百分率。'
+          },
+          options: [
+            { key: 'A', label: 'A. 57.5%' },
+            { key: 'B', label: 'B. 55%' },
+            { key: 'C', label: 'C. 52.5%' },
+            { key: 'D', label: 'D. 45%' }
+          ],
+          correctKey: 'B',
+          trapByKey: {
+            A: { en: 'Unweighted Average Trap! (45% + 70%) ÷ 2 = 57.5% assumes 50%/50% split instead of 60%/40%.', zh: '無加權陷阱！(45% + 70%) ÷ 2 錯當成人與青少年各佔 50%！' },
+            C: { en: 'Check weights: 60% × 45% = 27%, and 40% × 70% = 28% → 27% + 28% = 55%.', zh: '核對加權乘積：60% × 45% = 27%，40% × 70% = 28%，相加為 55%。' },
+            D: { en: 'Combine both adult and junior groups: 0.6(45%) + 0.4(70%) = 55%.', zh: '必須同時計入成人與青少年兩組：0.6(45%) + 0.4(70%) = 55%。' }
+          },
+          steps: [
+            'Juniors share = 100% &minus; 60% = 40%.',
+            'Overall % = 60% &times; 45% + 40% &times; 70% = 27% + 28% = <strong>55%</strong>.'
+          ]
+        },
+        {
+          id: 'TQ6',
+          type: 'short',
+          tag: 'Paper 1 A(1) · Reverse Depreciation',
+          prompt: {
+            en: 'A delivery van depreciates by 20% each year. After 3 years, its value drops to $153 600. Find its original value (in $).',
+            zh: '一輛貨車每年折舊 20%。3 年後其價值跌至 $153 600。求該貨車原本的價值（以 $ 表示）。'
+          },
+          accepted: ['300000', '$300000', 'hk$300000'],
+          traps: {
+            '384000': { en: 'Linear Depreciation Trap! 1 − 3 × 20% = 0.40 is wrong — compound depreciation uses 0.8³ = 0.512.', zh: '線性折舊陷阱！不可直接減 60%！複利折舊應除以 0.8³ = 0.512。' },
+            '245760': { en: 'Only divided by 0.8 once? Divide $153 600 by 0.8³ = 0.512.', zh: '只除以 0.8 一次？3 年折舊須除以 0.8³ = 0.512！' }
+          },
+          fallbackTrap: { en: 'Set up V × (1 − 20%)³ = 153 600, so V = 153 600 ÷ 0.512.', zh: '列式 V × (1 − 20%)³ = 153 600，故 V = 153 600 ÷ 0.512。' },
+          steps: [
+            'Let original value be $<i>V</i>: <i>V</i> &times; (1 &minus; 20%)<sup>3</sup> = 153 600 &rArr; 0.512<i>V</i> = 153 600.',
+            '<i>V</i> = <span class="frac"><span>153 600</span><span>0.512</span></span> = <strong>$300 000</strong>.'
+          ]
+        }
+      ];
+
+      function normalizeAnswer(raw) {
+        return String(raw ?? '')
+          .normalize('NFKC')
+          .trim()
+          .toLowerCase()
+          .replace(/[−–—]/g, '-')
+          .replace(/[\s,]+/g, '')
+          .replace(/hk\$|hkd|\$/g, '')
+          .replace(/^\+/, '');
+      }
+
+      const quizSelections = {};
+
+      function renderQuiz() {
+        const grid = document.getElementById('w4-quiz-grid');
+        grid.innerHTML = '';
+
+        QUIZ_QUESTIONS.forEach((q, idx) => {
+          const card = document.createElement('article');
+          card.className = 'quiz-card';
+          card.setAttribute('data-quiz-id', q.id);
+
+          const isSolved = state.solvedQuizIds.includes(q.id);
+          const head = document.createElement('div');
+          head.style.display = 'flex';
+          head.style.justifyContent = 'space-between';
+          head.style.alignItems = 'center';
+          head.style.gap = '0.5rem';
+          head.style.flexWrap = 'wrap';
+          head.innerHTML = `
+            <span class="badge badge-navy">${q.id} · ${q.tag}</span>
+            ${isSolved ? '<span class="badge badge-mint">✓ Solved</span>' : ''}
+          `;
+
+          const prompt = document.createElement('p');
+          prompt.style.fontWeight = '650';
+          prompt.style.margin = '0.65rem 0';
+          prompt.innerHTML = q.prompt[lang];
+
+          card.append(head, prompt);
+
+          const fb = document.createElement('div');
+          fb.className = 'feedback-box hidden';
+
+          const drawer = document.createElement('details');
+          drawer.className = 'drawer';
+          const sum = document.createElement('summary');
+          sum.textContent = t('showStepsSummary');
+          const ol = document.createElement('ol');
+          ol.className = 'step-list';
+          q.steps.forEach((st) => {
+            const li = document.createElement('li');
+            li.innerHTML = st;
+            ol.appendChild(li);
+          });
+          drawer.append(sum, ol);
+
+          if (q.type === 'mcq') {
+            const optsWrap = document.createElement('div');
+            optsWrap.className = 'mcq-options no-print';
+            q.options.forEach((opt) => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'mcq-btn';
+              btn.textContent = opt.label;
+              btn.setAttribute('aria-pressed', quizSelections[q.id] === opt.key ? 'true' : 'false');
+              btn.addEventListener('click', () => {
+                quizSelections[q.id] = opt.key;
+                optsWrap.querySelectorAll('.mcq-btn').forEach((b) => {
+                  b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+                });
+                if (opt.key === q.correctKey) {
+                  fb.className = 'feedback-box fb-ok';
+                  fb.textContent = lang === 'zh' ? '✓ 完全正確！請看下方方程解析。' : '✓ Exact! Review the algebraic translation below.';
+                  fb.classList.remove('hidden');
+                  drawer.open = true;
+                  if (!state.solvedQuizIds.includes(q.id)) {
+                    state.solvedQuizIds.push(q.id);
+                    saveState();
+                    renderQuiz();
+                  }
+                } else {
+                  fb.className = 'feedback-box fb-trap';
+                  fb.textContent = (q.trapByKey[opt.key] && q.trapByKey[opt.key][lang]) || '';
+                  fb.classList.remove('hidden');
+                }
+              });
+              optsWrap.appendChild(btn);
+            });
+            card.appendChild(optsWrap);
+          } else {
+            const form = document.createElement('form');
+            form.className = 'quiz-controls no-print';
+            form.style.display = 'flex';
+            form.style.gap = '0.5rem';
+            form.style.flexWrap = 'wrap';
+            form.innerHTML = `
+              <label for="qi-${idx}" class="sr-only">${q.id} answer</label>
+              <input id="qi-${idx}" class="quiz-input" type="text" placeholder="Enter value (e.g. 450)" style="flex:1; min-width:160px;">
+              <button type="submit" class="btn btn-blue">${t('checkAnsBtn')}</button>
+            `;
+            const inp = form.querySelector('input');
+            inp.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' && (e.isComposing || e.keyCode === 229)) e.preventDefault();
+            });
+            form.addEventListener('submit', (e) => {
+              e.preventDefault();
+              const norm = normalizeAnswer(inp.value);
+              const okList = q.accepted.map(normalizeAnswer);
+              if (okList.includes(norm)) {
+                fb.className = 'feedback-box fb-ok';
+                fb.textContent = lang === 'zh' ? '✓ 完全正確！' : '✓ Spot on! Exact equation match.';
+                fb.classList.remove('hidden');
+                drawer.open = true;
+                if (!state.solvedQuizIds.includes(q.id)) {
+                  state.solvedQuizIds.push(q.id);
+                  saveState();
+                  renderQuiz();
+                }
+              } else {
+                const trapMsg = (q.traps && q.traps[norm] && q.traps[norm][lang]) || q.fallbackTrap[lang];
+                fb.className = 'feedback-box fb-trap';
+                fb.textContent = trapMsg;
+                fb.classList.remove('hidden');
+              }
+            });
+            card.appendChild(form);
+          }
+
+          card.append(fb, drawer);
+          grid.appendChild(card);
+        });
+      }
+
+      /* Worked Translation Cards */
+      const WORKED_CARDS = [
+        {
+          title: { en: 'Worked Translation 1 · Reverse Comparison (Q5)', zh: '翻譯精解 1 · 逆向百分數比較 (Q5)' },
+          sentence: '"Adult runners is 35% more than student runners; difference is 56."',
+          steps: [
+            '"than student runners" &rarr; Anchor <i>s</i> = 100%.',
+            '"35% more than <i>s</i>" &rarr; <i>A</i> = 1.35<i>s</i>.',
+            '1.35<i>s</i> &minus; <i>s</i> = 56 &rArr; 0.35<i>s</i> = 56 &rArr; <i>s</i> = 160 &rArr; <i>A</i> = <strong>216</strong>.'
+          ]
+        },
+        {
+          title: { en: 'Worked Translation 2 · Selling Bridge (Q30)', zh: '翻譯精解 2 · 售價橋樑方程 (Q30)' },
+          sentence: '"Cost $800, sold at 20% discount on M, making 30% profit."',
+          steps: [
+            '"30% profit on cost" &rarr; <i>S</i> = $800 &times; (1 + 30%) = $1040.',
+            '"20% discount on M" &rarr; <i>M</i> &times; (1 &minus; 20%) = $1040.',
+            '<i>M</i> = <span class="frac"><span>1040</span><span>0.8</span></span> = <strong>$1300</strong>.'
+          ]
+        },
+        {
+          title: { en: 'Worked Translation 3 · Weighted Subgroup Solve (Q42)', zh: '翻譯精解 3 · 加權分組反求 (Q42)' },
+          sentence: '"54% work remotely; 60% are engineers (50% remote); y% of rest work remotely."',
+          steps: [
+            '"the rest" &rarr; 100% &minus; 60% = 40%.',
+            'Weighted equation: 60%(50%) + 40%(<i>y</i>%) = 54%.',
+            '30% + 0.4<i>y</i>% = 54% &rArr; 0.4<i>y</i> = 24 &rArr; <strong><i>y</i> = 60</strong>.'
+          ]
+        },
+        {
+          title: { en: 'Worked Translation 4 · Reverse Compound Principal (Q51)', zh: '翻譯精解 4 · 複利逆求本金 (Q51)' },
+          sentence: '"$P at 10% p.a. for 2 yrs compounded half-yearly gives $60 000."',
+          steps: [
+            '"compounded half-yearly" (<i>k</i> = 2) &rArr; rate = 5%, periods = 2 &times; 2 = 4.',
+            'Equation: <i>P</i> &times; (1 + 5%)<sup>4</sup> = 60 000.',
+            '<i>P</i> = <span class="frac"><span>60 000</span><span>1.05<sup>4</sup></span></span> = 49 362.148... &approx; <strong>49 362</strong>.'
+          ]
+        }
+      ];
+
+      function renderWorkedDrawers() {
+        const grid = document.getElementById('worked-drawers-grid');
+        grid.innerHTML = '';
+        WORKED_CARDS.forEach((wc, idx) => {
+          const card = document.createElement('article');
+          card.className = 'card';
+          card.innerHTML = `
+            <span class="badge badge-blue">Case ${idx + 1}</span>
+            <h4 style="margin:0.4rem 0 0.25rem;">${wc.title[lang]}</h4>
+            <p style="margin:0 0 0.45rem; font-size:0.86rem; color:var(--ink-soft); font-style:italic;">${wc.sentence}</p>
+            <details class="drawer">
+              <summary>${t('showStepsSummary')}</summary>
+              <ol class="step-list">${wc.steps.map((s) => `<li>${s}</li>`).join('')}</ol>
+            </details>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      /* Progress & I18N Updates */
+      function updateProgressUI() {
+        const s1Score = Math.min(2, state.exploredScenarios.length);
+        const wScore = (state.usedBridge ? 1 : 0) + (state.usedCompound ? 1 : 0);
+        const qScore = Math.min(6, state.solvedQuizIds.length);
+        const total = s1Score + wScore + qScore;
+
+        document.getElementById('hdr-progress-pill').textContent = `${total} / 10`;
+        document.getElementById('obj-1').classList.toggle('is-done', s1Score >= 2);
+        document.getElementById('obj-2').classList.toggle('is-done', wScore >= 2);
+        document.getElementById('obj-3').classList.toggle('is-done', qScore >= 4);
+      }
+
+      function applyI18n() {
+        document.documentElement.lang = lang === 'zh' ? 'zh-HK' : 'en';
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (['s1RuleBody', 's1TrapBody', 's2BridgeBody', 'fSimpleNote', 'fCompoundNote'].includes(k)) {
+            el.innerHTML = t(k);
+          } else {
+            el.textContent = t(k);
+          }
+        });
+        document.getElementById('btn-lang').textContent = lang === 'en' ? 'EN / 繁中' : '繁中 / EN';
+        renderDictionary();
+        renderW1();
+        updateW1Customizer();
+        updateW2();
+        updateW3();
+        renderQuiz();
+        renderWorkedDrawers();
+        updateProgressUI();
+      }
+
+      /* Event Listeners */
+      document.getElementById('btn-lang').addEventListener('click', () => {
+        lang = lang === 'en' ? 'zh' : 'en';
+        safeSet(LANG_KEY, lang);
+        applyI18n();
+      });
+
+      document.getElementById('btn-print').addEventListener('click', () => {
+        document.querySelectorAll('details.drawer').forEach((d) => { d.open = true; });
+        window.print();
+      });
+
+      document.querySelectorAll('.dict-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          dictCategory = btn.getAttribute('data-cat') || 'all';
+          document.querySelectorAll('.dict-filter-btn').forEach((b) => {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          renderDictionary();
+        });
+      });
+
+      document.getElementById('w1-btn-step').addEventListener('click', () => {
+        const sc = W1_SCENARIOS[w1Idx];
+        w1FragIdx = (w1FragIdx + 1) % sc.fragments.length;
+        w1ShowFull = false;
+        renderW1();
+      });
+
+      document.getElementById('w1-btn-reveal').addEventListener('click', () => {
+        w1ShowFull = true;
+        renderW1();
+      });
+
+      ['w1-cust-dir', 'w1-cust-pct', 'w1-cust-base'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateW1Customizer);
+        document.getElementById(id).addEventListener('change', updateW1Customizer);
+      });
+
+      document.querySelectorAll('.w2-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          w2Mode = btn.getAttribute('data-mode') || 'marked';
+          document.querySelectorAll('.w2-mode-btn').forEach((b) => {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          state.usedBridge = true;
+          saveState();
+          updateW2();
+        });
+      });
+
+      ['w2-anchor-slider', 'w2-profit-slider', 'w2-discount-slider'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', () => {
+          state.usedBridge = true;
+          saveState();
+          updateW2();
+        });
+      });
+
+      document.getElementById('w2-btn-preset').addEventListener('click', () => {
+        w2Mode = 'marked';
+        document.querySelectorAll('.w2-mode-btn').forEach((b) => {
+          b.setAttribute('aria-pressed', b.getAttribute('data-mode') === 'marked' ? 'true' : 'false');
+        });
+        document.getElementById('w2-anchor-slider').value = '600';
+        document.getElementById('w2-profit-slider').value = '20';
+        document.getElementById('w2-discount-slider').value = '10';
+        state.usedBridge = true;
+        saveState();
+        updateW2();
+      });
+
+      ['w3-principal', 'w3-rate', 'w3-years', 'w3-freq-select'].forEach((id) => {
+        const evt = id === 'w3-freq-select' ? 'change' : 'input';
+        document.getElementById(id).addEventListener(evt, () => {
+          state.usedCompound = true;
+          saveState();
+          updateW3();
+        });
+      });
+
+      applyI18n();
+    })();
+  </script>
+</body>
+</html>
