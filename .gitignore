@@ -1,0 +1,7 @@
+*.pdf
+*.docx
+*.pptx
+*.xlsx
+raw-sources/
+.DS_Store
+node_modules/

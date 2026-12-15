@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>HKDSE Math Section A(1) Revision Hub | 香港中學文憑試數學甲部(1)溫習平台</title>
+  <meta name="description" content="Zero-build bilingual HKDSE Mathematics Section A(1) Revision Hub with interactive notes, explorers, and the Boutique Ledger mastery game.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%239d174d'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='14' font-weight='bold'%3EA1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/hub.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">A(1)</div>
+        <div>
+          <h1 class="brand-title" data-i18n="hubTitle">HKDSE Math Section A(1) Hub</h1>
+          <p class="brand-sub" data-i18n="hubSub">8 Core Topics · Interactive Notes &amp; Boutique Ledger</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-profile" type="button" class="pill-btn xp-pill" aria-haspopup="dialog">
+          <span id="hdr-rank-badge">Lv.1</span>
+          <span>·</span>
+          <span id="hdr-xp">0 XP</span>
+        </button>
+        <button id="btn-lang" type="button" class="pill-btn" aria-label="Switch language">
+          EN / 繁中
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card" aria-labelledby="hero-heading">
+      <span class="status-badge badge-rose" data-i18n="heroBadge">HKDSE Paper 1 · Section A(1) Focus</span>
+      <h2 id="hero-heading" data-i18n="heroHeading">Master Every Foundation Mark with Clarity &amp; Style</h2>
+      <p class="lead" data-i18n="heroLead">
+        Build exam fluency across all 8 revised Section A(1) topics. Explore step-by-step sub-skills, pure HTML formulas, progressive hints, and our 3-level Boutique Ledger challenge — all saved safely on your device.
+      </p>
+    </section>
+
+    <section class="toolbar" aria-label="Search and filter topics">
+      <label for="topic-search" class="sr-only" data-i18n="searchLabel">Search Section A(1) topics</label>
+      <input id="topic-search" class="search-input" type="search" autocomplete="off" placeholder="Search topic code, title, or skill (e.g. A1-02, compound interest, indices)...">
+      <div class="filter-row" role="group" aria-label="Topic filters">
+        <button type="button" class="filter-chip" data-filter="all" aria-pressed="true" data-i18n="filterAll">All (8)</button>
+        <button type="button" class="filter-chip" data-filter="active" aria-pressed="false" data-i18n="filterActive">Active</button>
+        <button type="button" class="filter-chip" data-filter="algebra" aria-pressed="false" data-i18n="filterAlgebra">Algebra</button>
+        <button type="button" class="filter-chip" data-filter="finance" aria-pressed="false" data-i18n="filterFinance">Finance</button>
+        <button type="button" class="filter-chip" data-filter="geometry" aria-pressed="false" data-i18n="filterGeometry">Geometry</button>
+        <button type="button" class="filter-chip" data-filter="data" aria-pressed="false" data-i18n="filterData">Data &amp; Chance</button>
+      </div>
+    </section>
+
+    <section id="topics-grid" class="topics-grid" aria-live="polite"></section>
+    <p id="empty-state" class="card hidden" data-i18n="emptyState">No topics match your search or filter. Try clearing the search box.</p>
+  </main>
+
+  <dialog id="profile-dialog" class="hub-dialog" aria-labelledby="profile-dialog-title">
+    <div class="dialog-head">
+      <h2 id="profile-dialog-title" data-i18n="profileTitle">Player Profile &amp; Leaderboard</h2>
+      <button type="button" id="btn-close-profile" class="btn btn-sm" aria-label="Close dialog">✕</button>
+    </div>
+
+    <div class="card" style="background: var(--surface); margin-bottom: 0.9rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+        <div>
+          <div style="font-size:0.82rem; color:var(--ink-soft);" data-i18n="currentRankLabel">Current Rank</div>
+          <strong id="dlg-rank-text" style="font-size:1.08rem; color:var(--rose);">Lv.1 Boutique Apprentice</strong>
+        </div>
+        <span id="dlg-xp-text" class="status-badge badge-lilac num-tabular">0 XP</span>
+      </div>
+      <div class="progress-wrap" style="margin-top:0.65rem;">
+        <div class="progress-meta">
+          <span data-i18n="nextRankLabel">Next Rank Progress</span>
+          <span id="dlg-next-xp" class="num-tabular">0 / 60 XP</span>
+        </div>
+        <div class="progress-track">
+          <div id="dlg-xp-bar" class="progress-fill" style="width:0%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <form id="profile-name-form" novalidate style="margin-bottom: 1rem;">
+      <label for="profile-name-input" style="display:block; font-weight:700; margin-bottom:0.35rem;" data-i18n="nameLabel">
+        Classroom Display Name (2–16 chars)
+      </label>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <input id="profile-name-input" class="dialog-input" type="text" maxlength="16" placeholder="e.g. Chloe Chan or 陳小敏" style="flex:1; min-width:180px;">
+        <button type="submit" class="btn btn-primary" data-i18n="saveNameBtn">Save Name</button>
+      </div>
+      <p id="profile-name-msg" style="margin:0.4rem 0 0; font-size:0.85rem; min-height:1.2em;"></p>
+    </form>
+
+    <div>
+      <h3 style="margin:0 0 0.5rem; font-size:0.98rem;" data-i18n="leaderboardTitle">Recent Round Records</h3>
+      <div id="leaderboard-wrap" class="math-scroll"></div>
+    </div>
+
+    <div style="margin-top:1rem; padding-top:0.75rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+      <button type="button" id="btn-reset-request" class="btn btn-sm" data-i18n="resetBtn">Reset Local Progress</button>
+      <div id="reset-confirm-box" class="hidden" style="display:flex; align-items:center; gap:0.4rem;">
+        <span style="font-size:0.82rem; color:var(--danger); font-weight:700;" data-i18n="resetConfirmQ">Clear all XP &amp; records?</span>
+        <button type="button" id="btn-reset-confirm" class="btn btn-sm btn-primary" data-i18n="confirmYes">Confirm</button>
+        <button type="button" id="btn-reset-cancel" class="btn btn-sm" data-i18n="cancelNo">Cancel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="assets/progress.js"></script>
+  <script src="assets/game-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const Progress = window.MathHubProgress;
+      const GameCore = window.MathHubGameCore;
+
+      const TOPICS = [
+        {
+          code: 'A1-01',
+          slug: '01-identities-factorization',
+          tag: 'algebra',
+          active: false,
+          totalQuestions: 12,
+          title: { en: 'Identities & Factorization', zh: '恆等式與因式分解' },
+          desc: {
+            en: 'Difference of two squares, perfect squares, grouping terms, and cross-method factorization.',
+            zh: '平方差、完全平方、分組因式分解及十字相乘法。'
+          }
+        },
+        {
+          code: 'A1-02',
+          slug: '02-percentages-compound-interest',
+          tag: 'finance',
+          active: true,
+          totalQuestions: 12,
+          title: { en: 'Percentages & Compound Interest', zh: '百分數與複利息' },
+          desc: {
+            en: 'Cost, marked price, discount, profit/loss %, simple vs. compound interest, and depreciation.',
+            zh: '成本、標價、折扣、盈虧百分率、單利息與複利息及折舊。'
+          }
+        },
+        {
+          code: 'A1-03',
+          slug: '03-linear-equations-inequalities',
+          tag: 'algebra',
+          active: false,
+          totalQuestions: 12,
+          title: { en: 'Linear Equations & Inequalities', zh: '一元一次方程與不等式' },
+          desc: {
+            en: 'Compound linear inequalities ("and" / "or"), number lines, and integer solution counts.',
+            zh: '複合線性不等式（「及」／「或」）、數線表示及整數解數目。'
+          }
+        },
+        {
+          code: 'A1-04',
+          slug: '04-laws-of-indices',
+          tag: 'algebra',
+          active: false,
+          totalQuestions: 12,
+          title: { en: 'Laws of Integral Indices', zh: '整數指數律' },
+          desc: {
+            en: 'Simplifying positive, zero, and negative integral index expressions cleanly (integral indices only).',
+            zh: '化簡正整數、零及負整數指數代數式（純整數指數範圍）。'
+          }
+        },
+        {
+          code: 'A1-05',
+          slug: '05-mensuration-sectors-cones',
+          tag: 'geometry',
+          active: false,
+          totalQuestions: 12,
+          title: { en: 'Mensuration: Sectors, Cones & Spheres', zh: '求積法：扇形、圓錐與球體' },
+          desc: {
+            en: 'Arc length, sector area, curved surface area & volume of cones, spheres, and frustums.',
+            zh: '弧長、扇形面積，以及圓錐、球體與平截頭體的曲面面積及體積。'
+          }
+        },
+        {
+          code: 'A1-06',
+          slug: '06-coordinate-geometry-lines',
+          tag: 'geometry',
+          active: false,
+          totalQuestions: 12,
+          title: { en: 'Coordinate Geometry & Straight Lines', zh: '坐標幾何與直線' },
+          desc: {
+            en: 'Polar & rectangular coordinates, transformations, distance, slope, and perpendicular lines.',
+            zh: '極坐標與直角坐標、變換、兩點距離、斜率及垂直線方程。'
+          }
+        },
+        {
+          code: 'A1-07',
+          slug: '07-simultaneous-equations-subject-word-problems',
+          tag: 'algebra',
+          active: false,
+          totalQuestions: 12,
+          title: { en: 'Simultaneous Equations & Change of Subject', zh: '聯立方程、主項變換與應用題' },
+          desc: {
+            en: 'Making a variable the subject of a formula and solving two-variable linear word problems.',
+            zh: '公式主項變換及二元一次聯立方程應用題。'
+          }
+        },
+        {
+          code: 'A1-08',
+          slug: '08-statistics-probability-basics',
+          tag: 'data',
+          active: false,
+          totalQuestions: 12,
+          title: { en: 'Statistics & Basic Probability', zh: '統計學與基礎概率' },
+          desc: {
+            en: 'Mean, median, mode, stem-and-leaf diagrams, IQR, standard deviation, and single-stage probability.',
+            zh: '平均數、中位數、眾數、幹葉圖、四分位數間距、標準差及基礎概率。'
+          }
+        }
+      ];
+
+      const I18N = {
+        en: {
+          hubTitle: 'HKDSE Math Section A(1) Hub',
+          hubSub: '8 Core Topics · Interactive Notes & Boutique Ledger',
+          heroBadge: 'HKDSE Paper 1 · Section A(1) Focus',
+          heroHeading: 'Master Every Foundation Mark with Clarity & Style',
+          heroLead: 'Build exam fluency across all 8 revised Section A(1) topics. Explore step-by-step sub-skills, pure HTML formulas, progressive hints, and our 3-level Boutique Ledger challenge — all saved safely on your device.',
+          searchLabel: 'Search Section A(1) topics',
+          searchPlaceholder: 'Search topic code, title, or skill (e.g. A1-02, compound interest, indices)...',
+          filterAll: 'All (8)',
+          filterActive: 'Active',
+          filterAlgebra: 'Algebra',
+          filterFinance: 'Finance',
+          filterGeometry: 'Geometry',
+          filterData: 'Data & Chance',
+          emptyState: 'No topics match your search or filter. Try clearing the search box.',
+          statusActive: 'Active',
+          statusSoon: 'Coming Soon',
+          masteryLabel: 'Mastery',
+          studyBtn: 'Study Notes',
+          playBtn: 'Play Boutique Ledger',
+          soonBtn: 'Module in Preparation',
+          profileTitle: 'Player Profile & Leaderboard',
+          currentRankLabel: 'Current Rank',
+          nextRankLabel: 'Next Rank Progress',
+          nameLabel: 'Classroom Display Name (2–16 chars)',
+          saveNameBtn: 'Save Name',
+          leaderboardTitle: 'Recent Round Records',
+          resetBtn: 'Reset Local Progress',
+          resetConfirmQ: 'Clear all XP & records?',
+          confirmYes: 'Confirm',
+          cancelNo: 'Cancel',
+          noRecords: 'Complete a level in Boutique Ledger to record your first dossier!'
+        },
+        zh: {
+          hubTitle: 'HKDSE 數學甲部(1)溫習平台',
+          hubSub: '8 個核心課題 · 互動筆記與精品帳簿遊戲',
+          heroBadge: 'HKDSE 卷一 · 甲部(1) 搶分專區',
+          heroHeading: '清晰拆解甲部(1)基礎分，優雅掌握每條公式',
+          heroLead: '涵蓋 8 個修訂甲部(1)課題。立即開啟互動分步筆記、純 HTML 公式庫、三段提示練習與 3 關精品帳簿挑戰——所有進度安全儲存在本機。',
+          searchLabel: '搜尋甲部(1)課題',
+          searchPlaceholder: '搜尋課題編號、名稱或概念（例如 A1-02、複利息、指數）...',
+          filterAll: '全部 (8)',
+          filterActive: '已開放',
+          filterAlgebra: '代數',
+          filterFinance: '商業及理財',
+          filterGeometry: '幾何與求積',
+          filterData: '統計與概率',
+          emptyState: '沒有符合搜尋或篩選條件的課題，請嘗試清除關鍵字。',
+          statusActive: '現已開放',
+          statusSoon: '即將推出',
+          masteryLabel: '掌握度',
+          studyBtn: '溫習筆記',
+          playBtn: '玩精品帳簿',
+          soonBtn: '課題製作中',
+          profileTitle: '玩家檔案與排行榜',
+          currentRankLabel: '目前頭銜',
+          nextRankLabel: '升級進度',
+          nameLabel: '課堂顯示名稱（2–16 字元）',
+          saveNameBtn: '儲存名稱',
+          leaderboardTitle: '最近回合紀錄',
+          resetBtn: '重設本機進度',
+          resetConfirmQ: '確定清除所有 XP 與紀錄？',
+          confirmYes: '確定清除',
+          cancelNo: '取消',
+          noRecords: '完成一關「精品帳簿」挑戰即可建立你的首份紀錄！'
+        }
+      };
+
+      let lang = Progress.getLanguage();
+      let activeFilter = 'all';
+      let searchQuery = '';
+
+      const gridEl = document.getElementById('topics-grid');
+      const emptyEl = document.getElementById('empty-state');
+      const searchInput = document.getElementById('topic-search');
+      const btnLang = document.getElementById('btn-lang');
+      const btnProfile = document.getElementById('btn-profile');
+      const profileDialog = document.getElementById('profile-dialog');
+      const btnCloseProfile = document.getElementById('btn-close-profile');
+      const nameForm = document.getElementById('profile-name-form');
+      const nameInput = document.getElementById('profile-name-input');
+      const nameMsg = document.getElementById('profile-name-msg');
+      const btnResetRequest = document.getElementById('btn-reset-request');
+      const resetConfirmBox = document.getElementById('reset-confirm-box');
+      const btnResetConfirm = document.getElementById('btn-reset-confirm');
+      const btnResetCancel = document.getElementById('btn-reset-cancel');
+
+      function t(key) {
+        return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+      }
+
+      function applyStaticI18n() {
+        document.documentElement.lang = lang === 'zh' ? 'zh-HK' : 'en';
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          el.textContent = t(k);
+        });
+        searchInput.placeholder = t('searchPlaceholder');
+        btnLang.textContent = lang === 'en' ? 'EN / 繁中' : '繁中 / EN';
+      }
+
+      function refreshHeaderXp() {
+        const profile = GameCore.getProfile();
+        const rank = GameCore.getRankInfo(profile.xp);
+        const namePart = profile.name ? `${profile.name} · ` : '';
+        document.getElementById('hdr-rank-badge').textContent = `${namePart}Lv.${rank.level}`;
+        document.getElementById('hdr-xp').textContent = `${rank.currentXp} XP`;
+      }
+
+      function renderTopics() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = TOPICS.filter((item) => {
+          if (activeFilter === 'active' && !item.active) return false;
+          if (['algebra', 'finance', 'geometry', 'data'].includes(activeFilter) && item.tag !== activeFilter) return false;
+          if (!q) return true;
+          const haystack = [
+            item.code,
+            item.slug,
+            item.tag,
+            item.title.en,
+            item.title.zh,
+            item.desc.en,
+            item.desc.zh
+          ].join(' ').toLowerCase();
+          return haystack.includes(q);
+        });
+
+        gridEl.innerHTML = '';
+        if (filtered.length === 0) {
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+
+        filtered.forEach((topic) => {
+          const pct = topic.active
+            ? Progress.getTopicMasteryPercent(topic.slug, topic.totalQuestions)
+            : 0;
+
+          const card = document.createElement('article');
+          card.className = `topic-card ${topic.active ? 'is-active' : 'is-soon'}`;
+          card.setAttribute('data-topic-slug', topic.slug);
+
+          const top = document.createElement('div');
+          top.className = 'topic-top';
+
+          const codeSpan = document.createElement('span');
+          codeSpan.className = 'topic-code';
+          codeSpan.textContent = topic.code;
+
+          const badge = document.createElement('span');
+          badge.className = `status-badge ${topic.active ? 'badge-active' : 'badge-soon'}`;
+          badge.textContent = topic.active ? t('statusActive') : t('statusSoon');
+
+          top.appendChild(codeSpan);
+          top.appendChild(badge);
+
+          const body = document.createElement('div');
+          const h3 = document.createElement('h3');
+          h3.className = 'topic-title';
+          h3.textContent = topic.title[lang];
+
+          const desc = document.createElement('p');
+          desc.className = 'topic-desc';
+          desc.textContent = topic.desc[lang];
+
+          body.appendChild(h3);
+          body.appendChild(desc);
+
+          const progWrap = document.createElement('div');
+          progWrap.className = 'progress-wrap';
+
+          const progMeta = document.createElement('div');
+          progMeta.className = 'progress-meta';
+          const lbl = document.createElement('span');
+          lbl.textContent = t('masteryLabel');
+          const pctEl = document.createElement('span');
+          pctEl.className = 'num-tabular';
+          pctEl.textContent = `${pct}%`;
+          progMeta.appendChild(lbl);
+          progMeta.appendChild(pctEl);
+
+          const track = document.createElement('div');
+          track.className = 'progress-track';
+          track.setAttribute('role', 'progressbar');
+          track.setAttribute('aria-valuenow', String(pct));
+          track.setAttribute('aria-valuemin', '0');
+          track.setAttribute('aria-valuemax', '100');
+
+          const fill = document.createElement('div');
+          fill.className = 'progress-fill';
+          fill.style.width = `${pct}%`;
+          track.appendChild(fill);
+
+          progWrap.appendChild(progMeta);
+          progWrap.appendChild(track);
+
+          const actions = document.createElement('div');
+          actions.className = 'topic-actions';
+
+          if (topic.active) {
+            const studyLink = document.createElement('a');
+            studyLink.className = 'btn btn-lilac';
+            studyLink.href = `topics/${topic.slug}/index.html#overview`;
+            studyLink.textContent = t('studyBtn');
+
+            const playLink = document.createElement('a');
+            playLink.className = 'btn btn-primary';
+            playLink.href = `topics/${topic.slug}/index.html#game`;
+            playLink.textContent = t('playBtn');
+
+            actions.appendChild(studyLink);
+            actions.appendChild(playLink);
+          } else {
+            const soonBtn = document.createElement('button');
+            soonBtn.type = 'button';
+            soonBtn.className = 'btn';
+            soonBtn.disabled = true;
+            soonBtn.textContent = t('soonBtn');
+            actions.appendChild(soonBtn);
+          }
+
+          card.appendChild(top);
+          card.appendChild(body);
+          card.appendChild(progWrap);
+          card.appendChild(actions);
+          gridEl.appendChild(card);
+        });
+      }
+
+      function renderProfileDialog() {
+        const profile = GameCore.getProfile();
+        const rank = GameCore.getRankInfo(profile.xp);
+
+        document.getElementById('dlg-rank-text').textContent = `Lv.${rank.level} ${rank.title[lang]}`;
+        document.getElementById('dlg-xp-text').textContent = `${rank.currentXp} XP`;
+        document.getElementById('dlg-next-xp').textContent = rank.nextThreshold
+          ? `${rank.currentXp} / ${rank.nextThreshold} XP`
+          : `${rank.currentXp} XP (MAX)`;
+        document.getElementById('dlg-xp-bar').style.width = `${rank.progressPct}%`;
+        nameInput.value = profile.name || '';
+        nameMsg.textContent = '';
+
+        const wrap = document.getElementById('leaderboard-wrap');
+        const records = GameCore.getLeaderboard();
+        wrap.innerHTML = '';
+
+        if (records.length === 0) {
+          const p = document.createElement('p');
+          p.style.color = 'var(--ink-soft)';
+          p.style.fontSize = '0.9rem';
+          p.textContent = t('noRecords');
+          wrap.appendChild(p);
+          return;
+        }
+
+        const table = document.createElement('table');
+        table.className = 'dossier-table';
+        const thead = document.createElement('thead');
+        const hr = document.createElement('tr');
+        const headers = lang === 'zh'
+          ? ['玩家', '關卡', '準確率', 'XP']
+          : ['Player', 'Level', 'Accuracy', 'XP'];
+        headers.forEach((h) => {
+          const th = document.createElement('th');
+          th.textContent = h;
+          hr.appendChild(th);
+        });
+        thead.appendChild(hr);
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        records.slice(0, 8).forEach((rec) => {
+          const tr = document.createElement('tr');
+          const tdName = document.createElement('td');
+          tdName.textContent = rec.playerName || '—';
+          const tdLvl = document.createElement('td');
+          tdLvl.textContent = `L${rec.level || 1}`;
+          const tdAcc = document.createElement('td');
+          tdAcc.textContent = `${rec.correctCount || 0}/${rec.totalCount || 4} (${rec.accuracyPct || 0}%)`;
+          const tdXp = document.createElement('td');
+          tdXp.className = 'num-tabular';
+          tdXp.textContent = `+${rec.xpEarned || 0}`;
+          tr.append(tdName, tdLvl, tdAcc, tdXp);
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        wrap.appendChild(table);
+      }
+
+      btnLang.addEventListener('click', () => {
+        lang = Progress.setLanguage(lang === 'en' ? 'zh' : 'en');
+        applyStaticI18n();
+        renderTopics();
+        refreshHeaderXp();
+        if (profileDialog.open) renderProfileDialog();
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value || '';
+        renderTopics();
+      });
+
+      document.querySelectorAll('.filter-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          document.querySelectorAll('.filter-chip').forEach((other) => {
+            other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+          });
+          renderTopics();
+        });
+      });
+
+      btnProfile.addEventListener('click', () => {
+        renderProfileDialog();
+        resetConfirmBox.classList.add('hidden');
+        if (typeof profileDialog.showModal === 'function') {
+          profileDialog.showModal();
+        } else {
+          profileDialog.setAttribute('open', 'open');
+        }
+      });
+
+      btnCloseProfile.addEventListener('click', () => {
+        if (typeof profileDialog.close === 'function') {
+          profileDialog.close();
+        } else {
+          profileDialog.removeAttribute('open');
+        }
+      });
+
+      nameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
+          // Let form submit naturally
+        } else if (e.key === 'Enter' && (e.isComposing || e.keyCode === 229)) {
+          e.preventDefault();
+        }
+      });
+
+      nameForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const result = GameCore.setPlayerName(nameInput.value);
+        nameMsg.textContent = result.message[lang];
+        nameMsg.style.color = result.ok ? 'var(--mint)' : 'var(--danger)';
+        if (result.ok) {
+          nameInput.value = result.cleanName;
+          refreshHeaderXp();
+        }
+      });
+
+      btnResetRequest.addEventListener('click', () => {
+        resetConfirmBox.classList.remove('hidden');
+      });
+
+      btnResetCancel.addEventListener('click', () => {
+        resetConfirmBox.classList.add('hidden');
+      });
+
+      btnResetConfirm.addEventListener('click', () => {
+        GameCore.resetLocalData();
+        resetConfirmBox.classList.add('hidden');
+        refreshHeaderXp();
+        renderTopics();
+        renderProfileDialog();
+      });
+
+      window.addEventListener('pageshow', () => {
+        refreshHeaderXp();
+        renderTopics();
+      });
+
+      window.addEventListener('storage', () => {
+        refreshHeaderXp();
+        renderTopics();
+      });
+
+      applyStaticI18n();
+      refreshHeaderXp();
+      renderTopics();
+    })();
+  </script>
+</body>
+</html>

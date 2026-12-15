@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>A1-02 Percentages &amp; Compound Interest | HKDSE Math A(1) Hub</title>
+  <meta name="description" content="HKDSE Mathematics Section A(1) A1-02 Percentages & Compound Interest: sub-skills, explorers, pure HTML formulas, 3-stage practice, and 3-level Boutique Ledger game.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%239d174d'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='14' font-weight='bold'%3EA1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/hub.css">
+</head>
+<body class="has-bottom-nav">
+  <header class="site-header">
+    <div class="container">
+      <div class="topic-hud">
+        <!-- Row 1: Hub Back, Lv/XP Pill, Formula Drawer -->
+        <div class="hud-row">
+          <div class="hud-group">
+            <a href="../../index.html" class="btn btn-sm" data-i18n="backHub">← Hub</a>
+            <span class="topic-code" id="hud-topic-code">A1-02</span>
+          </div>
+          <div class="hud-group">
+            <button id="hud-player-pill" type="button" class="pill-btn btn-sm xp-pill" aria-haspopup="dialog">
+              <span id="hud-player-name">Guest</span>
+              <span>·</span>
+              <span id="hud-rank-xp">Lv.1 · 0 XP</span>
+            </button>
+            <button id="btn-formula-drawer" type="button" class="btn btn-sm btn-lilac" aria-haspopup="dialog" data-i18n="formulasBtn">
+              Formulas
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 2: Quick Level/Mode Controls, Language, Mute -->
+        <div class="hud-row">
+          <div class="hud-group" role="group" aria-label="Quick game level controls">
+            <button type="button" class="btn btn-sm hud-lvl-btn" data-hud-level="1">L1</button>
+            <button type="button" class="btn btn-sm hud-lvl-btn" data-hud-level="2">L2</button>
+            <button type="button" class="btn btn-sm hud-lvl-btn" data-hud-level="3">L3</button>
+          </div>
+          <div class="hud-group">
+            <button id="btn-lang" type="button" class="btn btn-sm" aria-label="Switch language">EN / 繁中</button>
+            <button id="btn-mute" type="button" class="btn btn-sm" aria-pressed="false" aria-label="Toggle sound">🔊</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop/iPad Horizontal Tabs (>=768px) -->
+      <nav class="desktop-tabs" role="tablist" aria-label="Topic sections">
+        <button type="button" class="tab-btn" role="tab" data-tab="overview" aria-selected="true" data-i18n="tabOverview">Overview</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="skills" aria-selected="false" data-i18n="tabSkills">Skills &amp; Explorers</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="formulas" aria-selected="false" data-i18n="tabFormulas">Formulas</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="practice" aria-selected="false" data-i18n="tabPractice">Practice (12)</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="game" aria-selected="false" data-i18n="tabGame">Boutique Ledger</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: #overview -->
+    <section id="panel-overview" class="tab-panel" data-panel="overview" aria-labelledby="overview-title">
+      <div class="hero-card">
+        <span class="status-badge badge-rose" id="overview-code-badge">A1-02 · Section A(1)</span>
+        <h1 id="overview-title">Percentages &amp; Compound Interest</h1>
+        <p id="overview-subtitle" class="lead"></p>
+      </div>
+
+      <div class="split-grid">
+        <article class="card">
+          <h2 style="margin-top:0;" data-i18n="examNoteHeading">HKDSE Section A(1) Exam Note</h2>
+          <p id="overview-exam-note" style="margin-bottom:0.8rem;"></p>
+          <div class="callout-tip">
+            <strong data-i18n="overviewTipTitle">Golden Rule:</strong>
+            <span data-i18n="overviewTipText">Always ask “100% of WHAT?” before multiplying or dividing. Cost Price, Marked Price, and Previous Year Value are three different bases!</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2 style="margin-top:0;" data-i18n="masteryHeading">Live Topic Mastery</h2>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span data-i18n="combinedMasteryLabel">Combined Mastery (Practice + Game)</span>
+              <span id="overview-mastery-pct" class="num-tabular">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overview-mastery-track">
+              <div id="overview-mastery-bar" class="progress-fill" style="width:0%;"></div>
+            </div>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-tile">
+              <div class="readout-label" data-i18n="practiceGotItLbl">Practice Got It</div>
+              <div class="readout-val" id="overview-practice-count">0 / 12</div>
+            </div>
+            <div class="readout-tile">
+              <div class="readout-label" data-i18n="gameMasteredLbl">Game Mastered</div>
+              <div class="readout-val" id="overview-game-count">0 / 12</div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.9rem;">
+            <button type="button" class="btn btn-lilac" data-jump-tab="skills" data-i18n="goSkillsBtn">Explore Skills</button>
+            <button type="button" class="btn btn-mint" data-jump-tab="practice" data-i18n="goPracticeBtn">12 Practice Qs</button>
+            <button type="button" class="btn btn-primary" data-jump-tab="game" data-i18n="goGameBtn">Play Boutique Ledger</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: #skills -->
+    <section id="panel-skills" class="tab-panel hidden" data-panel="skills" aria-labelledby="skills-heading">
+      <div class="hero-card">
+        <h2 id="skills-heading" data-i18n="skillsHeading">Core Sub-Skills &amp; Interactive Explorers</h2>
+        <p class="lead" data-i18n="skillsLead">Review each step-by-step technique and common HKDSE trap, then test the numbers live using our interactive sliders below.</p>
+      </div>
+
+      <h3 style="margin:0.5rem 0 0.75rem;" data-i18n="explorersTitle">Interactive Lab</h3>
+      <div class="split-grid" style="margin-bottom:1.15rem;">
+        <!-- Explorer 1: Price Tag & Discount Simulator -->
+        <article class="card" aria-labelledby="exp1-title">
+          <span class="status-badge badge-rose" data-i18n="exp1Badge">Explorer 1</span>
+          <h3 id="exp1-title" style="margin:0.45rem 0 0.7rem;" data-i18n="exp1Title">Price Tag &amp; Discount Simulator</h3>
+
+          <div class="slider-row">
+            <label class="slider-label" for="exp1-cost">
+              <span data-i18n="exp1CostLbl">Cost Price (<i>C</i>)</span>
+              <span id="exp1-cost-val" class="num-tabular">$600</span>
+            </label>
+            <input id="exp1-cost" type="range" min="100" max="1200" step="20" value="600">
+          </div>
+
+          <div class="slider-row">
+            <label class="slider-label" for="exp1-markup">
+              <span data-i18n="exp1MarkupLbl">Mark-up on Cost (%)</span>
+              <span id="exp1-markup-val" class="num-tabular">+40%</span>
+            </label>
+            <input id="exp1-markup" type="range" min="0" max="100" step="5" value="40">
+          </div>
+
+          <div class="slider-row">
+            <label class="slider-label" for="exp1-discount">
+              <span data-i18n="exp1DiscountLbl">Discount on Marked Price (%)</span>
+              <span id="exp1-discount-val" class="num-tabular">15%</span>
+            </label>
+            <input id="exp1-discount" type="range" min="0" max="60" step="5" value="15">
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-tile">
+              <div class="readout-label" data-i18n="exp1MarkedOut">Marked Price (M)</div>
+              <div class="readout-val" id="exp1-marked-out">$840</div>
+            </div>
+            <div class="readout-tile">
+              <div class="readout-label" data-i18n="exp1SellingOut">Selling Price (S)</div>
+              <div class="readout-val" id="exp1-selling-out">$714</div>
+            </div>
+            <div class="readout-tile">
+              <div class="readout-label" data-i18n="exp1ProfitOut">Profit / Loss ($)</div>
+              <div class="readout-val" id="exp1-profit-out">+$114</div>
+            </div>
+            <div class="readout-tile">
+              <div class="readout-label" data-i18n="exp1PctOut">Profit / Loss (%)</div>
+              <div class="readout-val" id="exp1-pct-out">+19%</div>
+            </div>
+          </div>
+          <p id="exp1-note" class="callout-trap" style="margin-bottom:0;"></p>
+        </article>
+
+        <!-- Explorer 2: Compounding Period Explorer -->
+        <article class="card" aria-labelledby="exp2-title">
+          <span class="status-badge badge-lilac" data-i18n="exp2Badge">Explorer 2</span>
+          <h3 id="exp2-title" style="margin:0.45rem 0 0.7rem;" data-i18n="exp2Title">Compounding Period Explorer</h3>
+
+          <div class="slider-row">
+            <label class="slider-label" for="exp2-principal">
+              <span data-i18n="exp2PrincipalLbl">Principal (<i>P</i>)</span>
+              <span id="exp2-principal-val" class="num-tabular">$10,000</span>
+            </label>
+            <input id="exp2-principal" type="range" min="2000" max="50000" step="1000" value="10000">
+          </div>
+
+          <div class="slider-row">
+            <label class="slider-label" for="exp2-rate">
+              <span data-i18n="exp2RateLbl">Annual Rate (<i>r</i>% p.a.)</span>
+              <span id="exp2-rate-val" class="num-tabular">8%</span>
+            </label>
+            <input id="exp2-rate" type="range" min="1" max="12" step="0.5" value="8">
+          </div>
+
+          <div class="slider-row">
+            <label class="slider-label" for="exp2-years">
+              <span data-i18n="exp2YearsLbl">Years (<i>n</i>)</span>
+              <span id="exp2-years-val" class="num-tabular">2</span>
+            </label>
+            <input id="exp2-years" type="range" min="1" max="10" step="1" value="2">
+          </div>
+
+          <div style="margin-bottom:0.65rem;">
+            <div style="font-size:0.86rem; font-weight:700; margin-bottom:0.35rem;" data-i18n="exp2FreqLbl">Compounding Frequency (k)</div>
+            <div class="filter-row" role="group" aria-label="Compounding frequency">
+              <button type="button" class="filter-chip exp2-k-btn" data-k="1" aria-pressed="false" data-i18n="kAnnual">Annual (k=1)</button>
+              <button type="button" class="filter-chip exp2-k-btn" data-k="2" aria-pressed="true" data-i18n="kHalf">Half-yearly (k=2)</button>
+              <button type="button" class="filter-chip exp2-k-btn" data-k="4" aria-pressed="false" data-i18n="kQuarter">Quarterly (k=4)</button>
+              <button type="button" class="filter-chip exp2-k-btn" data-k="12" aria-pressed="false" data-i18n="kMonth">Monthly (k=12)</button>
+            </div>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-tile">
+              <div class="readout-label" data-i18n="exp2RatePeriodOut">Rate / Period (r/k)</div>
+              <div class="readout-val" id="exp2-period-rate-out">4%</div>
+            </div>
+            <div class="readout-tile">
+              <div class="readout-label" data-i18n="exp2PeriodsOut">Periods (n × k)</div>
+              <div class="readout-val" id="exp2-periods-out">4</div>
+            </div>
+            <div class="readout-tile">
+              <div class="readout-label" data-i18n="exp2AmountOut">Final Amount (A)</div>
+              <div class="readout-val" id="exp2-amount-out">$11,698.59</div>
+            </div>
+            <div class="readout-tile">
+              <div class="readout-label" data-i18n="exp2InterestOut">Compound Interest (I)</div>
+              <div class="readout-val" id="exp2-interest-out">$1,698.59</div>
+            </div>
+          </div>
+          <p id="exp2-note" class="callout-tip" style="margin-bottom:0;"></p>
+        </article>
+      </div>
+
+      <h3 style="margin:0.5rem 0 0.75rem;" data-i18n="subSkillsTitle">Sub-Skills S1 – S4</h3>
+      <div id="skills-cards" class="cards-grid-2"></div>
+    </section>
+
+    <!-- TAB 3: #formulas -->
+    <section id="panel-formulas" class="tab-panel hidden" data-panel="formulas" aria-labelledby="formulas-heading">
+      <div class="hero-card">
+        <h2 id="formulas-heading" data-i18n="formulasHeading">Formula Reference Sheet</h2>
+        <p class="lead" data-i18n="formulasLead">Crisp pure HTML formulas with variable definitions, validity conditions, and HKDSE examiner tips.</p>
+      </div>
+      <div id="formulas-grid" class="cards-grid-2"></div>
+    </section>
+
+    <!-- TAB 4: #practice -->
+    <section id="panel-practice" class="tab-panel hidden" data-panel="practice" aria-labelledby="practice-heading">
+      <div class="hero-card">
+        <h2 id="practice-heading" data-i18n="practiceHeading">Structured Practice (12 Questions)</h2>
+        <p class="lead" data-i18n="practiceLead">Reveal Hint, Common Trap, and Full Solution step by step, then mark each item as Got It or Review Later.</p>
+        <div class="filter-row" style="margin-top:0.8rem;" role="group" aria-label="Filter practice questions by tier">
+          <button type="button" class="filter-chip prac-tier-btn" data-tier="all" aria-pressed="true" data-i18n="tierAll">All (12)</button>
+          <button type="button" class="filter-chip prac-tier-btn" data-tier="1" aria-pressed="false" data-i18n="tier1">Tier 1: Core (4)</button>
+          <button type="button" class="filter-chip prac-tier-btn" data-tier="2" aria-pressed="false" data-i18n="tier2">Tier 2: Standard (4)</button>
+          <button type="button" class="filter-chip prac-tier-btn" data-tier="3" aria-pressed="false" data-i18n="tier3">Tier 3: DSE Challenge (4)</button>
+        </div>
+      </div>
+      <div id="practice-list" class="cards-grid-2"></div>
+    </section>
+
+    <!-- TAB 5: #game -->
+    <section id="panel-game" class="tab-panel hidden" data-panel="game" aria-labelledby="game-heading">
+      <div class="hero-card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; flex-wrap:wrap;">
+          <div>
+            <span class="status-badge badge-rose" data-i18n="gameBadge">3-Level Mastery Game</span>
+            <h2 id="game-heading" style="margin:0.35rem 0 0.25rem;" data-i18n="gameHeading">Boutique Ledger Challenge</h2>
+            <p class="lead" data-i18n="gameLead">Select the correct 100% base or interest method first, then enter your exact ledger value using the math keypad.</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button id="btn-set-name" type="button" class="btn btn-sm btn-lilac" aria-haspopup="dialog" data-i18n="playerNameBtn">Player Name</button>
+            <button id="btn-field-guide" type="button" class="btn btn-sm" aria-haspopup="dialog" data-i18n="fieldGuideBtn">Field Guide</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Level Selector Cards -->
+      <div class="level-cards" id="game-level-cards">
+        <button type="button" class="level-btn is-current" data-level="1">
+          <span class="status-badge badge-mint" data-i18n="l1Badge">L1 · Core (+20 XP)</span>
+          <strong data-i18n="l1Title">Boutique Basics (Q1–Q4)</strong>
+          <span style="font-size:0.82rem; color:var(--ink-soft);" id="l1-best-lbl">Best: 0 / 4</span>
+        </button>
+
+        <button type="button" class="level-btn" data-level="2">
+          <span class="status-badge badge-lilac" data-i18n="l2Badge">L2 · Standard (+35 XP)</span>
+          <strong data-i18n="l2Title">Pricing &amp; Half-Yearly (Q5–Q8)</strong>
+          <span style="font-size:0.82rem; color:var(--ink-soft);" id="l2-best-lbl">Best: 0 / 4</span>
+        </button>
+
+        <button type="button" class="level-btn" data-level="3" id="btn-level-3">
+          <span class="status-badge badge-amber" id="l3-lock-badge" data-i18n="l3Badge">L3 · DSE Challenge (+50 XP)</span>
+          <strong data-i18n="l3Title">Chains, Quarterly &amp; Decay (Q9–Q12)</strong>
+          <span style="font-size:0.82rem; color:var(--ink-soft);" id="l3-best-lbl">Unlock: ≥3/4 in L2</span>
+        </button>
+      </div>
+
+      <!-- Active Round Split Grid -->
+      <div id="game-stage" class="split-grid">
+        <!-- Left: Question & Base Selector -->
+        <article class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.65rem;">
+            <span class="topic-code" id="game-q-badge">L1 · Q1 (1 / 4)</span>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <span class="status-badge badge-rose" id="game-item-badge">Silk Ribbon Scarf</span>
+              <span class="status-badge badge-lilac num-tabular" id="game-streak-badge">Streak: 0</span>
+            </div>
+          </div>
+
+          <p id="game-question-text" style="font-size:1.05rem; font-weight:650; margin:0.4rem 0 0.75rem;"></p>
+
+          <div id="game-diagram-host"></div>
+
+          <div style="margin-top:0.75rem;">
+            <div style="font-size:0.86rem; font-weight:750; color:var(--lilac);" data-i18n="baseStepTitle">
+              Step 1 — Lock In the 100% Base / Method:
+            </div>
+            <div class="method-grid" role="group" aria-label="Select base or method">
+              <button type="button" class="method-btn" data-method="cost" aria-pressed="false" data-i18n="methodCost">Cost / Original</button>
+              <button type="button" class="method-btn" data-method="marked" aria-pressed="false" data-i18n="methodMarked">Marked Price</button>
+              <button type="button" class="method-btn" data-method="simple" aria-pressed="false" data-i18n="methodSimple">Simple Interest</button>
+              <button type="button" class="method-btn" data-method="compound" aria-pressed="false" data-i18n="methodCompound">Compound / Chain / Depr.</button>
+            </div>
+          </div>
+
+          <div id="game-feedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+
+          <div id="game-next-wrap" class="hidden" style="margin-top:0.8rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" id="btn-next-q" class="btn btn-primary" data-i18n="nextQBtn">Next Question →</button>
+          </div>
+        </article>
+
+        <!-- Right: Answer Slot & Custom Touch Math Keypad -->
+        <aside class="keypad-dock" aria-label="Custom touch math keypad">
+          <label for="game-answer-input" style="display:block; font-size:0.86rem; font-weight:750; color:var(--rose); margin-bottom:0.38rem;" data-i18n="answerStepTitle">
+            Step 2 — Enter Answer (Keypad or Keyboard):
+          </label>
+          <input id="game-answer-input" class="answer-slot" type="text" inputmode="none" autocomplete="off" spellcheck="false" placeholder="e.g. 1,500 or −4%">
+
+          <div class="keypad-grid" id="math-keypad">
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
+            <button type="button" class="key-btn key-action" data-key="BACKSPACE" aria-label="Backspace">⌫</button>
+
+            <button type="button" class="key-btn" data-key="4">4</button>
+            <button type="button" class="key-btn" data-key="5">5</button>
+            <button type="button" class="key-btn" data-key="6">6</button>
+            <button type="button" class="key-btn key-action" data-key="CLEAR" data-i18n="keyClear">Clear</button>
+
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn key-op" data-key="-" aria-label="Minus">−</button>
+
+            <button type="button" class="key-btn" data-key="0">0</button>
+            <button type="button" class="key-btn" data-key=".">.</button>
+            <button type="button" class="key-btn key-op" data-key="%">%</button>
+            <button type="button" class="key-btn key-op" data-key="$">$</button>
+
+            <button type="button" class="key-btn key-submit" data-key="SUBMIT" id="btn-submit-answer" data-i18n="submitBtn">Submit Answer</button>
+            <button type="button" class="key-btn key-action" data-key="HINT" style="grid-column:span 2;" data-i18n="hintBtn">Show Hint</button>
+          </div>
+          <p id="game-hint-box" class="callout-tip hidden" style="margin-bottom:0;"></p>
+        </aside>
+      </div>
+
+      <!-- End-of-Round Diagnostic Dossier -->
+      <section id="game-dossier" class="dossier-card hidden" aria-live="polite" style="margin-top:1rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+          <div>
+            <span class="status-badge badge-mint" data-i18n="dossierBadge">End-of-Round Diagnostic Dossier</span>
+            <h3 id="dossier-title" style="margin:0.35rem 0 0.1rem;">Boutique Ledger Summary</h3>
+          </div>
+          <span id="sync-status-pill" class="sync-pill" data-status="local">Saved Locally</span>
+        </div>
+
+        <div class="readout-grid">
+          <div class="readout-tile">
+            <div class="readout-label" data-i18n="dossierPlayer">Student</div>
+            <div class="readout-val" id="dossier-player" style="font-size:1rem;">—</div>
+          </div>
+          <div class="readout-tile">
+            <div class="readout-label" data-i18n="dossierRank">Rank</div>
+            <div class="readout-val" id="dossier-rank" style="font-size:0.95rem;">Lv.1</div>
+          </div>
+          <div class="readout-tile">
+            <div class="readout-label" data-i18n="dossierAccuracy">Accuracy</div>
+            <div class="readout-val" id="dossier-accuracy">4 / 4 (100%)</div>
+          </div>
+          <div class="readout-tile">
+            <div class="readout-label" data-i18n="dossierXp">Round XP</div>
+            <div class="readout-val" id="dossier-xp">+0 XP</div>
+          </div>
+        </div>
+
+        <div class="math-scroll">
+          <table class="dossier-table" id="dossier-table">
+            <thead>
+              <tr>
+                <th data-i18n="colQ">Question</th>
+                <th data-i18n="colBase">Base / Method</th>
+                <th data-i18n="colResult">Diagnostic</th>
+              </tr>
+            </thead>
+            <tbody id="dossier-tbody"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.9rem;">
+          <button type="button" id="btn-replay-level" class="btn btn-lilac" data-i18n="replayBtn">Replay Level</button>
+          <button type="button" id="btn-next-level" class="btn btn-primary" data-i18n="nextLevelBtn">Next Level →</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Mobile Fixed Bottom Tab Bar (<768px) -->
+  <nav class="bottom-nav" role="tablist" aria-label="Mobile topic navigation">
+    <button type="button" class="bottom-tab" role="tab" data-tab="overview" aria-selected="true">
+      <span class="tab-icon" aria-hidden="true">✦</span>
+      <span data-i18n="mobOverview">Overview</span>
+    </button>
+    <button type="button" class="bottom-tab" role="tab" data-tab="skills" aria-selected="false">
+      <span class="tab-icon" aria-hidden="true">◈</span>
+      <span data-i18n="mobSkills">Skills</span>
+    </button>
+    <button type="button" class="bottom-tab" role="tab" data-tab="formulas" aria-selected="false">
+      <span class="tab-icon" aria-hidden="true">ƒ</span>
+      <span data-i18n="mobFormulas">Formulas</span>
+    </button>
+    <button type="button" class="bottom-tab" role="tab" data-tab="practice" aria-selected="false">
+      <span class="tab-icon" aria-hidden="true">✎</span>
+      <span data-i18n="mobPractice">Practice</span>
+    </button>
+    <button type="button" class="bottom-tab" role="tab" data-tab="game" aria-selected="false">
+      <span class="tab-icon" aria-hidden="true">♛</span>
+      <span data-i18n="mobGame">Game</span>
+    </button>
+  </nav>
+
+  <!-- Persistent Quick Formula Drawer (<dialog>) -->
+  <dialog id="formula-drawer" class="hub-dialog" aria-labelledby="drawer-title">
+    <div class="dialog-head">
+      <h2 id="drawer-title" data-i18n="drawerTitle">Quick Formula Drawer</h2>
+      <button type="button" id="btn-close-drawer" class="btn btn-sm" aria-label="Close formula drawer">✕</button>
+    </div>
+    <div id="drawer-formula-list"></div>
+  </dialog>
+
+  <!-- Player Name Modal (<dialog>) -->
+  <dialog id="name-dialog" class="hub-dialog" aria-labelledby="name-dialog-title">
+    <div class="dialog-head">
+      <h2 id="name-dialog-title" data-i18n="nameModalTitle">Set Boutique Ledger Player Name</h2>
+      <button type="button" id="btn-close-name" class="btn btn-sm" aria-label="Close name dialog">✕</button>
+    </div>
+    <p style="margin-top:0; font-size:0.9rem; color:var(--ink-soft);" data-i18n="nameModalDesc">
+      Enter your classroom display name (2–16 characters) to appear on your End-of-Round Diagnostic Dossier.
+    </p>
+    <form id="name-modal-form" novalidate>
+      <label for="name-modal-input" class="sr-only" data-i18n="nameModalTitle">Display name</label>
+      <input id="name-modal-input" class="dialog-input" type="text" maxlength="16" placeholder="e.g. Chloe Chan or 陳小敏">
+      <p id="name-modal-msg" style="margin:0.45rem 0 0.75rem; font-size:0.86rem; min-height:1.25em;"></p>
+      <div style="display:flex; gap:0.5rem; justify-content:flex-end;">
+        <button type="submit" class="btn btn-primary" data-i18n="saveNameBtn">Save &amp; Continue</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Field Guide & Teacher Demo Toggle (<dialog>) -->
+  <dialog id="field-guide-dialog" class="hub-dialog" aria-labelledby="guide-dialog-title">
+    <div class="dialog-head">
+      <h2 id="guide-dialog-title" data-i18n="guideTitle">Boutique Ledger Field Guide</h2>
+      <button type="button" id="btn-close-guide" class="btn btn-sm" aria-label="Close field guide">✕</button>
+    </div>
+    <ul style="padding-left:1.2rem; margin-top:0; font-size:0.92rem;" id="guide-rules-list">
+      <li data-i18n="guideRule1">L1 Core: +20 XP/Q · L2 Standard: +35 XP/Q · L3 Challenge: +50 XP/Q.</li>
+      <li data-i18n="guideRule2">First-try mastery bonus: +10 XP. Every 3-streak: +15 XP!</li>
+      <li data-i18n="guideRule3">Daily Review Cap: Re-playing already mastered questions awards +5 XP once per day.</li>
+      <li data-i18n="guideRule4">Level 3 unlocks automatically after scoring ≥3/4 in Level 2.</li>
+    </ul>
+    <div class="card" style="background:var(--surface); margin-top:0.85rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+        <div>
+          <strong data-i18n="demoTitle">Teacher Demo Mode</strong>
+          <div style="font-size:0.82rem; color:var(--ink-soft);" data-i18n="demoDesc">Preview Level 3 immediately without clearing Level 2 first.</div>
+        </div>
+        <button type="button" id="btn-toggle-demo" class="btn btn-sm btn-lilac" aria-pressed="false" data-i18n="demoOff">Locked (Normal)</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Embedded Validated Topic Data (Zero-CLS instant load) -->
+  <script id="topic-data" type="application/json">{"schema_version":"1.0","code":"A1-02","slug":"02-percentages-compound-interest","title":{"en":"Percentages & Compound Interest","zh":"百分數與複利息"},"subtitle":{"en":"Boutique Pricing, Profit & Loss, Compounding & Depreciation","zh":"精品定價、盈虧百分率、複利息與折舊"},"exam_note":{"en":"HKDSE Paper 1 Section A(1) typically tests percentages and interest for 3–5 marks. Always identify the exact 100% base (Cost Price, Marked Price, or Previous Value) before multiplying or dividing, and convert annual interest rates and years to match the compounding period (half-yearly, quarterly, or monthly).","zh":"HKDSE 卷一甲部(1) 通常以 3–5 分考核百分數與利息。乘除前必須先認清「100% 基準」（成本、標價或舊值），並將年利率與年期換算為對應的複利期數（每半年、每季或每月一結）。"},"sub_skills":[{"id":"S1","title":{"en":"Percentage Change & Reverse Percentage","zh":"百分變化與逆向百分數"},"summary":{"en":"Compare New vs. Original using the Original (or stated comparison target) as 100%, and divide by (1 ± r%) to recover an unknown original value.","zh":"以「原值」或「比較對象」為 100% 基準計算百分變化；求未知原值時須除以 (1 ± r%)。"},"steps":{"en":["Underline the reference phrase after \"than\" or \"from\" — that quantity is 100%.","Compute Percentage Change = <span class=\"frac\"><span class=\"num\">New − Original<\/span><span class=\"den\">Original<\/span><\/span> × 100%.","To reverse a percentage increase of <i>r<\/i>%, divide: Original = <span class=\"frac\"><span class=\"num\">New<\/span><span class=\"den\">1 + <i>r<\/i>%<\/span><\/span>.","To reverse a percentage decrease of <i>r<\/i>%, divide: Original = <span class=\"frac\"><span class=\"num\">New<\/span><span class=\"den\">1 − <i>r<\/i>%<\/span><\/span>."],"zh":["圈出「比⋯⋯高／低」或「由⋯⋯」後的比較對象，該量即為 100% 基準。","計算百分變化 = <span class=\"frac\"><span class=\"num\">新值 − 原值<\/span><span class=\"den\">原值<\/span><\/span> × 100%。","逆求增加 <i>r<\/i>% 前的原值：原值 = <span class=\"frac\"><span class=\"num\">新值<\/span><span class=\"den\">1 + <i>r<\/i>%<\/span><\/span>。","逆求減少 <i>r<\/i>% 前的原值：原值 = <span class=\"frac\"><span class=\"num\">新值<\/span><span class=\"den\">1 − <i>r<\/i>%<\/span><\/span>。"]},"common_trap":{"en":"Never reverse a 20% decrease by multiplying by 1.20! Decreasing by 20% leaves 80%, so you must divide by 0.80 (giving +25%, not +20%).","zh":"切勿以乘以 1.20 來逆算「減少 20%」！減少 20% 後只餘 80%，必須除以 0.80（相當於加 25%，而非加 20%）。"}},{"id":"S2","title":{"en":"Cost, Marked Price, Discount & Profit/Loss","zh":"成本、標價、折扣與盈虧"},"summary":{"en":"Track the three price stations separately: Cost Price (<i>C<\/i>) connects to Selling Price (<i>S<\/i>) for Profit/Loss, while Marked Price (<i>M<\/i>) connects to Selling Price (<i>S<\/i>) for Discount.","zh":"分清三個價格站：成本 (<i>C<\/i>) 與售價 (<i>S<\/i>) 決定盈虧百分率；標價 (<i>M<\/i>) 與售價 (<i>S<\/i>) 決定折扣百分率。"},"steps":{"en":["Write the two-bridge diagram: <i>C<\/i> → <i>S<\/i> (via Profit/Loss %) and <i>M<\/i> → <i>S<\/i> (via Discount %).","From Cost to Selling Price: <i>S<\/i> = <i>C<\/i> × (1 + Profit%) or <i>C<\/i> × (1 − Loss%).","From Marked Price to Selling Price: <i>S<\/i> = <i>M<\/i> × (1 − Discount%).","Always divide Profit or Loss by Cost Price <i>C<\/i> (never by Marked Price or Selling Price)."],"zh":["寫出雙橋圖：<i>C<\/i> → <i>S<\/i>（經盈／虧百分率）及 <i>M<\/i> → <i>S<\/i>（經折扣百分率）。","由成本求售價：<i>S<\/i> = <i>C<\/i> × (1 + 盈利%) 或 <i>C<\/i> × (1 − 虧蝕%)。","由標價求售價：<i>S<\/i> = <i>M<\/i> × (1 − 折扣%)。","計算盈利或虧蝕百分率時，分母永遠是成本 <i>C<\/i>（絕非標價或售價）。"]},"common_trap":{"en":"Mark-up % uses Cost as 100%, whereas Discount % uses Marked Price as 100%. You cannot subtract them directly (e.g. +40% mark-up then 15% discount is +19% profit, NOT 25%).","zh":"加成百分率以成本為 100%，折扣百分率則以標價為 100%，不可直接相減（例如加價 40% 再打八五折，實際盈利為 19%，而非 25%）。"}},{"id":"S3","title":{"en":"Simple Interest vs. Compound Interest","zh":"單利息與複利息"},"summary":{"en":"Simple interest grows linearly on Principal <i>P<\/i> only; compound interest earns interest on previous interest, requiring period-rate adjustment <i>r<\/i>/<i>k<\/i> and period count <i>n<\/i>×<i>k<\/i>.","zh":"單利息只按本金 <i>P<\/i> 線性累積；複利息會「利疊利」，須按結算期調整每期利率 <i>r<\/i>/<i>k<\/i> 與總期數 <i>n<\/i>×<i>k<\/i>。"},"steps":{"en":["Read carefully whether the question asks for Total Amount (<i>A<\/i>) or Interest (<i>I<\/i> = <i>A<\/i> − <i>P<\/i>).","For Simple Interest: <i>I<\/i> = <i>P<\/i> × <i>r<\/i>% × <i>t<\/i>, and <i>A<\/i> = <i>P<\/i> + <i>I<\/i>.","For Compound Interest compounded <i>k<\/i> times per year over <i>n<\/i> years: period rate = <span class=\"frac\"><span class=\"num\"><i>r<\/i>%<\/span><span class=\"den\"><i>k<\/i><\/span><\/span>, total periods = <i>n<\/i> × <i>k<\/i>.","Compute <i>A<\/i> = <i>P<\/i>(1 + <span class=\"frac\"><span class=\"num\"><i>r<\/i>%<\/span><span class=\"den\"><i>k<\/i><\/span><\/span>)<sup><i>nk<\/i><\/sup>, then subtract <i>P<\/i> if Interest is asked, and round only at the very end."],"zh":["看清題目求「本利和 (<i>A<\/i>)」還是「利息 (<i>I<\/i> = <i>A<\/i> − <i>P<\/i>)」。","單利息：<i>I<\/i> = <i>P<\/i> × <i>r<\/i>% × <i>t<\/i>，而 <i>A<\/i> = <i>P<\/i> + <i>I<\/i>。","複利息（每年結算 <i>k<\/i> 次，共 <i>n<\/i> 年）：每期利率 = <span class=\"frac\"><span class=\"num\"><i>r<\/i>%<\/span><span class=\"den\"><i>k<\/i><\/span><\/span>，總期數 = <i>n<\/i> × <i>k<\/i>。","計算 <i>A<\/i> = <i>P<\/i>(1 + <span class=\"frac\"><span class=\"num\"><i>r<\/i>%<\/span><span class=\"den\"><i>k<\/i><\/span><\/span>)<sup><i>nk<\/i><\/sup>；若求利息須減去 <i>P<\/i>，並於最後一步才捨入。"]},"common_trap":{"en":"Forgetting to subtract Principal <i>P<\/i> when asked for Compound Interest (giving Amount instead), or rounding intermediate powers before multiplying by <i>P<\/i>.","zh":"題目求「複利息」時忘記減去本金 <i>P<\/i>（誤寫本利和），或在中途過早把括號內次方結果四捨五入。"}},{"id":"S4","title":{"en":"Successive Changes, Growth & Depreciation","zh":"連續百分變化、增長與折舊"},"summary":{"en":"Multiply consecutive growth/decay factors together instead of adding percentages, and apply (1 − <i>r<\/i>%)<sup><i>n<\/i><\/sup> for annual percentage depreciation.","zh":"連續變化須把各階段因子相乘而非直接加減百分數；按固定百分率折舊則使用 (1 − <i>r<\/i>%)<sup><i>n<\/i><\/sup>。"},"steps":{"en":["Convert each percentage step into a multiplier: +<i>a<\/i>% → (1 + <i>a<\/i>%), −<i>b<\/i>% → (1 − <i>b<\/i>%).","Multiply across the full chain: Final = Initial × (1 ± <i>a<\/i>%) × (1 ± <i>b<\/i>%).","For constant growth or depreciation over <i>n<\/i> periods: <i>V<\/i> = <i>V<\/i><sub>0<\/sub>(1 ± <i>r<\/i>%)<sup><i>n<\/i><\/sup>.","Check sign carefully when expressing overall percentage change: negative values mean net decrease/loss."],"zh":["將每步百分變化轉成乘數：+<i>a<\/i>% → (1 + <i>a<\/i>%)，−<i>b<\/i>% → (1 − <i>b<\/i>%)。","把整條鏈的乘數連乘：最終值 = 初始值 × (1 ± <i>a<\/i>%) × (1 ± <i>b<\/i>%)。","連續 <i>n<\/i> 期按固定百分率增長或折舊：<i>V<\/i> = <i>V<\/i><sub>0<\/sub>(1 ± <i>r<\/i>%)<sup><i>n<\/i><\/sup>。","表達總百分變化時留意正負號：負數表示淨減少或淨虧蝕。"]},"common_trap":{"en":"+20% followed by −20% does NOT return to 0% — it equals 1.20 × 0.80 = 0.96, which is a −4% overall change! Likewise, 10% p.a. depreciation over 3 years is × 0.9<sup>3<\/sup> (0.729), NOT −30% (0.70).","zh":"先加 20% 再減 20% 並不會回到 0%！1.20 × 0.80 = 0.96，整體為 −4% 變化。同樣地，每年折舊 10% 共 3 年是乘以 0.9<sup>3<\/sup>（即 0.729），而非減 30%（0.70）。"}}],"formulas":[{"id":"F1","name":{"en":"Percentage Change","zh":"百分變化"},"html":"Percentage Change = <span class=\"frac\"><span class=\"num\">New Value − Original Value<\/span><span class=\"den\">Original Value<\/span><\/span> × 100%","variables":{"en":["New Value: value after change","Original Value: initial or stated reference value (100%)"],"zh":["New Value（新值）：變化後的數值","Original Value（原值）：初始或作比較的基準值（100%）"]},"conditions":{"en":"Positive result indicates percentage increase; negative result indicates percentage decrease.","zh":"結果為正數表示百分增加；負數表示百分減少。"},"exam_tip":{"en":"When asked \"by how many percent is A cheaper than B\", B is the Original/reference denominator.","zh":"遇到「A 比 B 便宜百分之幾」時，「比」後面的 B 才是分母基準。"}},{"id":"F2","name":{"en":"Reverse Percentage (Recover Original)","zh":"逆向百分數（求原值）"},"html":"Original Value = <span class=\"frac\"><span class=\"num\">New Value<\/span><span class=\"den\">1 ± <i>r<\/i>%<\/span><\/span>","variables":{"en":["r%: percentage increase (+) or decrease (−) applied to the original value"],"zh":["r%：施加於原值上的增加 (+) 或減少 (−) 百分率"]},"conditions":{"en":"Use + for increase and − for decrease; valid whenever 1 ± r% ≠ 0.","zh":"增加用 +，減少用 −；適用於 1 ± r% ≠ 0。"},"exam_tip":{"en":"Always set up the forward equation Original × (1 ± r%) = New first, then divide.","zh":"先列出順向方程「原值 × (1 ± r%) = 新值」，再移項相除，不易出錯。"}},{"id":"F3","name":{"en":"Profit / Loss Percentage","zh":"盈利／虧蝕百分率"},"html":"Profit / Loss % = <span class=\"frac\"><span class=\"num\"><i>S<\/i> − <i>C<\/i><\/span><span class=\"den\"><i>C<\/i><\/span><\/span> × 100%","variables":{"en":["<i>C<\/i>: Cost Price (100% base)","<i>S<\/i>: Selling Price"],"zh":["<i>C<\/i>：成本（100% 基準）","<i>S<\/i>：售價"]},"conditions":{"en":"If <i>S<\/i> &gt; <i>C<\/i>, it is a profit; if <i>S<\/i> &lt; <i>C<\/i>, |<i>S<\/i> − <i>C<\/i>| / <i>C<\/i> × 100% is the loss percentage.","zh":"若 <i>S<\/i> &gt; <i>C<\/i> 為盈利；若 <i>S<\/i> &lt; <i>C<\/i>，虧蝕百分率為 |<i>S<\/i> − <i>C<\/i>| / <i>C<\/i> × 100%。"},"exam_tip":{"en":"Cost Price <i>C<\/i> is ALWAYS in the denominator — never divide profit by Selling Price.","zh":"分母永遠是成本 <i>C<\/i>，切勿誤用售價作分母。"}},{"id":"F4","name":{"en":"Marked Price, Discount & Mark-up","zh":"標價、折扣與加成"},"html":"<i>S<\/i> = <i>M<\/i> × (1 − Discount%) &nbsp;&nbsp;|&nbsp;&nbsp; <i>M<\/i> = <i>C<\/i> × (1 + Mark-up%)","variables":{"en":["<i>M<\/i>: Marked Price (100% base for discount)","<i>S<\/i>: Selling Price","<i>C<\/i>: Cost Price"],"zh":["<i>M<\/i>：標價（折扣的 100% 基準）","<i>S<\/i>：售價","<i>C<\/i>：成本"]},"conditions":{"en":"A \"20% off\" discount means Discount% = 20%, so <i>S<\/i> = 0.8<i>M<\/i>.","zh":"「八折」或「減價 20%」即折扣率 = 20%，故 <i>S<\/i> = 0.8<i>M<\/i>。"},"exam_tip":{"en":"When both Cost and Marked Price appear, equate the two expressions for Selling Price <i>S<\/i>!","zh":"同時出現成本與標價時，利用售價 <i>S<\/i> 作橋樑列出等式！"}},{"id":"F5","name":{"en":"Simple Interest","zh":"單利息"},"html":"<i>I<\/i> = <i>P<\/i> × <i>r<\/i>% × <i>t<\/i> &nbsp;&nbsp;|&nbsp;&nbsp; <i>A<\/i> = <i>P<\/i>(1 + <i>r<\/i>% × <i>t<\/i>)","variables":{"en":["<i>P<\/i>: Principal","<i>r<\/i>%: annual interest rate","<i>t<\/i>: time in years","<i>I<\/i>: Simple Interest; <i>A<\/i>: Total Amount"],"zh":["<i>P<\/i>：本金","<i>r<\/i>%：年利率","<i>t<\/i>：年期（以年為單位）","<i>I<\/i>：單利息；<i>A<\/i>：本利和"]},"conditions":{"en":"Make sure <i>t<\/i> matches the unit of rate <i>r<\/i>% (months ÷ 12 if rate is p.a.).","zh":"年期 <i>t<\/i> 須與利率單位一致（若為月數，須除以 12 換算為年）。"},"exam_tip":{"en":"Double check whether the question asks for Interest <i>I<\/i> or Amount <i>A<\/i>.","zh":"作答前覆檢題目問「利息 <i>I<\/i>」還是「本利和 <i>A<\/i>」。"}},{"id":"F6","name":{"en":"Compound Interest (General Period)","zh":"複利息（通用結算期）"},"html":"<i>A<\/i> = <i>P<\/i><span style=\"font-size:1.1em;\">(<\/span>1 + <span class=\"frac\"><span class=\"num\"><i>r<\/i>%<\/span><span class=\"den\"><i>k<\/i><\/span><\/span><span style=\"font-size:1.1em;\">)<\/span><sup><i>n<\/i> × <i>k<\/i><\/sup> &nbsp;&nbsp;|&nbsp;&nbsp; <i>I<\/i> = <i>A<\/i> − <i>P<\/i>","variables":{"en":["<i>P<\/i>: Principal; <i>r<\/i>%: nominal annual rate","<i>n<\/i>: number of years","<i>k<\/i>: compounding periods per year (Yearly = 1, Half-yearly = 2, Quarterly = 4, Monthly = 12)"],"zh":["<i>P<\/i>：本金；<i>r<\/i>%：年利率","<i>n<\/i>：年期（年）","<i>k<\/i>：每年複利次數（每年 = 1、每半年 = 2、每季 = 4、每月 = 12）"]},"conditions":{"en":"Keep full calculator precision for (1 + <i>r<\/i>%/<i>k<\/i>)<sup><i>nk<\/i><\/sup> and round only the final dollar value.","zh":"計算 (1 + <i>r<\/i>%/<i>k<\/i>)<sup><i>nk<\/i><\/sup> 時保留全部小數位，最後一步才四捨五入。"},"exam_tip":{"en":"Half-yearly means <i>k<\/i> = 2 (divide rate by 2, multiply years by 2); quarterly means <i>k<\/i> = 4.","zh":"每半年一結即 <i>k<\/i> = 2（利率 ÷ 2，年期 × 2）；每季一結即 <i>k<\/i> = 4。"}},{"id":"F7","name":{"en":"Successive Growth & Depreciation","zh":"連續增長與折舊"},"html":"<i>V<\/i> = <i>V<\/i><sub>0<\/sub>(1 + <i>r<\/i>%)<sup><i>n<\/i><\/sup> &nbsp;&nbsp;(Growth) &nbsp;&nbsp;|&nbsp;&nbsp; <i>V<\/i> = <i>V<\/i><sub>0<\/sub>(1 − <i>r<\/i>%)<sup><i>n<\/i><\/sup> &nbsp;&nbsp;(Depreciation)","variables":{"en":["<i>V<\/i><sub>0<\/sub>: initial value","<i>r<\/i>%: constant percentage rate per period","<i>n<\/i>: number of periods"],"zh":["<i>V<\/i><sub>0<\/sub>：初始價值","<i>r<\/i>%：每期固定增長或折舊率","<i>n<\/i>：期數"]},"conditions":{"en":"For different consecutive rates <i>a<\/i>% and <i>b<\/i>%, multiply: <i>V<\/i> = <i>V<\/i><sub>0<\/sub>(1 ± <i>a<\/i>%)(1 ± <i>b<\/i>%).","zh":"若每期百分率不同，須連乘因子：<i>V<\/i> = <i>V<\/i><sub>0<\/sub>(1 ± <i>a<\/i>%)(1 ± <i>b<\/i>%)。"},"exam_tip":{"en":"Watch for \"total depreciation\" (<i>V<\/i><sub>0<\/sub> − <i>V<\/i>) vs. \"value after <i>n<\/i> years\" (<i>V<\/i>).","zh":"分辨題目求「<i>n<\/i> 年後的價值 (<i>V<\/i>)」還是「總折舊額 (<i>V<\/i><sub>0<\/sub> − <i>V<\/i>)」。"}}],"questions":[{"id":"Q1","tier":1,"skill_id":"S1","method_base":"cost","item_name":{"en":"Silk Ribbon Scarf","zh":"絲質緞帶頸巾"},"question":{"en":"At Étoile Boutique, the price of a silk ribbon scarf rises from $250 to $290. Find the percentage increase in price (include %).","zh":"在 Étoile 精品店，一條絲質緞帶頸巾的售價由 $250 上升至 $290。求售價的百分增加（須加上 %）。"},"acceptable_plain_answers":["16%"],"hint":{"en":"Take the original price ($250) as the 100% denominator, then divide the dollar increase by $250.","zh":"以原價（$250）為 100% 分母，把加價金額除以 $250。"},"common_trap":{"en":"Dividing the $40 increase by the new price ($290) gives 13.8%, or answering just $40 instead of a percentage.","zh":"誤把加幅 $40 除以新價 $290（得 13.8%），或只寫出相差金額 $40。"},"trap_checks":[{"answers":["13.8%","13.79%","13.8","13.79"],"feedback":{"en":"Base Trap: You divided $40 by the new price $290 instead of the original price $250.","zh":"基準陷阱：你把 $40 除以新價 $290 了，分母應為原價 $250。"}},{"answers":["40","40%"],"feedback":{"en":"$40 is the dollar increase, not the percentage increase! Divide $40 by $250 and multiply by 100%.","zh":"$40 只是價格差額而非百分增加！請把 $40 ÷ $250 × 100%。"}},{"answers":["16"],"feedback":{"en":"Almost there! Remember to include the % sign (16%).","zh":"差一點就對了！記得加上百分號 %（16%）。"}}],"steps":{"en":["Increase in price = 290 − 250 = $40.","Percentage increase = <span class=\"frac\"><span class=\"num\">40<\/span><span class=\"den\">250<\/span><\/span> × 100% = 16%."],"zh":["價格增加 = 290 − 250 = $40。","百分增加 = <span class=\"frac\"><span class=\"num\">40<\/span><span class=\"den\">250<\/span><\/span> × 100% = 16%。"]},"final_answer":{"en":"16%","zh":"16%"}},{"id":"Q2","tier":1,"skill_id":"S2","method_base":"marked","item_name":{"en":"Pearl Hairclip","zh":"珍珠髮夾"},"question":{"en":"A pearl hairclip is marked at $480 and sold at a discount of 15%. Find its selling price (in $).","zh":"一個珍珠髮夾的標價為 $480，現以 15% 折扣售出。求它的售價（以 $ 表示）。"},"acceptable_plain_answers":["408","$408","HK$408"],"hint":{"en":"A 15% discount on Marked Price ($480) means the customer pays (100% − 15%) = 85% of $480.","zh":"標價（$480）有 15% 折扣，即顧客只需付標價的 (100% − 15%) = 85%。"},"common_trap":{"en":"Stopping after computing the discount amount ($72) instead of subtracting it from $480.","zh":"算出折扣金額（$72）後便作答，忘記從 $480 中減去。"},"trap_checks":[{"answers":["72"],"feedback":{"en":"$72 is the discount amount! Subtract $72 from $480 to get the Selling Price.","zh":"$72 是折扣金額！請由標價 $480 減去 $72 求售價。"}},{"answers":["552"],"feedback":{"en":"Sign Trap: A discount reduces the marked price (× 0.85), rather than increasing it (× 1.15).","zh":"方向陷阱：折扣是減價（× 0.85），不是加價（× 1.15）。"}}],"steps":{"en":["Discount multiplier = 1 − 15% = 0.85.","Selling price = 480 × 0.85 = $408."],"zh":["折扣後乘數 = 1 − 15% = 0.85。","售價 = 480 × 0.85 = $408。"]},"final_answer":{"en":"$408","zh":"$408"}},{"id":"Q3","tier":1,"skill_id":"S2","method_base":"marked","item_name":{"en":"Velvet Tote Bag","zh":"絲絨托特包"},"question":{"en":"A velvet tote bag is sold for $1,200 after a 20% discount on its marked price. Find its marked price (in $).","zh":"一個絲絨托特包按標價打八折（即 20% 折扣）後以 $1,200 售出。求它的標價（以 $ 表示）。"},"acceptable_plain_answers":["1500","1,500","$1500","$1 500","HK$1500","HK$1,500"],"hint":{"en":"Let the Marked Price be $<i>M<\/i>. Then <i>M<\/i> × (1 − 20%) = 1200, so divide 1200 by 0.8.","zh":"設標價為 $<i>M<\/i>。則 <i>M<\/i> × (1 − 20%) = 1200，因此須把 1200 除以 0.8。"},"common_trap":{"en":"Multiplying $1,200 by 1.20 to get $1,440! The 20% discount was taken off the Marked Price, not the Selling Price.","zh":"誤把 $1,200 × 1.20 得 $1,440！20% 折扣是以「標價」為基準，並非以售價為基準。"},"trap_checks":[{"answers":["1440"],"feedback":{"en":"Reverse-Percentage Trap: $1,200 × 1.2 = $1,440 wrongly takes 20% of the selling price! Divide $1,200 by 0.8 instead.","zh":"逆向陷阱：$1,200 × 1.2 = $1,440 錯用了售價作基準！應以 $1,200 ÷ 0.8。"}},{"answers":["960","240"],"feedback":{"en":"Marked price is higher than the discounted selling price $1,200. Solve 0.8<i>M<\/i> = 1200.","zh":"標價應高於折後售價 $1,200。請解方程 0.8<i>M<\/i> = 1200。"}}],"steps":{"en":["Let the marked price be $<i>M<\/i>. Since 20% discount is given, <i>M<\/i> × (1 − 20%) = 1200.","0.8<i>M<\/i> = 1200 ⇒ <i>M<\/i> = <span class=\"frac\"><span class=\"num\">1200<\/span><span class=\"den\">0.8<\/span><\/span> = $1,500."],"zh":["設標價為 $<i>M<\/i>。因有 20% 折扣，得 <i>M<\/i> × (1 − 20%) = 1200。","0.8<i>M<\/i> = 1200 ⇒ <i>M<\/i> = <span class=\"frac\"><span class=\"num\">1200<\/span><span class=\"den\">0.8<\/span><\/span> = $1,500。"]},"final_answer":{"en":"$1,500","zh":"$1,500"}},{"id":"Q4","tier":1,"skill_id":"S3","method_base":"simple","item_name":{"en":"Boutique Reserve Deposit","zh":"精品店儲備存款"},"question":{"en":"A sum of $8,000 is deposited in a bank at a simple interest rate of 3.5% p.a. for 4 years. Find the simple interest received (in $).","zh":"把 $8,000 存入銀行，年利率為 3.5%，以單利息計算，存期 4 年。求所得的單利息（以 $ 表示）。"},"acceptable_plain_answers":["1120","1,120","$1120","HK$1120"],"hint":{"en":"Use <i>I<\/i> = <i>P<\/i> × <i>r<\/i>% × <i>t<\/i> with <i>P<\/i> = 8000, <i>r<\/i>% = 0.035, and <i>t<\/i> = 4.","zh":"代入單利息公式 <i>I<\/i> = <i>P<\/i> × <i>r<\/i>% × <i>t<\/i>，其中 <i>P<\/i> = 8000、<i>r<\/i>% = 0.035、<i>t<\/i> = 4。"},"common_trap":{"en":"Giving the total Amount ($9,120) when only the Simple Interest is asked, or forgetting to multiply by 4 years ($280).","zh":"題目只問「單利息」卻誤答本利和（$9,120），或忘記乘以 4 年（誤答 $280）。"},"trap_checks":[{"answers":["9120"],"feedback":{"en":"$9,120 is the Total Amount (<i>P<\/i> + <i>I<\/i>). The question only asks for the Simple Interest <i>I<\/i>!","zh":"$9,120 是本利和（<i>P<\/i> + <i>I<\/i>），題目只問單利息 <i>I<\/i>！"}},{"answers":["280"],"feedback":{"en":"$280 is the interest for 1 year only! Multiply by 4 years.","zh":"$280 只是一年的利息！記得乘以 4 年。"}}],"steps":{"en":["Simple interest <i>I<\/i> = <i>P<\/i> × <i>r<\/i>% × <i>t<\/i>.","<i>I<\/i> = 8000 × 3.5% × 4 = 8000 × 0.035 × 4 = $1,120."],"zh":["單利息 <i>I<\/i> = <i>P<\/i> × <i>r<\/i>% × <i>t<\/i>。","<i>I<\/i> = 8000 × 3.5% × 4 = 8000 × 0.035 × 4 = $1,120。"]},"final_answer":{"en":"$1,120","zh":"$1,120"}},{"id":"Q5","tier":2,"skill_id":"S1","method_base":"cost","item_name":{"en":"Leather Wallet vs. Cardholder","zh":"皮革銀包與卡套"},"question":{"en":"The price of a leather wallet is 25% higher than that of a cardholder. By how many percent is the cardholder cheaper than the leather wallet (include %)?","zh":"一個皮革銀包的價錢比一個卡套高 25%。問卡套比皮革銀包便宜百分之幾（須加上 %）？"},"acceptable_plain_answers":["20%"],"hint":{"en":"Set the cardholder's price as $100, so the leather wallet is $125. Now use the leather wallet ($125) as the new denominator!","zh":"設卡套價錢為 $100，則皮革銀包為 $125。計算「比皮革銀包便宜」時，分母必須用 $125！"},"common_trap":{"en":"Answering 25%! \"Higher than cardholder\" uses cardholder (100) as base, but \"cheaper than wallet\" switches the base to wallet (125).","zh":"誤答 25%！「比卡套高」以卡套（100）為基準，但「比皮革銀包便宜」已切換成以銀包（125）為基準。"},"trap_checks":[{"answers":["25%","25"],"feedback":{"en":"Base-Switch Trap: 25% uses the cardholder as base. For \"cheaper than wallet\", divide the difference (25) by the wallet's value (125)!","zh":"基準切換陷阱：25% 是以卡套作基準；求「比銀包便宜」，須把差額 (25) 除以銀包價錢 (125)！"}},{"answers":["20"],"feedback":{"en":"Correct number! Don't forget to include the % sign (20%).","zh":"數值對了！記得補上百分號 %（20%）。"}},{"answers":["80%"],"feedback":{"en":"80% is what percentage the cardholder IS of the wallet. Subtract from 100% to find how much CHEAPER it is.","zh":"80% 是卡套佔銀包的比例；題目問「便宜」多少，應計算 100% − 80%。"}}],"diagram_spec":{"type":"bar_comparison","description":"Cardholder (100 units) <-- −20% of Wallet (−25 units) -- Leather Wallet (125 units)","bars":[{"label":{"en":"Cardholder","zh":"卡套"},"value":100,"tag":"100"},{"label":{"en":"Leather Wallet","zh":"皮革銀包"},"value":125,"tag":"125 (+25%)"}],"comparison":{"en":"−25 ÷ 125 = −20%","zh":"−25 ÷ 125 = −20%"}},"steps":{"en":["Let the price of the cardholder be 100 units. Then the leather wallet is 100 × (1 + 25%) = 125 units.","Difference = 125 − 100 = 25 units.","Percentage cheaper than the wallet = <span class=\"frac\"><span class=\"num\">25<\/span><span class=\"den\">125<\/span><\/span> × 100% = 20%."],"zh":["設卡套價錢為 100 單位，則皮革銀包為 100 × (1 + 25%) = 125 單位。","兩者相差 = 125 − 100 = 25 單位。","卡套比銀包便宜的百分率 = <span class=\"frac\"><span class=\"num\">25<\/span><span class=\"den\">125<\/span><\/span> × 100% = 20%。"]},"final_answer":{"en":"20%","zh":"20%"}},{"id":"Q6","tier":2,"skill_id":"S2","method_base":"cost","item_name":{"en":"Cashmere Sweater","zh":"羊絨毛衣"},"question":{"en":"A cashmere sweater costs $600. The boutique sets its marked price 40% above cost, then sells it at a 15% discount. Find the percentage profit (include %).","zh":"一件羊絨毛衣成本為 $600，精品店將標價定為高於成本 40%，再以 15% 折扣售出。求盈利百分率（須加上 %）。"},"acceptable_plain_answers":["19%"],"hint":{"en":"Find the Marked Price ($600 × 1.40) first, then apply the 15% discount (× 0.85) to get the Selling Price, and compare with $600.","zh":"先求標價（$600 × 1.40），再乘以 0.85 求售價，最後與成本 $600 比較。"},"common_trap":{"en":"Doing 40% − 15% = 25%! The 15% discount applies to the Marked Price ($840), NOT the Cost ($600). Also avoid dividing profit ($114) by Selling Price ($714).","zh":"切勿直接計算 40% − 15% = 25%！15% 折扣是以標價（$840）計算，而非以成本（$600）計算；亦切勿把盈利 $114 除以售價 $714。"},"trap_checks":[{"answers":["25%","25"],"feedback":{"en":"Base-Switch Trap: 40% − 15% = 25% ignores that the 15% discount is taken off the higher Marked Price ($840), not Cost ($600)!","zh":"基準混淆陷阱：不可把 40% − 15% 相減！15% 折扣是以較高的標價（$840）作基準。"}},{"answers":["114"],"feedback":{"en":"$114 is the profit in dollars. Divide $114 by Cost ($600) and multiply by 100%.","zh":"$114 是盈利金額，須把 $114 除以成本 $600 再乘以 100% 求盈利百分率。"}},{"answers":["16%","15.97%","15.96%"],"feedback":{"en":"Denominator Trap: Profit % always divides by Cost Price ($600), not Selling Price ($714).","zh":"分母陷阱：盈利百分率永遠除以成本（$600），並非除以售價（$714）。"}},{"answers":["19"],"feedback":{"en":"Right number! Add the % sign (19%).","zh":"數字正確！記得加上 %（19%）。"}}],"diagram_spec":{"type":"price_flow","description":"Cost $600 --(+40%)--> Marked $840 --(-15%)--> Selling $714 <-- Profit +$114 (+19% on Cost)","nodes":[{"label":{"en":"Cost","zh":"成本"},"value":"$600"},{"label":{"en":"Marked","zh":"標價"},"value":"$840"},{"label":{"en":"Selling","zh":"售價"},"value":"$714"}],"edges":["+40%","−15%"]},"steps":{"en":["Marked price <i>M<\/i> = 600 × (1 + 40%) = $840.","Selling price <i>S<\/i> = 840 × (1 − 15%) = $714.","Profit = 714 − 600 = $114.","Percentage profit = <span class=\"frac\"><span class=\"num\">114<\/span><span class=\"den\">600<\/span><\/span> × 100% = 19%."],"zh":["標價 <i>M<\/i> = 600 × (1 + 40%) = $840。","售價 <i>S<\/i> = 840 × (1 − 15%) = $714。","盈利 = 714 − 600 = $114。","盈利百分率 = <span class=\"frac\"><span class=\"num\">114<\/span><span class=\"den\">600<\/span><\/span> × 100% = 19%。"]},"final_answer":{"en":"19%","zh":"19%"}},{"id":"Q7","tier":2,"skill_id":"S2","method_base":"marked","item_name":{"en":"Crystal Drop Earrings","zh":"水晶吊墜耳環"},"question":{"en":"A pair of crystal drop earrings costs $350. After giving a 30% discount on its marked price, the boutique still makes a 20% profit. Find the marked price (in $).","zh":"一對水晶吊墜耳環成本為 $350。按標價給予 30% 折扣後，精品店仍賺取 20% 盈利。求它的標價（以 $ 表示）。"},"acceptable_plain_answers":["600","$600","HK$600"],"hint":{"en":"First find Selling Price <i>S<\/i> from Cost ($350 × 1.20), then solve <i>M<\/i> × (1 − 30%) = <i>S<\/i>.","zh":"先由成本計算售價 <i>S<\/i>（$350 × 1.20），再解方程 <i>M<\/i> × (1 − 30%) = <i>S<\/i>。"},"common_trap":{"en":"Multiplying Selling Price ($420) by 1.30 to get $546 instead of dividing by (1 − 30%) = 0.70, or stopping at $420.","zh":"把售價 $420 誤乘以 1.30 得 $546（應除以 0.70），或算出售價 $420 就停下來。"},"trap_checks":[{"answers":["546"],"feedback":{"en":"Reverse-Percentage Trap: $420 × 1.30 = $546 is wrong! A 30% discount means 0.70<i>M<\/i> = 420, so divide by 0.70.","zh":"逆向陷阱：$420 × 1.30 = $546 有誤！30% 折扣代表 0.70<i>M<\/i> = 420，須除以 0.70。"}},{"answers":["420"],"feedback":{"en":"$420 is the Selling Price! Now find the Marked Price <i>M<\/i> such that 0.70<i>M<\/i> = 420.","zh":"$420 只是售價！請再由 0.70<i>M<\/i> = 420 逆求標價 <i>M<\/i>。"}},{"answers":["525"],"feedback":{"en":"Be careful not to add 20% and 30% as 50% on Cost — profit and discount have different bases!","zh":"不可把 20% 與 30% 直接相加成 50%！盈利以成本為基準，折扣以標價為基準。"}}],"steps":{"en":["Selling price <i>S<\/i> = 350 × (1 + 20%) = $420.","Let Marked Price be $<i>M<\/i>. Then <i>M<\/i> × (1 − 30%) = 420.","0.7<i>M<\/i> = 420 ⇒ <i>M<\/i> = <span class=\"frac\"><span class=\"num\">420<\/span><span class=\"den\">0.7<\/span><\/span> = $600."],"zh":["售價 <i>S<\/i> = 350 × (1 + 20%) = $420。","設標價為 $<i>M<\/i>，則 <i>M<\/i> × (1 − 30%) = 420。","0.7<i>M<\/i> = 420 ⇒ <i>M<\/i> = <span class=\"frac\"><span class=\"num\">420<\/span><span class=\"den\">0.7<\/span><\/span> = $600。"]},"final_answer":{"en":"$600","zh":"$600"}},{"id":"Q8","tier":2,"skill_id":"S3","method_base":"compound","item_name":{"en":"Boutique Growth Fund","zh":"精品店增長基金"},"question":{"en":"A sum of $10,000 is invested at 8% p.a. for 2 years, compounded half-yearly. Find the compound interest correct to the nearest dollar (in $).","zh":"把 $10,000 以年利率 8% 投資 2 年，每半年複利一次。求所得複利息，答案準確至最接近的元（以 $ 表示）。"},"acceptable_plain_answers":["1699","1,699","$1699","HK$1699"],"hint":{"en":"Half-yearly means <i>k<\/i> = 2: period rate = 8% ÷ 2 = 4%, and total periods = 2 × 2 = 4. Compute Amount first, then subtract $10,000!","zh":"每半年複利即 <i>k<\/i> = 2：每期利率 = 8% ÷ 2 = 4%，總期數 = 2 × 2 = 4。先求本利和，再減去本金 $10,000！"},"common_trap":{"en":"Answering the Total Amount ($11,699) instead of Interest ($1,699), using yearly compounding ($1,664), or truncating 1698.5856 to $1,698.","zh":"誤答本利和（$11,699）而非利息（$1,699）、忘記轉每半年一期（得 $1,664），或把 1698.5856 截尾寫成 $1,698。"},"trap_checks":[{"answers":["11699"],"feedback":{"en":"$11,699 is the Total Amount <i>A<\/i>! Subtract the Principal $10,000 to get the Compound Interest <i>I<\/i>.","zh":"$11,699 是本利和 <i>A<\/i>！請減去本金 $10,000 才得出複利息 <i>I<\/i>。"}},{"answers":["1664"],"feedback":{"en":"Period Trap: $1,664 comes from compounding yearly (8% for 2 periods). Half-yearly means 4% for 4 periods!","zh":"結算期陷阱：$1,664 是按每年一結（8% 計 2 期）得出。每半年一結應為 4% 計 4 期！"}},{"answers":["1600"],"feedback":{"en":"$1,600 is Simple Interest (10000 × 8% × 2). Use Compound Interest: <i>A<\/i> = <i>P<\/i>(1 + 4%)<sup>4<\/sup>.","zh":"$1,600 是單利息！複利息須使用 <i>A<\/i> = <i>P<\/i>(1 + 4%)<sup>4<\/sup>。"}},{"answers":["1698"],"feedback":{"en":"Rounding Trap: 1698.5856 rounds UP to $1,699 at the nearest dollar!","zh":"捨入陷阱：1698.5856 四捨五入至最接近的元應為 $1,699！"}}],"steps":{"en":["Period rate = <span class=\"frac\"><span class=\"num\">8%<\/span><span class=\"den\">2<\/span><\/span> = 4% = 0.04; number of half-year periods = 2 × 2 = 4.","Amount <i>A<\/i> = 10000 × (1 + 0.04)<sup>4<\/sup> = 10000 × 1.16985856 = $11,698.5856.","Compound interest <i>I<\/i> = 11698.5856 − 10000 = $1,698.5856 ≈ $1,699 (nearest dollar)."],"zh":["每期利率 = <span class=\"frac\"><span class=\"num\">8%<\/span><span class=\"den\">2<\/span><\/span> = 4% = 0.04；總期數 = 2 × 2 = 4。","本利和 <i>A<\/i> = 10000 × (1 + 0.04)<sup>4<\/sup> = 10000 × 1.16985856 = $11,698.5856。","複利息 <i>I<\/i> = 11698.5856 − 10000 = $1,698.5856 ≈ $1,699（準確至最接近的元）。"]},"final_answer":{"en":"$1,699","zh":"$1,699"}},{"id":"Q9","tier":3,"skill_id":"S4","method_base":"compound","item_name":{"en":"Necklace → Bracelet → Brooch","zh":"頸鏈 → 手鏈 → 胸針"},"question":{"en":"A gold-plated brooch costs 30% more than a bracelet, while the bracelet is 20% cheaper than a necklace. If the necklace costs $1,200, find the price of the brooch (in $).","zh":"一枚鍍金胸針的價錢比一條手鏈高 30%，而該條手鏈比一條頸鏈便宜 20%。若頸鏈售 $1,200，求胸針的價錢（以 $ 表示）。"},"acceptable_plain_answers":["1248","1,248","$1248","HK$1248"],"hint":{"en":"Start from the known necklace ($1,200) → multiply by (1 − 20%) to get the bracelet → multiply that result by (1 + 30%) to get the brooch.","zh":"由已知的頸鏈（$1,200）出發：先乘以 (1 − 20%) 求手鏈價錢，再將結果乘以 (1 + 30%) 求胸針價錢。"},"common_trap":{"en":"Adding +30% and −20% into +10% ($1,320)! Each step acts on a different base (Necklace vs. Bracelet), so you must multiply 0.80 × 1.30 = 1.04.","zh":"切勿把 +30% 與 −20% 相加成 +10%（誤答 $1,320）！兩步基準不同（先頸鏈、後手鏈），必須連乘 0.80 × 1.30 = 1.04。"},"trap_checks":[{"answers":["1320"],"feedback":{"en":"Chain-Addition Trap: +30% and −20% have different bases, so you cannot add them to +10%! Multiply 1200 × 0.80 × 1.30.","zh":"連加陷阱：+30% 與 −20% 基準不同，不可直接相加成 +10%！須連乘 1200 × 0.80 × 1.30。"}},{"answers":["960"],"feedback":{"en":"$960 is the intermediate price of the bracelet! Now find the brooch (30% higher than $960).","zh":"$960 是手鏈的中間價錢！請繼續乘以 1.30 求胸針價錢。"}}],"diagram_spec":{"type":"chain_flow","description":"Necklace $1,200 --(−20%)--> Bracelet $960 --(+30%)--> Brooch $1,248 <-- Chain 0.80 × 1.30 = 1.04","nodes":[{"label":{"en":"Necklace","zh":"頸鏈"},"value":"$1,200"},{"label":{"en":"Bracelet","zh":"手鏈"},"value":"$960"},{"label":{"en":"Brooch","zh":"胸針"},"value":"$1,248"}],"edges":["× 0.80 (−20%)","× 1.30 (+30%)"]},"steps":{"en":["Price of bracelet = 1200 × (1 − 20%) = 1200 × 0.8 = $960.","Price of brooch = 960 × (1 + 30%) = 960 × 1.3 = $1,248."],"zh":["手鏈價錢 = 1200 × (1 − 20%) = 1200 × 0.8 = $960。","胸針價錢 = 960 × (1 + 30%) = 960 × 1.3 = $1,248。"]},"final_answer":{"en":"$1,248","zh":"$1,248"}},{"id":"Q10","tier":3,"skill_id":"S4","method_base":"compound","item_name":{"en":"Classic Trench Coat","zh":"經典風衣"},"question":{"en":"A classic trench coat of cost $<i>C<\/i> is marked up by 20% above cost, and then sold at a 20% discount on its marked price. Find the overall percentage change from cost to selling price (use a minus sign − for decrease/loss, and include %).","zh":"一件成本為 $<i>C<\/i> 的經典風衣先按成本加成 20% 定出標價，再按標價打八折（減價 20%）售出。求由成本至售價的整體百分變化（減少／虧蝕須加上負號 − 及 %）。"},"acceptable_plain_answers":["−4%","-4%"],"hint":{"en":"Express Selling Price in terms of <i>C<\/i>: <i>S<\/i> = <i>C<\/i> × 1.20 × 0.80 = 0.96<i>C<\/i>. Then compare 0.96<i>C<\/i> with <i>C<\/i>.","zh":"以 <i>C<\/i> 表示售價：<i>S<\/i> = <i>C<\/i> × 1.20 × 0.80 = 0.96<i>C<\/i>，再與原本成本 <i>C<\/i> 比較。"},"common_trap":{"en":"Thinking +20% and −20% cancel out to 0%! The 20% discount is 20% of 1.20<i>C<\/i> (= 0.24<i>C<\/i>), which is larger than the 0.20<i>C<\/i> mark-up.","zh":"誤以為 +20% 與 −20% 互相抵銷成 0%！減價 20% 是以 1.20<i>C<\/i> 為基準（減幅達 0.24<i>C<\/i>），大於原本加價的 0.20<i>C<\/i>。"},"trap_checks":[{"answers":["0%","0"],"feedback":{"en":"Base-Switch Trap: +20% and −20% do NOT cancel to 0%! Multiply 1.20 × 0.80 = 0.96.","zh":"抵銷錯覺陷阱：+20% 與 −20% 不會抵銷成 0%！乘積為 1.20 × 0.80 = 0.96。"}},{"answers":["4%"],"feedback":{"en":"Sign Trap: Since 0.96<i>C<\/i> &lt; <i>C<\/i>, it is a 4% DECREASE/LOSS — include the minus sign (−4%).","zh":"正負號陷阱：因 0.96<i>C<\/i> &lt; <i>C<\/i>，整體是減少／虧蝕 4%，須加上負號（−4%）。"}},{"answers":["-4","−4"],"feedback":{"en":"Almost! Remember to include the % sign (−4%).","zh":"快完成了！記得加上百分號 %（−4%）。"}}],"steps":{"en":["Marked price = <i>C<\/i> × (1 + 20%) = 1.2<i>C<\/i>.","Selling price = 1.2<i>C<\/i> × (1 − 20%) = 1.2<i>C<\/i> × 0.8 = 0.96<i>C<\/i>.","Overall percentage change = <span class=\"frac\"><span class=\"num\">0.96<i>C<\/i> − <i>C<\/i><\/span><span class=\"den\"><i>C<\/i><\/span><\/span> × 100% = −4%."],"zh":["標價 = <i>C<\/i> × (1 + 20%) = 1.2<i>C<\/i>。","售價 = 1.2<i>C<\/i> × (1 − 20%) = 1.2<i>C<\/i> × 0.8 = 0.96<i>C<\/i>。","整體百分變化 = <span class=\"frac\"><span class=\"num\">0.96<i>C<\/i> − <i>C<\/i><\/span><span class=\"den\"><i>C<\/i><\/span><\/span> × 100% = −4%。"]},"final_answer":{"en":"−4% (a 4% loss)","zh":"−4%（即虧蝕 4%）"}},{"id":"Q11","tier":3,"skill_id":"S3","method_base":"compound","item_name":{"en":"Quarterly Vault Bond","zh":"每季複利精品債券"},"question":{"en":"A sum of $20,000 is invested at 6% p.a. for 2 years, compounded quarterly. Find the compound interest correct to the nearest dollar (in $).","zh":"把 $20,000 以年利率 6% 投資 2 年，每季複利一次。求所得複利息，答案準確至最接近的元（以 $ 表示）。"},"acceptable_plain_answers":["2530","2,530","$2530","HK$2530"],"hint":{"en":"Quarterly means <i>k<\/i> = 4: period rate = 6% ÷ 4 = 1.5% (= 0.015), and total quarters = 2 × 4 = 8. Subtract $20,000 from <i>A<\/i> at the end!","zh":"每季複利即 <i>k<\/i> = 4：每季利率 = 6% ÷ 4 = 1.5%（= 0.015），總季數 = 2 × 4 = 8。最後別忘記從本利和減去本金 $20,000！"},"common_trap":{"en":"Giving the Total Amount ($22,530) instead of Compound Interest ($2,530), compounding yearly ($2,472), or truncating 2529.85 to $2,529.","zh":"誤答本利和（$22,530）而非複利息（$2,530）、忘記換算每季結算（得 $2,472），或將 2529.85 誤寫為 $2,529。"},"trap_checks":[{"answers":["22530"],"feedback":{"en":"$22,530 is the Total Amount <i>A<\/i>! Subtract $20,000 to get the Compound Interest.","zh":"$22,530 是本利和 <i>A<\/i>！減去本金 $20,000 才是複利息。"}},{"answers":["2472"],"feedback":{"en":"Period Trap: $2,472 uses yearly compounding (6% for 2 years). Quarterly needs 1.5% for 8 periods!","zh":"結算期陷阱：$2,472 是每年複利一次的結果。每季一結須用 1.5% 計 8 期！"}},{"answers":["2400"],"feedback":{"en":"$2,400 is Simple Interest! Use <i>A<\/i> = 20000(1 + 0.015)<sup>8<\/sup>.","zh":"$2,400 是單利息！請用複利公式 <i>A<\/i> = 20000(1 + 0.015)<sup>8<\/sup>。"}},{"answers":["2529"],"feedback":{"en":"Rounding Trap: 2529.8517 rounds UP to $2,530!","zh":"捨入陷阱：2529.8517 應四捨五入進位為 $2,530！"}}],"steps":{"en":["Quarterly rate = <span class=\"frac\"><span class=\"num\">6%<\/span><span class=\"den\">4<\/span><\/span> = 1.5% = 0.015; total quarters = 2 × 4 = 8.","Amount <i>A<\/i> = 20000 × (1.015)<sup>8<\/sup> ≈ $22,529.8517.","Compound interest <i>I<\/i> = 22529.8517 − 20000 = $2,529.8517 ≈ $2,530 (nearest dollar)."],"zh":["每季利率 = <span class=\"frac\"><span class=\"num\">6%<\/span><span class=\"den\">4<\/span><\/span> = 1.5% = 0.015；總季數 = 2 × 4 = 8。","本利和 <i>A<\/i> = 20000 × (1.015)<sup>8<\/sup> ≈ $22,529.8517。","複利息 <i>I<\/i> = 22529.8517 − 20000 = $2,529.8517 ≈ $2,530（準確至最接近的元）。"]},"final_answer":{"en":"$2,530","zh":"$2,530"}},{"id":"Q12","tier":3,"skill_id":"S4","method_base":"compound","item_name":{"en":"Boutique Display Cabinet","zh":"精品展示櫃"},"question":{"en":"A custom display cabinet is bought for $50,000 and its value depreciates at 10% per year. Find its value after 3 years (in $).","zh":"一個訂製精品展示櫃以 $50,000 購入，其價值每年折舊 10%。求 3 年後它的價值（以 $ 表示）。"},"acceptable_plain_answers":["36450","36,450","$36450","HK$36450"],"hint":{"en":"Each year multiplies the previous year's value by (1 − 10%) = 0.9, so after 3 years compute 50000 × 0.9<sup>3<\/sup>.","zh":"每年價值均是上一年的 (1 − 10%) = 0.9 倍，故 3 年後為 50000 × 0.9<sup>3<\/sup>。"},"common_trap":{"en":"Using flat linear depreciation 50000 × (1 − 30%) = $35,000, or giving the total depreciation lost ($13,550) instead of the remaining value.","zh":"誤用線性折舊 50000 × (1 − 30%) = $35,000，或寫出總折舊額（$13,550）而非剩餘價值。"},"trap_checks":[{"answers":["35000"],"feedback":{"en":"Linear-Decay Trap: $35,000 comes from 1 − 3 × 10% = 0.70. Percentage depreciation compounds as (0.9)<sup>3<\/sup> = 0.729!","zh":"線性折舊陷阱：$35,000 誤用了 1 − 3 × 10% = 0.70。按百分率每年折舊須用 (0.9)<sup>3<\/sup> = 0.729！"}},{"answers":["13550"],"feedback":{"en":"$13,550 is the total amount of depreciation lost! The question asks for the remaining value ($50,000 − $13,550).","zh":"$13,550 是 3 年累積的折舊額！題目求的是「3 年後的價值」（$50,000 − $13,550）。"}},{"answers":["66550"],"feedback":{"en":"Sign Trap: Depreciation reduces value (× 0.9<sup>3<\/sup>), not increases it (× 1.1<sup>3<\/sup>).","zh":"方向陷阱：折舊令價值下降（× 0.9<sup>3<\/sup>），而非上升（× 1.1<sup>3<\/sup>）。"}}],"diagram_spec":{"type":"depreciation_timeline","description":"Yr 0: $50,000 --(×0.9)--> Yr 1: $45,000 --(×0.9)--> Yr 2: $40,500 --(×0.9)--> Yr 3: $36,450 <-- Remaining Value","points":[{"year":"Yr 0","value":50000,"label":"$50,000"},{"year":"Yr 1","value":45000,"label":"$45,000"},{"year":"Yr 2","value":40500,"label":"$40,500"},{"year":"Yr 3","value":36450,"label":"$36,450"}]},"steps":{"en":["Annual retention factor = 1 − 10% = 0.9.","Value after 3 years = 50000 × 0.9<sup>3<\/sup> = 50000 × 0.729 = $36,450."],"zh":["每年餘值因子 = 1 − 10% = 0.9。","3 年後價值 = 50000 × 0.9<sup>3<\/sup> = 50000 × 0.729 = $36,450。"]},"final_answer":{"en":"$36,450","zh":"$36,450"}}]}</script>
+
+  <script src="../../assets/progress.js"></script>
+  <script src="../../assets/game-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const Progress = window.MathHubProgress;
+      const GameCore = window.MathHubGameCore;
+      const VALID_TABS = ['overview', 'skills', 'formulas', 'practice', 'game'];
+
+      function readEmbeddedTopicData() {
+        const el = document.getElementById('topic-data');
+        return JSON.parse(el.textContent);
+      }
+
+      let topicData = readEmbeddedTopicData();
+      const SLUG = topicData.slug;
+      let lang = Progress.getLanguage();
+      let activeTab = 'overview';
+      let practiceTierFilter = 'all';
+
+      // Interactive Explorer 2 state
+      let exp2K = 2;
+
+      // Game State
+      let currentLevel = 1;
+      let roundQuestions = [];
+      let qIndex = 0;
+      let selectedMethod = '';
+      let firstTryMap = {};
+      let roundTrapsMap = {};
+      let roundResults = [];
+      let roundXpEarned = 0;
+      let streak = 0;
+      let currentSolved = false;
+      let pendingSubmitAfterName = false;
+
+      const UI_TEXT = {
+        en: {
+          backHub: '← Hub',
+          formulasBtn: 'Formulas',
+          tabOverview: 'Overview',
+          tabSkills: 'Skills & Explorers',
+          tabFormulas: 'Formulas',
+          tabPractice: 'Practice (12)',
+          tabGame: 'Boutique Ledger',
+          mobOverview: 'Overview',
+          mobSkills: 'Skills',
+          mobFormulas: 'Formulas',
+          mobPractice: 'Practice',
+          mobGame: 'Game',
+          examNoteHeading: 'HKDSE Section A(1) Exam Note',
+          overviewTipTitle: 'Golden Rule:',
+          overviewTipText: 'Always ask “100% of WHAT?” before multiplying or dividing. Cost Price, Marked Price, and Previous Year Value are three different bases!',
+          masteryHeading: 'Live Topic Mastery',
+          combinedMasteryLabel: 'Combined Mastery (Practice + Game)',
+          practiceGotItLbl: 'Practice Got It',
+          gameMasteredLbl: 'Game Mastered',
+          goSkillsBtn: 'Explore Skills',
+          goPracticeBtn: '12 Practice Qs',
+          goGameBtn: 'Play Boutique Ledger',
+          skillsHeading: 'Core Sub-Skills & Interactive Explorers',
+          skillsLead: 'Review each step-by-step technique and common HKDSE trap, then test the numbers live using our interactive sliders below.',
+          explorersTitle: 'Interactive Lab',
+          exp1Badge: 'Explorer 1',
+          exp1Title: 'Price Tag & Discount Simulator',
+          exp1CostLbl: 'Cost Price (C)',
+          exp1MarkupLbl: 'Mark-up on Cost (%)',
+          exp1DiscountLbl: 'Discount on Marked Price (%)',
+          exp1MarkedOut: 'Marked Price (M)',
+          exp1SellingOut: 'Selling Price (S)',
+          exp1ProfitOut: 'Profit / Loss ($)',
+          exp1PctOut: 'Profit / Loss (%)',
+          exp2Badge: 'Explorer 2',
+          exp2Title: 'Compounding Period Explorer',
+          exp2PrincipalLbl: 'Principal (P)',
+          exp2RateLbl: 'Annual Rate (r% p.a.)',
+          exp2YearsLbl: 'Years (n)',
+          exp2FreqLbl: 'Compounding Frequency (k)',
+          kAnnual: 'Annual (k=1)',
+          kHalf: 'Half-yearly (k=2)',
+          kQuarter: 'Quarterly (k=4)',
+          kMonth: 'Monthly (k=12)',
+          exp2RatePeriodOut: 'Rate / Period (r/k)',
+          exp2PeriodsOut: 'Periods (n × k)',
+          exp2AmountOut: 'Final Amount (A)',
+          exp2InterestOut: 'Compound Interest (I)',
+          subSkillsTitle: 'Sub-Skills S1 – S4',
+          formulasHeading: 'Formula Reference Sheet',
+          formulasLead: 'Crisp pure HTML formulas with variable definitions, validity conditions, and HKDSE examiner tips.',
+          practiceHeading: 'Structured Practice (12 Questions)',
+          practiceLead: 'Reveal Hint, Common Trap, and Full Solution step by step, then mark each item as Got It or Review Later.',
+          tierAll: 'All (12)',
+          tier1: 'Tier 1: Core (4)',
+          tier2: 'Tier 2: Standard (4)',
+          tier3: 'Tier 3: DSE Challenge (4)',
+          gotItBtn: 'Got It',
+          reviewLaterBtn: 'Review Later',
+          stage1: '1. Hint',
+          stage2: '2. Common Trap',
+          stage3: '3. Step-by-Step Solution & Answer',
+          finalAnsLbl: 'Final Answer:',
+          commonTrapLbl: 'Common Trap:',
+          examTipLbl: 'Exam Tip:',
+          conditionsLbl: 'Condition:',
+          drawerTitle: 'Quick Formula Drawer',
+          gameBadge: '3-Level Mastery Game',
+          gameHeading: 'Boutique Ledger Challenge',
+          gameLead: 'Select the correct 100% base or interest method first, then enter your exact ledger value using the math keypad.',
+          playerNameBtn: 'Player Name',
+          fieldGuideBtn: 'Field Guide',
+          l1Badge: 'L1 · Core (+20 XP)',
+          l1Title: 'Boutique Basics (Q1–Q4)',
+          l2Badge: 'L2 · Standard (+35 XP)',
+          l2Title: 'Pricing & Half-Yearly (Q5–Q8)',
+          l3Badge: 'L3 · DSE Challenge (+50 XP)',
+          l3Title: 'Chains, Quarterly & Decay (Q9–Q12)',
+          baseStepTitle: 'Step 1 — Lock In the 100% Base / Method:',
+          methodCost: 'Cost / Original',
+          methodMarked: 'Marked Price',
+          methodSimple: 'Simple Interest',
+          methodCompound: 'Compound / Chain / Depr.',
+          answerStepTitle: 'Step 2 — Enter Answer (Keypad or Keyboard):',
+          keyClear: 'Clear',
+          submitBtn: 'Submit Answer',
+          hintBtn: 'Show Hint',
+          nextQBtn: 'Next Question →',
+          finishRoundBtn: 'View Diagnostic Dossier →',
+          dossierBadge: 'End-of-Round Diagnostic Dossier',
+          dossierPlayer: 'Student',
+          dossierRank: 'Rank',
+          dossierAccuracy: 'Accuracy',
+          dossierXp: 'Round XP',
+          colQ: 'Question',
+          colBase: 'Base / Method',
+          colResult: 'Diagnostic',
+          replayBtn: 'Replay Level',
+          nextLevelBtn: 'Next Level →',
+          nameModalTitle: 'Set Boutique Ledger Player Name',
+          nameModalDesc: 'Enter your classroom display name (2–16 characters) to appear on your End-of-Round Diagnostic Dossier.',
+          saveNameBtn: 'Save & Continue',
+          guideTitle: 'Boutique Ledger Field Guide',
+          guideRule1: 'L1 Core: +20 XP/Q · L2 Standard: +35 XP/Q · L3 Challenge: +50 XP/Q.',
+          guideRule2: 'First-try mastery bonus: +10 XP. Every 3-streak: +15 XP!',
+          guideRule3: 'Daily Review Cap: Re-playing already mastered questions awards +5 XP once per day.',
+          guideRule4: 'Level 3 unlocks automatically after scoring ≥3/4 in Level 2.',
+          demoTitle: 'Teacher Demo Mode',
+          demoDesc: 'Preview Level 3 immediately without clearing Level 2 first.',
+          demoOn: 'Unlocked (Demo ON)',
+          demoOff: 'Locked (Normal)',
+          pickBaseWarn: 'Step 1 required: Choose Cost / Original, Marked Price, Simple Interest, or Compound / Chain / Depr. first!',
+          wrongBaseErr: 'Base / Method Check: Re-read the question — which quantity is 100%, or is interest Simple vs. Compound?',
+          syncLocal: 'Saved Locally',
+          syncSynced: 'Synced Online',
+          syncQueued: 'Queued Offline',
+          firstTryTag: 'First-Try Mastery',
+          solvedTag: 'Solved After Trap/Retry'
+        },
+        zh: {
+          backHub: '← 目錄',
+          formulasBtn: '公式表',
+          tabOverview: '概覽',
+          tabSkills: '技巧與探索器',
+          tabFormulas: '公式庫',
+          tabPractice: '階梯練習 (12)',
+          tabGame: '精品帳簿遊戲',
+          mobOverview: '概覽',
+          mobSkills: '技巧',
+          mobFormulas: '公式',
+          mobPractice: '練習',
+          mobGame: '遊戲',
+          examNoteHeading: 'HKDSE 卷一甲部(1) 應試筆記',
+          overviewTipTitle: '黃金法則：',
+          overviewTipText: '乘除前先問「邊個係 100%？」成本、標價與上一年數值是三個完全不同的基準！',
+          masteryHeading: '課題即時掌握度',
+          combinedMasteryLabel: '綜合掌握度（練習 + 遊戲）',
+          practiceGotItLbl: '練習已掌握',
+          gameMasteredLbl: '遊戲通關題數',
+          goSkillsBtn: '學習技巧',
+          goPracticeBtn: '12 題階梯練習',
+          goGameBtn: '挑戰精品帳簿',
+          skillsHeading: '核心子技能與互動探索器',
+          skillsLead: '先掌握各子技能步驟與常見陷阱，再用下方互動滑桿實時測試價錢與複利變化。',
+          explorersTitle: '互動數學實驗室',
+          exp1Badge: '探索器 1',
+          exp1Title: '標價、折扣與盈虧模擬器',
+          exp1CostLbl: '成本 (C)',
+          exp1MarkupLbl: '按成本加成 (%)',
+          exp1DiscountLbl: '按標價折扣 (%)',
+          exp1MarkedOut: '標價 (M)',
+          exp1SellingOut: '售價 (S)',
+          exp1ProfitOut: '盈／虧金額 ($)',
+          exp1PctOut: '盈／虧百分率 (%)',
+          exp2Badge: '探索器 2',
+          exp2Title: '複利結算期探索器',
+          exp2PrincipalLbl: '本金 (P)',
+          exp2RateLbl: '年利率 (r%)',
+          exp2YearsLbl: '年期 (n)',
+          exp2FreqLbl: '每年結算次數 (k)',
+          kAnnual: '每年 (k=1)',
+          kHalf: '每半年 (k=2)',
+          kQuarter: '每季 (k=4)',
+          kMonth: '每月 (k=12)',
+          exp2RatePeriodOut: '每期利率 (r/k)',
+          exp2PeriodsOut: '總期數 (n × k)',
+          exp2AmountOut: '本利和 (A)',
+          exp2InterestOut: '複利息 (I)',
+          subSkillsTitle: '子技能 S1 – S4',
+          formulasHeading: '課題公式參考表',
+          formulasLead: '純 HTML 清晰呈現各條公式、變數定義、適用條件及考官貼士。',
+          practiceHeading: '分層階梯練習（12 題）',
+          practiceLead: '按三段式順序展開「提示 → 常見陷阱 → 完整步驟與答案」，並標記「已掌握」或「稍後重溫」。',
+          tierAll: '全部 (12)',
+          tier1: '第 1 層：基礎 (4)',
+          tier2: '第 2 層：標準 (4)',
+          tier3: '第 3 層：DSE 挑戰 (4)',
+          gotItBtn: '已掌握',
+          reviewLaterBtn: '稍後重溫',
+          stage1: '1. 提示',
+          stage2: '2. 常見陷阱',
+          stage3: '3. 完整步驟與答案',
+          finalAnsLbl: '最終答案：',
+          commonTrapLbl: '常見陷阱：',
+          examTipLbl: '應試貼士：',
+          conditionsLbl: '條件：',
+          drawerTitle: '隨身公式抽屜',
+          gameBadge: '3 關卡精通挑戰',
+          gameHeading: '精品帳簿挑戰賽',
+          gameLead: '先鎖定正確的「100% 基準／計息方法」，再用專屬數學鍵盤輸入精準答案。',
+          playerNameBtn: '設定名字',
+          fieldGuideBtn: '遊戲指南',
+          l1Badge: 'L1 · 基礎 (+20 XP)',
+          l1Title: '精品入門（Q1–Q4）',
+          l2Badge: 'L2 · 標準 (+35 XP)',
+          l2Title: '定價與半年複利（Q5–Q8）',
+          l3Badge: 'L3 · DSE 挑戰 (+50 XP)',
+          l3Title: '連環變化與折舊（Q9–Q12）',
+          baseStepTitle: '第 1 步 — 先鎖定 100% 基準／計息方式：',
+          methodCost: '成本／原值基準',
+          methodMarked: '標價基準',
+          methodSimple: '單利息',
+          methodCompound: '複利／連變／折舊',
+          answerStepTitle: '第 2 步 — 輸入答案（數學鍵盤或實體鍵盤）：',
+          keyClear: '清除',
+          submitBtn: '提交答案',
+          hintBtn: '顯示提示',
+          nextQBtn: '下一題 →',
+          finishRoundBtn: '查看診斷報告 →',
+          dossierBadge: '回合診斷成績單',
+          dossierPlayer: '學生姓名',
+          dossierRank: '等級頭銜',
+          dossierAccuracy: '準確率',
+          dossierXp: '本回獲得 XP',
+          colQ: '題目',
+          colBase: '基準／方法',
+          colResult: '診斷結果',
+          replayBtn: '重玩本關',
+          nextLevelBtn: '前往下一關 →',
+          nameModalTitle: '設定精品帳簿玩家名稱',
+          nameModalDesc: '請輸入課堂顯示名稱（2–16 字元），將會顯示於你的回合診斷報告。',
+          saveNameBtn: '儲存並繼續',
+          guideTitle: '精品帳簿遊戲指南',
+          guideRule1: 'L1 基礎：+20 XP/題 · L2 標準：+35 XP/題 · L3 挑戰：+50 XP/題。',
+          guideRule2: '首次即對額外 +10 XP；每連對 3 題額外 +15 XP！',
+          guideRule3: '防刷分機制：已掌握題目每日重溫最多獲得一次 +5 XP。',
+          guideRule4: '於第 2 關取得 ≥3/4 即可解鎖第 3 關。',
+          demoTitle: '教師示範模式',
+          demoDesc: '無需先通關 L2，立即解鎖預覽第 3 關挑戰。',
+          demoOn: '已解鎖（示範模式開啟）',
+          demoOff: '未解鎖（正常模式）',
+          pickBaseWarn: '請先完成第 1 步：選擇正確的 100% 基準或計息方式！',
+          wrongBaseErr: '基準／方法未正確：再讀一次題目，哪一個價錢是 100% 基準？屬於單利息還是複利／連續變化？',
+          syncLocal: '已本機儲存',
+          syncSynced: '已同步上雲',
+          syncQueued: '離線排隊中',
+          firstTryTag: '一次過關',
+          solvedTag: '修正陷阱後答對'
+        }
+      };
+
+      function t(k) {
+        return (UI_TEXT[lang] && UI_TEXT[lang][k]) || UI_TEXT.en[k] || k;
+      }
+
+      /* Safe SVG Diagram Renderer using createElementNS + textContent */
+      function svgEl(tag, attrs = {}, text = null) {
+        const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          node.setAttribute(k, String(v));
+        }
+        if (text !== null) {
+          node.textContent = text;
+        }
+        return node;
+      }
+
+      function renderDiagramFigure(spec) {
+        if (!spec || typeof spec !== 'object') return null;
+        const fig = document.createElement('figure');
+        fig.className = 'diagram-figure';
+
+        const svg = svgEl('svg', {
+          viewBox: '0 0 360 140',
+          role: 'img',
+          'aria-label': spec.description || 'Math diagram'
+        });
+
+        // Subtle backdrop
+        svg.appendChild(svgEl('rect', {
+          x: 2, y: 2, width: 356, height: 136, rx: 12,
+          fill: '#fffafc', stroke: '#e9d5ff', 'stroke-width': 1.2
+        }));
+
+        if (spec.type === 'bar_comparison' && Array.isArray(spec.bars)) {
+          const maxVal = Math.max(...spec.bars.map((b) => Number(b.value) || 100), 100);
+          spec.bars.forEach((bar, i) => {
+            const y = 24 + i * 44;
+            const w = Math.round(((Number(bar.value) || 0) / maxVal) * 160);
+            const fill = i === 0 ? '#f3e8ff' : '#fce7f3';
+            const stroke = i === 0 ? '#5b21b6' : '#9d174d';
+            svg.appendChild(svgEl('text', {
+              x: 12, y: y + 16, fill: '#2d2235', 'font-size': 10.5, 'font-weight': 700
+            }, bar.label[lang] || bar.label.en));
+            svg.appendChild(svgEl('rect', {
+              x: 112, y: y, width: w, height: 24, rx: 6,
+              fill, stroke, 'stroke-width': 1.5
+            }));
+            svg.appendChild(svgEl('text', {
+              x: 112 + w + 8, y: y + 16, fill: stroke, 'font-size': 10.5, 'font-weight': 700
+            }, bar.tag || String(bar.value)));
+          });
+          if (spec.comparison) {
+            svg.appendChild(svgEl('rect', {
+              x: 84, y: 108, width: 192, height: 22, rx: 11,
+              fill: '#ecfdf5', stroke: '#047857', 'stroke-width': 1
+            }));
+            svg.appendChild(svgEl('text', {
+              x: 180, y: 123, 'text-anchor': 'middle', fill: '#047857', 'font-size': 11, 'font-weight': 700
+            }, spec.comparison[lang] || spec.comparison.en));
+          }
+        } else if ((spec.type === 'price_flow' || spec.type === 'chain_flow') && Array.isArray(spec.nodes)) {
+          const xs = [16, 134, 252];
+          spec.nodes.forEach((node, idx) => {
+            const x = xs[idx] ?? 16 + idx * 118;
+            const colors = [
+              { fill: '#f3e8ff', stroke: '#5b21b6' },
+              { fill: '#fffbeb', stroke: '#b45309' },
+              { fill: '#fce7f3', stroke: '#9d174d' }
+            ][idx % 3];
+            svg.appendChild(svgEl('rect', {
+              x, y: 36, width: 92, height: 64, rx: 10,
+              fill: colors.fill, stroke: colors.stroke, 'stroke-width': 1.5
+            }));
+            svg.appendChild(svgEl('text', {
+              x: x + 46, y: 58, 'text-anchor': 'middle', fill: '#5c4b69', 'font-size': 10.5, 'font-weight': 700
+            }, node.label[lang] || node.label.en));
+            svg.appendChild(svgEl('text', {
+              x: x + 46, y: 82, 'text-anchor': 'middle', fill: colors.stroke, 'font-size': 13, 'font-weight': 800
+            }, node.value));
+
+            if (idx < spec.nodes.length - 1 && spec.edges && spec.edges[idx]) {
+              const ax1 = x + 94;
+              const ax2 = xs[idx + 1] - 2;
+              svg.appendChild(svgEl('line', {
+                x1: ax1, y1: 68, x2: ax2 - 4, y2: 68,
+                stroke: '#9d174d', 'stroke-width': 1.8
+              }));
+              svg.appendChild(svgEl('polygon', {
+                points: `${ax2},68 ${ax2 - 6},64 ${ax2 - 6},72`,
+                fill: '#9d174d'
+              }));
+              svg.appendChild(svgEl('text', {
+                x: (ax1 + ax2) / 2, y: 26, 'text-anchor': 'middle', fill: '#9d174d', 'font-size': 10, 'font-weight': 700
+              }, spec.edges[idx]));
+            }
+          });
+        } else if (spec.type === 'depreciation_timeline' && Array.isArray(spec.points)) {
+          const maxV = Math.max(...spec.points.map((p) => Number(p.value) || 1), 1);
+          const minV = Math.min(...spec.points.map((p) => Number(p.value) || 0)) * 0.85;
+          const ptsCoords = spec.points.map((pt, i) => {
+            const x = 44 + i * 90;
+            const ratio = (pt.value - minV) / Math.max(1, maxV - minV);
+            const y = 94 - Math.round(ratio * 56);
+            return { x, y, pt };
+          });
+          // Baseline
+          svg.appendChild(svgEl('line', {
+            x1: 28, y1: 108, x2: 332, y2: 108, stroke: '#cbd5e1', 'stroke-width': 1.2
+          }));
+          // Polyline
+          svg.appendChild(svgEl('polyline', {
+            points: ptsCoords.map((c) => `${c.x},${c.y}`).join(' '),
+            fill: 'none', stroke: '#9d174d', 'stroke-width': 2.5
+          }));
+          ptsCoords.forEach((c) => {
+            svg.appendChild(svgEl('circle', {
+              cx: c.x, cy: c.y, r: 5, fill: '#ffffff', stroke: '#5b21b6', 'stroke-width': 2.2
+            }));
+            svg.appendChild(svgEl('text', {
+              x: c.x, y: c.y - 10, 'text-anchor': 'middle', fill: '#9d174d', 'font-size': 10.2, 'font-weight': 750
+            }, c.pt.label));
+            svg.appendChild(svgEl('text', {
+              x: c.x, y: 124, 'text-anchor': 'middle', fill: '#5c4b69', 'font-size': 10, 'font-weight': 700
+            }, c.pt.year));
+          });
+        }
+
+        fig.appendChild(svg);
+
+        // CRITICAL: Never inject diagram_spec.description via innerHTML (protects <-- arrows)
+        if (spec.description) {
+          const cap = document.createElement('figcaption');
+          cap.textContent = spec.description;
+          fig.appendChild(cap);
+        }
+
+        return fig;
+      }
+
+      /* HUD, Overview & Formula Rendering */
+      function refreshHudAndOverview() {
+        const profile = GameCore.getProfile();
+        const rank = GameCore.getRankInfo(profile.xp);
+        const progress = Progress.getTopicProgress(SLUG);
+        const pct = Progress.getTopicMasteryPercent(SLUG, topicData.questions.length);
+
+        document.getElementById('hud-player-name').textContent = profile.name || (lang === 'zh' ? '同學' : 'Guest');
+        document.getElementById('hud-rank-xp').textContent = `Lv.${rank.level} · ${rank.currentXp} XP`;
+
+        document.getElementById('overview-title').textContent = topicData.title[lang];
+        document.getElementById('overview-subtitle').textContent = topicData.subtitle[lang];
+        document.getElementById('overview-exam-note').textContent = topicData.exam_note[lang];
+        document.getElementById('overview-mastery-pct').textContent = `${pct}%`;
+        document.getElementById('overview-mastery-bar').style.width = `${pct}%`;
+        document.getElementById('overview-mastery-track').setAttribute('aria-valuenow', String(pct));
+
+        const gotItCount = Object.values(progress.practice).filter((s) => s === 'got_it').length;
+        const gameMasteredCount = Object.keys(progress.mastered).length;
+        document.getElementById('overview-practice-count').textContent = `${gotItCount} / ${topicData.questions.length}`;
+        document.getElementById('overview-game-count').textContent = `${gameMasteredCount} / ${topicData.questions.length}`;
+
+        // Level card bests & L3 lock state
+        const l3Unlocked = Progress.isLevel3Unlocked(SLUG);
+        const demoOn = Progress.isDemoUnlocked(SLUG);
+        document.getElementById('l1-best-lbl').textContent = lang === 'zh'
+          ? `最佳紀錄：${progress.levelBest['1'] || 0} / 4`
+          : `Best: ${progress.levelBest['1'] || 0} / 4`;
+        document.getElementById('l2-best-lbl').textContent = lang === 'zh'
+          ? `最佳紀錄：${progress.levelBest['2'] || 0} / 4`
+          : `Best: ${progress.levelBest['2'] || 0} / 4`;
+        document.getElementById('l3-best-lbl').textContent = l3Unlocked
+          ? (lang === 'zh' ? `已解鎖 · 最佳：${progress.levelBest['3'] || 0} / 4` : `Unlocked · Best: ${progress.levelBest['3'] || 0} / 4`)
+          : (lang === 'zh' ? '解鎖條件：L2 取得 ≥3/4' : 'Unlock: ≥3/4 in L2');
+
+        const l3Btn = document.getElementById('btn-level-3');
+        l3Btn.disabled = !l3Unlocked;
+
+        const hudL3Btn = document.querySelector('.hud-lvl-btn[data-hud-level="3"]');
+        if (hudL3Btn) hudL3Btn.disabled = !l3Unlocked;
+
+        const demoBtn = document.getElementById('btn-toggle-demo');
+        demoBtn.setAttribute('aria-pressed', demoOn ? 'true' : 'false');
+        demoBtn.textContent = demoOn ? t('demoOn') : t('demoOff');
+      }
+
+      function renderSkills() {
+        const host = document.getElementById('skills-cards');
+        host.innerHTML = '';
+        topicData.sub_skills.forEach((sk) => {
+          const card = document.createElement('article');
+          card.className = 'card';
+
+          const badge = document.createElement('span');
+          badge.className = 'topic-code';
+          badge.textContent = sk.id;
+
+          const title = document.createElement('h3');
+          title.style.margin = '0.45rem 0 0.3rem';
+          title.textContent = sk.title[lang];
+
+          const summary = document.createElement('p');
+          summary.style.margin = '0 0 0.55rem';
+          summary.style.color = 'var(--ink-soft)';
+          summary.innerHTML = sk.summary[lang];
+
+          const ol = document.createElement('ol');
+          ol.className = 'step-list';
+          (sk.steps[lang] || []).forEach((stepHtml) => {
+            const li = document.createElement('li');
+            li.innerHTML = stepHtml;
+            ol.appendChild(li);
+          });
+
+          const trap = document.createElement('div');
+          trap.className = 'callout-trap';
+          const trapStrong = document.createElement('strong');
+          trapStrong.textContent = `${t('commonTrapLbl')} `;
+          const trapSpan = document.createElement('span');
+          trapSpan.innerHTML = sk.common_trap[lang];
+          trap.append(trapStrong, trapSpan);
+
+          card.append(badge, title, summary, ol, trap);
+          host.appendChild(card);
+        });
+      }
+
+      function buildFormulaCard(f) {
+        const card = document.createElement('article');
+        card.className = 'card';
+
+        const badge = document.createElement('span');
+        badge.className = 'topic-code';
+        badge.textContent = f.id;
+
+        const title = document.createElement('h3');
+        title.style.margin = '0.45rem 0 0.4rem';
+        title.textContent = f.name[lang];
+
+        const box = document.createElement('div');
+        box.className = 'formula-box math-scroll';
+        box.innerHTML = f.html;
+
+        const ul = document.createElement('ul');
+        ul.style.margin = '0.5rem 0';
+        ul.style.paddingLeft = '1.2rem';
+        ul.style.fontSize = '0.88rem';
+        (f.variables[lang] || []).forEach((vHtml) => {
+          const li = document.createElement('li');
+          li.innerHTML = vHtml;
+          ul.appendChild(li);
+        });
+
+        const cond = document.createElement('p');
+        cond.style.fontSize = '0.86rem';
+        cond.style.margin = '0.4rem 0';
+        cond.innerHTML = `<strong>${t('conditionsLbl')}</strong> ${f.conditions[lang]}`;
+
+        const tip = document.createElement('div');
+        tip.className = 'callout-tip';
+        tip.innerHTML = `<strong>${t('examTipLbl')}</strong> ${f.exam_tip[lang]}`;
+
+        card.append(badge, title, box, ul, cond, tip);
+        return card;
+      }
+
+      function renderFormulas() {
+        const grid = document.getElementById('formulas-grid');
+        const drawerList = document.getElementById('drawer-formula-list');
+        grid.innerHTML = '';
+        drawerList.innerHTML = '';
+
+        topicData.formulas.forEach((f) => {
+          grid.appendChild(buildFormulaCard(f));
+
+          const mini = document.createElement('div');
+          mini.className = 'card';
+          mini.style.marginBottom = '0.7rem';
+          mini.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <strong>${f.name[lang]}</strong>
+              <span class="topic-code">${f.id}</span>
+            </div>
+            <div class="formula-box math-scroll">${f.html}</div>
+            <div style="font-size:0.84rem; color:var(--ink-soft);">${f.exam_tip[lang]}</div>
+          `;
+          drawerList.appendChild(mini);
+        });
+      }
+
+      /* Interactive Explorers */
+      function updateExplorer1() {
+        const cost = Number(document.getElementById('exp1-cost').value);
+        const markup = Number(document.getElementById('exp1-markup').value);
+        const discount = Number(document.getElementById('exp1-discount').value);
+
+        const marked = cost * (1 + markup / 100);
+        const selling = marked * (1 - discount / 100);
+        const profit = selling - cost;
+        const pct = (profit / cost) * 100;
+
+        document.getElementById('exp1-cost-val').textContent = `$${cost}`;
+        document.getElementById('exp1-markup-val').textContent = `+${markup}%`;
+        document.getElementById('exp1-discount-val').textContent = `${discount}%`;
+
+        document.getElementById('exp1-marked-out').textContent = `$${marked.toFixed(0)}`;
+        document.getElementById('exp1-selling-out').textContent = `$${selling.toFixed(2).replace(/\.00$/, '')}`;
+        const sign = profit >= 0 ? '+' : '−';
+        document.getElementById('exp1-profit-out').textContent = `${sign}$${Math.abs(profit).toFixed(2).replace(/\.00$/, '')}`;
+        document.getElementById('exp1-pct-out').textContent = `${sign}${Math.abs(pct).toFixed(1).replace(/\.0$/, '')}%`;
+
+        const naive = markup - discount;
+        const noteEl = document.getElementById('exp1-note');
+        noteEl.textContent = lang === 'zh'
+          ? `陷阱對照：直接相減 (+${markup}% − ${discount}%) = ${naive >= 0 ? '+' : ''}${naive}%，但實際盈虧是 ${sign}${Math.abs(pct).toFixed(1).replace(/\.0$/, '')}%！因為折扣以標價 $${marked.toFixed(0)} 作基準。`
+          : `Trap Check: Naive subtraction (+${markup}% − ${discount}%) gives ${naive >= 0 ? '+' : ''}${naive}%, whereas true profit/loss is ${sign}${Math.abs(pct).toFixed(1).replace(/\.0$/, '')}% because the discount uses Marked Price ($${marked.toFixed(0)}) as 100%!`;
+      }
+
+      function updateExplorer2() {
+        const p = Number(document.getElementById('exp2-principal').value);
+        const r = Number(document.getElementById('exp2-rate').value);
+        const n = Number(document.getElementById('exp2-years').value);
+
+        const periodRate = r / exp2K;
+        const periods = n * exp2K;
+        const amount = p * Math.pow(1 + periodRate / 100, periods);
+        const interest = amount - p;
+        const simpleInt = p * (r / 100) * n;
+
+        document.getElementById('exp2-principal-val').textContent = `$${p.toLocaleString('en-US')}`;
+        document.getElementById('exp2-rate-val').textContent = `${r}%`;
+        document.getElementById('exp2-years-val').textContent = `${n}`;
+
+        document.getElementById('exp2-period-rate-out').textContent = `${Number(periodRate.toFixed(4))}%`;
+        document.getElementById('exp2-periods-out').textContent = `${periods}`;
+        document.getElementById('exp2-amount-out').textContent = `$${amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        document.getElementById('exp2-interest-out').textContent = `$${interest.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+        document.getElementById('exp2-note').textContent = lang === 'zh'
+          ? `同條件單利息僅為 $${simpleInt.toLocaleString('en-US', { maximumFractionDigits: 2 })}；複利多了 $${(interest - simpleInt).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}。`
+          : `Simple Interest for the same terms would be $${simpleInt.toLocaleString('en-US', { maximumFractionDigits: 2 })} — compounding earns $${(interest - simpleInt).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} extra!`;
+      }
+
+      /* Practice Section */
+      function renderPractice() {
+        const list = document.getElementById('practice-list');
+        list.innerHTML = '';
+        const progress = Progress.getTopicProgress(SLUG);
+
+        const filtered = topicData.questions.filter((q) => {
+          if (practiceTierFilter === 'all') return true;
+          return String(q.tier) === String(practiceTierFilter);
+        });
+
+        filtered.forEach((q) => {
+          const card = document.createElement('article');
+          card.className = 'card';
+          card.setAttribute('data-q-id', q.id);
+
+          const head = document.createElement('div');
+          head.style.display = 'flex';
+          head.style.justifyContent = 'space-between';
+          head.style.alignItems = 'center';
+          head.style.gap = '0.5rem';
+          head.style.flexWrap = 'wrap';
+
+          const leftBadge = document.createElement('span');
+          leftBadge.className = 'topic-code';
+          leftBadge.textContent = `${q.id} · Tier ${q.tier} · ${q.skill_id}`;
+
+          const rightBadge = document.createElement('span');
+          rightBadge.className = 'status-badge badge-rose';
+          rightBadge.textContent = q.item_name[lang];
+
+          head.append(leftBadge, rightBadge);
+
+          const qText = document.createElement('p');
+          qText.style.fontWeight = '650';
+          qText.style.margin = '0.65rem 0';
+          qText.innerHTML = q.question[lang];
+
+          card.append(head, qText);
+
+          if (q.diagram_spec) {
+            const fig = renderDiagramFigure(q.diagram_spec);
+            if (fig) card.appendChild(fig);
+          }
+
+          // 3-Stage Progressive Reveal (<details>)
+          const d1 = document.createElement('details');
+          d1.className = 'reveal-stage';
+          const s1 = document.createElement('summary');
+          s1.textContent = t('stage1');
+          const p1 = document.createElement('p');
+          p1.style.margin = '0.25rem 0 0';
+          p1.innerHTML = q.hint[lang];
+          d1.append(s1, p1);
+
+          const d2 = document.createElement('details');
+          d2.className = 'reveal-stage';
+          const s2 = document.createElement('summary');
+          s2.textContent = t('stage2');
+          const p2 = document.createElement('div');
+          p2.className = 'callout-trap';
+          p2.style.marginTop = '0.35rem';
+          p2.innerHTML = q.common_trap[lang];
+          d2.append(s2, p2);
+
+          const d3 = document.createElement('details');
+          d3.className = 'reveal-stage';
+          const s3 = document.createElement('summary');
+          s3.textContent = t('stage3');
+          const ol3 = document.createElement('ol');
+          ol3.className = 'step-list';
+          (q.steps[lang] || []).forEach((st) => {
+            const li = document.createElement('li');
+            li.innerHTML = st;
+            ol3.appendChild(li);
+          });
+          const ans3 = document.createElement('div');
+          ans3.className = 'callout-mint';
+          ans3.innerHTML = `<strong>${t('finalAnsLbl')}</strong> ${q.final_answer[lang]}`;
+          d3.append(s3, ol3, ans3);
+
+          const actions = document.createElement('div');
+          actions.style.display = 'flex';
+          actions.style.gap = '0.5rem';
+          actions.style.marginTop = '0.8rem';
+          actions.style.flexWrap = 'wrap';
+
+          const curStatus = progress.practice[q.id] || null;
+          const gotItBtn = document.createElement('button');
+          gotItBtn.type = 'button';
+          gotItBtn.className = 'btn btn-sm btn-mint';
+          gotItBtn.textContent = `✓ ${t('gotItBtn')}`;
+          gotItBtn.setAttribute('aria-pressed', curStatus === 'got_it' ? 'true' : 'false');
+
+          const reviewBtn = document.createElement('button');
+          reviewBtn.type = 'button';
+          reviewBtn.className = 'btn btn-sm';
+          reviewBtn.textContent = `⚑ ${t('reviewLaterBtn')}`;
+          reviewBtn.setAttribute('aria-pressed', curStatus === 'review_later' ? 'true' : 'false');
+
+          gotItBtn.addEventListener('click', () => {
+            const next = Progress.getTopicProgress(SLUG).practice[q.id] === 'got_it' ? null : 'got_it';
+            Progress.setPracticeStatus(SLUG, q.id, next);
+            renderPractice();
+            refreshHudAndOverview();
+          });
+
+          reviewBtn.addEventListener('click', () => {
+            const next = Progress.getTopicProgress(SLUG).practice[q.id] === 'review_later' ? null : 'review_later';
+            Progress.setPracticeStatus(SLUG, q.id, next);
+            renderPractice();
+            refreshHudAndOverview();
+          });
+
+          actions.append(gotItBtn, reviewBtn);
+          card.append(d1, d2, d3, actions);
+          list.appendChild(card);
+        });
+      }
+
+      /* Boutique Ledger 3-Level Game */
+      function methodLabel(method) {
+        const map = {
+          cost: t('methodCost'),
+          marked: t('methodMarked'),
+          simple: t('methodSimple'),
+          compound: t('methodCompound')
+        };
+        return map[method] || method;
+      }
+
+      function startLevel(level) {
+        if (level === 3 && !Progress.isLevel3Unlocked(SLUG)) {
+          return;
+        }
+        currentLevel = level;
+        roundQuestions = topicData.questions.filter((q) => Number(q.tier) === level);
+        qIndex = 0;
+        selectedMethod = '';
+        firstTryMap = {};
+        roundTrapsMap = {};
+        roundResults = [];
+        roundXpEarned = 0;
+        streak = 0;
+        currentSolved = false;
+
+        document.querySelectorAll('#game-level-cards .level-btn').forEach((btn) => {
+          btn.classList.toggle('is-current', Number(btn.getAttribute('data-level')) === level);
+        });
+        document.querySelectorAll('.hud-lvl-btn').forEach((btn) => {
+          btn.setAttribute('aria-pressed', Number(btn.getAttribute('data-hud-level')) === level ? 'true' : 'false');
+        });
+
+        document.getElementById('game-dossier').classList.add('hidden');
+        document.getElementById('game-stage').classList.remove('hidden');
+        renderCurrentQuestion();
+      }
+
+      function renderCurrentQuestion() {
+        const q = roundQuestions[qIndex];
+        if (!q) return;
+
+        currentSolved = false;
+        selectedMethod = '';
+        if (typeof firstTryMap[q.id] === 'undefined') {
+          firstTryMap[q.id] = true;
+        }
+
+        document.getElementById('game-q-badge').textContent = `L${currentLevel} · ${q.id} (${qIndex + 1} / ${roundQuestions.length})`;
+        document.getElementById('game-item-badge').textContent = q.item_name[lang];
+        document.getElementById('game-streak-badge').textContent = lang === 'zh' ? `連對：${streak}` : `Streak: ${streak}`;
+        document.getElementById('game-question-text').innerHTML = q.question[lang];
+
+        const diagHost = document.getElementById('game-diagram-host');
+        diagHost.innerHTML = '';
+        if (q.diagram_spec) {
+          const fig = renderDiagramFigure(q.diagram_spec);
+          if (fig) diagHost.appendChild(fig);
+        }
+
+        document.querySelectorAll('.method-btn').forEach((btn) => {
+          btn.setAttribute('aria-pressed', 'false');
+        });
+
+        const inputEl = document.getElementById('game-answer-input');
+        inputEl.value = '';
+        inputEl.disabled = false;
+
+        const fb = document.getElementById('game-feedback');
+        fb.classList.add('hidden');
+        fb.className = 'feedback-banner hidden';
+        fb.innerHTML = '';
+
+        document.getElementById('game-next-wrap').classList.add('hidden');
+        document.getElementById('game-hint-box').classList.add('hidden');
+        document.getElementById('btn-submit-answer').disabled = false;
+      }
+
+      function showGameFeedback(kind, htmlMsg) {
+        const fb = document.getElementById('game-feedback');
+        fb.className = `feedback-banner ${kind}`;
+        fb.innerHTML = htmlMsg;
+        fb.classList.remove('hidden');
+      }
+
+      function handleSubmitAnswer() {
+        const q = roundQuestions[qIndex];
+        if (!q || currentSolved) return;
+
+        const profile = GameCore.getProfile();
+        if (!profile.name) {
+          pendingSubmitAfterName = true;
+          openNameDialog();
+          return;
+        }
+
+        if (!selectedMethod) {
+          GameCore.SoundFX.playWrong();
+          showGameFeedback('feedback-warn', t('pickBaseWarn'));
+          return;
+        }
+
+        if (selectedMethod !== q.method_base) {
+          firstTryMap[q.id] = false;
+          roundTrapsMap[q.id] = roundTrapsMap[q.id] || [];
+          roundTrapsMap[q.id].push(t('wrongBaseErr'));
+          streak = 0;
+          document.getElementById('game-streak-badge').textContent = lang === 'zh' ? `連對：${streak}` : `Streak: ${streak}`;
+          GameCore.SoundFX.playWrong();
+          showGameFeedback('feedback-err', t('wrongBaseErr'));
+          return;
+        }
+
+        const inputEl = document.getElementById('game-answer-input');
+        const check = GameCore.verifyAnswer(inputEl.value, q);
+
+        if (check.empty) {
+          showGameFeedback('feedback-warn', check.feedback[lang]);
+          return;
+        }
+
+        if (!check.correct) {
+          firstTryMap[q.id] = false;
+          roundTrapsMap[q.id] = roundTrapsMap[q.id] || [];
+          roundTrapsMap[q.id].push(check.feedback[lang]);
+          streak = 0;
+          document.getElementById('game-streak-badge').textContent = lang === 'zh' ? `連對：${streak}` : `Streak: ${streak}`;
+          GameCore.SoundFX.playWrong();
+          showGameFeedback('feedback-err', check.feedback[lang]);
+          return;
+        }
+
+        // Correct!
+        currentSolved = true;
+        streak += 1;
+        const wasFirstTry = Boolean(firstTryMap[q.id]);
+        const award = GameCore.awardCorrectAnswer({
+          slug: SLUG,
+          question: q,
+          firstTryInRound: wasFirstTry,
+          currentStreak: streak
+        });
+        roundXpEarned += award.earned;
+
+        roundResults.push({
+          id: q.id,
+          item: q.item_name[lang],
+          method: methodLabel(q.method_base),
+          firstTry: wasFirstTry,
+          traps: roundTrapsMap[q.id] || [],
+          xp: award.earned
+        });
+
+        if (award.leveledUp) {
+          GameCore.SoundFX.playLevelUp();
+        } else {
+          GameCore.SoundFX.playCorrect();
+        }
+
+        const xpNotice = award.breakdown.capped
+          ? (lang === 'zh' ? '（今日已領重溫 XP）' : '(Daily review XP cap reached)')
+          : `+${award.earned} XP`;
+
+        showGameFeedback('feedback-ok', `${check.feedback[lang]} <strong>${xpNotice}</strong>`);
+        document.getElementById('game-streak-badge').textContent = lang === 'zh' ? `連對：${streak}` : `Streak: ${streak}`;
+        document.getElementById('btn-submit-answer').disabled = true;
+        inputEl.disabled = true;
+
+        const nextBtn = document.getElementById('btn-next-q');
+        nextBtn.textContent = qIndex + 1 < roundQuestions.length ? t('nextQBtn') : t('finishRoundBtn');
+        document.getElementById('game-next-wrap').classList.remove('hidden');
+
+        refreshHudAndOverview();
+      }
+
+      async function finishRoundAndShowDossier() {
+        const correctCount = roundResults.length;
+        const totalCount = roundQuestions.length;
+        const firstTryCount = roundResults.filter((r) => r.firstTry).length;
+        const accuracyPct = totalCount > 0 ? Math.round((firstTryCount / totalCount) * 100) : 100;
+
+        Progress.updateLevelScore(SLUG, currentLevel, correctCount);
+        refreshHudAndOverview();
+
+        const profile = GameCore.getProfile();
+        const rank = GameCore.getRankInfo(profile.xp);
+
+        document.getElementById('game-stage').classList.add('hidden');
+        const dossier = document.getElementById('game-dossier');
+        dossier.classList.remove('hidden');
+
+        document.getElementById('dossier-player').textContent = profile.name || 'Guest';
+        document.getElementById('dossier-rank').textContent = `Lv.${rank.level} ${rank.title[lang]}`;
+        document.getElementById('dossier-accuracy').textContent = `${firstTryCount}/${totalCount} (${accuracyPct}%)`;
+        document.getElementById('dossier-xp').textContent = `+${roundXpEarned} XP`;
+
+        const tbody = document.getElementById('dossier-tbody');
+        tbody.innerHTML = '';
+        roundResults.forEach((r) => {
+          const tr = document.createElement('tr');
+          const tdQ = document.createElement('td');
+          tdQ.textContent = `${r.id} · ${r.item}`;
+          const tdB = document.createElement('td');
+          tdB.textContent = r.method;
+          const tdRes = document.createElement('td');
+          tdRes.innerHTML = r.firstTry
+            ? `<span class="status-badge badge-mint">${t('firstTryTag')} (+${r.xp} XP)</span>`
+            : `<span class="status-badge badge-amber">${t('solvedTag')}</span><div style="font-size:0.8rem; color:var(--ink-soft); margin-top:0.25rem;">${r.traps[0] || ''}</div>`;
+          tr.append(tdQ, tdB, tdRes);
+          tbody.appendChild(tr);
+        });
+
+        const nextLvlBtn = document.getElementById('btn-next-level');
+        const canNext = currentLevel < 3 && (currentLevel === 1 || Progress.isLevel3Unlocked(SLUG));
+        nextLvlBtn.classList.toggle('hidden', !canNext);
+
+        const syncRes = await GameCore.syncRecordOnline({
+          topic: SLUG,
+          level: currentLevel,
+          playerName: profile.name || 'Guest',
+          rankLevel: rank.level,
+          correctCount: firstTryCount,
+          totalCount,
+          accuracyPct,
+          xpEarned: roundXpEarned
+        });
+
+        const syncPill = document.getElementById('sync-status-pill');
+        syncPill.setAttribute('data-status', syncRes.status);
+        syncPill.textContent = syncRes.status === 'synced'
+          ? t('syncSynced')
+          : syncRes.status === 'queued'
+            ? t('syncQueued')
+            : t('syncLocal');
+      }
+
+      /* Dialog Helpers */
+      function openDialog(dlg) {
+        if (typeof dlg.showModal === 'function') {
+          if (!dlg.open) dlg.showModal();
+        } else {
+          dlg.setAttribute('open', 'open');
+        }
+      }
+
+      function closeDialog(dlg) {
+        if (typeof dlg.close === 'function') {
+          if (dlg.open) dlg.close();
+        } else {
+          dlg.removeAttribute('open');
+        }
+      }
+
+      function openNameDialog() {
+        const dlg = document.getElementById('name-dialog');
+        const input = document.getElementById('name-modal-input');
+        const msg = document.getElementById('name-modal-msg');
+        input.value = GameCore.getProfile().name || '';
+        msg.textContent = '';
+        openDialog(dlg);
+      }
+
+      /* Routing & I18N */
+      function switchTab(tabName, updateHash = true) {
+        const clean = VALID_TABS.includes(tabName) ? tabName : 'overview';
+        activeTab = clean;
+
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+          panel.classList.toggle('hidden', panel.getAttribute('data-panel') !== clean);
+        });
+
+        document.querySelectorAll('[data-tab]').forEach((btn) => {
+          btn.setAttribute('aria-selected', btn.getAttribute('data-tab') === clean ? 'true' : 'false');
+        });
+
+        if (updateHash && window.location.hash !== `#${clean}`) {
+          history.replaceState(null, '', `#${clean}`);
+        }
+      }
+
+      function applyI18n() {
+        document.documentElement.lang = lang === 'zh' ? 'zh-HK' : 'en';
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          el.textContent = t(k);
+        });
+        document.getElementById('btn-lang').textContent = lang === 'en' ? 'EN / 繁中' : '繁中 / EN';
+
+        const muted = GameCore.SoundFX.isMuted();
+        const muteBtn = document.getElementById('btn-mute');
+        muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+        muteBtn.textContent = muted ? '🔇' : '🔊';
+
+        refreshHudAndOverview();
+        renderSkills();
+        renderFormulas();
+        renderPractice();
+        updateExplorer1();
+        updateExplorer2();
+        if (roundQuestions.length > 0 && !document.getElementById('game-stage').classList.contains('hidden')) {
+          const q = roundQuestions[qIndex];
+          if (q) {
+            document.getElementById('game-item-badge').textContent = q.item_name[lang];
+            document.getElementById('game-streak-badge').textContent = lang === 'zh' ? `連對：${streak}` : `Streak: ${streak}`;
+            document.getElementById('game-question-text').innerHTML = q.question[lang];
+            const diagHost = document.getElementById('game-diagram-host');
+            diagHost.innerHTML = '';
+            if (q.diagram_spec) {
+              const fig = renderDiagramFigure(q.diagram_spec);
+              if (fig) diagHost.appendChild(fig);
+            }
+          }
+        }
+      }
+
+      /* Event Wiring */
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.getAttribute('data-tab'), true);
+        });
+      });
+
+      document.querySelectorAll('[data-jump-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.getAttribute('data-jump-tab'), true);
+        });
+      });
+
+      document.getElementById('btn-lang').addEventListener('click', () => {
+        lang = Progress.setLanguage(lang === 'en' ? 'zh' : 'en');
+        applyI18n();
+      });
+
+      document.getElementById('btn-mute').addEventListener('click', () => {
+        const next = !GameCore.SoundFX.isMuted();
+        GameCore.SoundFX.setMuted(next);
+        applyI18n();
+      });
+
+      // Formula Drawer
+      const formulaDrawer = document.getElementById('formula-drawer');
+      document.getElementById('btn-formula-drawer').addEventListener('click', () => openDialog(formulaDrawer));
+      document.getElementById('btn-close-drawer').addEventListener('click', () => closeDialog(formulaDrawer));
+
+      // Name Modal
+      const nameDialog = document.getElementById('name-dialog');
+      document.getElementById('hud-player-pill').addEventListener('click', openNameDialog);
+      document.getElementById('btn-set-name').addEventListener('click', openNameDialog);
+      document.getElementById('btn-close-name').addEventListener('click', () => {
+        pendingSubmitAfterName = false;
+        closeDialog(nameDialog);
+      });
+
+      const nameModalInput = document.getElementById('name-modal-input');
+      nameModalInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && (e.isComposing || e.keyCode === 229)) {
+          e.preventDefault();
+        }
+      });
+
+      document.getElementById('name-modal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const res = GameCore.setPlayerName(nameModalInput.value);
+        const msgEl = document.getElementById('name-modal-msg');
+        msgEl.textContent = res.message[lang];
+        msgEl.style.color = res.ok ? 'var(--mint)' : 'var(--danger)';
+        if (res.ok) {
+          refreshHudAndOverview();
+          closeDialog(nameDialog);
+          if (pendingSubmitAfterName) {
+            pendingSubmitAfterName = false;
+            handleSubmitAnswer();
+          }
+        }
+      });
+
+      // Field Guide & Teacher Demo Toggle
+      const guideDialog = document.getElementById('field-guide-dialog');
+      document.getElementById('btn-field-guide').addEventListener('click', () => openDialog(guideDialog));
+      document.getElementById('btn-close-guide').addEventListener('click', () => closeDialog(guideDialog));
+      document.getElementById('btn-toggle-demo').addEventListener('click', () => {
+        const next = !Progress.isDemoUnlocked(SLUG);
+        Progress.setDemoUnlock(SLUG, next);
+        refreshHudAndOverview();
+      });
+
+      // Explorers
+      ['exp1-cost', 'exp1-markup', 'exp1-discount'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateExplorer1);
+      });
+
+      ['exp2-principal', 'exp2-rate', 'exp2-years'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateExplorer2);
+      });
+
+      document.querySelectorAll('.exp2-k-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          exp2K = Number(btn.getAttribute('data-k')) || 2;
+          document.querySelectorAll('.exp2-k-btn').forEach((other) => {
+            other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+          });
+          updateExplorer2();
+        });
+      });
+
+      // Practice Tier Filter
+      document.querySelectorAll('.prac-tier-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          practiceTierFilter = btn.getAttribute('data-tier') || 'all';
+          document.querySelectorAll('.prac-tier-btn').forEach((other) => {
+            other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+          });
+          renderPractice();
+        });
+      });
+
+      // Game Level Buttons (Cards + HUD Row 2)
+      document.querySelectorAll('#game-level-cards .level-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lvl = Number(btn.getAttribute('data-level'));
+          startLevel(lvl);
+        });
+      });
+
+      document.querySelectorAll('.hud-lvl-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lvl = Number(btn.getAttribute('data-hud-level'));
+          switchTab('game', true);
+          startLevel(lvl);
+        });
+      });
+
+      // Method/Base Buttons
+      document.querySelectorAll('.method-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedMethod = btn.getAttribute('data-method') || '';
+          GameCore.SoundFX.playTap();
+          document.querySelectorAll('.method-btn').forEach((other) => {
+            other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+          });
+        });
+      });
+
+      // Custom Touch Math Keypad
+      document.getElementById('math-keypad').addEventListener('click', (e) => {
+        const keyBtn = e.target.closest('button[data-key]');
+        if (!keyBtn) return;
+        const key = keyBtn.getAttribute('data-key');
+        const inputEl = document.getElementById('game-answer-input');
+
+        if (key === 'SUBMIT') {
+          handleSubmitAnswer();
+          return;
+        }
+        if (key === 'HINT') {
+          const q = roundQuestions[qIndex];
+          if (q) {
+            const box = document.getElementById('game-hint-box');
+            box.innerHTML = q.hint[lang];
+            box.classList.remove('hidden');
+          }
+          return;
+        }
+        if (currentSolved) return;
+
+        GameCore.SoundFX.playTap();
+        if (key === 'BACKSPACE') {
+          inputEl.value = inputEl.value.slice(0, -1);
+        } else if (key === 'CLEAR') {
+          inputEl.value = '';
+        } else {
+          inputEl.value += key;
+        }
+      });
+
+      // Physical Keyboard + IME-safe Enter
+      document.getElementById('game-answer-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          if (!e.isComposing && e.keyCode !== 229) {
+            e.preventDefault();
+            handleSubmitAnswer();
+          }
+        }
+      });
+
+      document.getElementById('btn-next-q').addEventListener('click', () => {
+        if (qIndex + 1 < roundQuestions.length) {
+          qIndex += 1;
+          renderCurrentQuestion();
+        } else {
+          finishRoundAndShowDossier();
+        }
+      });
+
+      document.getElementById('btn-replay-level').addEventListener('click', () => {
+        startLevel(currentLevel);
+      });
+
+      document.getElementById('btn-next-level').addEventListener('click', () => {
+        if (currentLevel < 3) startLevel(currentLevel + 1);
+      });
+
+      window.addEventListener('hashchange', () => {
+        const h = (window.location.hash || '#overview').replace('#', '');
+        switchTab(h, false);
+      });
+
+      // Initial Boot
+      const initialHash = (window.location.hash || '#overview').replace('#', '');
+      switchTab(initialHash, false);
+      startLevel(1);
+      applyI18n();
+
+      // Optional non-blocking sync from JSON file if hosted over HTTP
+      if (window.location.protocol.startsWith('http')) {
+        fetch('../../data/02-percentages-compound-interest.json')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((remote) => {
+            if (remote && remote.schema_version && JSON.stringify(remote) !== JSON.stringify(topicData)) {
+              topicData = remote;
+              applyI18n();
+            }
+          })
+          .catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
