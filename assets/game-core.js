@@ -396,9 +396,20 @@
       }
     }
 
-    // Generic sign or % feedback
+    // Generic sign, %, or rounding diagnostics
     const primary = accepted[0] || '';
-    if (primary.endsWith('%') && `${normInput}%` === primary) {
+    if (accepted.some((a) => `-${normInput}` === a || normInput === `-${a}`)) {
+      return {
+        correct: false,
+        empty: false,
+        trapHit: true,
+        feedback: {
+          en: `Sign check: verify whether the value increases (+) or decreases (−)! ${question.common_error_note || ''}`.trim(),
+          zh: `正負號檢查：請核對數值是增加 (+) 還是減少 (−)！${question.common_error_note || ''}`.trim()
+        }
+      };
+    }
+    if (primary.endsWith('%') && accepted.includes(`${normInput}%`)) {
       return {
         correct: false,
         empty: false,
@@ -409,43 +420,126 @@
         }
       };
     }
-    if (!primary.endsWith('%') && normInput.endsWith('%') && normInput.slice(0, -1) === primary) {
+    if (!primary.endsWith('%') && normInput.endsWith('%') && accepted.includes(normInput.slice(0, -1))) {
       return {
         correct: false,
         empty: false,
         trapHit: true,
         feedback: {
-          en: 'This question asks for a dollar amount, not a percentage — remove %.',
-          zh: '此題求金額（$）而非百分率，請移除 %。'
+          en: 'This question asks for a value/dollar amount, not a percentage — remove %.',
+          zh: '此題求數值／金額而非百分率，請移除 %。'
         }
       };
     }
-    if (`-${normInput}` === primary || normInput === `-${primary}`) {
+
+    const numericInput = Number(normInput.replace(/%$/, ''));
+    const numericPrimary = Number(primary.replace(/%$/, ''));
+    if (
+      Number.isFinite(numericInput) &&
+      Number.isFinite(numericPrimary) &&
+      Math.abs(numericInput - numericPrimary) === 1 &&
+      normInput.endsWith('%') === primary.endsWith('%')
+    ) {
       return {
         correct: false,
         empty: false,
         trapHit: true,
         feedback: {
-          en: 'Sign check: verify whether the value increases (+) or decreases (−)!',
-          zh: '正負號檢查：請核對數值是增加 (+) 還是減少 (−)！'
+          en: `Rounding check: you are off by 1 — check the next decimal digit before rounding! ${question.common_error_note || ''}`.trim(),
+          zh: `捨入檢查：結果與標準答案相差 1，請檢查小數點後下一位才四捨五入！${question.common_error_note || ''}`.trim()
         }
       };
     }
+
+    const trapNote = question.common_error_note ? ` Tip: ${question.common_error_note}` : '';
+    const trapNoteZh = question.common_error_note ? ` 提示：${question.common_error_note}` : '';
 
     return {
       correct: false,
       empty: false,
       trapHit: false,
       feedback: {
-        en: 'Not quite — check your 100% base or rounding and try again!',
-        zh: '未中目標——請檢查 100% 基準或四捨五入位數後再試！'
+        en: `Not quite.${trapNote}`,
+        zh: `未中目標。${trapNoteZh}`
       }
     };
   }
 
+  /* Explicit Base / Method Classification for All 52 Questions */
+  const QUESTION_METHOD_MAP = {
+    Q1: { primary: 'cost', allowed: ['cost'] },
+    Q2: { primary: 'marked', allowed: ['marked'] },
+    Q3: { primary: 'simple', allowed: ['simple'] },
+    Q4: { primary: 'compound', allowed: ['compound'] },
+    Q5: { primary: 'cost', allowed: ['cost'] },
+    Q6: { primary: 'marked', allowed: ['marked'] },
+    Q7: { primary: 'simple', allowed: ['simple'] },
+    Q8: { primary: 'compound', allowed: ['compound'] },
+    Q9: { primary: 'cost', allowed: ['cost'] },
+    Q10: { primary: 'cost', allowed: ['cost'] },
+    Q11: { primary: 'compound', allowed: ['compound', 'simple'] },
+    Q12: { primary: 'compound', allowed: ['compound'] },
+    Q13: { primary: 'cost', allowed: ['cost'] },
+    Q14: { primary: 'cost', allowed: ['cost'] },
+    Q15: { primary: 'cost', allowed: ['cost'] },
+    Q16: { primary: 'cost', allowed: ['cost'] },
+    Q17: { primary: 'marked', allowed: ['marked'] },
+    Q18: { primary: 'marked', allowed: ['marked'] },
+    Q19: { primary: 'cost', allowed: ['cost'] },
+    Q20: { primary: 'cost', allowed: ['cost'] },
+    Q21: { primary: 'simple', allowed: ['simple'] },
+    Q22: { primary: 'simple', allowed: ['simple'] },
+    Q23: { primary: 'compound', allowed: ['compound'] },
+    Q24: { primary: 'compound', allowed: ['compound'] },
+    Q25: { primary: 'cost', allowed: ['cost'] },
+    Q26: { primary: 'cost', allowed: ['cost'] },
+    Q27: { primary: 'cost', allowed: ['cost'] },
+    Q28: { primary: 'cost', allowed: ['cost'] },
+    Q29: { primary: 'cost', allowed: ['cost'] },
+    Q30: { primary: 'marked', allowed: ['marked'] },
+    Q31: { primary: 'marked', allowed: ['marked'] },
+    Q32: { primary: 'marked', allowed: ['marked'] },
+    Q33: { primary: 'marked', allowed: ['marked'] },
+    Q34: { primary: 'marked', allowed: ['marked'] },
+    Q35: { primary: 'compound', allowed: ['compound', 'cost'] },
+    Q36: { primary: 'simple', allowed: ['simple'] },
+    Q37: { primary: 'compound', allowed: ['compound'] },
+    Q38: { primary: 'compound', allowed: ['compound'] },
+    Q39: { primary: 'compound', allowed: ['compound'] },
+    Q40: { primary: 'compound', allowed: ['compound'] },
+    Q41: { primary: 'cost', allowed: ['cost'] },
+    Q42: { primary: 'cost', allowed: ['cost'] },
+    Q43: { primary: 'cost', allowed: ['cost'] },
+    Q44: { primary: 'cost', allowed: ['cost'] },
+    Q45: { primary: 'marked', allowed: ['marked'] },
+    Q46: { primary: 'marked', allowed: ['marked'] },
+    Q47: { primary: 'marked', allowed: ['marked'] },
+    Q48: { primary: 'cost', allowed: ['cost'] },
+    Q49: { primary: 'compound', allowed: ['compound', 'cost'] },
+    Q50: { primary: 'compound', allowed: ['compound'] },
+    Q51: { primary: 'compound', allowed: ['compound'] },
+    Q52: { primary: 'compound', allowed: ['compound'] }
+  };
+
+  function getAllowedMethods(question) {
+    if (!question) return { primary: 'cost', allowed: ['cost'] };
+    if (question.method_base) {
+      return { primary: question.method_base, allowed: [question.method_base] };
+    }
+    if (question.id && QUESTION_METHOD_MAP[question.id]) {
+      return QUESTION_METHOD_MAP[question.id];
+    }
+    const skill = question.linked_skill_id || question.skill_id || 'S1';
+    const html = String(question.question_html || '').toLowerCase();
+    if (skill === 'S3') return { primary: 'simple', allowed: ['simple'] };
+    if (skill === 'S4') return { primary: 'compound', allowed: ['compound'] };
+    if (skill === 'S2' && html.includes('marked price')) return { primary: 'marked', allowed: ['marked'] };
+    return { primary: 'cost', allowed: ['cost'] };
+  }
+
   /* XP Awarding with First-Try, 3-Streak & Anti-Farming Daily Review Cap */
   function awardCorrectAnswer({ slug, question, firstTryInRound, currentStreak }) {
-    const tier = Number(question.tier) || 1;
+    const tier = Number(question.level_num || question.tier) || 1;
     const baseXp = TIER_XP[tier] || 20;
     const prevRank = getRankInfo(getProfile().xp).level;
     const res = Progress.markQuestionMastered(slug, question.id, firstTryInRound);
@@ -664,6 +758,7 @@
     NameGuard,
     normalizeAnswer,
     verifyAnswer,
+    getAllowedMethods,
     awardCorrectAnswer,
     getLeaderboard,
     syncRecordOnline,

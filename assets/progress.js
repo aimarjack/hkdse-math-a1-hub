@@ -150,7 +150,7 @@
     return Number(progress.levelBest['2'] || 0) >= 3 || Boolean(progress.demoUnlocked);
   }
 
-  function getTopicMasteryPercent(slug, totalQuestions = 12) {
+  function getTopicMasteryPercent(slug, totalQuestions = 52) {
     if (!totalQuestions || totalQuestions <= 0) return 0;
     const progress = getTopicProgress(slug);
     const uniqueIds = new Set();

@@ -14,16 +14,15 @@ const REQUIRED_TOP_KEYS = ['code', 'slug', 'title', 'sub_skills', 'formulas', 'q
 const REQUIRED_QUESTION_KEYS = [
   'id',
   'tier',
-  'skill_id',
-  'method_base',
-  'question',
+  'level_num',
+  'linked_skill_id',
+  'question_html',
+  'target_answer_html',
   'acceptable_plain_answers',
-  'hint',
-  'common_trap',
-  'steps',
-  'final_answer'
+  'hint_html',
+  'common_error_note',
+  'worked_solution_steps_html'
 ];
-const VALID_METHOD_BASES = new Set(['cost', 'marked', 'simple', 'compound']);
 
 function isNonEmptyValue(val) {
   if (val === null || val === undefined) return false;
@@ -123,16 +122,16 @@ function main() {
             fileFailed = true;
           }
         }
-        if (![1, 2, 3].includes(q.tier)) {
-          fail(filename, `${qPath}.tier`, 'tier must be 1, 2, or 3', String(q.tier));
-          fileFailed = true;
-        }
-        if (!VALID_METHOD_BASES.has(q.method_base)) {
-          fail(filename, `${qPath}.method_base`, 'method_base must be one of cost|marked|simple|compound', String(q.method_base));
+        if (![1, 2, 3].includes(q.level_num)) {
+          fail(filename, `${qPath}.level_num`, 'level_num must be 1, 2, or 3', String(q.level_num));
           fileFailed = true;
         }
         if (!Array.isArray(q.acceptable_plain_answers) || q.acceptable_plain_answers.length === 0) {
           fail(filename, `${qPath}.acceptable_plain_answers`, 'acceptable_plain_answers must be a non-empty array');
+          fileFailed = true;
+        }
+        if (!Array.isArray(q.worked_solution_steps_html) || q.worked_solution_steps_html.length === 0) {
+          fail(filename, `${qPath}.worked_solution_steps_html`, 'worked_solution_steps_html must be a non-empty array');
           fileFailed = true;
         }
       });
@@ -161,7 +160,9 @@ function main() {
     if (fileFailed) {
       hasErrors = true;
     } else {
-      console.log(`[PASS] ${filename}`);
+      console.log(
+        `[PASS] ${filename} (${parsed.questions.length} questions, ${parsed.sub_skills.length} sub-skills, ${parsed.formulas.length} formulas)`
+      );
     }
   }
 

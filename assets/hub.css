@@ -123,6 +123,7 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
+.frac > span:first-child,
 .frac .num {
   display: block;
   border-bottom: 1.5px solid currentColor;
@@ -130,6 +131,7 @@ a {
   text-align: center;
 }
 
+.frac > span:last-child,
 .frac .den {
   display: block;
   padding: 0.1em 0.28em 0;
@@ -1085,6 +1087,44 @@ dialog.hub-dialog::backdrop {
   border-bottom: 1px solid var(--border);
   text-align: left;
   vertical-align: top;
+}
+
+.set-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin: 0 0 0.9rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.set-chip {
+  min-height: 38px;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.set-chip[aria-pressed="true"] {
+  background: var(--lilac);
+  color: #ffffff;
+  border-color: var(--lilac);
+}
+
+.tag-row {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin-top: 0.65rem;
 }
 
 .hidden {

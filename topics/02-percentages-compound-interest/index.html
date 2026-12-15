@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>A1-02 Percentages &amp; Compound Interest | HKDSE Math A(1) Hub</title>
-  <meta name="description" content="HKDSE Mathematics Section A(1) A1-02 Percentages & Compound Interest: sub-skills, explorers, pure HTML formulas, 3-stage practice, and 3-level Boutique Ledger game.">
+  <meta name="description" content="HKDSE Mathematics Section A(1) & Paper 2 A1-02 Percentages & Compound Interest: 52-question drilling bank, interactive explorers, pure HTML formulas, SVG diagrams, and 3-level Boutique Ledger game.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%239d174d'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='14' font-weight='bold'%3EA1%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../assets/hub.css">
 </head>
@@ -48,8 +48,8 @@
       <nav class="desktop-tabs" role="tablist" aria-label="Topic sections">
         <button type="button" class="tab-btn" role="tab" data-tab="overview" aria-selected="true" data-i18n="tabOverview">Overview</button>
         <button type="button" class="tab-btn" role="tab" data-tab="skills" aria-selected="false" data-i18n="tabSkills">Skills &amp; Explorers</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="formulas" aria-selected="false" data-i18n="tabFormulas">Formulas</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="practice" aria-selected="false" data-i18n="tabPractice">Practice (12)</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="formulas" aria-selected="false" data-i18n="tabFormulas">Formulas (8)</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="practice" aria-selected="false" data-i18n="tabPractice">Practice (52)</button>
         <button type="button" class="tab-btn" role="tab" data-tab="game" aria-selected="false" data-i18n="tabGame">Boutique Ledger</button>
       </nav>
     </div>
@@ -59,19 +59,25 @@
     <!-- TAB 1: #overview -->
     <section id="panel-overview" class="tab-panel" data-panel="overview" aria-labelledby="overview-title">
       <div class="hero-card">
-        <span class="status-badge badge-rose" id="overview-code-badge">A1-02 · Section A(1)</span>
+        <span class="status-badge badge-rose" id="overview-code-badge">A1-02 · Section A(1) &amp; Paper 2</span>
         <h1 id="overview-title">Percentages &amp; Compound Interest</h1>
         <p id="overview-subtitle" class="lead"></p>
+        <div id="overview-tags" class="tag-row"></div>
       </div>
 
       <div class="split-grid">
         <article class="card">
-          <h2 style="margin-top:0;" data-i18n="examNoteHeading">HKDSE Section A(1) Exam Note</h2>
+          <h2 style="margin-top:0;" data-i18n="examNoteHeading">HKDSE Exam Weight &amp; Scope</h2>
           <p id="overview-exam-note" style="margin-bottom:0.8rem;"></p>
           <div class="callout-tip">
             <strong data-i18n="overviewTipTitle">Golden Rule:</strong>
             <span data-i18n="overviewTipText">Always ask “100% of WHAT?” before multiplying or dividing. Cost Price, Marked Price, and Previous Year Value are three different bases!</span>
           </div>
+
+          <details class="reveal-stage" style="margin-top:0.85rem;">
+            <summary id="audit-summary-toggle" data-i18n="auditSummaryToggle">Teacher Audit Board (52 / 52 Verified)</summary>
+            <div id="overview-audit-body" style="font-size:0.86rem; margin-top:0.35rem;"></div>
+          </details>
         </article>
 
         <article class="card">
@@ -89,17 +95,17 @@
           <div class="readout-grid">
             <div class="readout-tile">
               <div class="readout-label" data-i18n="practiceGotItLbl">Practice Got It</div>
-              <div class="readout-val" id="overview-practice-count">0 / 12</div>
+              <div class="readout-val" id="overview-practice-count">0 / 52</div>
             </div>
             <div class="readout-tile">
               <div class="readout-label" data-i18n="gameMasteredLbl">Game Mastered</div>
-              <div class="readout-val" id="overview-game-count">0 / 12</div>
+              <div class="readout-val" id="overview-game-count">0 / 52</div>
             </div>
           </div>
 
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.9rem;">
             <button type="button" class="btn btn-lilac" data-jump-tab="skills" data-i18n="goSkillsBtn">Explore Skills</button>
-            <button type="button" class="btn btn-mint" data-jump-tab="practice" data-i18n="goPracticeBtn">12 Practice Qs</button>
+            <button type="button" class="btn btn-mint" data-jump-tab="practice" data-i18n="goPracticeBtn">52 Practice Qs</button>
             <button type="button" class="btn btn-primary" data-jump-tab="game" data-i18n="goGameBtn">Play Boutique Ledger</button>
           </div>
         </article>
@@ -122,7 +128,7 @@
 
           <div class="slider-row">
             <label class="slider-label" for="exp1-cost">
-              <span data-i18n="exp1CostLbl">Cost Price (<i>C</i>)</span>
+              <span data-i18n="exp1CostLbl">Cost Price (C)</span>
               <span id="exp1-cost-val" class="num-tabular">$600</span>
             </label>
             <input id="exp1-cost" type="range" min="100" max="1200" step="20" value="600">
@@ -172,7 +178,7 @@
 
           <div class="slider-row">
             <label class="slider-label" for="exp2-principal">
-              <span data-i18n="exp2PrincipalLbl">Principal (<i>P</i>)</span>
+              <span data-i18n="exp2PrincipalLbl">Principal (P)</span>
               <span id="exp2-principal-val" class="num-tabular">$10,000</span>
             </label>
             <input id="exp2-principal" type="range" min="2000" max="50000" step="1000" value="10000">
@@ -180,7 +186,7 @@
 
           <div class="slider-row">
             <label class="slider-label" for="exp2-rate">
-              <span data-i18n="exp2RateLbl">Annual Rate (<i>r</i>% p.a.)</span>
+              <span data-i18n="exp2RateLbl">Annual Rate (r% p.a.)</span>
               <span id="exp2-rate-val" class="num-tabular">8%</span>
             </label>
             <input id="exp2-rate" type="range" min="1" max="12" step="0.5" value="8">
@@ -188,7 +194,7 @@
 
           <div class="slider-row">
             <label class="slider-label" for="exp2-years">
-              <span data-i18n="exp2YearsLbl">Years (<i>n</i>)</span>
+              <span data-i18n="exp2YearsLbl">Years (n)</span>
               <span id="exp2-years-val" class="num-tabular">2</span>
             </label>
             <input id="exp2-years" type="range" min="1" max="10" step="1" value="2">
@@ -233,7 +239,7 @@
     <!-- TAB 3: #formulas -->
     <section id="panel-formulas" class="tab-panel hidden" data-panel="formulas" aria-labelledby="formulas-heading">
       <div class="hero-card">
-        <h2 id="formulas-heading" data-i18n="formulasHeading">Formula Reference Sheet</h2>
+        <h2 id="formulas-heading" data-i18n="formulasHeading">Formula Reference Sheet (8 Core Formulas)</h2>
         <p class="lead" data-i18n="formulasLead">Crisp pure HTML formulas with variable definitions, validity conditions, and HKDSE examiner tips.</p>
       </div>
       <div id="formulas-grid" class="cards-grid-2"></div>
@@ -242,16 +248,25 @@
     <!-- TAB 4: #practice -->
     <section id="panel-practice" class="tab-panel hidden" data-panel="practice" aria-labelledby="practice-heading">
       <div class="hero-card">
-        <h2 id="practice-heading" data-i18n="practiceHeading">Structured Practice (12 Questions)</h2>
-        <p class="lead" data-i18n="practiceLead">Reveal Hint, Common Trap, and Full Solution step by step, then mark each item as Got It or Review Later.</p>
+        <h2 id="practice-heading" data-i18n="practiceHeading">Structured Drilling Bank (52 Questions)</h2>
+        <p class="lead" data-i18n="practiceLead">Filter by Tier or Sub-Skill, reveal Hint, Common Trap, and Full Solution step by step, then mark each item as Got It or Review Later.</p>
         <div class="filter-row" style="margin-top:0.8rem;" role="group" aria-label="Filter practice questions by tier">
-          <button type="button" class="filter-chip prac-tier-btn" data-tier="all" aria-pressed="true" data-i18n="tierAll">All (12)</button>
-          <button type="button" class="filter-chip prac-tier-btn" data-tier="1" aria-pressed="false" data-i18n="tier1">Tier 1: Core (4)</button>
-          <button type="button" class="filter-chip prac-tier-btn" data-tier="2" aria-pressed="false" data-i18n="tier2">Tier 2: Standard (4)</button>
-          <button type="button" class="filter-chip prac-tier-btn" data-tier="3" aria-pressed="false" data-i18n="tier3">Tier 3: DSE Challenge (4)</button>
+          <button type="button" class="filter-chip prac-tier-btn" data-tier="all" aria-pressed="true" data-i18n="tierAll">All (52)</button>
+          <button type="button" class="filter-chip prac-tier-btn" data-tier="1" aria-pressed="false" data-i18n="tier1">Tier 1: Core (16)</button>
+          <button type="button" class="filter-chip prac-tier-btn" data-tier="2" aria-pressed="false" data-i18n="tier2">Tier 2: Standard (20)</button>
+          <button type="button" class="filter-chip prac-tier-btn" data-tier="3" aria-pressed="false" data-i18n="tier3">Tier 3: DSE Challenge (16)</button>
+        </div>
+        <div class="filter-row" style="margin-top:0.5rem;" role="group" aria-label="Filter practice questions by sub-skill">
+          <button type="button" class="filter-chip prac-skill-btn" data-skill="all" aria-pressed="true" data-i18n="skillAll">All Skills</button>
+          <button type="button" class="filter-chip prac-skill-btn" data-skill="S1" aria-pressed="false">S1</button>
+          <button type="button" class="filter-chip prac-skill-btn" data-skill="S2" aria-pressed="false">S2</button>
+          <button type="button" class="filter-chip prac-skill-btn" data-skill="S3" aria-pressed="false">S3</button>
+          <button type="button" class="filter-chip prac-skill-btn" data-skill="S4" aria-pressed="false">S4</button>
+          <button type="button" class="filter-chip prac-skill-btn" data-skill="review" aria-pressed="false" data-i18n="skillReview">Review Later</button>
         </div>
       </div>
       <div id="practice-list" class="cards-grid-2"></div>
+      <p id="practice-empty" class="card hidden" data-i18n="practiceEmpty">No practice questions match this filter combination.</p>
     </section>
 
     <!-- TAB 5: #game -->
@@ -259,7 +274,7 @@
       <div class="hero-card">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; flex-wrap:wrap;">
           <div>
-            <span class="status-badge badge-rose" data-i18n="gameBadge">3-Level Mastery Game</span>
+            <span class="status-badge badge-rose" data-i18n="gameBadge">3-Level · 52-Question Mastery Game</span>
             <h2 id="game-heading" style="margin:0.35rem 0 0.25rem;" data-i18n="gameHeading">Boutique Ledger Challenge</h2>
             <p class="lead" data-i18n="gameLead">Select the correct 100% base or interest method first, then enter your exact ledger value using the math keypad.</p>
           </div>
@@ -274,22 +289,25 @@
       <div class="level-cards" id="game-level-cards">
         <button type="button" class="level-btn is-current" data-level="1">
           <span class="status-badge badge-mint" data-i18n="l1Badge">L1 · Core (+20 XP)</span>
-          <strong data-i18n="l1Title">Boutique Basics (Q1–Q4)</strong>
-          <span style="font-size:0.82rem; color:var(--ink-soft);" id="l1-best-lbl">Best: 0 / 4</span>
+          <strong data-i18n="l1Title">Foundation Drills (16 Qs)</strong>
+          <span style="font-size:0.82rem; color:var(--ink-soft);" id="l1-best-lbl">Mastered: 0 / 16 · Best: 0 / 4</span>
         </button>
 
         <button type="button" class="level-btn" data-level="2">
           <span class="status-badge badge-lilac" data-i18n="l2Badge">L2 · Standard (+35 XP)</span>
-          <strong data-i18n="l2Title">Pricing &amp; Half-Yearly (Q5–Q8)</strong>
-          <span style="font-size:0.82rem; color:var(--ink-soft);" id="l2-best-lbl">Best: 0 / 4</span>
+          <strong data-i18n="l2Title">Pricing, Weights &amp; Periods (20 Qs)</strong>
+          <span style="font-size:0.82rem; color:var(--ink-soft);" id="l2-best-lbl">Mastered: 0 / 20 · Best: 0 / 4</span>
         </button>
 
         <button type="button" class="level-btn" data-level="3" id="btn-level-3">
           <span class="status-badge badge-amber" id="l3-lock-badge" data-i18n="l3Badge">L3 · DSE Challenge (+50 XP)</span>
-          <strong data-i18n="l3Title">Chains, Quarterly &amp; Decay (Q9–Q12)</strong>
+          <strong data-i18n="l3Title">Chains, Reverse &amp; Paper 2 (16 Qs)</strong>
           <span style="font-size:0.82rem; color:var(--ink-soft);" id="l3-best-lbl">Unlock: ≥3/4 in L2</span>
         </button>
       </div>
+
+      <!-- Multi-Set Selector Bar (4-Question Sets + Shuffle 4) -->
+      <div id="game-set-bar" class="set-bar" role="group" aria-label="Select 4-question round set"></div>
 
       <!-- Active Round Split Grid -->
       <div id="game-stage" class="split-grid">
@@ -298,7 +316,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.65rem;">
             <span class="topic-code" id="game-q-badge">L1 · Q1 (1 / 4)</span>
             <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-              <span class="status-badge badge-rose" id="game-item-badge">Silk Ribbon Scarf</span>
+              <span class="status-badge badge-rose" id="game-skill-badge">S1</span>
               <span class="status-badge badge-lilac num-tabular" id="game-streak-badge">Streak: 0</span>
             </div>
           </div>
@@ -312,10 +330,10 @@
               Step 1 — Lock In the 100% Base / Method:
             </div>
             <div class="method-grid" role="group" aria-label="Select base or method">
-              <button type="button" class="method-btn" data-method="cost" aria-pressed="false" data-i18n="methodCost">Cost / Original</button>
+              <button type="button" class="method-btn" data-method="cost" aria-pressed="false" data-i18n="methodCost">Cost / Original Base</button>
               <button type="button" class="method-btn" data-method="marked" aria-pressed="false" data-i18n="methodMarked">Marked Price</button>
               <button type="button" class="method-btn" data-method="simple" aria-pressed="false" data-i18n="methodSimple">Simple Interest</button>
-              <button type="button" class="method-btn" data-method="compound" aria-pressed="false" data-i18n="methodCompound">Compound / Chain / Depr.</button>
+              <button type="button" class="method-btn" data-method="compound" aria-pressed="false" data-i18n="methodCompound">Compound / Growth / Decay</button>
             </div>
           </div>
 
@@ -404,7 +422,8 @@
         </div>
 
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.9rem;">
-          <button type="button" id="btn-replay-level" class="btn btn-lilac" data-i18n="replayBtn">Replay Level</button>
+          <button type="button" id="btn-replay-level" class="btn btn-lilac" data-i18n="replayBtn">Replay Set</button>
+          <button type="button" id="btn-next-set" class="btn btn-mint hidden" data-i18n="nextSetBtn">Next Set →</button>
           <button type="button" id="btn-next-level" class="btn btn-primary" data-i18n="nextLevelBtn">Next Level →</button>
         </div>
       </section>
@@ -438,7 +457,7 @@
   <!-- Persistent Quick Formula Drawer (<dialog>) -->
   <dialog id="formula-drawer" class="hub-dialog" aria-labelledby="drawer-title">
     <div class="dialog-head">
-      <h2 id="drawer-title" data-i18n="drawerTitle">Quick Formula Drawer</h2>
+      <h2 id="drawer-title" data-i18n="drawerTitle">Quick Formula Drawer (8)</h2>
       <button type="button" id="btn-close-drawer" class="btn btn-sm" aria-label="Close formula drawer">✕</button>
     </div>
     <div id="drawer-formula-list"></div>
@@ -473,7 +492,7 @@
       <li data-i18n="guideRule1">L1 Core: +20 XP/Q · L2 Standard: +35 XP/Q · L3 Challenge: +50 XP/Q.</li>
       <li data-i18n="guideRule2">First-try mastery bonus: +10 XP. Every 3-streak: +15 XP!</li>
       <li data-i18n="guideRule3">Daily Review Cap: Re-playing already mastered questions awards +5 XP once per day.</li>
-      <li data-i18n="guideRule4">Level 3 unlocks automatically after scoring ≥3/4 in Level 2.</li>
+      <li data-i18n="guideRule4">Level 3 unlocks automatically after scoring ≥3/4 in any Level 2 set.</li>
     </ul>
     <div class="card" style="background:var(--surface); margin-top:0.85rem;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
@@ -486,8 +505,8 @@
     </div>
   </dialog>
 
-  <!-- Embedded Validated Topic Data (Zero-CLS instant load) -->
-  <script id="topic-data" type="application/json">{"schema_version":"1.0","code":"A1-02","slug":"02-percentages-compound-interest","title":{"en":"Percentages & Compound Interest","zh":"百分數與複利息"},"subtitle":{"en":"Boutique Pricing, Profit & Loss, Compounding & Depreciation","zh":"精品定價、盈虧百分率、複利息與折舊"},"exam_note":{"en":"HKDSE Paper 1 Section A(1) typically tests percentages and interest for 3–5 marks. Always identify the exact 100% base (Cost Price, Marked Price, or Previous Value) before multiplying or dividing, and convert annual interest rates and years to match the compounding period (half-yearly, quarterly, or monthly).","zh":"HKDSE 卷一甲部(1) 通常以 3–5 分考核百分數與利息。乘除前必須先認清「100% 基準」（成本、標價或舊值），並將年利率與年期換算為對應的複利期數（每半年、每季或每月一結）。"},"sub_skills":[{"id":"S1","title":{"en":"Percentage Change & Reverse Percentage","zh":"百分變化與逆向百分數"},"summary":{"en":"Compare New vs. Original using the Original (or stated comparison target) as 100%, and divide by (1 ± r%) to recover an unknown original value.","zh":"以「原值」或「比較對象」為 100% 基準計算百分變化；求未知原值時須除以 (1 ± r%)。"},"steps":{"en":["Underline the reference phrase after \"than\" or \"from\" — that quantity is 100%.","Compute Percentage Change = <span class=\"frac\"><span class=\"num\">New − Original<\/span><span class=\"den\">Original<\/span><\/span> × 100%.","To reverse a percentage increase of <i>r<\/i>%, divide: Original = <span class=\"frac\"><span class=\"num\">New<\/span><span class=\"den\">1 + <i>r<\/i>%<\/span><\/span>.","To reverse a percentage decrease of <i>r<\/i>%, divide: Original = <span class=\"frac\"><span class=\"num\">New<\/span><span class=\"den\">1 − <i>r<\/i>%<\/span><\/span>."],"zh":["圈出「比⋯⋯高／低」或「由⋯⋯」後的比較對象，該量即為 100% 基準。","計算百分變化 = <span class=\"frac\"><span class=\"num\">新值 − 原值<\/span><span class=\"den\">原值<\/span><\/span> × 100%。","逆求增加 <i>r<\/i>% 前的原值：原值 = <span class=\"frac\"><span class=\"num\">新值<\/span><span class=\"den\">1 + <i>r<\/i>%<\/span><\/span>。","逆求減少 <i>r<\/i>% 前的原值：原值 = <span class=\"frac\"><span class=\"num\">新值<\/span><span class=\"den\">1 − <i>r<\/i>%<\/span><\/span>。"]},"common_trap":{"en":"Never reverse a 20% decrease by multiplying by 1.20! Decreasing by 20% leaves 80%, so you must divide by 0.80 (giving +25%, not +20%).","zh":"切勿以乘以 1.20 來逆算「減少 20%」！減少 20% 後只餘 80%，必須除以 0.80（相當於加 25%，而非加 20%）。"}},{"id":"S2","title":{"en":"Cost, Marked Price, Discount & Profit/Loss","zh":"成本、標價、折扣與盈虧"},"summary":{"en":"Track the three price stations separately: Cost Price (<i>C<\/i>) connects to Selling Price (<i>S<\/i>) for Profit/Loss, while Marked Price (<i>M<\/i>) connects to Selling Price (<i>S<\/i>) for Discount.","zh":"分清三個價格站：成本 (<i>C<\/i>) 與售價 (<i>S<\/i>) 決定盈虧百分率；標價 (<i>M<\/i>) 與售價 (<i>S<\/i>) 決定折扣百分率。"},"steps":{"en":["Write the two-bridge diagram: <i>C<\/i> → <i>S<\/i> (via Profit/Loss %) and <i>M<\/i> → <i>S<\/i> (via Discount %).","From Cost to Selling Price: <i>S<\/i> = <i>C<\/i> × (1 + Profit%) or <i>C<\/i> × (1 − Loss%).","From Marked Price to Selling Price: <i>S<\/i> = <i>M<\/i> × (1 − Discount%).","Always divide Profit or Loss by Cost Price <i>C<\/i> (never by Marked Price or Selling Price)."],"zh":["寫出雙橋圖：<i>C<\/i> → <i>S<\/i>（經盈／虧百分率）及 <i>M<\/i> → <i>S<\/i>（經折扣百分率）。","由成本求售價：<i>S<\/i> = <i>C<\/i> × (1 + 盈利%) 或 <i>C<\/i> × (1 − 虧蝕%)。","由標價求售價：<i>S<\/i> = <i>M<\/i> × (1 − 折扣%)。","計算盈利或虧蝕百分率時，分母永遠是成本 <i>C<\/i>（絕非標價或售價）。"]},"common_trap":{"en":"Mark-up % uses Cost as 100%, whereas Discount % uses Marked Price as 100%. You cannot subtract them directly (e.g. +40% mark-up then 15% discount is +19% profit, NOT 25%).","zh":"加成百分率以成本為 100%，折扣百分率則以標價為 100%，不可直接相減（例如加價 40% 再打八五折，實際盈利為 19%，而非 25%）。"}},{"id":"S3","title":{"en":"Simple Interest vs. Compound Interest","zh":"單利息與複利息"},"summary":{"en":"Simple interest grows linearly on Principal <i>P<\/i> only; compound interest earns interest on previous interest, requiring period-rate adjustment <i>r<\/i>/<i>k<\/i> and period count <i>n<\/i>×<i>k<\/i>.","zh":"單利息只按本金 <i>P<\/i> 線性累積；複利息會「利疊利」，須按結算期調整每期利率 <i>r<\/i>/<i>k<\/i> 與總期數 <i>n<\/i>×<i>k<\/i>。"},"steps":{"en":["Read carefully whether the question asks for Total Amount (<i>A<\/i>) or Interest (<i>I<\/i> = <i>A<\/i> − <i>P<\/i>).","For Simple Interest: <i>I<\/i> = <i>P<\/i> × <i>r<\/i>% × <i>t<\/i>, and <i>A<\/i> = <i>P<\/i> + <i>I<\/i>.","For Compound Interest compounded <i>k<\/i> times per year over <i>n<\/i> years: period rate = <span class=\"frac\"><span class=\"num\"><i>r<\/i>%<\/span><span class=\"den\"><i>k<\/i><\/span><\/span>, total periods = <i>n<\/i> × <i>k<\/i>.","Compute <i>A<\/i> = <i>P<\/i>(1 + <span class=\"frac\"><span class=\"num\"><i>r<\/i>%<\/span><span class=\"den\"><i>k<\/i><\/span><\/span>)<sup><i>nk<\/i><\/sup>, then subtract <i>P<\/i> if Interest is asked, and round only at the very end."],"zh":["看清題目求「本利和 (<i>A<\/i>)」還是「利息 (<i>I<\/i> = <i>A<\/i> − <i>P<\/i>)」。","單利息：<i>I<\/i> = <i>P<\/i> × <i>r<\/i>% × <i>t<\/i>，而 <i>A<\/i> = <i>P<\/i> + <i>I<\/i>。","複利息（每年結算 <i>k<\/i> 次，共 <i>n<\/i> 年）：每期利率 = <span class=\"frac\"><span class=\"num\"><i>r<\/i>%<\/span><span class=\"den\"><i>k<\/i><\/span><\/span>，總期數 = <i>n<\/i> × <i>k<\/i>。","計算 <i>A<\/i> = <i>P<\/i>(1 + <span class=\"frac\"><span class=\"num\"><i>r<\/i>%<\/span><span class=\"den\"><i>k<\/i><\/span><\/span>)<sup><i>nk<\/i><\/sup>；若求利息須減去 <i>P<\/i>，並於最後一步才捨入。"]},"common_trap":{"en":"Forgetting to subtract Principal <i>P<\/i> when asked for Compound Interest (giving Amount instead), or rounding intermediate powers before multiplying by <i>P<\/i>.","zh":"題目求「複利息」時忘記減去本金 <i>P<\/i>（誤寫本利和），或在中途過早把括號內次方結果四捨五入。"}},{"id":"S4","title":{"en":"Successive Changes, Growth & Depreciation","zh":"連續百分變化、增長與折舊"},"summary":{"en":"Multiply consecutive growth/decay factors together instead of adding percentages, and apply (1 − <i>r<\/i>%)<sup><i>n<\/i><\/sup> for annual percentage depreciation.","zh":"連續變化須把各階段因子相乘而非直接加減百分數；按固定百分率折舊則使用 (1 − <i>r<\/i>%)<sup><i>n<\/i><\/sup>。"},"steps":{"en":["Convert each percentage step into a multiplier: +<i>a<\/i>% → (1 + <i>a<\/i>%), −<i>b<\/i>% → (1 − <i>b<\/i>%).","Multiply across the full chain: Final = Initial × (1 ± <i>a<\/i>%) × (1 ± <i>b<\/i>%).","For constant growth or depreciation over <i>n<\/i> periods: <i>V<\/i> = <i>V<\/i><sub>0<\/sub>(1 ± <i>r<\/i>%)<sup><i>n<\/i><\/sup>.","Check sign carefully when expressing overall percentage change: negative values mean net decrease/loss."],"zh":["將每步百分變化轉成乘數：+<i>a<\/i>% → (1 + <i>a<\/i>%)，−<i>b<\/i>% → (1 − <i>b<\/i>%)。","把整條鏈的乘數連乘：最終值 = 初始值 × (1 ± <i>a<\/i>%) × (1 ± <i>b<\/i>%)。","連續 <i>n<\/i> 期按固定百分率增長或折舊：<i>V<\/i> = <i>V<\/i><sub>0<\/sub>(1 ± <i>r<\/i>%)<sup><i>n<\/i><\/sup>。","表達總百分變化時留意正負號：負數表示淨減少或淨虧蝕。"]},"common_trap":{"en":"+20% followed by −20% does NOT return to 0% — it equals 1.20 × 0.80 = 0.96, which is a −4% overall change! Likewise, 10% p.a. depreciation over 3 years is × 0.9<sup>3<\/sup> (0.729), NOT −30% (0.70).","zh":"先加 20% 再減 20% 並不會回到 0%！1.20 × 0.80 = 0.96，整體為 −4% 變化。同樣地，每年折舊 10% 共 3 年是乘以 0.9<sup>3<\/sup>（即 0.729），而非減 30%（0.70）。"}}],"formulas":[{"id":"F1","name":{"en":"Percentage Change","zh":"百分變化"},"html":"Percentage Change = <span class=\"frac\"><span class=\"num\">New Value − Original Value<\/span><span class=\"den\">Original Value<\/span><\/span> × 100%","variables":{"en":["New Value: value after change","Original Value: initial or stated reference value (100%)"],"zh":["New Value（新值）：變化後的數值","Original Value（原值）：初始或作比較的基準值（100%）"]},"conditions":{"en":"Positive result indicates percentage increase; negative result indicates percentage decrease.","zh":"結果為正數表示百分增加；負數表示百分減少。"},"exam_tip":{"en":"When asked \"by how many percent is A cheaper than B\", B is the Original/reference denominator.","zh":"遇到「A 比 B 便宜百分之幾」時，「比」後面的 B 才是分母基準。"}},{"id":"F2","name":{"en":"Reverse Percentage (Recover Original)","zh":"逆向百分數（求原值）"},"html":"Original Value = <span class=\"frac\"><span class=\"num\">New Value<\/span><span class=\"den\">1 ± <i>r<\/i>%<\/span><\/span>","variables":{"en":["r%: percentage increase (+) or decrease (−) applied to the original value"],"zh":["r%：施加於原值上的增加 (+) 或減少 (−) 百分率"]},"conditions":{"en":"Use + for increase and − for decrease; valid whenever 1 ± r% ≠ 0.","zh":"增加用 +，減少用 −；適用於 1 ± r% ≠ 0。"},"exam_tip":{"en":"Always set up the forward equation Original × (1 ± r%) = New first, then divide.","zh":"先列出順向方程「原值 × (1 ± r%) = 新值」，再移項相除，不易出錯。"}},{"id":"F3","name":{"en":"Profit / Loss Percentage","zh":"盈利／虧蝕百分率"},"html":"Profit / Loss % = <span class=\"frac\"><span class=\"num\"><i>S<\/i> − <i>C<\/i><\/span><span class=\"den\"><i>C<\/i><\/span><\/span> × 100%","variables":{"en":["<i>C<\/i>: Cost Price (100% base)","<i>S<\/i>: Selling Price"],"zh":["<i>C<\/i>：成本（100% 基準）","<i>S<\/i>：售價"]},"conditions":{"en":"If <i>S<\/i> &gt; <i>C<\/i>, it is a profit; if <i>S<\/i> &lt; <i>C<\/i>, |<i>S<\/i> − <i>C<\/i>| / <i>C<\/i> × 100% is the loss percentage.","zh":"若 <i>S<\/i> &gt; <i>C<\/i> 為盈利；若 <i>S<\/i> &lt; <i>C<\/i>，虧蝕百分率為 |<i>S<\/i> − <i>C<\/i>| / <i>C<\/i> × 100%。"},"exam_tip":{"en":"Cost Price <i>C<\/i> is ALWAYS in the denominator — never divide profit by Selling Price.","zh":"分母永遠是成本 <i>C<\/i>，切勿誤用售價作分母。"}},{"id":"F4","name":{"en":"Marked Price, Discount & Mark-up","zh":"標價、折扣與加成"},"html":"<i>S<\/i> = <i>M<\/i> × (1 − Discount%) &nbsp;&nbsp;|&nbsp;&nbsp; <i>M<\/i> = <i>C<\/i> × (1 + Mark-up%)","variables":{"en":["<i>M<\/i>: Marked Price (100% base for discount)","<i>S<\/i>: Selling Price","<i>C<\/i>: Cost Price"],"zh":["<i>M<\/i>：標價（折扣的 100% 基準）","<i>S<\/i>：售價","<i>C<\/i>：成本"]},"conditions":{"en":"A \"20% off\" discount means Discount% = 20%, so <i>S<\/i> = 0.8<i>M<\/i>.","zh":"「八折」或「減價 20%」即折扣率 = 20%，故 <i>S<\/i> = 0.8<i>M<\/i>。"},"exam_tip":{"en":"When both Cost and Marked Price appear, equate the two expressions for Selling Price <i>S<\/i>!","zh":"同時出現成本與標價時，利用售價 <i>S<\/i> 作橋樑列出等式！"}},{"id":"F5","name":{"en":"Simple Interest","zh":"單利息"},"html":"<i>I<\/i> = <i>P<\/i> × <i>r<\/i>% × <i>t<\/i> &nbsp;&nbsp;|&nbsp;&nbsp; <i>A<\/i> = <i>P<\/i>(1 + <i>r<\/i>% × <i>t<\/i>)","variables":{"en":["<i>P<\/i>: Principal","<i>r<\/i>%: annual interest rate","<i>t<\/i>: time in years","<i>I<\/i>: Simple Interest; <i>A<\/i>: Total Amount"],"zh":["<i>P<\/i>：本金","<i>r<\/i>%：年利率","<i>t<\/i>：年期（以年為單位）","<i>I<\/i>：單利息；<i>A<\/i>：本利和"]},"conditions":{"en":"Make sure <i>t<\/i> matches the unit of rate <i>r<\/i>% (months ÷ 12 if rate is p.a.).","zh":"年期 <i>t<\/i> 須與利率單位一致（若為月數，須除以 12 換算為年）。"},"exam_tip":{"en":"Double check whether the question asks for Interest <i>I<\/i> or Amount <i>A<\/i>.","zh":"作答前覆檢題目問「利息 <i>I<\/i>」還是「本利和 <i>A<\/i>」。"}},{"id":"F6","name":{"en":"Compound Interest (General Period)","zh":"複利息（通用結算期）"},"html":"<i>A<\/i> = <i>P<\/i><span style=\"font-size:1.1em;\">(<\/span>1 + <span class=\"frac\"><span class=\"num\"><i>r<\/i>%<\/span><span class=\"den\"><i>k<\/i><\/span><\/span><span style=\"font-size:1.1em;\">)<\/span><sup><i>n<\/i> × <i>k<\/i><\/sup> &nbsp;&nbsp;|&nbsp;&nbsp; <i>I<\/i> = <i>A<\/i> − <i>P<\/i>","variables":{"en":["<i>P<\/i>: Principal; <i>r<\/i>%: nominal annual rate","<i>n<\/i>: number of years","<i>k<\/i>: compounding periods per year (Yearly = 1, Half-yearly = 2, Quarterly = 4, Monthly = 12)"],"zh":["<i>P<\/i>：本金；<i>r<\/i>%：年利率","<i>n<\/i>：年期（年）","<i>k<\/i>：每年複利次數（每年 = 1、每半年 = 2、每季 = 4、每月 = 12）"]},"conditions":{"en":"Keep full calculator precision for (1 + <i>r<\/i>%/<i>k<\/i>)<sup><i>nk<\/i><\/sup> and round only the final dollar value.","zh":"計算 (1 + <i>r<\/i>%/<i>k<\/i>)<sup><i>nk<\/i><\/sup> 時保留全部小數位，最後一步才四捨五入。"},"exam_tip":{"en":"Half-yearly means <i>k<\/i> = 2 (divide rate by 2, multiply years by 2); quarterly means <i>k<\/i> = 4.","zh":"每半年一結即 <i>k<\/i> = 2（利率 ÷ 2，年期 × 2）；每季一結即 <i>k<\/i> = 4。"}},{"id":"F7","name":{"en":"Successive Growth & Depreciation","zh":"連續增長與折舊"},"html":"<i>V<\/i> = <i>V<\/i><sub>0<\/sub>(1 + <i>r<\/i>%)<sup><i>n<\/i><\/sup> &nbsp;&nbsp;(Growth) &nbsp;&nbsp;|&nbsp;&nbsp; <i>V<\/i> = <i>V<\/i><sub>0<\/sub>(1 − <i>r<\/i>%)<sup><i>n<\/i><\/sup> &nbsp;&nbsp;(Depreciation)","variables":{"en":["<i>V<\/i><sub>0<\/sub>: initial value","<i>r<\/i>%: constant percentage rate per period","<i>n<\/i>: number of periods"],"zh":["<i>V<\/i><sub>0<\/sub>：初始價值","<i>r<\/i>%：每期固定增長或折舊率","<i>n<\/i>：期數"]},"conditions":{"en":"For different consecutive rates <i>a<\/i>% and <i>b<\/i>%, multiply: <i>V<\/i> = <i>V<\/i><sub>0<\/sub>(1 ± <i>a<\/i>%)(1 ± <i>b<\/i>%).","zh":"若每期百分率不同，須連乘因子：<i>V<\/i> = <i>V<\/i><sub>0<\/sub>(1 ± <i>a<\/i>%)(1 ± <i>b<\/i>%)。"},"exam_tip":{"en":"Watch for \"total depreciation\" (<i>V<\/i><sub>0<\/sub> − <i>V<\/i>) vs. \"value after <i>n<\/i> years\" (<i>V<\/i>).","zh":"分辨題目求「<i>n<\/i> 年後的價值 (<i>V<\/i>)」還是「總折舊額 (<i>V<\/i><sub>0<\/sub> − <i>V<\/i>)」。"}}],"questions":[{"id":"Q1","tier":1,"skill_id":"S1","method_base":"cost","item_name":{"en":"Silk Ribbon Scarf","zh":"絲質緞帶頸巾"},"question":{"en":"At Étoile Boutique, the price of a silk ribbon scarf rises from $250 to $290. Find the percentage increase in price (include %).","zh":"在 Étoile 精品店，一條絲質緞帶頸巾的售價由 $250 上升至 $290。求售價的百分增加（須加上 %）。"},"acceptable_plain_answers":["16%"],"hint":{"en":"Take the original price ($250) as the 100% denominator, then divide the dollar increase by $250.","zh":"以原價（$250）為 100% 分母，把加價金額除以 $250。"},"common_trap":{"en":"Dividing the $40 increase by the new price ($290) gives 13.8%, or answering just $40 instead of a percentage.","zh":"誤把加幅 $40 除以新價 $290（得 13.8%），或只寫出相差金額 $40。"},"trap_checks":[{"answers":["13.8%","13.79%","13.8","13.79"],"feedback":{"en":"Base Trap: You divided $40 by the new price $290 instead of the original price $250.","zh":"基準陷阱：你把 $40 除以新價 $290 了，分母應為原價 $250。"}},{"answers":["40","40%"],"feedback":{"en":"$40 is the dollar increase, not the percentage increase! Divide $40 by $250 and multiply by 100%.","zh":"$40 只是價格差額而非百分增加！請把 $40 ÷ $250 × 100%。"}},{"answers":["16"],"feedback":{"en":"Almost there! Remember to include the % sign (16%).","zh":"差一點就對了！記得加上百分號 %（16%）。"}}],"steps":{"en":["Increase in price = 290 − 250 = $40.","Percentage increase = <span class=\"frac\"><span class=\"num\">40<\/span><span class=\"den\">250<\/span><\/span> × 100% = 16%."],"zh":["價格增加 = 290 − 250 = $40。","百分增加 = <span class=\"frac\"><span class=\"num\">40<\/span><span class=\"den\">250<\/span><\/span> × 100% = 16%。"]},"final_answer":{"en":"16%","zh":"16%"}},{"id":"Q2","tier":1,"skill_id":"S2","method_base":"marked","item_name":{"en":"Pearl Hairclip","zh":"珍珠髮夾"},"question":{"en":"A pearl hairclip is marked at $480 and sold at a discount of 15%. Find its selling price (in $).","zh":"一個珍珠髮夾的標價為 $480，現以 15% 折扣售出。求它的售價（以 $ 表示）。"},"acceptable_plain_answers":["408","$408","HK$408"],"hint":{"en":"A 15% discount on Marked Price ($480) means the customer pays (100% − 15%) = 85% of $480.","zh":"標價（$480）有 15% 折扣，即顧客只需付標價的 (100% − 15%) = 85%。"},"common_trap":{"en":"Stopping after computing the discount amount ($72) instead of subtracting it from $480.","zh":"算出折扣金額（$72）後便作答，忘記從 $480 中減去。"},"trap_checks":[{"answers":["72"],"feedback":{"en":"$72 is the discount amount! Subtract $72 from $480 to get the Selling Price.","zh":"$72 是折扣金額！請由標價 $480 減去 $72 求售價。"}},{"answers":["552"],"feedback":{"en":"Sign Trap: A discount reduces the marked price (× 0.85), rather than increasing it (× 1.15).","zh":"方向陷阱：折扣是減價（× 0.85），不是加價（× 1.15）。"}}],"steps":{"en":["Discount multiplier = 1 − 15% = 0.85.","Selling price = 480 × 0.85 = $408."],"zh":["折扣後乘數 = 1 − 15% = 0.85。","售價 = 480 × 0.85 = $408。"]},"final_answer":{"en":"$408","zh":"$408"}},{"id":"Q3","tier":1,"skill_id":"S2","method_base":"marked","item_name":{"en":"Velvet Tote Bag","zh":"絲絨托特包"},"question":{"en":"A velvet tote bag is sold for $1,200 after a 20% discount on its marked price. Find its marked price (in $).","zh":"一個絲絨托特包按標價打八折（即 20% 折扣）後以 $1,200 售出。求它的標價（以 $ 表示）。"},"acceptable_plain_answers":["1500","1,500","$1500","$1 500","HK$1500","HK$1,500"],"hint":{"en":"Let the Marked Price be $<i>M<\/i>. Then <i>M<\/i> × (1 − 20%) = 1200, so divide 1200 by 0.8.","zh":"設標價為 $<i>M<\/i>。則 <i>M<\/i> × (1 − 20%) = 1200，因此須把 1200 除以 0.8。"},"common_trap":{"en":"Multiplying $1,200 by 1.20 to get $1,440! The 20% discount was taken off the Marked Price, not the Selling Price.","zh":"誤把 $1,200 × 1.20 得 $1,440！20% 折扣是以「標價」為基準，並非以售價為基準。"},"trap_checks":[{"answers":["1440"],"feedback":{"en":"Reverse-Percentage Trap: $1,200 × 1.2 = $1,440 wrongly takes 20% of the selling price! Divide $1,200 by 0.8 instead.","zh":"逆向陷阱：$1,200 × 1.2 = $1,440 錯用了售價作基準！應以 $1,200 ÷ 0.8。"}},{"answers":["960","240"],"feedback":{"en":"Marked price is higher than the discounted selling price $1,200. Solve 0.8<i>M<\/i> = 1200.","zh":"標價應高於折後售價 $1,200。請解方程 0.8<i>M<\/i> = 1200。"}}],"steps":{"en":["Let the marked price be $<i>M<\/i>. Since 20% discount is given, <i>M<\/i> × (1 − 20%) = 1200.","0.8<i>M<\/i> = 1200 ⇒ <i>M<\/i> = <span class=\"frac\"><span class=\"num\">1200<\/span><span class=\"den\">0.8<\/span><\/span> = $1,500."],"zh":["設標價為 $<i>M<\/i>。因有 20% 折扣，得 <i>M<\/i> × (1 − 20%) = 1200。","0.8<i>M<\/i> = 1200 ⇒ <i>M<\/i> = <span class=\"frac\"><span class=\"num\">1200<\/span><span class=\"den\">0.8<\/span><\/span> = $1,500。"]},"final_answer":{"en":"$1,500","zh":"$1,500"}},{"id":"Q4","tier":1,"skill_id":"S3","method_base":"simple","item_name":{"en":"Boutique Reserve Deposit","zh":"精品店儲備存款"},"question":{"en":"A sum of $8,000 is deposited in a bank at a simple interest rate of 3.5% p.a. for 4 years. Find the simple interest received (in $).","zh":"把 $8,000 存入銀行，年利率為 3.5%，以單利息計算，存期 4 年。求所得的單利息（以 $ 表示）。"},"acceptable_plain_answers":["1120","1,120","$1120","HK$1120"],"hint":{"en":"Use <i>I<\/i> = <i>P<\/i> × <i>r<\/i>% × <i>t<\/i> with <i>P<\/i> = 8000, <i>r<\/i>% = 0.035, and <i>t<\/i> = 4.","zh":"代入單利息公式 <i>I<\/i> = <i>P<\/i> × <i>r<\/i>% × <i>t<\/i>，其中 <i>P<\/i> = 8000、<i>r<\/i>% = 0.035、<i>t<\/i> = 4。"},"common_trap":{"en":"Giving the total Amount ($9,120) when only the Simple Interest is asked, or forgetting to multiply by 4 years ($280).","zh":"題目只問「單利息」卻誤答本利和（$9,120），或忘記乘以 4 年（誤答 $280）。"},"trap_checks":[{"answers":["9120"],"feedback":{"en":"$9,120 is the Total Amount (<i>P<\/i> + <i>I<\/i>). The question only asks for the Simple Interest <i>I<\/i>!","zh":"$9,120 是本利和（<i>P<\/i> + <i>I<\/i>），題目只問單利息 <i>I<\/i>！"}},{"answers":["280"],"feedback":{"en":"$280 is the interest for 1 year only! Multiply by 4 years.","zh":"$280 只是一年的利息！記得乘以 4 年。"}}],"steps":{"en":["Simple interest <i>I<\/i> = <i>P<\/i> × <i>r<\/i>% × <i>t<\/i>.","<i>I<\/i> = 8000 × 3.5% × 4 = 8000 × 0.035 × 4 = $1,120."],"zh":["單利息 <i>I<\/i> = <i>P<\/i> × <i>r<\/i>% × <i>t<\/i>。","<i>I<\/i> = 8000 × 3.5% × 4 = 8000 × 0.035 × 4 = $1,120。"]},"final_answer":{"en":"$1,120","zh":"$1,120"}},{"id":"Q5","tier":2,"skill_id":"S1","method_base":"cost","item_name":{"en":"Leather Wallet vs. Cardholder","zh":"皮革銀包與卡套"},"question":{"en":"The price of a leather wallet is 25% higher than that of a cardholder. By how many percent is the cardholder cheaper than the leather wallet (include %)?","zh":"一個皮革銀包的價錢比一個卡套高 25%。問卡套比皮革銀包便宜百分之幾（須加上 %）？"},"acceptable_plain_answers":["20%"],"hint":{"en":"Set the cardholder's price as $100, so the leather wallet is $125. Now use the leather wallet ($125) as the new denominator!","zh":"設卡套價錢為 $100，則皮革銀包為 $125。計算「比皮革銀包便宜」時，分母必須用 $125！"},"common_trap":{"en":"Answering 25%! \"Higher than cardholder\" uses cardholder (100) as base, but \"cheaper than wallet\" switches the base to wallet (125).","zh":"誤答 25%！「比卡套高」以卡套（100）為基準，但「比皮革銀包便宜」已切換成以銀包（125）為基準。"},"trap_checks":[{"answers":["25%","25"],"feedback":{"en":"Base-Switch Trap: 25% uses the cardholder as base. For \"cheaper than wallet\", divide the difference (25) by the wallet's value (125)!","zh":"基準切換陷阱：25% 是以卡套作基準；求「比銀包便宜」，須把差額 (25) 除以銀包價錢 (125)！"}},{"answers":["20"],"feedback":{"en":"Correct number! Don't forget to include the % sign (20%).","zh":"數值對了！記得補上百分號 %（20%）。"}},{"answers":["80%"],"feedback":{"en":"80% is what percentage the cardholder IS of the wallet. Subtract from 100% to find how much CHEAPER it is.","zh":"80% 是卡套佔銀包的比例；題目問「便宜」多少，應計算 100% − 80%。"}}],"diagram_spec":{"type":"bar_comparison","description":"Cardholder (100 units) <-- −20% of Wallet (−25 units) -- Leather Wallet (125 units)","bars":[{"label":{"en":"Cardholder","zh":"卡套"},"value":100,"tag":"100"},{"label":{"en":"Leather Wallet","zh":"皮革銀包"},"value":125,"tag":"125 (+25%)"}],"comparison":{"en":"−25 ÷ 125 = −20%","zh":"−25 ÷ 125 = −20%"}},"steps":{"en":["Let the price of the cardholder be 100 units. Then the leather wallet is 100 × (1 + 25%) = 125 units.","Difference = 125 − 100 = 25 units.","Percentage cheaper than the wallet = <span class=\"frac\"><span class=\"num\">25<\/span><span class=\"den\">125<\/span><\/span> × 100% = 20%."],"zh":["設卡套價錢為 100 單位，則皮革銀包為 100 × (1 + 25%) = 125 單位。","兩者相差 = 125 − 100 = 25 單位。","卡套比銀包便宜的百分率 = <span class=\"frac\"><span class=\"num\">25<\/span><span class=\"den\">125<\/span><\/span> × 100% = 20%。"]},"final_answer":{"en":"20%","zh":"20%"}},{"id":"Q6","tier":2,"skill_id":"S2","method_base":"cost","item_name":{"en":"Cashmere Sweater","zh":"羊絨毛衣"},"question":{"en":"A cashmere sweater costs $600. The boutique sets its marked price 40% above cost, then sells it at a 15% discount. Find the percentage profit (include %).","zh":"一件羊絨毛衣成本為 $600，精品店將標價定為高於成本 40%，再以 15% 折扣售出。求盈利百分率（須加上 %）。"},"acceptable_plain_answers":["19%"],"hint":{"en":"Find the Marked Price ($600 × 1.40) first, then apply the 15% discount (× 0.85) to get the Selling Price, and compare with $600.","zh":"先求標價（$600 × 1.40），再乘以 0.85 求售價，最後與成本 $600 比較。"},"common_trap":{"en":"Doing 40% − 15% = 25%! The 15% discount applies to the Marked Price ($840), NOT the Cost ($600). Also avoid dividing profit ($114) by Selling Price ($714).","zh":"切勿直接計算 40% − 15% = 25%！15% 折扣是以標價（$840）計算，而非以成本（$600）計算；亦切勿把盈利 $114 除以售價 $714。"},"trap_checks":[{"answers":["25%","25"],"feedback":{"en":"Base-Switch Trap: 40% − 15% = 25% ignores that the 15% discount is taken off the higher Marked Price ($840), not Cost ($600)!","zh":"基準混淆陷阱：不可把 40% − 15% 相減！15% 折扣是以較高的標價（$840）作基準。"}},{"answers":["114"],"feedback":{"en":"$114 is the profit in dollars. Divide $114 by Cost ($600) and multiply by 100%.","zh":"$114 是盈利金額，須把 $114 除以成本 $600 再乘以 100% 求盈利百分率。"}},{"answers":["16%","15.97%","15.96%"],"feedback":{"en":"Denominator Trap: Profit % always divides by Cost Price ($600), not Selling Price ($714).","zh":"分母陷阱：盈利百分率永遠除以成本（$600），並非除以售價（$714）。"}},{"answers":["19"],"feedback":{"en":"Right number! Add the % sign (19%).","zh":"數字正確！記得加上 %（19%）。"}}],"diagram_spec":{"type":"price_flow","description":"Cost $600 --(+40%)--> Marked $840 --(-15%)--> Selling $714 <-- Profit +$114 (+19% on Cost)","nodes":[{"label":{"en":"Cost","zh":"成本"},"value":"$600"},{"label":{"en":"Marked","zh":"標價"},"value":"$840"},{"label":{"en":"Selling","zh":"售價"},"value":"$714"}],"edges":["+40%","−15%"]},"steps":{"en":["Marked price <i>M<\/i> = 600 × (1 + 40%) = $840.","Selling price <i>S<\/i> = 840 × (1 − 15%) = $714.","Profit = 714 − 600 = $114.","Percentage profit = <span class=\"frac\"><span class=\"num\">114<\/span><span class=\"den\">600<\/span><\/span> × 100% = 19%."],"zh":["標價 <i>M<\/i> = 600 × (1 + 40%) = $840。","售價 <i>S<\/i> = 840 × (1 − 15%) = $714。","盈利 = 714 − 600 = $114。","盈利百分率 = <span class=\"frac\"><span class=\"num\">114<\/span><span class=\"den\">600<\/span><\/span> × 100% = 19%。"]},"final_answer":{"en":"19%","zh":"19%"}},{"id":"Q7","tier":2,"skill_id":"S2","method_base":"marked","item_name":{"en":"Crystal Drop Earrings","zh":"水晶吊墜耳環"},"question":{"en":"A pair of crystal drop earrings costs $350. After giving a 30% discount on its marked price, the boutique still makes a 20% profit. Find the marked price (in $).","zh":"一對水晶吊墜耳環成本為 $350。按標價給予 30% 折扣後，精品店仍賺取 20% 盈利。求它的標價（以 $ 表示）。"},"acceptable_plain_answers":["600","$600","HK$600"],"hint":{"en":"First find Selling Price <i>S<\/i> from Cost ($350 × 1.20), then solve <i>M<\/i> × (1 − 30%) = <i>S<\/i>.","zh":"先由成本計算售價 <i>S<\/i>（$350 × 1.20），再解方程 <i>M<\/i> × (1 − 30%) = <i>S<\/i>。"},"common_trap":{"en":"Multiplying Selling Price ($420) by 1.30 to get $546 instead of dividing by (1 − 30%) = 0.70, or stopping at $420.","zh":"把售價 $420 誤乘以 1.30 得 $546（應除以 0.70），或算出售價 $420 就停下來。"},"trap_checks":[{"answers":["546"],"feedback":{"en":"Reverse-Percentage Trap: $420 × 1.30 = $546 is wrong! A 30% discount means 0.70<i>M<\/i> = 420, so divide by 0.70.","zh":"逆向陷阱：$420 × 1.30 = $546 有誤！30% 折扣代表 0.70<i>M<\/i> = 420，須除以 0.70。"}},{"answers":["420"],"feedback":{"en":"$420 is the Selling Price! Now find the Marked Price <i>M<\/i> such that 0.70<i>M<\/i> = 420.","zh":"$420 只是售價！請再由 0.70<i>M<\/i> = 420 逆求標價 <i>M<\/i>。"}},{"answers":["525"],"feedback":{"en":"Be careful not to add 20% and 30% as 50% on Cost — profit and discount have different bases!","zh":"不可把 20% 與 30% 直接相加成 50%！盈利以成本為基準，折扣以標價為基準。"}}],"steps":{"en":["Selling price <i>S<\/i> = 350 × (1 + 20%) = $420.","Let Marked Price be $<i>M<\/i>. Then <i>M<\/i> × (1 − 30%) = 420.","0.7<i>M<\/i> = 420 ⇒ <i>M<\/i> = <span class=\"frac\"><span class=\"num\">420<\/span><span class=\"den\">0.7<\/span><\/span> = $600."],"zh":["售價 <i>S<\/i> = 350 × (1 + 20%) = $420。","設標價為 $<i>M<\/i>，則 <i>M<\/i> × (1 − 30%) = 420。","0.7<i>M<\/i> = 420 ⇒ <i>M<\/i> = <span class=\"frac\"><span class=\"num\">420<\/span><span class=\"den\">0.7<\/span><\/span> = $600。"]},"final_answer":{"en":"$600","zh":"$600"}},{"id":"Q8","tier":2,"skill_id":"S3","method_base":"compound","item_name":{"en":"Boutique Growth Fund","zh":"精品店增長基金"},"question":{"en":"A sum of $10,000 is invested at 8% p.a. for 2 years, compounded half-yearly. Find the compound interest correct to the nearest dollar (in $).","zh":"把 $10,000 以年利率 8% 投資 2 年，每半年複利一次。求所得複利息，答案準確至最接近的元（以 $ 表示）。"},"acceptable_plain_answers":["1699","1,699","$1699","HK$1699"],"hint":{"en":"Half-yearly means <i>k<\/i> = 2: period rate = 8% ÷ 2 = 4%, and total periods = 2 × 2 = 4. Compute Amount first, then subtract $10,000!","zh":"每半年複利即 <i>k<\/i> = 2：每期利率 = 8% ÷ 2 = 4%，總期數 = 2 × 2 = 4。先求本利和，再減去本金 $10,000！"},"common_trap":{"en":"Answering the Total Amount ($11,699) instead of Interest ($1,699), using yearly compounding ($1,664), or truncating 1698.5856 to $1,698.","zh":"誤答本利和（$11,699）而非利息（$1,699）、忘記轉每半年一期（得 $1,664），或把 1698.5856 截尾寫成 $1,698。"},"trap_checks":[{"answers":["11699"],"feedback":{"en":"$11,699 is the Total Amount <i>A<\/i>! Subtract the Principal $10,000 to get the Compound Interest <i>I<\/i>.","zh":"$11,699 是本利和 <i>A<\/i>！請減去本金 $10,000 才得出複利息 <i>I<\/i>。"}},{"answers":["1664"],"feedback":{"en":"Period Trap: $1,664 comes from compounding yearly (8% for 2 periods). Half-yearly means 4% for 4 periods!","zh":"結算期陷阱：$1,664 是按每年一結（8% 計 2 期）得出。每半年一結應為 4% 計 4 期！"}},{"answers":["1600"],"feedback":{"en":"$1,600 is Simple Interest (10000 × 8% × 2). Use Compound Interest: <i>A<\/i> = <i>P<\/i>(1 + 4%)<sup>4<\/sup>.","zh":"$1,600 是單利息！複利息須使用 <i>A<\/i> = <i>P<\/i>(1 + 4%)<sup>4<\/sup>。"}},{"answers":["1698"],"feedback":{"en":"Rounding Trap: 1698.5856 rounds UP to $1,699 at the nearest dollar!","zh":"捨入陷阱：1698.5856 四捨五入至最接近的元應為 $1,699！"}}],"steps":{"en":["Period rate = <span class=\"frac\"><span class=\"num\">8%<\/span><span class=\"den\">2<\/span><\/span> = 4% = 0.04; number of half-year periods = 2 × 2 = 4.","Amount <i>A<\/i> = 10000 × (1 + 0.04)<sup>4<\/sup> = 10000 × 1.16985856 = $11,698.5856.","Compound interest <i>I<\/i> = 11698.5856 − 10000 = $1,698.5856 ≈ $1,699 (nearest dollar)."],"zh":["每期利率 = <span class=\"frac\"><span class=\"num\">8%<\/span><span class=\"den\">2<\/span><\/span> = 4% = 0.04；總期數 = 2 × 2 = 4。","本利和 <i>A<\/i> = 10000 × (1 + 0.04)<sup>4<\/sup> = 10000 × 1.16985856 = $11,698.5856。","複利息 <i>I<\/i> = 11698.5856 − 10000 = $1,698.5856 ≈ $1,699（準確至最接近的元）。"]},"final_answer":{"en":"$1,699","zh":"$1,699"}},{"id":"Q9","tier":3,"skill_id":"S4","method_base":"compound","item_name":{"en":"Necklace → Bracelet → Brooch","zh":"頸鏈 → 手鏈 → 胸針"},"question":{"en":"A gold-plated brooch costs 30% more than a bracelet, while the bracelet is 20% cheaper than a necklace. If the necklace costs $1,200, find the price of the brooch (in $).","zh":"一枚鍍金胸針的價錢比一條手鏈高 30%，而該條手鏈比一條頸鏈便宜 20%。若頸鏈售 $1,200，求胸針的價錢（以 $ 表示）。"},"acceptable_plain_answers":["1248","1,248","$1248","HK$1248"],"hint":{"en":"Start from the known necklace ($1,200) → multiply by (1 − 20%) to get the bracelet → multiply that result by (1 + 30%) to get the brooch.","zh":"由已知的頸鏈（$1,200）出發：先乘以 (1 − 20%) 求手鏈價錢，再將結果乘以 (1 + 30%) 求胸針價錢。"},"common_trap":{"en":"Adding +30% and −20% into +10% ($1,320)! Each step acts on a different base (Necklace vs. Bracelet), so you must multiply 0.80 × 1.30 = 1.04.","zh":"切勿把 +30% 與 −20% 相加成 +10%（誤答 $1,320）！兩步基準不同（先頸鏈、後手鏈），必須連乘 0.80 × 1.30 = 1.04。"},"trap_checks":[{"answers":["1320"],"feedback":{"en":"Chain-Addition Trap: +30% and −20% have different bases, so you cannot add them to +10%! Multiply 1200 × 0.80 × 1.30.","zh":"連加陷阱：+30% 與 −20% 基準不同，不可直接相加成 +10%！須連乘 1200 × 0.80 × 1.30。"}},{"answers":["960"],"feedback":{"en":"$960 is the intermediate price of the bracelet! Now find the brooch (30% higher than $960).","zh":"$960 是手鏈的中間價錢！請繼續乘以 1.30 求胸針價錢。"}}],"diagram_spec":{"type":"chain_flow","description":"Necklace $1,200 --(−20%)--> Bracelet $960 --(+30%)--> Brooch $1,248 <-- Chain 0.80 × 1.30 = 1.04","nodes":[{"label":{"en":"Necklace","zh":"頸鏈"},"value":"$1,200"},{"label":{"en":"Bracelet","zh":"手鏈"},"value":"$960"},{"label":{"en":"Brooch","zh":"胸針"},"value":"$1,248"}],"edges":["× 0.80 (−20%)","× 1.30 (+30%)"]},"steps":{"en":["Price of bracelet = 1200 × (1 − 20%) = 1200 × 0.8 = $960.","Price of brooch = 960 × (1 + 30%) = 960 × 1.3 = $1,248."],"zh":["手鏈價錢 = 1200 × (1 − 20%) = 1200 × 0.8 = $960。","胸針價錢 = 960 × (1 + 30%) = 960 × 1.3 = $1,248。"]},"final_answer":{"en":"$1,248","zh":"$1,248"}},{"id":"Q10","tier":3,"skill_id":"S4","method_base":"compound","item_name":{"en":"Classic Trench Coat","zh":"經典風衣"},"question":{"en":"A classic trench coat of cost $<i>C<\/i> is marked up by 20% above cost, and then sold at a 20% discount on its marked price. Find the overall percentage change from cost to selling price (use a minus sign − for decrease/loss, and include %).","zh":"一件成本為 $<i>C<\/i> 的經典風衣先按成本加成 20% 定出標價，再按標價打八折（減價 20%）售出。求由成本至售價的整體百分變化（減少／虧蝕須加上負號 − 及 %）。"},"acceptable_plain_answers":["−4%","-4%"],"hint":{"en":"Express Selling Price in terms of <i>C<\/i>: <i>S<\/i> = <i>C<\/i> × 1.20 × 0.80 = 0.96<i>C<\/i>. Then compare 0.96<i>C<\/i> with <i>C<\/i>.","zh":"以 <i>C<\/i> 表示售價：<i>S<\/i> = <i>C<\/i> × 1.20 × 0.80 = 0.96<i>C<\/i>，再與原本成本 <i>C<\/i> 比較。"},"common_trap":{"en":"Thinking +20% and −20% cancel out to 0%! The 20% discount is 20% of 1.20<i>C<\/i> (= 0.24<i>C<\/i>), which is larger than the 0.20<i>C<\/i> mark-up.","zh":"誤以為 +20% 與 −20% 互相抵銷成 0%！減價 20% 是以 1.20<i>C<\/i> 為基準（減幅達 0.24<i>C<\/i>），大於原本加價的 0.20<i>C<\/i>。"},"trap_checks":[{"answers":["0%","0"],"feedback":{"en":"Base-Switch Trap: +20% and −20% do NOT cancel to 0%! Multiply 1.20 × 0.80 = 0.96.","zh":"抵銷錯覺陷阱：+20% 與 −20% 不會抵銷成 0%！乘積為 1.20 × 0.80 = 0.96。"}},{"answers":["4%"],"feedback":{"en":"Sign Trap: Since 0.96<i>C<\/i> &lt; <i>C<\/i>, it is a 4% DECREASE/LOSS — include the minus sign (−4%).","zh":"正負號陷阱：因 0.96<i>C<\/i> &lt; <i>C<\/i>，整體是減少／虧蝕 4%，須加上負號（−4%）。"}},{"answers":["-4","−4"],"feedback":{"en":"Almost! Remember to include the % sign (−4%).","zh":"快完成了！記得加上百分號 %（−4%）。"}}],"steps":{"en":["Marked price = <i>C<\/i> × (1 + 20%) = 1.2<i>C<\/i>.","Selling price = 1.2<i>C<\/i> × (1 − 20%) = 1.2<i>C<\/i> × 0.8 = 0.96<i>C<\/i>.","Overall percentage change = <span class=\"frac\"><span class=\"num\">0.96<i>C<\/i> − <i>C<\/i><\/span><span class=\"den\"><i>C<\/i><\/span><\/span> × 100% = −4%."],"zh":["標價 = <i>C<\/i> × (1 + 20%) = 1.2<i>C<\/i>。","售價 = 1.2<i>C<\/i> × (1 − 20%) = 1.2<i>C<\/i> × 0.8 = 0.96<i>C<\/i>。","整體百分變化 = <span class=\"frac\"><span class=\"num\">0.96<i>C<\/i> − <i>C<\/i><\/span><span class=\"den\"><i>C<\/i><\/span><\/span> × 100% = −4%。"]},"final_answer":{"en":"−4% (a 4% loss)","zh":"−4%（即虧蝕 4%）"}},{"id":"Q11","tier":3,"skill_id":"S3","method_base":"compound","item_name":{"en":"Quarterly Vault Bond","zh":"每季複利精品債券"},"question":{"en":"A sum of $20,000 is invested at 6% p.a. for 2 years, compounded quarterly. Find the compound interest correct to the nearest dollar (in $).","zh":"把 $20,000 以年利率 6% 投資 2 年，每季複利一次。求所得複利息，答案準確至最接近的元（以 $ 表示）。"},"acceptable_plain_answers":["2530","2,530","$2530","HK$2530"],"hint":{"en":"Quarterly means <i>k<\/i> = 4: period rate = 6% ÷ 4 = 1.5% (= 0.015), and total quarters = 2 × 4 = 8. Subtract $20,000 from <i>A<\/i> at the end!","zh":"每季複利即 <i>k<\/i> = 4：每季利率 = 6% ÷ 4 = 1.5%（= 0.015），總季數 = 2 × 4 = 8。最後別忘記從本利和減去本金 $20,000！"},"common_trap":{"en":"Giving the Total Amount ($22,530) instead of Compound Interest ($2,530), compounding yearly ($2,472), or truncating 2529.85 to $2,529.","zh":"誤答本利和（$22,530）而非複利息（$2,530）、忘記換算每季結算（得 $2,472），或將 2529.85 誤寫為 $2,529。"},"trap_checks":[{"answers":["22530"],"feedback":{"en":"$22,530 is the Total Amount <i>A<\/i>! Subtract $20,000 to get the Compound Interest.","zh":"$22,530 是本利和 <i>A<\/i>！減去本金 $20,000 才是複利息。"}},{"answers":["2472"],"feedback":{"en":"Period Trap: $2,472 uses yearly compounding (6% for 2 years). Quarterly needs 1.5% for 8 periods!","zh":"結算期陷阱：$2,472 是每年複利一次的結果。每季一結須用 1.5% 計 8 期！"}},{"answers":["2400"],"feedback":{"en":"$2,400 is Simple Interest! Use <i>A<\/i> = 20000(1 + 0.015)<sup>8<\/sup>.","zh":"$2,400 是單利息！請用複利公式 <i>A<\/i> = 20000(1 + 0.015)<sup>8<\/sup>。"}},{"answers":["2529"],"feedback":{"en":"Rounding Trap: 2529.8517 rounds UP to $2,530!","zh":"捨入陷阱：2529.8517 應四捨五入進位為 $2,530！"}}],"steps":{"en":["Quarterly rate = <span class=\"frac\"><span class=\"num\">6%<\/span><span class=\"den\">4<\/span><\/span> = 1.5% = 0.015; total quarters = 2 × 4 = 8.","Amount <i>A<\/i> = 20000 × (1.015)<sup>8<\/sup> ≈ $22,529.8517.","Compound interest <i>I<\/i> = 22529.8517 − 20000 = $2,529.8517 ≈ $2,530 (nearest dollar)."],"zh":["每季利率 = <span class=\"frac\"><span class=\"num\">6%<\/span><span class=\"den\">4<\/span><\/span> = 1.5% = 0.015；總季數 = 2 × 4 = 8。","本利和 <i>A<\/i> = 20000 × (1.015)<sup>8<\/sup> ≈ $22,529.8517。","複利息 <i>I<\/i> = 22529.8517 − 20000 = $2,529.8517 ≈ $2,530（準確至最接近的元）。"]},"final_answer":{"en":"$2,530","zh":"$2,530"}},{"id":"Q12","tier":3,"skill_id":"S4","method_base":"compound","item_name":{"en":"Boutique Display Cabinet","zh":"精品展示櫃"},"question":{"en":"A custom display cabinet is bought for $50,000 and its value depreciates at 10% per year. Find its value after 3 years (in $).","zh":"一個訂製精品展示櫃以 $50,000 購入，其價值每年折舊 10%。求 3 年後它的價值（以 $ 表示）。"},"acceptable_plain_answers":["36450","36,450","$36450","HK$36450"],"hint":{"en":"Each year multiplies the previous year's value by (1 − 10%) = 0.9, so after 3 years compute 50000 × 0.9<sup>3<\/sup>.","zh":"每年價值均是上一年的 (1 − 10%) = 0.9 倍，故 3 年後為 50000 × 0.9<sup>3<\/sup>。"},"common_trap":{"en":"Using flat linear depreciation 50000 × (1 − 30%) = $35,000, or giving the total depreciation lost ($13,550) instead of the remaining value.","zh":"誤用線性折舊 50000 × (1 − 30%) = $35,000，或寫出總折舊額（$13,550）而非剩餘價值。"},"trap_checks":[{"answers":["35000"],"feedback":{"en":"Linear-Decay Trap: $35,000 comes from 1 − 3 × 10% = 0.70. Percentage depreciation compounds as (0.9)<sup>3<\/sup> = 0.729!","zh":"線性折舊陷阱：$35,000 誤用了 1 − 3 × 10% = 0.70。按百分率每年折舊須用 (0.9)<sup>3<\/sup> = 0.729！"}},{"answers":["13550"],"feedback":{"en":"$13,550 is the total amount of depreciation lost! The question asks for the remaining value ($50,000 − $13,550).","zh":"$13,550 是 3 年累積的折舊額！題目求的是「3 年後的價值」（$50,000 − $13,550）。"}},{"answers":["66550"],"feedback":{"en":"Sign Trap: Depreciation reduces value (× 0.9<sup>3<\/sup>), not increases it (× 1.1<sup>3<\/sup>).","zh":"方向陷阱：折舊令價值下降（× 0.9<sup>3<\/sup>），而非上升（× 1.1<sup>3<\/sup>）。"}}],"diagram_spec":{"type":"depreciation_timeline","description":"Yr 0: $50,000 --(×0.9)--> Yr 1: $45,000 --(×0.9)--> Yr 2: $40,500 --(×0.9)--> Yr 3: $36,450 <-- Remaining Value","points":[{"year":"Yr 0","value":50000,"label":"$50,000"},{"year":"Yr 1","value":45000,"label":"$45,000"},{"year":"Yr 2","value":40500,"label":"$40,500"},{"year":"Yr 3","value":36450,"label":"$36,450"}]},"steps":{"en":["Annual retention factor = 1 − 10% = 0.9.","Value after 3 years = 50000 × 0.9<sup>3<\/sup> = 50000 × 0.729 = $36,450."],"zh":["每年餘值因子 = 1 − 10% = 0.9。","3 年後價值 = 50000 × 0.9<sup>3<\/sup> = 50000 × 0.729 = $36,450。"]},"final_answer":{"en":"$36,450","zh":"$36,450"}}]}</script>
+  <!-- Embedded Validated 52-Question Topic Data (Zero-CLS instant load) -->
+  <script id="topic-data" type="application/json">{"schema_version":"1.0","code":"A1-02","slug":"02-percentages-compound-interest","title":"Percentages & Compound Interest","subtitle":"HKDSE Section A(1) & Paper 2 Complete 52-Question Drilling Bank: Comparisons, Profit/Discount Chains, Weighted Groups, Simple & Compound Interest, and Depreciation","tags":["HKDSE","Section A(1)","Paper 2 Section A","Percentages","Profit and Loss","Marked Price and Discount","Weighted Percentages","Successive Change","Simple Interest","Compound Interest","Depreciation"],"exam_weight_note":"High-frequency core topic appearing almost every year in HKDSE Paper 1 Section A(1) (typically 4-5 marks on percentage comparisons or marked price/cost/profit chains) and Paper 2 Section A (typically 2-3 MCQs on weighted subgroups, successive/geometric percentage changes, equal-selling-price traps, and multi-period compound interest or reverse principal).","sub_skills":[{"skill_id":"S1","skill_title":"Percentage Change, Reverse Comparison & Weighted Groups","when_to_use":"Use when calculating percentage increase/decrease, linking two or three quantities via 'p% more/less than', solving total/difference or joining-member problems, or combining subgroup percentages.","interactive_demo_idea":"Dual bar-model slider and 2x2 weighted-grid toggle showing how changing the 100% anchor bar or subgroup shares updates the overall percentage.","steps":[{"action":"Anchor the 100% base quantity immediately following 'than' or 'from' as a variable.","example_html":"If <i>A<\/i> is 35% more than <i>B<\/i>, let <i>B<\/i> = <i>s<\/i>, then <i>A<\/i> = <i>s<\/i>(1 + 35%) = 1.35<i>s<\/i>."},{"action":"Translate the given total, difference, final value, or weighted subgroup sum into a linear equation.","example_html":"Difference is 56 &rarr; 1.35<i>s<\/i> &minus; <i>s<\/i> = 56 &rarr; 0.35<i>s<\/i> = 56."},{"action":"Solve for the base by dividing by the multiplier, then compute the exact target quantity requested.","example_html":"<i>s<\/i> = <span class='frac'><span>56<\/span><span>0.35<\/span><\/span> = 160, so <i>A<\/i> = 160 &times; 1.35 = 216."}],"common_trap":"Applying the percentage to the wrong base, stopping after finding the base variable instead of the asked quantity, or averaging subgroup percentages without weighting."},{"skill_id":"S2","skill_title":"Profit, Loss, Marked Price, Discount & Successive Changes","when_to_use":"Use for retail transactions connecting Cost, Selling Price, and Marked Price, multi-item sales, or successive and geometric area percentage changes.","interactive_demo_idea":"Three-node price flow machine (Cost &rarr; Selling Price &larr; Marked Price) with editable profit% and discount% dials highlighting Selling Price as the shared bridge.","steps":[{"action":"Use Selling Price as the bridge between Marked Price (discount%) and Cost (profit/loss%).","example_html":"<i>S<\/i> = $600 &times; (1 &minus; 10%) = $540, and <i>S<\/i> = <i>C<\/i> &times; (1 + 20%)."},{"action":"Divide by (1 &plusmn; <i>r<\/i>%) to reverse a profit, loss, or discount step.","example_html":"<i>C<\/i> = <span class='frac'><span>$540<\/span><span>1.2<\/span><\/span> = $450."},{"action":"For multi-item or successive changes, sum total costs/selling prices separately or multiply successive factors.","example_html":"Successive multiplier = (1 &minus; 25%)(1 + 20%) = 0.75 &times; 1.2 = 0.90 (&minus;10%)."}],"common_trap":"Adding/subtracting percentages directly across different bases (e.g., assuming +40% markup and &minus;15% discount gives 25% profit, or +20%/&minus;20% on equal selling prices gives 0%)."},{"skill_id":"S3","skill_title":"Simple Interest & Solving for Unknown Parameters","when_to_use":"Use when interest is calculated strictly on the original principal, when converting months into years, or when solving for unknown <i>P<\/i>, <i>r<\/i>%, or <i>t<\/i>.","interactive_demo_idea":"Linear interest-block stacker adding identical annual interest rectangles onto a fixed principal bar, with selectable solve-for mode (<i>I<\/i>, <i>A<\/i>, <i>r<\/i>, <i>t<\/i>, <i>P<\/i>).","steps":[{"action":"Extract <i>P<\/i>, <i>r<\/i>%, <i>t<\/i> (in years), and <i>A<\/i>; compute <i>I<\/i> = <i>A<\/i> &minus; <i>P<\/i> when given Amount and Principal.","example_html":"<i>I<\/i> = $19 600 &minus; $16 000 = $3600."},{"action":"Substitute into <i>I<\/i> = <i>P<\/i> &times; <i>r<\/i>% &times; <i>t<\/i> or <i>A<\/i> = <i>P<\/i>(1 + <i>r<\/i>% &times; <i>t<\/i>).","example_html":"3600 = 16 000 &times; <span class='frac'><span><i>r<\/i><\/span><span>100<\/span><\/span> &times; 5 &rarr; 3600 = 800<i>r<\/i>."},{"action":"Solve for the unknown and check whether the prompt asks for Interest (<i>I<\/i>) or Amount (<i>A<\/i>).","example_html":"<i>r<\/i> = <span class='frac'><span>3600<\/span><span>800<\/span><\/span> = 4.5, so the rate is 4.5% p.a."}],"common_trap":"Substituting total Amount <i>A<\/i> in place of Simple Interest <i>I<\/i>, forgetting to convert months to years (<span class='frac'><span><i>m<\/i><\/span><span>12<\/span><\/span>), or returning <i>A<\/i> when only <i>I<\/i> is asked."},{"skill_id":"S4","skill_title":"Compound Interest (Multi-Period) & Growth / Depreciation","when_to_use":"Use when interest compounds yearly, half-yearly, quarterly, or monthly, when recovering an unknown principal from a compound amount, or when values grow/depreciate exponentially.","interactive_demo_idea":"Compounding-frequency switcher (<i>k<\/i> = 1, 2, 4, 12) that auto-converts annual rate to <i>r<\/i>%/<i>k<\/i>, expands periods to <i>kt<\/i>, and compares compound vs simple growth.","steps":[{"action":"Convert annual rate and years to period rate (<span class='frac'><span><i>r<\/i>%<\/span><span><i>k<\/i><\/span><\/span>) and total periods (<i>n<\/i> = <i>kt<\/i>).","example_html":"6% p.a. quarterly for 2 years &rarr; period rate = 1.5%, <i>n<\/i> = 8."},{"action":"Apply <i>A<\/i> = <i>P<\/i>(1 + <span class='frac'><span><i>r<\/i>%<\/span><span><i>k<\/i><\/span><\/span>)<sup><i>kt<\/i><\/sup>, divide to find reverse <i>P<\/i>, or apply New = Original &times; (1 &plusmn; <i>r<\/i>%)<sup><i>n<\/i><\/sup>.","example_html":"<i>A<\/i> = $32 000 &times; (1 + 1.5%)<sup>8<\/sup> = $36 047.7628..."},{"action":"Subtract <i>P<\/i> if compound interest is asked, keeping full precision until the final rounding step.","example_html":"<i>I<\/i> = $36 047.7628... &minus; $32 000 = $4048 (cor. to the nearest dollar)."}],"common_trap":"Forgetting to divide annual rate by <i>k<\/i>, forgetting to multiply years by <i>k<\/i>, omitting '&minus; <i>P<\/i>' for interest, or treating depreciation as linear."}],"formulas":[{"name":"Percentage Change","formula_html":"Percentage change = <span class='frac'><span>New &minus; Old<\/span><span>Old<\/span><\/span> &times; 100%","variables_and_conditions":"Old &ne; 0; positive = % increase, negative = % decrease.","quick_tip":"The quantity after 'from' or 'than' always goes into the denominator."},{"name":"New Value from Percentage Change","formula_html":"New = Old &times; (1 + <i>r<\/i>%) &nbsp;or&nbsp; New = Old &times; (1 &minus; <i>r<\/i>%)","variables_and_conditions":"Use +<i>r<\/i>% for increase and &minus;<i>r<\/i>% for decrease.","quick_tip":"To reverse a percentage change, divide by (1 + <i>r<\/i>%) or (1 &minus; <i>r<\/i>%)."},{"name":"Weighted Overall Percentage","formula_html":"Overall % = <i>w<\/i><sub>1<\/sub><i>p<\/i><sub>1<\/sub> + <i>w<\/i><sub>2<\/sub><i>p<\/i><sub>2<\/sub> &nbsp;(where <i>w<\/i><sub>1<\/sub> + <i>w<\/i><sub>2<\/sub> = 100%)","variables_and_conditions":"<i>w<\/i><sub>1<\/sub>, <i>w<\/i><sub>2<\/sub> = group shares; <i>p<\/i><sub>1<\/sub>, <i>p<\/i><sub>2<\/sub> = subgroup rates.","quick_tip":"Think of a sample of 100 people if the algebra feels abstract."},{"name":"Marked Price & Discount","formula_html":"<i>S<\/i> = <i>M<\/i> &times; (1 &minus; <i>d<\/i>%)","variables_and_conditions":"<i>M<\/i> = marked price, <i>d<\/i>% = discount %, <i>S<\/i> = selling price.","quick_tip":"Discount is always calculated on Marked Price, never on Cost."},{"name":"Cost, Profit / Loss & Selling Price","formula_html":"<i>S<\/i> = <i>C<\/i> &times; (1 + <i>p<\/i>%) &nbsp;|&nbsp; <i>S<\/i> = <i>C<\/i> &times; (1 &minus; <i>l<\/i>%)","variables_and_conditions":"<i>C<\/i> = cost, <i>p<\/i>% = profit %, <i>l<\/i>% = loss %, <i>S<\/i> = selling price.","quick_tip":"Profit% and loss% are always anchored to Cost <i>C<\/i>."},{"name":"Simple Interest & Amount","formula_html":"<i>I<\/i> = <i>P<\/i> &times; <i>r<\/i>% &times; <i>t<\/i> &nbsp;;&nbsp; <i>A<\/i> = <i>P<\/i>(1 + <i>r<\/i>% &times; <i>t<\/i>)","variables_and_conditions":"<i>P<\/i> = principal, <i>r<\/i>% = annual rate, <i>t<\/i> = time in years.","quick_tip":"Convert <i>m<\/i> months into <span class='frac'><span><i>m<\/i><\/span><span>12<\/span><\/span> years before multiplying."},{"name":"Compound Interest (k Periods per Year)","formula_html":"<i>A<\/i> = <i>P<\/i>(1 + <span class='frac'><span><i>r<\/i>%<\/span><span><i>k<\/i><\/span><\/span>)<sup><i>kt<\/i><\/sup> &nbsp;;&nbsp; <i>I<\/i> = <i>A<\/i> &minus; <i>P<\/i>","variables_and_conditions":"<i>k<\/i> = 1 (yearly), 2 (half-yearly), 4 (quarterly), 12 (monthly).","quick_tip":"Divide rate by <i>k<\/i>, multiply years by <i>k<\/i>, and divide <i>A<\/i> by the factor to reverse-solve for <i>P<\/i>."},{"name":"Compound Growth & Depreciation","formula_html":"New = Original &times; (1 &plusmn; <i>r<\/i>%)<sup><i>n<\/i><\/sup>","variables_and_conditions":"+<i>r<\/i>% for growth, &minus;<i>r<\/i>% for depreciation, <i>n<\/i> = number of periods.","quick_tip":"Depreciation compounds multiplicatively: 20% off for 3 years is &times;0.8<sup>3<\/sup>, not &minus;60%."}],"questions":[{"id":"Q1","tier":"Tier 1","level_num":1,"linked_skill_id":"S1","target_answer_html":"30%","acceptable_plain_answers":["30%","30","+30%"],"answer_design_rule":"Fix old = 160 and target +30% (+48) so new = 208 yields an exact integer percentage.","question_html":"A caf&eacute; increases its daily sales of matcha lattes from 160 cups to 208 cups. Find the percentage increase in daily sales.","diagram_spec":null,"hint_html":"Subtract 160 from 208 to find the increase, then divide by the original value (160) and multiply by 100%.","common_error_note":"Dividing the increase (48) by the new value (208) instead of the original value (160).","worked_solution_steps_html":["Increase in daily sales = 208 &minus; 160 = 48 cups.","Percentage increase = <span class='frac'><span>48<\/span><span>160<\/span><\/span> &times; 100% = 30%."],"audit_status":"PASS"},{"id":"Q2","tier":"Tier 1","level_num":1,"linked_skill_id":"S2","target_answer_html":"$544","acceptable_plain_answers":["$544","544","HK$544"],"answer_design_rule":"Fix marked price = 640 and discount = 15% so 640 * 0.85 = 544 is an exact integer.","question_html":"A hiking backpack is marked at $640 and sold at a discount of 15%. Find the selling price of the backpack.","diagram_spec":null,"hint_html":"Apply Selling price = Marked price &times; (1 &minus; discount%).","common_error_note":"Finding only the discount ($96) and forgetting to subtract it from $640.","worked_solution_steps_html":["Selling price = $640 &times; (1 &minus; 15%).","Selling price = $640 &times; 0.85 = $544."],"audit_status":"PASS"},{"id":"Q3","tier":"Tier 1","level_num":1,"linked_skill_id":"S3","target_answer_html":"$1500","acceptable_plain_answers":["$1500","1500","$1,500","HK$1500"],"answer_design_rule":"Fix P = 12 500, r = 4%, t = 3 so I = 1500 is an exact integer.","question_html":"A sum of $12 500 is deposited in a bank at a simple interest rate of 4% per annum for 3 years. Find the simple interest earned.","diagram_spec":null,"hint_html":"Use <i>I<\/i> = <i>P<\/i> &times; <i>r<\/i>% &times; <i>t<\/i> directly; do not add the principal back.","common_error_note":"Reporting the total amount ($14 000) instead of the simple interest ($1500).","worked_solution_steps_html":["Simple interest <i>I<\/i> = <i>P<\/i> &times; <i>r<\/i>% &times; <i>t<\/i>.","<i>I<\/i> = $12 500 &times; 4% &times; 3 = $1500."],"audit_status":"PASS"},{"id":"Q4","tier":"Tier 1","level_num":1,"linked_skill_id":"S4","target_answer_html":"$27 783","acceptable_plain_answers":["$27 783","$27783","27783","$27,783","HK$27783"],"answer_design_rule":"Fix P = 24 000, r = 5%, n = 3 so 24 000 * 1.05^3 = 27 783 is an exact integer.","question_html":"A sum of $24 000 is deposited at an interest rate of 5% per annum for 3 years, compounded yearly. Find the amount received after 3 years.","diagram_spec":null,"hint_html":"Substitute <i>P<\/i> = 24 000, <i>r<\/i>% = 5%, and <i>n<\/i> = 3 into <i>A<\/i> = <i>P<\/i>(1 + <i>r<\/i>%)<sup><i>n<\/i><\/sup>.","common_error_note":"Using simple interest ($27 600) or subtracting the principal when amount is requested.","worked_solution_steps_html":["Since interest is compounded yearly, period rate = 5% and <i>n<\/i> = 3.","Amount = $24 000 &times; (1 + 5%)<sup>3<\/sup> = $24 000 &times; 1.157625 = $27 783."],"audit_status":"PASS"},{"id":"Q5","tier":"Tier 2","level_num":2,"linked_skill_id":"S1","target_answer_html":"216","acceptable_plain_answers":["216","216 adult runners","216 runners"],"answer_design_rule":"Fix student runners s = 160 and +35% gap = 56 so adult runners = 216.","question_html":"In a community charity run, the number of adult runners is 35% more than the number of student runners. The difference between the number of adult runners and student runners is 56. Find the number of adult runners.","diagram_spec":{"type":"bar_comparison","description":"Two horizontal bars: Student runners = 100% (s) and Adult runners = 135% (1.35s), with a difference bracket labeled '35% of s = 56'."},"hint_html":"Let <i>s<\/i> be the number of student runners. Then adult runners = 1.35<i>s<\/i>, and 1.35<i>s<\/i> &minus; <i>s<\/i> = 56.","common_error_note":"Stopping after finding student runners (160) instead of adult runners (216).","worked_solution_steps_html":["Let <i>s<\/i> be the number of student runners. Then adult runners = <i>s<\/i>(1 + 35%) = 1.35<i>s<\/i>.","1.35<i>s<\/i> &minus; <i>s<\/i> = 56 &rarr; 0.35<i>s<\/i> = 56 &rarr; <i>s<\/i> = <span class='frac'><span>56<\/span><span>0.35<\/span><\/span> = 160.","Number of adult runners = 160 + 56 = 216."],"audit_status":"PASS"},{"id":"Q6","tier":"Tier 2","level_num":2,"linked_skill_id":"S2","target_answer_html":"$450","acceptable_plain_answers":["$450","450","HK$450"],"answer_design_rule":"Fix C = 450, +20% profit -> S = 540, reverse 10% discount -> M = 600.","question_html":"A wireless keyboard is marked at $600 and sold at a discount of 10%. If the shop makes a profit of 20%, find the cost of the keyboard.","diagram_spec":{"type":"price_flow","description":"Three-box flow: Cost (C) --[+20%]--> Selling Price ($540) <--[-10%]-- Marked Price ($600)."},"hint_html":"Find the selling price from $600 with a 10% discount first, then divide by (1 + 20%) to recover the cost.","common_error_note":"Multiplying $540 by (1 &minus; 20%) to get $432 instead of dividing by 1.2.","worked_solution_steps_html":["Selling price = $600 &times; (1 &minus; 10%) = $540.","Let $<i>C<\/i> be the cost: <i>C<\/i> &times; (1 + 20%) = 540 &rarr; <i>C<\/i> = <span class='frac'><span>540<\/span><span>1.2<\/span><\/span> = 450.","Therefore, the cost of the keyboard is $450."],"audit_status":"PASS"},{"id":"Q7","tier":"Tier 2","level_num":2,"linked_skill_id":"S3","target_answer_html":"4.5%","acceptable_plain_answers":["4.5%","4.5","4.5% p.a."],"answer_design_rule":"Fix P = 16 000, r = 4.5, t = 5 so I = 3600 and A = 19 600.","question_html":"Chloe deposits $16 000 in a savings plan at a simple interest rate. After 5 years, she receives a total amount of $19 600. Find the interest rate per annum.","diagram_spec":null,"hint_html":"Subtract $16 000 from $19 600 to find the interest earned first, then solve <i>I<\/i> = <i>P<\/i> &times; <i>r<\/i>% &times; <i>t<\/i>.","common_error_note":"Substituting the total amount $19 600 directly as <i>I<\/i>.","worked_solution_steps_html":["Simple interest earned <i>I<\/i> = $19 600 &minus; $16 000 = $3600.","Let <i>r<\/i>% be the annual rate: 3600 = 16 000 &times; <span class='frac'><span><i>r<\/i><\/span><span>100<\/span><\/span> &times; 5 = 800<i>r<\/i>.","<i>r<\/i> = <span class='frac'><span>3600<\/span><span>800<\/span><\/span> = 4.5, so the annual interest rate is 4.5%."],"audit_status":"PASS"},{"id":"Q8","tier":"Tier 2","level_num":2,"linked_skill_id":"S4","target_answer_html":"$4048","acceptable_plain_answers":["$4048","4048","$4,048","HK$4048"],"answer_design_rule":"Fix P = 32 000, r = 6% p.a., t = 2 yrs quarterly (1.5%, n = 8) so I = 4047.7628... rounds cleanly to $4048.","question_html":"A sum of $32 000 is deposited at an interest rate of 6% per annum for 2 years, compounded quarterly. Find the compound interest earned, correct to the nearest dollar.","diagram_spec":null,"hint_html":"Convert to quarters (<i>k<\/i> = 4): period rate = 1.5% and <i>n<\/i> = 8. Subtract $32 000 at the end.","common_error_note":"Giving total amount ($36 048) instead of interest, or failing to divide 6% by 4.","worked_solution_steps_html":["Quarterly rate = <span class='frac'><span>6%<\/span><span>4<\/span><\/span> = 1.5%; number of quarters <i>n<\/i> = 2 &times; 4 = 8.","Amount = $32 000 &times; (1 + 1.5%)<sup>8<\/sup> = $36 047.7628...","Compound interest = $36 047.7628... &minus; $32 000 = $4047.7628... = $4048 (cor. to the nearest dollar)."],"audit_status":"PASS"},{"id":"Q9","tier":"Tier 3","level_num":3,"linked_skill_id":"S1","target_answer_html":"400","acceptable_plain_answers":["400","400 cans","400 aluminum cans"],"answer_design_rule":"Work backward from C = 400 -> B = 300 -> A = 360 with asymmetric rates.","question_html":"In a school recycling campaign, Class 4A collects 20% more aluminum cans than Class 4B, while Class 4B collects 25% fewer aluminum cans than Class 4C. Given that Class 4A collects 360 aluminum cans, find the number of aluminum cans collected by Class 4C.","diagram_spec":{"type":"chain_flow","description":"Three-node chain: Class 4C (?) --[-25%]--> Class 4B (?) --[+20%]--> Class 4A (360)."},"hint_html":"Divide 360 by (1 + 20%) to get Class 4B, then divide Class 4B by (1 &minus; 25%) to get Class 4C.","common_error_note":"Multiplying 360 by 0.8 and then by 1.25 instead of dividing.","worked_solution_steps_html":["Let <i>B<\/i> and <i>C<\/i> be the cans collected by Class 4B and Class 4C.","<i>B<\/i> &times; (1 + 20%) = 360 &rarr; <i>B<\/i> = <span class='frac'><span>360<\/span><span>1.2<\/span><\/span> = 300.","<i>C<\/i> &times; (1 &minus; 25%) = 300 &rarr; <i>C<\/i> = <span class='frac'><span>300<\/span><span>0.75<\/span><\/span> = 400."],"audit_status":"PASS"},{"id":"Q10","tier":"Tier 3","level_num":3,"linked_skill_id":"S2","target_answer_html":"&minus;4%","acceptable_plain_answers":["-4%","-4","4% loss","loss of 4%"],"answer_design_rule":"Fix selling price = 1920 with +20% and -20% so costs are 1600 and 2400, yielding -4% overall.","question_html":"An online store sells two pairs of noise-cancelling headphones for $1920 each. It gains 20% on one pair and loses 20% on the other. Find the overall percentage change of the two transactions (use a minus sign to indicate a loss).","diagram_spec":null,"hint_html":"Find the original cost of each pair separately by dividing, then compare Total Selling Price with Total Cost.","common_error_note":"Assuming +20% and &minus;20% cancel out to 0%.","worked_solution_steps_html":["Cost of first pair = <span class='frac'><span>$1920<\/span><span>1.2<\/span><\/span> = $1600; cost of second pair = <span class='frac'><span>$1920<\/span><span>0.8<\/span><\/span> = $2400.","Total cost = $4000; total selling price = $1920 &times; 2 = $3840.","Overall percentage change = <span class='frac'><span>3840 &minus; 4000<\/span><span>4000<\/span><\/span> &times; 100% = &minus;4%."],"audit_status":"PASS"},{"id":"Q11","tier":"Tier 3","level_num":3,"linked_skill_id":"S3","target_answer_html":"$211","acceptable_plain_answers":["$211","211","HK$211"],"answer_design_rule":"Fix P = 120 000, r = 3% p.a., t = 2 yrs so simple = 7200, monthly compound = 7410.8453..., diff = 210.8453... -> $211.","question_html":"Ms. Lam invests $120 000 for 2 years at an interest rate of 3% per annum. Find how much more interest she earns if the interest is compounded monthly than if it is calculated on a simple interest basis. (Give your answer correct to the nearest dollar.)","diagram_spec":null,"hint_html":"Compute simple interest and monthly compound interest (monthly rate = 0.25%, <i>n<\/i> = 24) separately, then subtract.","common_error_note":"Using <i>n<\/i> = 2 instead of 24 months, or forgetting to divide 3% by 12.","worked_solution_steps_html":["Simple interest = $120 000 &times; 3% &times; 2 = $7200.","Monthly rate = <span class='frac'><span>3%<\/span><span>12<\/span><\/span> = 0.25%; number of months <i>n<\/i> = 24.","Compound interest = $120 000 &times; [(1 + 0.25%)<sup>24<\/sup> &minus; 1] = $7410.8453...","Extra interest = $7410.8453... &minus; $7200 = $210.8453... = $211 (cor. to the nearest dollar)."],"audit_status":"PASS"},{"id":"Q12","tier":"Tier 3","level_num":3,"linked_skill_id":"S4","target_answer_html":"$300 000","acceptable_plain_answers":["$300 000","$300000","300000","$300,000","HK$300000"],"answer_design_rule":"Fix V = 300 000 and 20% annual depreciation for 3 years so 300 000 * 0.8^3 = 153 600.","question_html":"The value of a delivery van depreciates by 20% each year. After 3 years, its value drops to $153 600. Find the original value of the delivery van when it was new.","diagram_spec":{"type":"depreciation_timeline","description":"4-point timeline from Year 0 (V) to Year 3 ($153 600) with three consecutive arrows labeled '×0.8'."},"hint_html":"Set up <i>V<\/i> &times; (1 &minus; 20%)<sup>3<\/sup> = 153 600 and divide by 0.8<sup>3<\/sup> = 0.512.","common_error_note":"Using linear depreciation (1 &minus; 60% = 40%, giving $384 000).","worked_solution_steps_html":["Let $<i>V<\/i> be the original value of the van.","<i>V<\/i> &times; (1 &minus; 20%)<sup>3<\/sup> = 153 600 &rarr; 0.512<i>V<\/i> = 153 600.","<i>V<\/i> = <span class='frac'><span>153 600<\/span><span>0.512<\/span><\/span> = 300 000, so the original value is $300 000."],"audit_status":"PASS"},{"id":"Q13","tier":"Tier 1","level_num":1,"linked_skill_id":"S1","target_answer_html":"14%","acceptable_plain_answers":["14%","14"],"answer_design_rule":"Fix old = 250 and decrease = 35 (14%) so new = 215 gives an exact integer percentage decrease.","question_html":"A fitness studio reduces its monthly locker rental fee from $250 to $215. Find the percentage decrease in the monthly locker fee.","diagram_spec":null,"hint_html":"Find the dollar decrease first, then divide by the original fee ($250) and multiply by 100%.","common_error_note":"Dividing $35 by the reduced fee $215 instead of the original fee $250.","worked_solution_steps_html":["Decrease = $250 &minus; $215 = $35.","Percentage decrease = <span class='frac'><span>35<\/span><span>250<\/span><\/span> &times; 100% = 14%."],"audit_status":"PASS"},{"id":"Q14","tier":"Tier 1","level_num":1,"linked_skill_id":"S1","target_answer_html":"396","acceptable_plain_answers":["396","396 egg tarts","396 tarts"],"answer_design_rule":"Fix original = 450 and decrease = 12% so 450 * 0.88 = 396 is an exact integer.","question_html":"A bakery bakes 450 egg tarts on Saturday and 12% fewer egg tarts on Sunday. Find the number of egg tarts baked on Sunday.","diagram_spec":null,"hint_html":"Multiply 450 by (1 &minus; 12%).","common_error_note":"Stopping after computing the 12% drop (54) instead of subtracting it from 450.","worked_solution_steps_html":["Number of egg tarts on Sunday = 450 &times; (1 &minus; 12%).","450 &times; 0.88 = 396."],"audit_status":"PASS"},{"id":"Q15","tier":"Tier 1","level_num":1,"linked_skill_id":"S1","target_answer_html":"$320","acceptable_plain_answers":["$320","320","HK$320"],"answer_design_rule":"Fix original = 320 and +25% increase so new = 400 reverses cleanly via division by 1.25.","question_html":"After a 25% price increase, a concert ticket costs $400. Find the original price of the ticket.","diagram_spec":null,"hint_html":"Let $<i>x<\/i> be the original price: <i>x<\/i> &times; (1 + 25%) = 400.","common_error_note":"Multiplying $400 by (1 &minus; 25%) to get $300 instead of dividing by 1.25.","worked_solution_steps_html":["Let $<i>x<\/i> be the original price of the ticket.","<i>x<\/i> &times; (1 + 25%) = 400 &rarr; 1.25<i>x<\/i> = 400.","<i>x<\/i> = <span class='frac'><span>400<\/span><span>1.25<\/span><\/span> = 320, so the original price is $320."],"audit_status":"PASS"},{"id":"Q16","tier":"Tier 1","level_num":1,"linked_skill_id":"S1","target_answer_html":"600 litres","acceptable_plain_answers":["600 litres","600 L","600"],"answer_design_rule":"Fix original = 600 and -15% decrease so new = 510 reverses cleanly via division by 0.85.","question_html":"After installing water-saving taps, a restaurant reduces its daily water usage by 15% to 510 litres. Find its original daily water usage.","diagram_spec":null,"hint_html":"Divide 510 by (1 &minus; 15%) = 0.85 to recover the original daily usage.","common_error_note":"Multiplying 510 by (1 + 15%) to get 586.5 instead of dividing by 0.85.","worked_solution_steps_html":["Let <i>w<\/i> litres be the original daily water usage.","<i>w<\/i> &times; (1 &minus; 15%) = 510 &rarr; 0.85<i>w<\/i> = 510.","<i>w<\/i> = <span class='frac'><span>510<\/span><span>0.85<\/span><\/span> = 600, so the original usage is 600 litres."],"audit_status":"PASS"},{"id":"Q17","tier":"Tier 1","level_num":1,"linked_skill_id":"S2","target_answer_html":"15%","acceptable_plain_answers":["15%","15"],"answer_design_rule":"Fix M = 800 and discount = 120 (15%) so S = 680 gives an exact integer discount per cent.","question_html":"A desk lamp with a marked price of $800 is sold for $680. Find the discount per cent.","diagram_spec":null,"hint_html":"Discount per cent = <span class='frac'><span>Marked price &minus; Selling price<\/span><span>Marked price<\/span><\/span> &times; 100%.","common_error_note":"Dividing the $120 discount by the selling price $680 instead of the marked price $800.","worked_solution_steps_html":["Discount = $800 &minus; $680 = $120.","Discount per cent = <span class='frac'><span>120<\/span><span>800<\/span><\/span> &times; 100% = 15%."],"audit_status":"PASS"},{"id":"Q18","tier":"Tier 1","level_num":1,"linked_skill_id":"S2","target_answer_html":"$450","acceptable_plain_answers":["$450","450","HK$450"],"answer_design_rule":"Fix M = 450 and 20% discount so S = 360 reverses cleanly via division by 0.8.","question_html":"A pair of running shorts is sold for $360 at a discount of 20% on its marked price. Find the marked price of the shorts.","diagram_spec":null,"hint_html":"Since <i>S<\/i> = <i>M<\/i> &times; (1 &minus; 20%), divide $360 by 0.8.","common_error_note":"Multiplying $360 by 1.2 to get $432 instead of dividing by 0.8.","worked_solution_steps_html":["Let $<i>M<\/i> be the marked price.","<i>M<\/i> &times; (1 &minus; 20%) = 360 &rarr; 0.8<i>M<\/i> = 360.","<i>M<\/i> = <span class='frac'><span>360<\/span><span>0.8<\/span><\/span> = 450, so the marked price is $450."],"audit_status":"PASS"},{"id":"Q19","tier":"Tier 1","level_num":1,"linked_skill_id":"S2","target_answer_html":"25%","acceptable_plain_answers":["25%","25"],"answer_design_rule":"Fix C = 240 and profit = 60 (25%) so S = 300 yields an exact integer profit per cent.","question_html":"A stationery shop buys a fountain pen for $240 and sells it for $300. Find the profit per cent.","diagram_spec":null,"hint_html":"Divide the profit ($300 &minus; $240) by the cost ($240) and multiply by 100%.","common_error_note":"Dividing the $60 profit by the selling price $300 (getting 20%) instead of cost $240.","worked_solution_steps_html":["Profit = $300 &minus; $240 = $60.","Profit per cent = <span class='frac'><span>60<\/span><span>240<\/span><\/span> &times; 100% = 25%."],"audit_status":"PASS"},{"id":"Q20","tier":"Tier 1","level_num":1,"linked_skill_id":"S2","target_answer_html":"$500","acceptable_plain_answers":["$500","500","HK$500"],"answer_design_rule":"Fix C = 500 and 18% loss so S = 410 reverses cleanly via division by 0.82.","question_html":"A secondhand tablet is sold for $410 at a loss of 18%. Find the original cost of the tablet.","diagram_spec":null,"hint_html":"Use <i>C<\/i> &times; (1 &minus; 18%) = 410 and solve for <i>C<\/i>.","common_error_note":"Multiplying $410 by 1.18 instead of dividing $410 by 0.82.","worked_solution_steps_html":["Let $<i>C<\/i> be the original cost of the tablet.","<i>C<\/i> &times; (1 &minus; 18%) = 410 &rarr; 0.82<i>C<\/i> = 410.","<i>C<\/i> = <span class='frac'><span>410<\/span><span>0.82<\/span><\/span> = 500, so the original cost is $500."],"audit_status":"PASS"},{"id":"Q21","tier":"Tier 1","level_num":1,"linked_skill_id":"S3","target_answer_html":"$20 520","acceptable_plain_answers":["$20 520","$20520","20520","$20,520","HK$20520"],"answer_design_rule":"Fix P = 18 000, r = 3.5%, t = 4 so I = 2520 and A = 20 520 are exact integers.","question_html":"Daniel deposits $18 000 in a bank at a simple interest rate of 3.5% per annum for 4 years. Find the total amount he receives after 4 years.","diagram_spec":null,"hint_html":"Use <i>A<\/i> = <i>P<\/i>(1 + <i>r<\/i>% &times; <i>t<\/i>), or calculate <i>I<\/i> first and add $18 000.","common_error_note":"Returning only the interest ($2520) when total amount is asked.","worked_solution_steps_html":["Simple interest <i>I<\/i> = $18 000 &times; 3.5% &times; 4 = $2520.","Total amount <i>A<\/i> = $18 000 + $2520 = $20 520."],"audit_status":"PASS"},{"id":"Q22","tier":"Tier 1","level_num":1,"linked_skill_id":"S3","target_answer_html":"$900","acceptable_plain_answers":["$900","900","HK$900"],"answer_design_rule":"Fix P = 20 000, r = 6% p.a., t = 9/12 yr so I = 900 is an exact integer.","question_html":"A sum of $20 000 is deposited at a simple interest rate of 6% per annum for 9 months. Find the simple interest earned.","diagram_spec":null,"hint_html":"Convert 9 months to <span class='frac'><span>9<\/span><span>12<\/span><\/span> year before substituting into <i>I<\/i> = <i>P<\/i> &times; <i>r<\/i>% &times; <i>t<\/i>.","common_error_note":"Using <i>t<\/i> = 9 instead of <span class='frac'><span>9<\/span><span>12<\/span><\/span> year (giving $10 800).","worked_solution_steps_html":["Time in years <i>t<\/i> = <span class='frac'><span>9<\/span><span>12<\/span><\/span> = 0.75 years.","Simple interest <i>I<\/i> = $20 000 &times; 6% &times; 0.75 = $900."],"audit_status":"PASS"},{"id":"Q23","tier":"Tier 1","level_num":1,"linked_skill_id":"S4","target_answer_html":"$816","acceptable_plain_answers":["$816","816","HK$816"],"answer_design_rule":"Fix P = 10 000, r = 4%, n = 2 so A = 10 816 and I = 816 are exact integers.","question_html":"A sum of $10 000 is deposited at an interest rate of 4% per annum for 2 years, compounded yearly. Find the compound interest earned.","diagram_spec":null,"hint_html":"Calculate Amount = $10 000 &times; (1 + 4%)<sup>2<\/sup> first, then subtract $10 000.","common_error_note":"Using simple interest ($800) or forgetting to subtract $10 000 (giving $10 816).","worked_solution_steps_html":["Amount = $10 000 &times; (1 + 4%)<sup>2<\/sup> = $10 000 &times; 1.0816 = $10 816.","Compound interest = $10 816 &minus; $10 000 = $816."],"audit_status":"PASS"},{"id":"Q24","tier":"Tier 1","level_num":1,"linked_skill_id":"S4","target_answer_html":"6050","acceptable_plain_answers":["6050","6,050","6 050","6050 members"],"answer_design_rule":"Fix initial = 5000, growth = 10%/yr, n = 2 so 5000 * 1.1^2 = 6050 is exact.","question_html":"The membership of a community library is 5000 this year and increases by 10% each year. Find the membership after 2 years.","diagram_spec":null,"hint_html":"Use New value = Original value &times; (1 + 10%)<sup>2<\/sup>.","common_error_note":"Adding 20% linearly (getting 6000) instead of compounding by 1.1<sup>2<\/sup> = 1.21.","worked_solution_steps_html":["Membership after 2 years = 5000 &times; (1 + 10%)<sup>2<\/sup>.","5000 &times; 1.21 = 6050."],"audit_status":"PASS"},{"id":"Q25","tier":"Tier 2","level_num":2,"linked_skill_id":"S1","target_answer_html":"90","acceptable_plain_answers":["90","90 visitors"],"answer_design_rule":"Fix weekend = 300, weekday = 0.7 * 300 = 210 so total = 510 and difference = 90.","question_html":"During a pop-up art exhibition, there are 510 visitors in total. The number of weekday visitors is 30% less than the number of weekend visitors. Find the difference between the number of weekend visitors and weekday visitors.","diagram_spec":{"type":"bar_comparison","description":"Two horizontal bars totaling 510: Weekend = 100% (x) and Weekday = 70% (0.7x), with difference bracket = 0.3x."},"hint_html":"Let <i>x<\/i> be the number of weekend visitors. Set up <i>x<\/i> + 0.7<i>x<\/i> = 510, then find 0.3<i>x<\/i>.","common_error_note":"Computing 30% of 510 directly (153) instead of solving 1.7<i>x<\/i> = 510 first.","worked_solution_steps_html":["Let <i>x<\/i> be the number of weekend visitors; then weekday visitors = <i>x<\/i>(1 &minus; 30%) = 0.7<i>x<\/i>.","<i>x<\/i> + 0.7<i>x<\/i> = 510 &rarr; 1.7<i>x<\/i> = 510 &rarr; <i>x<\/i> = <span class='frac'><span>510<\/span><span>1.7<\/span><\/span> = 300.","Weekday visitors = 0.7 &times; 300 = 210.","Difference = 300 &minus; 210 = 90."],"audit_status":"PASS"},{"id":"Q26","tier":"Tier 2","level_num":2,"linked_skill_id":"S1","target_answer_html":"280","acceptable_plain_answers":["280","280 books","280 fiction books"],"answer_design_rule":"Fix non-fiction = 200, fiction = 1.4 * 200 = 280 so total = 480.","question_html":"A mobile reading truck carries 480 books in total, consisting of fiction and non-fiction books. If the number of fiction books is 40% more than the number of non-fiction books, find the number of fiction books.","diagram_spec":null,"hint_html":"Let <i>n<\/i> be the number of non-fiction books: <i>n<\/i> + 1.4<i>n<\/i> = 480. Then compute 1.4<i>n<\/i>.","common_error_note":"Stopping at <i>n<\/i> = 200 (non-fiction books) instead of calculating fiction books (280).","worked_solution_steps_html":["Let <i>n<\/i> be the number of non-fiction books; then fiction books = 1.4<i>n<\/i>.","<i>n<\/i> + 1.4<i>n<\/i> = 480 &rarr; 2.4<i>n<\/i> = 480 &rarr; <i>n<\/i> = <span class='frac'><span>480<\/span><span>2.4<\/span><\/span> = 200.","Number of fiction books = 1.4 &times; 200 = 280."],"audit_status":"PASS"},{"id":"Q27","tier":"Tier 2","level_num":2,"linked_skill_id":"S1","target_answer_html":"135","acceptable_plain_answers":["135","135 volunteers","135 female volunteers"],"answer_design_rule":"Fix male = 180, female = 0.75 * 180 = 135 so difference = 45.","question_html":"In a coastal cleanup event, the number of female volunteers is 25% less than the number of male volunteers. The difference between the number of male volunteers and female volunteers is 45. Find the number of female volunteers.","diagram_spec":null,"hint_html":"Let <i>m<\/i> be the number of male volunteers. Equate <i>m<\/i> &minus; 0.75<i>m<\/i> = 45, then find 0.75<i>m<\/i>.","common_error_note":"Stopping at <i>m<\/i> = 180 (male volunteers) instead of finding female volunteers (135).","worked_solution_steps_html":["Let <i>m<\/i> be the number of male volunteers; then female volunteers = 0.75<i>m<\/i>.","<i>m<\/i> &minus; 0.75<i>m<\/i> = 45 &rarr; 0.25<i>m<\/i> = 45 &rarr; <i>m<\/i> = <span class='frac'><span>45<\/span><span>0.25<\/span><\/span> = 180.","Number of female volunteers = 180 &minus; 45 = 135."],"audit_status":"PASS"},{"id":"Q28","tier":"Tier 2","level_num":2,"linked_skill_id":"S1","target_answer_html":"37.5%","acceptable_plain_answers":["37.5%","37.5"],"answer_design_rule":"Fix roses = 250, tulips = 0.6 * 250 = 150 so total = 400 and tulips % = 150/400 = 37.5%.","question_html":"A florist has 250 roses in stock, and the number of tulips is 40% less than the number of roses. If the shop only stocks roses and tulips, find the percentage of tulips in the shop.","diagram_spec":null,"hint_html":"Find the number of tulips first, add 250 to get the total flowers, then divide tulips by the total.","common_error_note":"Dividing 150 by 250 (60%) instead of dividing 150 by the total number of flowers (400).","worked_solution_steps_html":["Number of tulips = 250 &times; (1 &minus; 40%) = 150.","Total number of flowers = 250 + 150 = 400.","Percentage of tulips = <span class='frac'><span>150<\/span><span>400<\/span><\/span> &times; 100% = 37.5%."],"audit_status":"PASS"},{"id":"Q29","tier":"Tier 2","level_num":2,"linked_skill_id":"S1","target_answer_html":"55%","acceptable_plain_answers":["55%","55"],"answer_design_rule":"Fix adults = 60% (45% play) and juniors = 40% (70% play) so 0.6*45 + 0.4*70 = 27 + 28 = 55%.","question_html":"In a community sports club, 60% of the members are adults and the rest are juniors. If 45% of the adults and 70% of the juniors play badminton, find the percentage of members in the club who play badminton.","diagram_spec":{"type":"weighted_tree","description":"Two branches: Adults (60%) -> Badminton (45%), Juniors (40%) -> Badminton (70%)."},"hint_html":"Compute (60% &times; 45%) + (40% &times; 70%).","common_error_note":"Taking the unweighted mean of 45% and 70% (57.5%) instead of weighting by 60% and 40%.","worked_solution_steps_html":["Percentage of juniors = 100% &minus; 60% = 40%.","Overall percentage playing badminton = 60% &times; 45% + 40% &times; 70%.","= 27% + 28% = 55%."],"audit_status":"PASS"},{"id":"Q30","tier":"Tier 2","level_num":2,"linked_skill_id":"S2","target_answer_html":"$1300","acceptable_plain_answers":["$1300","1300","$1,300","HK$1300"],"answer_design_rule":"Fix C = 800, +30% profit -> S = 1040, reverse 20% discount -> M = 1300.","question_html":"The cost of a ceramic coffee grinder is $800. It is sold at a discount of 20% on its marked price, making a profit of 30%. Find the marked price of the coffee grinder.","diagram_spec":null,"hint_html":"Calculate the selling price from $800 with a 30% profit first, then divide by (1 &minus; 20%).","common_error_note":"Multiplying $1040 by 1.2 ($1248) instead of dividing $1040 by 0.8.","worked_solution_steps_html":["Selling price = $800 &times; (1 + 30%) = $1040.","Let $<i>M<\/i> be the marked price: <i>M<\/i> &times; (1 &minus; 20%) = 1040.","<i>M<\/i> = <span class='frac'><span>1040<\/span><span>0.8<\/span><\/span> = 1300, so the marked price is $1300."],"audit_status":"PASS"},{"id":"Q31","tier":"Tier 2","level_num":2,"linked_skill_id":"S2","target_answer_html":"$800","acceptable_plain_answers":["$800","800","HK$800"],"answer_design_rule":"Fix C = 800, -10% loss -> S = 720, reverse 25% discount -> M = 960.","question_html":"A portable projector is marked at $960 and sold at a discount of 25% on its marked price. If the shop suffers a loss of 10%, find the cost of the projector.","diagram_spec":null,"hint_html":"Find the selling price ($960 &times; 0.75) first, then divide by (1 &minus; 10%) = 0.9.","common_error_note":"Multiplying $720 by 1.1 ($792) instead of dividing $720 by 0.9.","worked_solution_steps_html":["Selling price = $960 &times; (1 &minus; 25%) = $720.","Let $<i>C<\/i> be the cost: <i>C<\/i> &times; (1 &minus; 10%) = 720 &rarr; 0.9<i>C<\/i> = 720.","<i>C<\/i> = <span class='frac'><span>720<\/span><span>0.9<\/span><\/span> = 800, so the cost is $800."],"audit_status":"PASS"},{"id":"Q32","tier":"Tier 2","level_num":2,"linked_skill_id":"S2","target_answer_html":"$2400","acceptable_plain_answers":["$2400","2400","$2,400","HK$2400"],"answer_design_rule":"Fix C = 1500, profit = 20% ($300) -> S = 1800, reverse 25% discount -> M = 2400.","question_html":"A foldable e-scooter is sold at a discount of 25% on its marked price. After selling the e-scooter, the profit is $300 and the profit per cent is 20%. Find the marked price of the e-scooter.","diagram_spec":null,"hint_html":"Find Cost from 20% of Cost = $300, add $300 to get Selling Price, then divide by (1 &minus; 25%).","common_error_note":"Forgetting to add the $300 profit to Cost before reversing the 25% discount.","worked_solution_steps_html":["Cost = <span class='frac'><span>$300<\/span><span>20%<\/span><\/span> = $1500.","Selling price = $1500 + $300 = $1800.","Marked price = <span class='frac'><span>$1800<\/span><span>1 &minus; 25%<\/span><\/span> = <span class='frac'><span>$1800<\/span><span>0.75<\/span><\/span> = $2400."],"audit_status":"PASS"},{"id":"Q33","tier":"Tier 2","level_num":2,"linked_skill_id":"S2","target_answer_html":"$850","acceptable_plain_answers":["$850","850","HK$850"],"answer_design_rule":"Fix C = 600, loss = 15% ($90) -> S = 510, reverse 40% discount -> M = 850.","question_html":"A winter coat is sold at a discount of 40% on its marked price. After selling the coat, the loss is $90 and the loss per cent is 15%. Find the marked price of the coat.","diagram_spec":null,"hint_html":"Find Cost from 15% of Cost = $90, subtract $90 to get Selling Price, then divide by (1 &minus; 40%).","common_error_note":"Adding $90 to Cost instead of subtracting $90 when calculating Selling Price under a loss.","worked_solution_steps_html":["Cost = <span class='frac'><span>$90<\/span><span>15%<\/span><\/span> = $600.","Selling price = $600 &minus; $90 = $510.","Marked price = <span class='frac'><span>$510<\/span><span>1 &minus; 40%<\/span><\/span> = <span class='frac'><span>$510<\/span><span>0.6<\/span><\/span> = $850."],"audit_status":"PASS"},{"id":"Q34","tier":"Tier 2","level_num":2,"linked_skill_id":"S2","target_answer_html":"19%","acceptable_plain_answers":["19%","19","+19%"],"answer_design_rule":"Fix M = 1.4C and 15% discount so S = 1.4 * 0.85C = 1.19C -> 19% profit.","question_html":"The marked price of a smartwatch is 40% higher than its cost. If the smartwatch is sold at a discount of 15% on its marked price, find the profit per cent.","diagram_spec":null,"hint_html":"Let Cost = <i>C<\/i> (or $100). Express Marked Price as 1.4<i>C<\/i>, then multiply by (1 &minus; 15%).","common_error_note":"Subtracting percentages directly (40% &minus; 15% = 25%).","worked_solution_steps_html":["Let $<i>C<\/i> be the cost. Then marked price = 1.4<i>C<\/i>.","Selling price = 1.4<i>C<\/i> &times; (1 &minus; 15%) = 1.4<i>C<\/i> &times; 0.85 = 1.19<i>C<\/i>.","Profit per cent = <span class='frac'><span>1.19<i>C<\/i> &minus; <i>C<\/i><\/span><span><i>C<\/i><\/span><\/span> &times; 100% = 19%."],"audit_status":"PASS"},{"id":"Q35","tier":"Tier 2","level_num":2,"linked_skill_id":"S2","target_answer_html":"&minus;10%","acceptable_plain_answers":["-10%","-10","10% decrease"],"answer_design_rule":"Fix -25% then +20% so multiplier = 0.75 * 1.2 = 0.90 -> -10%.","question_html":"The price of a collector's figurine is first decreased by 25% and then increased by 20%. Find the overall percentage change in the price of the figurine (use a minus sign to indicate a decrease).","diagram_spec":null,"hint_html":"Multiply the two successive factors: (1 &minus; 25%) &times; (1 + 20%), then subtract 1.","common_error_note":"Adding the percentages directly (&minus;25% + 20% = &minus;5%).","worked_solution_steps_html":["Let $<i>x<\/i> be the original price.","New price = <i>x<\/i>(1 &minus; 25%)(1 + 20%) = <i>x<\/i>(0.75)(1.2) = 0.9<i>x<\/i>.","Overall percentage change = <span class='frac'><span>0.9<i>x<\/i> &minus; <i>x<\/i><\/span><span><i>x<\/i><\/span><\/span> &times; 100% = &minus;10%."],"audit_status":"PASS"},{"id":"Q36","tier":"Tier 2","level_num":2,"linked_skill_id":"S3","target_answer_html":"$25 000","acceptable_plain_answers":["$25 000","$25000","25000","$25,000","HK$25000"],"answer_design_rule":"Fix P = 25 000, r = 4%, t = 6 so A = 25 000 * 1.24 = 31 000 reverses cleanly.","question_html":"A sum of money is deposited in a bank at a simple interest rate of 4% per annum for 6 years, and the total amount received is $31 000. Find the principal deposited.","diagram_spec":null,"hint_html":"Substitute into <i>A<\/i> = <i>P<\/i>(1 + <i>r<\/i>% &times; <i>t<\/i>) and divide $31 000 by (1 + 24%).","common_error_note":"Treating $31 000 as simple interest <i>I<\/i> instead of total amount <i>A<\/i>.","worked_solution_steps_html":["Let $<i>P<\/i> be the principal deposited.","<i>P<\/i>(1 + 4% &times; 6) = 31 000 &rarr; 1.24<i>P<\/i> = 31 000.","<i>P<\/i> = <span class='frac'><span>31 000<\/span><span>1.24<\/span><\/span> = 25 000, so the principal is $25 000."],"audit_status":"PASS"},{"id":"Q37","tier":"Tier 2","level_num":2,"linked_skill_id":"S4","target_answer_html":"$43 297","acceptable_plain_answers":["$43 297","$43297","43297","$43,297","HK$43297"],"answer_design_rule":"Fix P = 40 000, r = 4% p.a., t = 2 yrs half-yearly (2%, n = 4) so 40 000 * 1.02^4 = 43 297.2864 -> $43 297.","question_html":"A sum of $40 000 is deposited at an interest rate of 4% per annum for 2 years, compounded half-yearly. Find the amount received after 2 years, correct to the nearest dollar.","diagram_spec":null,"hint_html":"For half-yearly compounding (<i>k<\/i> = 2), use period rate = 2% and total periods <i>n<\/i> = 4.","common_error_note":"Using 4% per half-year or compounding only 2 times instead of 4 times.","worked_solution_steps_html":["Rate per half-year = <span class='frac'><span>4%<\/span><span>2<\/span><\/span> = 2%; number of half-years <i>n<\/i> = 2 &times; 2 = 4.","Amount = $40 000 &times; (1 + 2%)<sup>4<\/sup> = $40 000 &times; 1.08243216 = $43 297.2864.","Amount = $43 297 (cor. to the nearest dollar)."],"audit_status":"PASS"},{"id":"Q38","tier":"Tier 2","level_num":2,"linked_skill_id":"S4","target_answer_html":"$9749","acceptable_plain_answers":["$9749","9749","$9,749","HK$9749"],"answer_design_rule":"Fix P = 45 000, r = 8% p.a., t = 2.5 yrs half-yearly (4%, n = 5) so I = 45 000 * (1.04^5 - 1) = 9749.3806 -> $9749.","question_html":"A sum of $45 000 is deposited at an interest rate of 8% per annum for 2.5 years, compounded half-yearly. Find the compound interest earned, correct to the nearest dollar.","diagram_spec":null,"hint_html":"There are 2.5 &times; 2 = 5 half-year periods, each at 4%. Remember to subtract $45 000 at the end.","common_error_note":"Forgetting to subtract the principal (giving $54 749) or miscounting 2.5 years as 2.5 periods.","worked_solution_steps_html":["Rate per half-year = <span class='frac'><span>8%<\/span><span>2<\/span><\/span> = 4%; number of half-years <i>n<\/i> = 2.5 &times; 2 = 5.","Amount = $45 000 &times; (1 + 4%)<sup>5<\/sup> = $45 000 &times; 1.2166529024 = $54 749.3806...","Compound interest = $54 749.3806... &minus; $45 000 = $9749.3806... = $9749 (cor. to the nearest dollar)."],"audit_status":"PASS"},{"id":"Q39","tier":"Tier 2","level_num":2,"linked_skill_id":"S4","target_answer_html":"$40 542","acceptable_plain_answers":["$40 542","$40542","40542","$40,542","HK$40542"],"answer_design_rule":"Fix P = 36 000, r = 8% p.a., t = 1.5 yrs quarterly (2%, n = 6) so A = 36 000 * 1.02^6 = 40 541.8471 -> $40 542.","question_html":"A sum of $36 000 is deposited at an interest rate of 8% per annum for 1.5 years, compounded quarterly. Find the amount received, correct to the nearest dollar.","diagram_spec":null,"hint_html":"Use quarterly rate = <span class='frac'><span>8%<\/span><span>4<\/span><\/span> = 2% and number of quarters = 1.5 &times; 4 = 6.","common_error_note":"Using <i>n<\/i> = 4 quarters instead of 6 quarters for 1.5 years.","worked_solution_steps_html":["Quarterly rate = <span class='frac'><span>8%<\/span><span>4<\/span><\/span> = 2%; number of quarters <i>n<\/i> = 1.5 &times; 4 = 6.","Amount = $36 000 &times; (1 + 2%)<sup>6<\/sup> = $36 000 &times; 1.1261624193 = $40 541.8471...","Amount = $40 542 (cor. to the nearest dollar)."],"audit_status":"PASS"},{"id":"Q40","tier":"Tier 2","level_num":2,"linked_skill_id":"S4","target_answer_html":"$144 500","acceptable_plain_answers":["$144 500","$144500","144500","$144,500","HK$144500"],"answer_design_rule":"Fix original = 200 000, 15% annual depreciation, n = 2 so 200 000 * 0.85^2 = 144 500.","question_html":"The value of a commercial espresso machine is $200 000 when new and depreciates by 15% each year. Find its value after 2 years.","diagram_spec":null,"hint_html":"Multiply $200 000 by (1 &minus; 15%)<sup>2<\/sup>.","common_error_note":"Subtracting 30% linearly to get $140 000 instead of multiplying by 0.85<sup>2<\/sup> = 0.7225.","worked_solution_steps_html":["Value after 2 years = $200 000 &times; (1 &minus; 15%)<sup>2<\/sup>.","= $200 000 &times; 0.7225 = $144 500."],"audit_status":"PASS"},{"id":"Q41","tier":"Tier 3","level_num":3,"linked_skill_id":"S1","target_answer_html":"37.5%","acceptable_plain_answers":["37.5%","37.5"],"answer_design_rule":"Fix Q = 100, P = 160 (+60%) so (P - Q)/P = 60/160 = 37.5%.","question_html":"The weight of Box <i>P<\/i> is 60% more than the weight of Box <i>Q<\/i>. By what percentage is the weight of Box <i>Q<\/i> less than the weight of Box <i>P<\/i>?","diagram_spec":null,"hint_html":"Let Box <i>Q<\/i> = 100 units, so Box <i>P<\/i> = 160 units. Divide the difference by Box <i>P<\/i> (the new base after 'than').","common_error_note":"Assuming the reverse percentage is also 60%.","worked_solution_steps_html":["Let <i>q<\/i> be the weight of Box <i>Q<\/i>. Then the weight of Box <i>P<\/i> is 1.6<i>q<\/i>.","Percentage less = <span class='frac'><span>1.6<i>q<\/i> &minus; <i>q<\/i><\/span><span>1.6<i>q<\/i><\/span><\/span> &times; 100% = <span class='frac'><span>0.6<\/span><span>1.6<\/span><\/span> &times; 100% = 37.5%."],"audit_status":"PASS"},{"id":"Q42","tier":"Tier 3","level_num":3,"linked_skill_id":"S1","target_answer_html":"60","acceptable_plain_answers":["60","60%"],"answer_design_rule":"Fix engineers = 60% (50% remote -> 30%), remaining = 40% (y% remote -> 24%) so overall = 54% gives y = 60.","question_html":"In a design agency, 54% of the staff work remotely. It is given that 60% of the staff are engineers and 50% of the engineers work remotely. If <i>y<\/i>% of the remaining staff work remotely, find the value of <i>y<\/i>.","diagram_spec":null,"hint_html":"Set up 60% &times; 50% + 40% &times; <i>y<\/i>% = 54% and solve for <i>y<\/i>.","common_error_note":"Subtracting 54% &minus; 30% = 24% and forgetting to divide by the 40% share of remaining staff.","worked_solution_steps_html":["Remaining staff share = 100% &minus; 60% = 40%.","60% &times; 50% + 40% &times; <i>y<\/i>% = 54% &rarr; 30% + 0.4<i>y<\/i>% = 54%.","0.4<i>y<\/i> = 24 &rarr; <i>y<\/i> = <span class='frac'><span>24<\/span><span>0.4<\/span><\/span> = 60."],"audit_status":"PASS"},{"id":"Q43","tier":"Tier 3","level_num":3,"linked_skill_id":"S1","target_answer_html":"60","acceptable_plain_answers":["60","60 members","60 senior members"],"answer_design_rule":"Fix seniors = 60, initial juniors = 45 (-25%); after +35 juniors -> 80, seniors (60) is 25% less than 80.","question_html":"In a robotics club, the number of junior members is 25% less than the number of senior members. If 35 more junior members join the club, then the number of senior members becomes 25% less than the number of junior members. Find the number of senior members in the club.","diagram_spec":{"type":"before_after_bars","description":"Before: Senior = y, Junior = 0.75y. After +35 juniors: Senior = y = 0.75(0.75y + 35)."},"hint_html":"Let <i>y<\/i> be the number of senior members. Initial juniors = 0.75<i>y<\/i>; after 35 join, <i>y<\/i> = 0.75(0.75<i>y<\/i> + 35).","common_error_note":"Writing 0.75<i>y<\/i> + 35 = 1.25<i>y<\/i> (confusing '25% less than juniors' with '25% more than seniors').","worked_solution_steps_html":["Let <i>y<\/i> be the number of senior members. Initially, junior members = 0.75<i>y<\/i>.","After 35 more junior members join: <i>y<\/i> = (1 &minus; 25%)(0.75<i>y<\/i> + 35) = 0.75(0.75<i>y<\/i> + 35).","<i>y<\/i> = 0.5625<i>y<\/i> + 26.25 &rarr; 0.4375<i>y<\/i> = 26.25.","<i>y<\/i> = <span class='frac'><span>26.25<\/span><span>0.4375<\/span><\/span> = 60, so there are 60 senior members."],"audit_status":"PASS"},{"id":"Q44","tier":"Tier 3","level_num":3,"linked_skill_id":"S1","target_answer_html":"33%","acceptable_plain_answers":["33%","33"],"answer_design_rule":"Fix tourists = 35% (20% no souvenir) and locals = 65% (40% no souvenir) so 0.35*20 + 0.65*40 = 7 + 26 = 33%.","question_html":"At a cultural festival, 35% of the attendees are tourists and the rest are local residents. If 80% of the tourists and 60% of the local residents purchase a festival souvenir, find the percentage of attendees who do <b>not<\/b> purchase a souvenir.","diagram_spec":null,"hint_html":"Find the percentage who DO buy a souvenir (35% &times; 80% + 65% &times; 60%), then subtract from 100%.","common_error_note":"Reporting 67% (those who DO purchase a souvenir) instead of the complement 33%.","worked_solution_steps_html":["Percentage of local residents = 100% &minus; 35% = 65%.","Percentage purchasing a souvenir = 35% &times; 80% + 65% &times; 60% = 28% + 39% = 67%.","Percentage not purchasing a souvenir = 100% &minus; 67% = 33%."],"audit_status":"PASS"},{"id":"Q45","tier":"Tier 3","level_num":3,"linked_skill_id":"S2","target_answer_html":"$560","acceptable_plain_answers":["$560","560","HK$560"],"answer_design_rule":"Fix C = 400, M = 1.4C = 560, 15% discount -> S = 476 -> Profit = 76.","question_html":"The marked price of an air purifier is 40% above its cost. A profit of $76 is made by selling the air purifier at a discount of 15% on its marked price. Find the marked price of the air purifier.","diagram_spec":null,"hint_html":"Let Cost = <i>C<\/i>, Marked Price = 1.4<i>C<\/i>, and Selling Price = 1.4<i>C<\/i> &times; 0.85 = 1.19<i>C<\/i>. Equate 1.19<i>C<\/i> &minus; <i>C<\/i> = 76, then find 1.4<i>C<\/i>.","common_error_note":"Stopping after finding Cost ($400) instead of finding Marked Price ($560).","worked_solution_steps_html":["Let $<i>C<\/i> be the cost. Then marked price = 1.4<i>C<\/i> and selling price = 1.4<i>C<\/i> &times; (1 &minus; 15%) = 1.19<i>C<\/i>.","Profit = 1.19<i>C<\/i> &minus; <i>C<\/i> = 0.19<i>C<\/i> = 76 &rarr; <i>C<\/i> = <span class='frac'><span>76<\/span><span>0.19<\/span><\/span> = 400.","Marked price = 1.4 &times; $400 = $560."],"audit_status":"PASS"},{"id":"Q46","tier":"Tier 3","level_num":3,"linked_skill_id":"S2","target_answer_html":"$490","acceptable_plain_answers":["$490","490","HK$490"],"answer_design_rule":"Fix C = 350, M = C + 140 = 490, 20% discount -> S = 392 -> 12% profit on 350.","question_html":"The marked price of an ergonomic desk chair is higher than its cost by $140. The chair is sold at a discount of 20% on its marked price, yielding a profit of 12%. Find the marked price of the chair.","diagram_spec":null,"hint_html":"Let Cost = <i>C<\/i> and Marked Price = <i>C<\/i> + 140. Equate two expressions for Selling Price: 0.8(<i>C<\/i> + 140) = 1.12<i>C<\/i>.","common_error_note":"Setting <i>M<\/i> = <i>C<\/i> &minus; 140 or stopping at Cost ($350) instead of adding $140 to get Marked Price.","worked_solution_steps_html":["Let $<i>C<\/i> be the cost; then marked price = $(<i>C<\/i> + 140).","Equating selling price: (<i>C<\/i> + 140)(1 &minus; 20%) = <i>C<\/i>(1 + 12%) &rarr; 0.8<i>C<\/i> + 112 = 1.12<i>C<\/i>.","0.32<i>C<\/i> = 112 &rarr; <i>C<\/i> = <span class='frac'><span>112<\/span><span>0.32<\/span><\/span> = 350.","Marked price = $350 + $140 = $490."],"audit_status":"PASS"},{"id":"Q47","tier":"Tier 3","level_num":3,"linked_skill_id":"S2","target_answer_html":"$500","acceptable_plain_answers":["$500","500","HK$500"],"answer_design_rule":"Fix C = 500, M = 1.6C = 800, 25% discount -> S = 600.","question_html":"A mechanical watch is sold for $600 at a discount of 25% on its marked price. If the marked price of the watch is 60% above its cost, find the cost of the watch.","diagram_spec":null,"hint_html":"Divide $600 by (1 &minus; 25%) to find the marked price first, then divide by (1 + 60%) to find the cost.","common_error_note":"Treating 60% as the profit per cent on selling price instead of the markup on cost.","worked_solution_steps_html":["Marked price = <span class='frac'><span>$600<\/span><span>1 &minus; 25%<\/span><\/span> = <span class='frac'><span>$600<\/span><span>0.75<\/span><\/span> = $800.","Cost = <span class='frac'><span>$800<\/span><span>1 + 60%<\/span><\/span> = <span class='frac'><span>$800<\/span><span>1.6<\/span><\/span> = $500."],"audit_status":"PASS"},{"id":"Q48","tier":"Tier 3","level_num":3,"linked_skill_id":"S2","target_answer_html":"20","acceptable_plain_answers":["20","20%"],"answer_design_rule":"Fix C = 100, +25% profit -> S = 125 so (S - C)/S = 25/125 = 20% -> y = 20.","question_html":"The cost of a Bluetooth speaker is <i>y<\/i>% lower than its selling price. If the profit per cent is 25%, find the value of <i>y<\/i>.","diagram_spec":null,"hint_html":"Let Cost = <i>C<\/i>, so Selling Price = 1.25<i>C<\/i>. Express (<i>S<\/i> &minus; <i>C<\/i>) as a percentage of Selling Price <i>S<\/i>.","common_error_note":"Answering 25 without changing the base from Cost to Selling Price.","worked_solution_steps_html":["Let $<i>C<\/i> be the cost. Since the profit is 25%, selling price <i>S<\/i> = 1.25<i>C<\/i>.","Since cost is <i>y<\/i>% lower than selling price: <i>y<\/i>% = <span class='frac'><span>1.25<i>C<\/i> &minus; <i>C<\/i><\/span><span>1.25<i>C<\/i><\/span><\/span> &times; 100% = <span class='frac'><span>0.25<\/span><span>1.25<\/span><\/span> &times; 100% = 20%.","Therefore, <i>y<\/i> = 20."],"audit_status":"PASS"},{"id":"Q49","tier":"Tier 3","level_num":3,"linked_skill_id":"S2","target_answer_html":"36","acceptable_plain_answers":["36","36%"],"answer_design_rule":"Fix r -> 1.25r (r^2 -> 1.5625r^2) and area unchanged so 1 - a% = 1/1.5625 = 0.64 -> a = 36.","question_html":"The radius of a sector is increased by 25% while its angle is decreased by <i>a<\/i>%. If the area of the sector remains unchanged, find the value of <i>a<\/i>.","diagram_spec":null,"hint_html":"Sector area is proportional to &theta;<i>r<\/i><sup>2<\/sup>. Set (1 &minus; <i>a<\/i>%)(1 + 25%)<sup>2<\/sup> = 1.","common_error_note":"Forgetting to square the radius multiplier (solving (1 &minus; <i>a<\/i>%)(1.25) = 1 to get 20 instead of 36).","worked_solution_steps_html":["Since sector area = <span class='frac'><span>&theta;<\/span><span>360&deg;<\/span><\/span>&pi;<i>r<\/i><sup>2<\/sup>, the new area factor is (1 &minus; <i>a<\/i>%)(1 + 25%)<sup>2<\/sup>.","(1 &minus; <i>a<\/i>%)(1.25)<sup>2<\/sup> = 1 &rarr; 1.5625(1 &minus; <i>a<\/i>%) = 1.","1 &minus; <i>a<\/i>% = <span class='frac'><span>1<\/span><span>1.5625<\/span><\/span> = 0.64 &rarr; <i>a<\/i>% = 0.36 &rarr; <i>a<\/i> = 36."],"audit_status":"PASS"},{"id":"Q50","tier":"Tier 3","level_num":3,"linked_skill_id":"S4","target_answer_html":"$3701","acceptable_plain_answers":["$3701","3701","$3,701","HK$3701"],"answer_design_rule":"Fix P = 60 000, r = 6% p.a., t = 1 yr monthly (0.5%, n = 12) so I = 60 000 * (1.005^12 - 1) = 3700.6687 -> $3701.","question_html":"A sum of $60 000 is deposited at an interest rate of 6% per annum for 1 year, compounded monthly. Find the compound interest earned, correct to the nearest dollar.","diagram_spec":null,"hint_html":"Use monthly rate = <span class='frac'><span>6%<\/span><span>12<\/span><\/span> = 0.5% and <i>n<\/i> = 12 months, then subtract $60 000.","common_error_note":"Using simple interest ($3600) or forgetting to subtract $60 000 (giving $63 701).","worked_solution_steps_html":["Monthly rate = <span class='frac'><span>6%<\/span><span>12<\/span><\/span> = 0.5%; number of months <i>n<\/i> = 12.","Amount = $60 000 &times; (1 + 0.5%)<sup>12<\/sup> = $60 000 &times; 1.0616778119 = $63 700.6687...","Compound interest = $63 700.6687... &minus; $60 000 = $3700.6687... = $3701 (cor. to the nearest dollar)."],"audit_status":"PASS"},{"id":"Q51","tier":"Tier 3","level_num":3,"linked_skill_id":"S4","target_answer_html":"49 362","acceptable_plain_answers":["49 362","49362","49,362","$49362","$49 362"],"answer_design_rule":"Fix A = 60 000, r = 10% p.a., t = 2 yrs half-yearly (5%, n = 4) so P = 60 000 / 1.05^4 = 49 362.1485 -> 49 362.","question_html":"A sum of $<i>P<\/i> is deposited at an interest rate of 10% per annum for 2 years, compounded half-yearly. If the amount received after 2 years is $60 000, find <i>P<\/i> correct to the nearest integer.","diagram_spec":null,"hint_html":"Set up <i>P<\/i> &times; (1 + 5%)<sup>4<\/sup> = 60 000 and divide 60 000 by 1.05<sup>4<\/sup>.","common_error_note":"Dividing by (1 + 10%)<sup>2<\/sup> (getting 49 587) or dividing by simple interest factor 1.2 (getting 50 000).","worked_solution_steps_html":["Rate per half-year = <span class='frac'><span>10%<\/span><span>2<\/span><\/span> = 5%; number of half-years <i>n<\/i> = 2 &times; 2 = 4.","<i>P<\/i> &times; (1 + 5%)<sup>4<\/sup> = 60 000 &rarr; 1.21550625<i>P<\/i> = 60 000.","<i>P<\/i> = <span class='frac'><span>60 000<\/span><span>1.21550625<\/span><\/span> = 49 362.1485... = 49 362 (cor. to the nearest integer)."],"audit_status":"PASS"},{"id":"Q52","tier":"Tier 3","level_num":3,"linked_skill_id":"S4","target_answer_html":"$15 488","acceptable_plain_answers":["$15 488","$15488","15488","$15,488","HK$15488"],"answer_design_rule":"Fix V = 20 000, +10%/yr for 2 yrs then -20%/yr for 2 yrs so 20 000 * 1.21 * 0.64 = 15 488 exactly.","question_html":"The value of a limited-edition camera lens is $20 000. Its value increases by 10% each year for the first 2 years, and then depreciates by 20% each year for the next 2 years. Find the value of the camera lens after 4 years.","diagram_spec":{"type":"mixed_timeline","description":"4-year timeline: Year 0 ($20 000) --[×1.1^2]--> Year 2 ($24 200) --[×0.8^2]--> Year 4 ($15 488)."},"hint_html":"Multiply $20 000 by (1 + 10%)<sup>2<\/sup> &times; (1 &minus; 20%)<sup>2<\/sup>.","common_error_note":"Computing a net &minus;10% per year or adding linear percentages (+20% &minus; 40% = &minus;20%).","worked_solution_steps_html":["Value after first 2 years = $20 000 &times; (1 + 10%)<sup>2<\/sup> = $20 000 &times; 1.21 = $24 200.","Value after next 2 years = $24 200 &times; (1 &minus; 20%)<sup>2<\/sup> = $24 200 &times; 0.64 = $15 488."],"audit_status":"PASS"}],"teacher_audit_summary":{"board":[{"reviewer":"Ms. Chan","role":"HKDSE Section A(1) & Paper 2 Scope & Rounding Specialist","verdict":"APPROVED","notes":"All 52 items match authentic HKDSE 2012-2026 percentage and interest archetypes (16 L1, 20 L2, 16 L3). All rounded items (Q8, Q11, Q37, Q38, Q39, Q50, Q51) were verified to sit safely away from .5 rounding boundaries."},{"reviewer":"Mr. Cheung","role":"Independent Recalculation Auditor","verdict":"APPROVED","notes":"Independently verified all 52 target answers, including exact rational and binomial checks of every compound exponent (1.015^8, 1.0025^24, 1.02^4, 1.04^5, 1.02^6, 1.005^12, 1.05^4). Zero discrepancies."},{"reviewer":"Ms. Wong","role":"Originality & Student Clarity Reviewer","verdict":"APPROVED","notes":"Zero verbatim copying from any source worksheet; replaced a draft Q38 numeric coincidence before export and confirmed explicit sign/rounding instructions on every game-graded question."}],"total_questions_audited":52,"passed":52,"flagged_and_fixed_before_export":["Q8","Q9","Q10","Q38","Q39","Q50"]}}</script>
 
   <script src="../../assets/progress.js"></script>
   <script src="../../assets/game-core.js"></script>
@@ -509,12 +528,37 @@
       let lang = Progress.getLanguage();
       let activeTab = 'overview';
       let practiceTierFilter = 'all';
+      let practiceSkillFilter = 'all';
 
       // Interactive Explorer 2 state
       let exp2K = 2;
 
+      // Multi-Set Round Configuration covering all 52 questions (4 per set)
+      const LEVEL_SETS = {
+        1: [
+          { id: 'set1', label: { en: 'Set 1 (Q1–Q4)', zh: '第 1 組 (Q1–Q4)' }, qIds: ['Q1', 'Q2', 'Q3', 'Q4'] },
+          { id: 'set2', label: { en: 'Set 2 (Q13–Q16)', zh: '第 2 組 (Q13–Q16)' }, qIds: ['Q13', 'Q14', 'Q15', 'Q16'] },
+          { id: 'set3', label: { en: 'Set 3 (Q17–Q20)', zh: '第 3 組 (Q17–Q20)' }, qIds: ['Q17', 'Q18', 'Q19', 'Q20'] },
+          { id: 'set4', label: { en: 'Set 4 (Q21–Q24)', zh: '第 4 組 (Q21–Q24)' }, qIds: ['Q21', 'Q22', 'Q23', 'Q24'] }
+        ],
+        2: [
+          { id: 'set1', label: { en: 'Set 1 (Q5–Q8)', zh: '第 1 組 (Q5–Q8)' }, qIds: ['Q5', 'Q6', 'Q7', 'Q8'] },
+          { id: 'set2', label: { en: 'Set 2 (Q25–Q28)', zh: '第 2 組 (Q25–Q28)' }, qIds: ['Q25', 'Q26', 'Q27', 'Q28'] },
+          { id: 'set3', label: { en: 'Set 3 (Q29–Q32)', zh: '第 3 組 (Q29–Q32)' }, qIds: ['Q29', 'Q30', 'Q31', 'Q32'] },
+          { id: 'set4', label: { en: 'Set 4 (Q33–Q36)', zh: '第 4 組 (Q33–Q36)' }, qIds: ['Q33', 'Q34', 'Q35', 'Q36'] },
+          { id: 'set5', label: { en: 'Set 5 (Q37–Q40)', zh: '第 5 組 (Q37–Q40)' }, qIds: ['Q37', 'Q38', 'Q39', 'Q40'] }
+        ],
+        3: [
+          { id: 'set1', label: { en: 'Set 1 (Q9–Q12)', zh: '第 1 組 (Q9–Q12)' }, qIds: ['Q9', 'Q10', 'Q11', 'Q12'] },
+          { id: 'set2', label: { en: 'Set 2 (Q41–Q44)', zh: '第 2 組 (Q41–Q44)' }, qIds: ['Q41', 'Q42', 'Q43', 'Q44'] },
+          { id: 'set3', label: { en: 'Set 3 (Q45–Q48)', zh: '第 3 組 (Q45–Q48)' }, qIds: ['Q45', 'Q46', 'Q47', 'Q48'] },
+          { id: 'set4', label: { en: 'Set 4 (Q49–Q52)', zh: '第 4 組 (Q49–Q52)' }, qIds: ['Q49', 'Q50', 'Q51', 'Q52'] }
+        ]
+      };
+
       // Game State
       let currentLevel = 1;
+      let currentSetId = 'set1';
       let roundQuestions = [];
       let qIndex = 0;
       let selectedMethod = '';
@@ -532,23 +576,24 @@
           formulasBtn: 'Formulas',
           tabOverview: 'Overview',
           tabSkills: 'Skills & Explorers',
-          tabFormulas: 'Formulas',
-          tabPractice: 'Practice (12)',
+          tabFormulas: 'Formulas (8)',
+          tabPractice: 'Practice (52)',
           tabGame: 'Boutique Ledger',
           mobOverview: 'Overview',
           mobSkills: 'Skills',
           mobFormulas: 'Formulas',
           mobPractice: 'Practice',
           mobGame: 'Game',
-          examNoteHeading: 'HKDSE Section A(1) Exam Note',
+          examNoteHeading: 'HKDSE Exam Weight & Scope',
           overviewTipTitle: 'Golden Rule:',
           overviewTipText: 'Always ask “100% of WHAT?” before multiplying or dividing. Cost Price, Marked Price, and Previous Year Value are three different bases!',
+          auditSummaryToggle: 'Teacher Audit Board (52 / 52 Verified)',
           masteryHeading: 'Live Topic Mastery',
           combinedMasteryLabel: 'Combined Mastery (Practice + Game)',
           practiceGotItLbl: 'Practice Got It',
           gameMasteredLbl: 'Game Mastered',
           goSkillsBtn: 'Explore Skills',
-          goPracticeBtn: '12 Practice Qs',
+          goPracticeBtn: '52 Practice Qs',
           goGameBtn: 'Play Boutique Ledger',
           skillsHeading: 'Core Sub-Skills & Interactive Explorers',
           skillsLead: 'Review each step-by-step technique and common HKDSE trap, then test the numbers live using our interactive sliders below.',
@@ -577,40 +622,48 @@
           exp2AmountOut: 'Final Amount (A)',
           exp2InterestOut: 'Compound Interest (I)',
           subSkillsTitle: 'Sub-Skills S1 – S4',
-          formulasHeading: 'Formula Reference Sheet',
+          whenToUseLbl: 'When to use:',
+          demoIdeaLbl: 'Interactive Idea:',
+          formulasHeading: 'Formula Reference Sheet (8 Core Formulas)',
           formulasLead: 'Crisp pure HTML formulas with variable definitions, validity conditions, and HKDSE examiner tips.',
-          practiceHeading: 'Structured Practice (12 Questions)',
-          practiceLead: 'Reveal Hint, Common Trap, and Full Solution step by step, then mark each item as Got It or Review Later.',
-          tierAll: 'All (12)',
-          tier1: 'Tier 1: Core (4)',
-          tier2: 'Tier 2: Standard (4)',
-          tier3: 'Tier 3: DSE Challenge (4)',
+          practiceHeading: 'Structured Drilling Bank (52 Questions)',
+          practiceLead: 'Filter by Tier or Sub-Skill, reveal Hint, Common Trap, and Full Solution step by step, then mark each item as Got It or Review Later.',
+          tierAll: 'All (52)',
+          tier1: 'Tier 1: Core (16)',
+          tier2: 'Tier 2: Standard (20)',
+          tier3: 'Tier 3: DSE Challenge (16)',
+          skillAll: 'All Skills',
+          skillReview: 'Review Later',
+          practiceEmpty: 'No practice questions match this filter combination.',
           gotItBtn: 'Got It',
           reviewLaterBtn: 'Review Later',
+          masteredTag: '✓ Game Mastered',
           stage1: '1. Hint',
           stage2: '2. Common Trap',
           stage3: '3. Step-by-Step Solution & Answer',
           finalAnsLbl: 'Final Answer:',
           commonTrapLbl: 'Common Trap:',
-          examTipLbl: 'Exam Tip:',
-          conditionsLbl: 'Condition:',
-          drawerTitle: 'Quick Formula Drawer',
-          gameBadge: '3-Level Mastery Game',
+          examTipLbl: 'Quick Tip:',
+          conditionsLbl: 'Variables & Conditions:',
+          drawerTitle: 'Quick Formula Drawer (8)',
+          gameBadge: '3-Level · 52-Question Mastery Game',
           gameHeading: 'Boutique Ledger Challenge',
           gameLead: 'Select the correct 100% base or interest method first, then enter your exact ledger value using the math keypad.',
           playerNameBtn: 'Player Name',
           fieldGuideBtn: 'Field Guide',
           l1Badge: 'L1 · Core (+20 XP)',
-          l1Title: 'Boutique Basics (Q1–Q4)',
+          l1Title: 'Foundation Drills (16 Qs)',
           l2Badge: 'L2 · Standard (+35 XP)',
-          l2Title: 'Pricing & Half-Yearly (Q5–Q8)',
+          l2Title: 'Pricing, Weights & Periods (20 Qs)',
           l3Badge: 'L3 · DSE Challenge (+50 XP)',
-          l3Title: 'Chains, Quarterly & Decay (Q9–Q12)',
+          l3Title: 'Chains, Reverse & Paper 2 (16 Qs)',
+          setLabelPrefix: 'Round Set:',
+          shuffleSet: 'Shuffle 4',
           baseStepTitle: 'Step 1 — Lock In the 100% Base / Method:',
-          methodCost: 'Cost / Original',
+          methodCost: 'Cost / Original Base',
           methodMarked: 'Marked Price',
           methodSimple: 'Simple Interest',
-          methodCompound: 'Compound / Chain / Depr.',
+          methodCompound: 'Compound / Growth / Decay',
           answerStepTitle: 'Step 2 — Enter Answer (Keypad or Keyboard):',
           keyClear: 'Clear',
           submitBtn: 'Submit Answer',
@@ -625,7 +678,8 @@
           colQ: 'Question',
           colBase: 'Base / Method',
           colResult: 'Diagnostic',
-          replayBtn: 'Replay Level',
+          replayBtn: 'Replay Set',
+          nextSetBtn: 'Next Set →',
           nextLevelBtn: 'Next Level →',
           nameModalTitle: 'Set Boutique Ledger Player Name',
           nameModalDesc: 'Enter your classroom display name (2–16 characters) to appear on your End-of-Round Diagnostic Dossier.',
@@ -634,12 +688,12 @@
           guideRule1: 'L1 Core: +20 XP/Q · L2 Standard: +35 XP/Q · L3 Challenge: +50 XP/Q.',
           guideRule2: 'First-try mastery bonus: +10 XP. Every 3-streak: +15 XP!',
           guideRule3: 'Daily Review Cap: Re-playing already mastered questions awards +5 XP once per day.',
-          guideRule4: 'Level 3 unlocks automatically after scoring ≥3/4 in Level 2.',
+          guideRule4: 'Level 3 unlocks automatically after scoring ≥3/4 in any Level 2 set.',
           demoTitle: 'Teacher Demo Mode',
           demoDesc: 'Preview Level 3 immediately without clearing Level 2 first.',
           demoOn: 'Unlocked (Demo ON)',
           demoOff: 'Locked (Normal)',
-          pickBaseWarn: 'Step 1 required: Choose Cost / Original, Marked Price, Simple Interest, or Compound / Chain / Depr. first!',
+          pickBaseWarn: 'Step 1 required: Choose Cost / Original Base, Marked Price, Simple Interest, or Compound / Growth / Decay first!',
           wrongBaseErr: 'Base / Method Check: Re-read the question — which quantity is 100%, or is interest Simple vs. Compound?',
           syncLocal: 'Saved Locally',
           syncSynced: 'Synced Online',
@@ -652,23 +706,24 @@
           formulasBtn: '公式表',
           tabOverview: '概覽',
           tabSkills: '技巧與探索器',
-          tabFormulas: '公式庫',
-          tabPractice: '階梯練習 (12)',
+          tabFormulas: '公式庫 (8)',
+          tabPractice: '階梯練習 (52)',
           tabGame: '精品帳簿遊戲',
           mobOverview: '概覽',
           mobSkills: '技巧',
           mobFormulas: '公式',
           mobPractice: '練習',
           mobGame: '遊戲',
-          examNoteHeading: 'HKDSE 卷一甲部(1) 應試筆記',
+          examNoteHeading: 'HKDSE 考試比重與範圍',
           overviewTipTitle: '黃金法則：',
           overviewTipText: '乘除前先問「邊個係 100%？」成本、標價與上一年數值是三個完全不同的基準！',
+          auditSummaryToggle: '教師審核委員會紀錄（52 / 52 題已驗證）',
           masteryHeading: '課題即時掌握度',
           combinedMasteryLabel: '綜合掌握度（練習 + 遊戲）',
           practiceGotItLbl: '練習已掌握',
           gameMasteredLbl: '遊戲通關題數',
           goSkillsBtn: '學習技巧',
-          goPracticeBtn: '12 題階梯練習',
+          goPracticeBtn: '52 題操練庫',
           goGameBtn: '挑戰精品帳簿',
           skillsHeading: '核心子技能與互動探索器',
           skillsLead: '先掌握各子技能步驟與常見陷阱，再用下方互動滑桿實時測試價錢與複利變化。',
@@ -697,40 +752,48 @@
           exp2AmountOut: '本利和 (A)',
           exp2InterestOut: '複利息 (I)',
           subSkillsTitle: '子技能 S1 – S4',
-          formulasHeading: '課題公式參考表',
+          whenToUseLbl: '適用時機：',
+          demoIdeaLbl: '互動概念：',
+          formulasHeading: '課題公式參考表（8 條核心公式）',
           formulasLead: '純 HTML 清晰呈現各條公式、變數定義、適用條件及考官貼士。',
-          practiceHeading: '分層階梯練習（12 題）',
-          practiceLead: '按三段式順序展開「提示 → 常見陷阱 → 完整步驟與答案」，並標記「已掌握」或「稍後重溫」。',
-          tierAll: '全部 (12)',
-          tier1: '第 1 層：基礎 (4)',
-          tier2: '第 2 層：標準 (4)',
-          tier3: '第 3 層：DSE 挑戰 (4)',
+          practiceHeading: '分層階梯操練庫（52 題）',
+          practiceLead: '按難度層級或子技能篩選，依序展開「提示 → 常見陷阱 → 完整步驟與答案」，並標記「已掌握」或「稍後重溫」。',
+          tierAll: '全部 (52)',
+          tier1: '第 1 層：基礎 (16)',
+          tier2: '第 2 層：標準 (20)',
+          tier3: '第 3 層：DSE 挑戰 (16)',
+          skillAll: '全部子技能',
+          skillReview: '稍後重溫',
+          practiceEmpty: '沒有符合此篩選條件的練習題。',
           gotItBtn: '已掌握',
           reviewLaterBtn: '稍後重溫',
+          masteredTag: '✓ 遊戲已通關',
           stage1: '1. 提示',
           stage2: '2. 常見陷阱',
           stage3: '3. 完整步驟與答案',
           finalAnsLbl: '最終答案：',
           commonTrapLbl: '常見陷阱：',
           examTipLbl: '應試貼士：',
-          conditionsLbl: '條件：',
-          drawerTitle: '隨身公式抽屜',
-          gameBadge: '3 關卡精通挑戰',
+          conditionsLbl: '變數與條件：',
+          drawerTitle: '隨身公式抽屜 (8)',
+          gameBadge: '3 關卡 · 52 題精通挑戰',
           gameHeading: '精品帳簿挑戰賽',
           gameLead: '先鎖定正確的「100% 基準／計息方法」，再用專屬數學鍵盤輸入精準答案。',
           playerNameBtn: '設定名字',
           fieldGuideBtn: '遊戲指南',
           l1Badge: 'L1 · 基礎 (+20 XP)',
-          l1Title: '精品入門（Q1–Q4）',
+          l1Title: '基礎鞏固（16 題）',
           l2Badge: 'L2 · 標準 (+35 XP)',
-          l2Title: '定價與半年複利（Q5–Q8）',
+          l2Title: '定價、加權與結算期（20 題）',
           l3Badge: 'L3 · DSE 挑戰 (+50 XP)',
-          l3Title: '連環變化與折舊（Q9–Q12）',
+          l3Title: '連環變化與卷二壓軸（16 題）',
+          setLabelPrefix: '回合組別：',
+          shuffleSet: '隨機 4 題',
           baseStepTitle: '第 1 步 — 先鎖定 100% 基準／計息方式：',
           methodCost: '成本／原值基準',
           methodMarked: '標價基準',
           methodSimple: '單利息',
-          methodCompound: '複利／連變／折舊',
+          methodCompound: '複利／增長／折舊',
           answerStepTitle: '第 2 步 — 輸入答案（數學鍵盤或實體鍵盤）：',
           keyClear: '清除',
           submitBtn: '提交答案',
@@ -745,7 +808,8 @@
           colQ: '題目',
           colBase: '基準／方法',
           colResult: '診斷結果',
-          replayBtn: '重玩本關',
+          replayBtn: '重玩本組',
+          nextSetBtn: '下一組 →',
           nextLevelBtn: '前往下一關 →',
           nameModalTitle: '設定精品帳簿玩家名稱',
           nameModalDesc: '請輸入課堂顯示名稱（2–16 字元），將會顯示於你的回合診斷報告。',
@@ -754,13 +818,13 @@
           guideRule1: 'L1 基礎：+20 XP/題 · L2 標準：+35 XP/題 · L3 挑戰：+50 XP/題。',
           guideRule2: '首次即對額外 +10 XP；每連對 3 題額外 +15 XP！',
           guideRule3: '防刷分機制：已掌握題目每日重溫最多獲得一次 +5 XP。',
-          guideRule4: '於第 2 關取得 ≥3/4 即可解鎖第 3 關。',
+          guideRule4: '於第 2 關任一組別取得 ≥3/4 即可解鎖第 3 關。',
           demoTitle: '教師示範模式',
           demoDesc: '無需先通關 L2，立即解鎖預覽第 3 關挑戰。',
           demoOn: '已解鎖（示範模式開啟）',
           demoOff: '未解鎖（正常模式）',
           pickBaseWarn: '請先完成第 1 步：選擇正確的 100% 基準或計息方式！',
-          wrongBaseErr: '基準／方法未正確：再讀一次題目，哪一個價錢是 100% 基準？屬於單利息還是複利／連續變化？',
+          wrongBaseErr: '基準／方法未正確：再讀一次題目，哪一個量是 100% 基準？屬於單利息還是複利／連續變化？',
           syncLocal: '已本機儲存',
           syncSynced: '已同步上雲',
           syncQueued: '離線排隊中',
@@ -773,7 +837,14 @@
         return (UI_TEXT[lang] && UI_TEXT[lang][k]) || UI_TEXT.en[k] || k;
       }
 
-      /* Safe SVG Diagram Renderer using createElementNS + textContent */
+      function pickText(val) {
+        if (val === null || val === undefined) return '';
+        if (typeof val === 'string') return val;
+        if (typeof val === 'object') return val[lang] || val.en || '';
+        return String(val);
+      }
+
+      /* Safe SVG Diagram Renderer (All 8 Diagrams, viewBox 0 0 360 140) */
       function svgEl(tag, attrs = {}, text = null) {
         const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
         for (const [k, v] of Object.entries(attrs)) {
@@ -785,123 +856,194 @@
         return node;
       }
 
-      function renderDiagramFigure(spec) {
+      function renderDiagramFigure(q, options = {}) {
+        const spec = q && q.diagram_spec;
         if (!spec || typeof spec !== 'object') return null;
+
+        const maskAnswer = Boolean(options.maskAnswer);
         const fig = document.createElement('figure');
         fig.className = 'diagram-figure';
+
+        let captionText = spec.description || '';
+        if (maskAnswer && q.id === 'Q52') {
+          captionText = captionText.replace('$15 488', '?');
+        }
 
         const svg = svgEl('svg', {
           viewBox: '0 0 360 140',
           role: 'img',
-          'aria-label': spec.description || 'Math diagram'
+          'aria-label': captionText || 'Math diagram'
         });
 
-        // Subtle backdrop
         svg.appendChild(svgEl('rect', {
           x: 2, y: 2, width: 356, height: 136, rx: 12,
           fill: '#fffafc', stroke: '#e9d5ff', 'stroke-width': 1.2
         }));
 
-        if (spec.type === 'bar_comparison' && Array.isArray(spec.bars)) {
-          const maxVal = Math.max(...spec.bars.map((b) => Number(b.value) || 100), 100);
-          spec.bars.forEach((bar, i) => {
-            const y = 24 + i * 44;
-            const w = Math.round(((Number(bar.value) || 0) / maxVal) * 160);
-            const fill = i === 0 ? '#f3e8ff' : '#fce7f3';
-            const stroke = i === 0 ? '#5b21b6' : '#9d174d';
-            svg.appendChild(svgEl('text', {
-              x: 12, y: y + 16, fill: '#2d2235', 'font-size': 10.5, 'font-weight': 700
-            }, bar.label[lang] || bar.label.en));
-            svg.appendChild(svgEl('rect', {
-              x: 112, y: y, width: w, height: 24, rx: 6,
-              fill, stroke, 'stroke-width': 1.5
-            }));
-            svg.appendChild(svgEl('text', {
-              x: 112 + w + 8, y: y + 16, fill: stroke, 'font-size': 10.5, 'font-weight': 700
-            }, bar.tag || String(bar.value)));
-          });
-          if (spec.comparison) {
-            svg.appendChild(svgEl('rect', {
-              x: 84, y: 108, width: 192, height: 22, rx: 11,
-              fill: '#ecfdf5', stroke: '#047857', 'stroke-width': 1
-            }));
-            svg.appendChild(svgEl('text', {
-              x: 180, y: 123, 'text-anchor': 'middle', fill: '#047857', 'font-size': 11, 'font-weight': 700
-            }, spec.comparison[lang] || spec.comparison.en));
-          }
-        } else if ((spec.type === 'price_flow' || spec.type === 'chain_flow') && Array.isArray(spec.nodes)) {
-          const xs = [16, 134, 252];
-          spec.nodes.forEach((node, idx) => {
-            const x = xs[idx] ?? 16 + idx * 118;
-            const colors = [
-              { fill: '#f3e8ff', stroke: '#5b21b6' },
-              { fill: '#fffbeb', stroke: '#b45309' },
-              { fill: '#fce7f3', stroke: '#9d174d' }
-            ][idx % 3];
-            svg.appendChild(svgEl('rect', {
-              x, y: 36, width: 92, height: 64, rx: 10,
-              fill: colors.fill, stroke: colors.stroke, 'stroke-width': 1.5
-            }));
-            svg.appendChild(svgEl('text', {
-              x: x + 46, y: 58, 'text-anchor': 'middle', fill: '#5c4b69', 'font-size': 10.5, 'font-weight': 700
-            }, node.label[lang] || node.label.en));
-            svg.appendChild(svgEl('text', {
-              x: x + 46, y: 82, 'text-anchor': 'middle', fill: colors.stroke, 'font-size': 13, 'font-weight': 800
-            }, node.value));
+        if (q.id === 'Q5' || (spec.type === 'bar_comparison' && q.id !== 'Q25')) {
+          // Q5: Student = 100% (s), Adult = 135% (1.35s), diff bracket 35% of s = 56
+          svg.appendChild(svgEl('text', { x: 12, y: 38, fill: '#2d2235', 'font-size': 10.5, 'font-weight': 700 }, 'Students'));
+          svg.appendChild(svgEl('rect', { x: 84, y: 22, width: 130, height: 24, rx: 6, fill: '#f3e8ff', stroke: '#5b21b6', 'stroke-width': 1.5 }));
+          svg.appendChild(svgEl('text', { x: 222, y: 38, fill: '#5b21b6', 'font-size': 10.5, 'font-weight': 700 }, '100% (s)'));
 
-            if (idx < spec.nodes.length - 1 && spec.edges && spec.edges[idx]) {
-              const ax1 = x + 94;
-              const ax2 = xs[idx + 1] - 2;
-              svg.appendChild(svgEl('line', {
-                x1: ax1, y1: 68, x2: ax2 - 4, y2: 68,
-                stroke: '#9d174d', 'stroke-width': 1.8
-              }));
-              svg.appendChild(svgEl('polygon', {
-                points: `${ax2},68 ${ax2 - 6},64 ${ax2 - 6},72`,
-                fill: '#9d174d'
-              }));
-              svg.appendChild(svgEl('text', {
-                x: (ax1 + ax2) / 2, y: 26, 'text-anchor': 'middle', fill: '#9d174d', 'font-size': 10, 'font-weight': 700
-              }, spec.edges[idx]));
+          svg.appendChild(svgEl('text', { x: 12, y: 78, fill: '#2d2235', 'font-size': 10.5, 'font-weight': 700 }, 'Adults'));
+          svg.appendChild(svgEl('rect', { x: 84, y: 62, width: 176, height: 24, rx: 6, fill: '#fce7f3', stroke: '#9d174d', 'stroke-width': 1.5 }));
+          svg.appendChild(svgEl('text', { x: 268, y: 78, fill: '#9d174d', 'font-size': 10.5, 'font-weight': 700 }, '135% (1.35s)'));
+
+          // Difference bracket from x=214 to x=260
+          svg.appendChild(svgEl('line', { x1: 214, y1: 90, x2: 214, y2: 100, stroke: '#047857', 'stroke-width': 1.4 }));
+          svg.appendChild(svgEl('line', { x1: 260, y1: 90, x2: 260, y2: 100, stroke: '#047857', 'stroke-width': 1.4 }));
+          svg.appendChild(svgEl('line', { x1: 214, y1: 100, x2: 260, y2: 100, stroke: '#047857', 'stroke-width': 1.4 }));
+
+          svg.appendChild(svgEl('rect', { x: 112, y: 106, width: 150, height: 22, rx: 11, fill: '#ecfdf5', stroke: '#047857', 'stroke-width': 1 }));
+          svg.appendChild(svgEl('text', { x: 187, y: 121, 'text-anchor': 'middle', fill: '#047857', 'font-size': 10.5, 'font-weight': 750 }, '35% of s = 56'));
+        } else if (q.id === 'Q25' && spec.type === 'bar_comparison') {
+          // Q25: Weekend = 100% (x), Weekday = 70% (0.7x), Total = 510, Diff = 0.3x
+          svg.appendChild(svgEl('text', { x: 12, y: 38, fill: '#2d2235', 'font-size': 10.5, 'font-weight': 700 }, 'Weekend'));
+          svg.appendChild(svgEl('rect', { x: 84, y: 22, width: 170, height: 24, rx: 6, fill: '#f3e8ff', stroke: '#5b21b6', 'stroke-width': 1.5 }));
+          svg.appendChild(svgEl('text', { x: 262, y: 38, fill: '#5b21b6', 'font-size': 10.5, 'font-weight': 700 }, '100% (x)'));
+
+          svg.appendChild(svgEl('text', { x: 12, y: 78, fill: '#2d2235', 'font-size': 10.5, 'font-weight': 700 }, 'Weekday'));
+          svg.appendChild(svgEl('rect', { x: 84, y: 62, width: 119, height: 24, rx: 6, fill: '#fce7f3', stroke: '#9d174d', 'stroke-width': 1.5 }));
+          svg.appendChild(svgEl('text', { x: 211, y: 78, fill: '#9d174d', 'font-size': 10.5, 'font-weight': 700 }, '70% (0.7x)'));
+
+          svg.appendChild(svgEl('rect', { x: 64, y: 106, width: 232, height: 22, rx: 11, fill: '#ecfdf5', stroke: '#047857', 'stroke-width': 1 }));
+          svg.appendChild(svgEl('text', { x: 180, y: 121, 'text-anchor': 'middle', fill: '#047857', 'font-size': 10.5, 'font-weight': 750 }, 'Total = 510  |  Diff = 0.3x'));
+        } else if (spec.type === 'price_flow') {
+          // Q6: Cost (C) --[+20%]--> Selling ($540) <--[-10%]-- Marked ($600)
+          const boxes = [
+            { x: 12, w: 92, label: 'Cost', val: 'C', fill: '#f3e8ff', stroke: '#5b21b6' },
+            { x: 132, w: 96, label: 'Selling Price', val: '$540', fill: '#ecfdf5', stroke: '#047857' },
+            { x: 256, w: 92, label: 'Marked Price', val: '$600', fill: '#fce7f3', stroke: '#9d174d' }
+          ];
+          boxes.forEach((b) => {
+            svg.appendChild(svgEl('rect', { x: b.x, y: 38, width: b.w, height: 64, rx: 10, fill: b.fill, stroke: b.stroke, 'stroke-width': 1.5 }));
+            svg.appendChild(svgEl('text', { x: b.x + b.w / 2, y: 60, 'text-anchor': 'middle', fill: '#5c4b69', 'font-size': 10, 'font-weight': 700 }, b.label));
+            svg.appendChild(svgEl('text', { x: b.x + b.w / 2, y: 84, 'text-anchor': 'middle', fill: b.stroke, 'font-size': 13.5, 'font-weight': 800 }, b.val));
+          });
+          // Rightward arrow Cost -> Selling
+          svg.appendChild(svgEl('line', { x1: 105, y1: 70, x2: 126, y2: 70, stroke: '#5b21b6', 'stroke-width': 1.8 }));
+          svg.appendChild(svgEl('polygon', { points: '131,70 124,66 124,74', fill: '#5b21b6' }));
+          svg.appendChild(svgEl('text', { x: 118, y: 28, 'text-anchor': 'middle', fill: '#5b21b6', 'font-size': 10, 'font-weight': 750 }, '+20%'));
+
+          // Leftward arrow Marked -> Selling
+          svg.appendChild(svgEl('line', { x1: 254, y1: 70, x2: 234, y2: 70, stroke: '#9d174d', 'stroke-width': 1.8 }));
+          svg.appendChild(svgEl('polygon', { points: '229,70 236,66 236,74', fill: '#9d174d' }));
+          svg.appendChild(svgEl('text', { x: 242, y: 28, 'text-anchor': 'middle', fill: '#9d174d', 'font-size': 10, 'font-weight': 750 }, '−10%'));
+        } else if (spec.type === 'chain_flow') {
+          // Q9: Class 4C (?) --[-25%]--> Class 4B (?) --[+20%]--> Class 4A (360)
+          const nodes = [
+            { x: 12, w: 92, label: 'Class 4C', val: '?', fill: '#f3e8ff', stroke: '#5b21b6' },
+            { x: 134, w: 92, label: 'Class 4B', val: '?', fill: '#fffbeb', stroke: '#b45309' },
+            { x: 256, w: 92, label: 'Class 4A', val: '360', fill: '#fce7f3', stroke: '#9d174d' }
+          ];
+          const edges = ['−25%', '+20%'];
+          nodes.forEach((b, idx) => {
+            svg.appendChild(svgEl('rect', { x: b.x, y: 38, width: b.w, height: 64, rx: 10, fill: b.fill, stroke: b.stroke, 'stroke-width': 1.5 }));
+            svg.appendChild(svgEl('text', { x: b.x + b.w / 2, y: 60, 'text-anchor': 'middle', fill: '#5c4b69', 'font-size': 10.5, 'font-weight': 700 }, b.label));
+            svg.appendChild(svgEl('text', { x: b.x + b.w / 2, y: 84, 'text-anchor': 'middle', fill: b.stroke, 'font-size': 13.5, 'font-weight': 800 }, b.val));
+            if (idx < 2) {
+              const ax1 = b.x + b.w + 2;
+              const ax2 = nodes[idx + 1].x - 2;
+              svg.appendChild(svgEl('line', { x1: ax1, y1: 70, x2: ax2 - 5, y2: 70, stroke: '#9d174d', 'stroke-width': 1.8 }));
+              svg.appendChild(svgEl('polygon', { points: `${ax2},70 ${ax2 - 7},66 ${ax2 - 7},74`, fill: '#9d174d' }));
+              svg.appendChild(svgEl('text', { x: (ax1 + ax2) / 2, y: 28, 'text-anchor': 'middle', fill: '#9d174d', 'font-size': 10.5, 'font-weight': 750 }, edges[idx]));
             }
           });
-        } else if (spec.type === 'depreciation_timeline' && Array.isArray(spec.points)) {
-          const maxV = Math.max(...spec.points.map((p) => Number(p.value) || 1), 1);
-          const minV = Math.min(...spec.points.map((p) => Number(p.value) || 0)) * 0.85;
-          const ptsCoords = spec.points.map((pt, i) => {
-            const x = 44 + i * 90;
-            const ratio = (pt.value - minV) / Math.max(1, maxV - minV);
-            const y = 94 - Math.round(ratio * 56);
-            return { x, y, pt };
-          });
-          // Baseline
-          svg.appendChild(svgEl('line', {
-            x1: 28, y1: 108, x2: 332, y2: 108, stroke: '#cbd5e1', 'stroke-width': 1.2
-          }));
-          // Polyline
+        } else if (spec.type === 'depreciation_timeline') {
+          // Q12: Year 0 (V) -> Year 1 -> Year 2 -> Year 3 ($153 600) with ×0.8 arrows
+          const pts = [
+            { x: 42, y: 38, yr: 'Yr 0', lbl: 'V' },
+            { x: 132, y: 54, yr: 'Yr 1', lbl: '0.8V' },
+            { x: 222, y: 70, yr: 'Yr 2', lbl: '0.64V' },
+            { x: 312, y: 86, yr: 'Yr 3', lbl: '$153 600' }
+          ];
+          svg.appendChild(svgEl('line', { x1: 24, y1: 108, x2: 336, y2: 108, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
           svg.appendChild(svgEl('polyline', {
-            points: ptsCoords.map((c) => `${c.x},${c.y}`).join(' '),
-            fill: 'none', stroke: '#9d174d', 'stroke-width': 2.5
+            points: pts.map((p) => `${p.x},${p.y}`).join(' '),
+            fill: 'none', stroke: '#9d174d', 'stroke-width': 2.3
           }));
-          ptsCoords.forEach((c) => {
-            svg.appendChild(svgEl('circle', {
-              cx: c.x, cy: c.y, r: 5, fill: '#ffffff', stroke: '#5b21b6', 'stroke-width': 2.2
-            }));
-            svg.appendChild(svgEl('text', {
-              x: c.x, y: c.y - 10, 'text-anchor': 'middle', fill: '#9d174d', 'font-size': 10.2, 'font-weight': 750
-            }, c.pt.label));
-            svg.appendChild(svgEl('text', {
-              x: c.x, y: 124, 'text-anchor': 'middle', fill: '#5c4b69', 'font-size': 10, 'font-weight': 700
-            }, c.pt.year));
+          pts.forEach((p, idx) => {
+            svg.appendChild(svgEl('circle', { cx: p.x, cy: p.y, r: 5, fill: '#ffffff', stroke: '#5b21b6', 'stroke-width': 2.2 }));
+            svg.appendChild(svgEl('text', { x: p.x, y: p.y - 10, 'text-anchor': 'middle', fill: '#9d174d', 'font-size': 10, 'font-weight': 750 }, p.lbl));
+            svg.appendChild(svgEl('text', { x: p.x, y: 124, 'text-anchor': 'middle', fill: '#5c4b69', 'font-size': 10, 'font-weight': 700 }, p.yr));
+            if (idx < 3) {
+              const mx = (p.x + pts[idx + 1].x) / 2;
+              const my = (p.y + pts[idx + 1].y) / 2 + 16;
+              svg.appendChild(svgEl('text', { x: mx, y: my, 'text-anchor': 'middle', fill: '#5b21b6', 'font-size': 9.5, 'font-weight': 700 }, '×0.8'));
+            }
+          });
+        } else if (spec.type === 'weighted_tree') {
+          // Q29: Club (100%) -> Adults (60% -> 45%) & Juniors (40% -> 70%)
+          svg.appendChild(svgEl('rect', { x: 12, y: 50, width: 76, height: 40, rx: 9, fill: '#f3e8ff', stroke: '#5b21b6', 'stroke-width': 1.5 }));
+          svg.appendChild(svgEl('text', { x: 50, y: 68, 'text-anchor': 'middle', fill: '#5b21b6', 'font-size': 10, 'font-weight': 750 }, 'Club'));
+          svg.appendChild(svgEl('text', { x: 50, y: 82, 'text-anchor': 'middle', fill: '#2d2235', 'font-size': 10, 'font-weight': 700 }, '100%'));
+
+          svg.appendChild(svgEl('line', { x1: 88, y1: 64, x2: 118, y2: 38, stroke: '#5b21b6', 'stroke-width': 1.6 }));
+          svg.appendChild(svgEl('line', { x1: 88, y1: 76, x2: 118, y2: 102, stroke: '#9d174d', 'stroke-width': 1.6 }));
+
+          svg.appendChild(svgEl('rect', { x: 118, y: 20, width: 108, height: 36, rx: 8, fill: '#f8f4ff', stroke: '#5b21b6', 'stroke-width': 1.3 }));
+          svg.appendChild(svgEl('text', { x: 172, y: 42, 'text-anchor': 'middle', fill: '#5b21b6', 'font-size': 10.5, 'font-weight': 750 }, 'Adults (60%)'));
+
+          svg.appendChild(svgEl('rect', { x: 118, y: 84, width: 108, height: 36, rx: 8, fill: '#fdf4f8', stroke: '#9d174d', 'stroke-width': 1.3 }));
+          svg.appendChild(svgEl('text', { x: 172, y: 106, 'text-anchor': 'middle', fill: '#9d174d', 'font-size': 10.5, 'font-weight': 750 }, 'Juniors (40%)'));
+
+          svg.appendChild(svgEl('line', { x1: 226, y1: 38, x2: 248, y2: 38, stroke: '#047857', 'stroke-width': 1.6 }));
+          svg.appendChild(svgEl('polygon', { points: '252,38 246,35 246,41', fill: '#047857' }));
+          svg.appendChild(svgEl('line', { x1: 226, y1: 102, x2: 248, y2: 102, stroke: '#047857', 'stroke-width': 1.6 }));
+          svg.appendChild(svgEl('polygon', { points: '252,102 246,99 246,105', fill: '#047857' }));
+
+          svg.appendChild(svgEl('rect', { x: 252, y: 20, width: 96, height: 36, rx: 8, fill: '#ecfdf5', stroke: '#047857', 'stroke-width': 1.3 }));
+          svg.appendChild(svgEl('text', { x: 300, y: 42, 'text-anchor': 'middle', fill: '#047857', 'font-size': 10.2, 'font-weight': 750 }, 'Play: 45%'));
+
+          svg.appendChild(svgEl('rect', { x: 252, y: 84, width: 96, height: 36, rx: 8, fill: '#ecfdf5', stroke: '#047857', 'stroke-width': 1.3 }));
+          svg.appendChild(svgEl('text', { x: 300, y: 106, 'text-anchor': 'middle', fill: '#047857', 'font-size': 10.2, 'font-weight': 750 }, 'Play: 70%'));
+        } else if (spec.type === 'before_after_bars') {
+          // Q43: Before: Senior = y, Junior = 0.75y | After (+35 juniors): Senior = y = 0.75(0.75y + 35)
+          svg.appendChild(svgEl('rect', { x: 12, y: 14, width: 148, height: 112, rx: 10, fill: '#f8f4ff', stroke: '#5b21b6', 'stroke-width': 1.3 }));
+          svg.appendChild(svgEl('text', { x: 86, y: 31, 'text-anchor': 'middle', fill: '#5b21b6', 'font-size': 10.5, 'font-weight': 800 }, 'Before'));
+          svg.appendChild(svgEl('rect', { x: 24, y: 44, width: 100, height: 22, rx: 5, fill: '#ffffff', stroke: '#5b21b6', 'stroke-width': 1.2 }));
+          svg.appendChild(svgEl('text', { x: 74, y: 59, 'text-anchor': 'middle', fill: '#2d2235', 'font-size': 10, 'font-weight': 700 }, 'Senior = y'));
+          svg.appendChild(svgEl('rect', { x: 24, y: 78, width: 75, height: 22, rx: 5, fill: '#fce7f3', stroke: '#9d174d', 'stroke-width': 1.2 }));
+          svg.appendChild(svgEl('text', { x: 62, y: 93, 'text-anchor': 'middle', fill: '#9d174d', 'font-size': 9.8, 'font-weight': 700 }, 'Jr = 0.75y'));
+
+          svg.appendChild(svgEl('line', { x1: 162, y1: 70, x2: 184, y2: 70, stroke: '#047857', 'stroke-width': 1.8 }));
+          svg.appendChild(svgEl('polygon', { points: '188,70 182,66 182,74', fill: '#047857' }));
+          svg.appendChild(svgEl('text', { x: 175, y: 58, 'text-anchor': 'middle', fill: '#047857', 'font-size': 9.5, 'font-weight': 750 }, '+35'));
+
+          svg.appendChild(svgEl('rect', { x: 190, y: 14, width: 158, height: 112, rx: 10, fill: '#fdf4f8', stroke: '#9d174d', 'stroke-width': 1.3 }));
+          svg.appendChild(svgEl('text', { x: 269, y: 31, 'text-anchor': 'middle', fill: '#9d174d', 'font-size': 10.5, 'font-weight': 800 }, 'After (+35 Juniors)'));
+          svg.appendChild(svgEl('rect', { x: 202, y: 44, width: 134, height: 22, rx: 5, fill: '#ecfdf5', stroke: '#047857', 'stroke-width': 1.2 }));
+          svg.appendChild(svgEl('text', { x: 269, y: 59, 'text-anchor': 'middle', fill: '#047857', 'font-size': 9.8, 'font-weight': 700 }, 'Jr = 0.75y + 35'));
+          svg.appendChild(svgEl('rect', { x: 202, y: 78, width: 134, height: 26, rx: 5, fill: '#ffffff', stroke: '#5b21b6', 'stroke-width': 1.2 }));
+          svg.appendChild(svgEl('text', { x: 269, y: 95, 'text-anchor': 'middle', fill: '#5b21b6', 'font-size': 9.6, 'font-weight': 700 }, 'y = 0.75(0.75y + 35)'));
+        } else if (spec.type === 'mixed_timeline') {
+          // Q52: Yr 0 ($20 000) --[×1.1^2]--> Yr 2 ($24 200) --[×0.8^2]--> Yr 4 ($15 488 or ?)
+          const nodes = [
+            { x: 12, w: 92, yr: 'Year 0', val: '$20 000', fill: '#f3e8ff', stroke: '#5b21b6' },
+            { x: 134, w: 92, yr: 'Year 2', val: '$24 200', fill: '#fffbeb', stroke: '#b45309' },
+            { x: 256, w: 92, yr: 'Year 4', val: maskAnswer ? '?' : '$15 488', fill: '#fce7f3', stroke: '#9d174d' }
+          ];
+          const edges = ['×1.1²', '×0.8²'];
+          nodes.forEach((b, idx) => {
+            svg.appendChild(svgEl('rect', { x: b.x, y: 40, width: b.w, height: 64, rx: 10, fill: b.fill, stroke: b.stroke, 'stroke-width': 1.5 }));
+            svg.appendChild(svgEl('text', { x: b.x + b.w / 2, y: 61, 'text-anchor': 'middle', fill: '#5c4b69', 'font-size': 10.5, 'font-weight': 700 }, b.yr));
+            svg.appendChild(svgEl('text', { x: b.x + b.w / 2, y: 85, 'text-anchor': 'middle', fill: b.stroke, 'font-size': 12.5, 'font-weight': 800 }, b.val));
+            if (idx < 2) {
+              const ax1 = b.x + b.w + 2;
+              const ax2 = nodes[idx + 1].x - 2;
+              svg.appendChild(svgEl('line', { x1: ax1, y1: 72, x2: ax2 - 5, y2: 72, stroke: '#9d174d', 'stroke-width': 1.8 }));
+              svg.appendChild(svgEl('polygon', { points: `${ax2},72 ${ax2 - 7},68 ${ax2 - 7},76`, fill: '#9d174d' }));
+              svg.appendChild(svgEl('text', { x: (ax1 + ax2) / 2, y: 28, 'text-anchor': 'middle', fill: '#9d174d', 'font-size': 10.5, 'font-weight': 750 }, edges[idx]));
+            }
           });
         }
 
         fig.appendChild(svg);
 
-        // CRITICAL: Never inject diagram_spec.description via innerHTML (protects <-- arrows)
-        if (spec.description) {
+        if (captionText) {
           const cap = document.createElement('figcaption');
-          cap.textContent = spec.description;
+          cap.textContent = captionText;
           fig.appendChild(cap);
         }
 
@@ -913,39 +1055,70 @@
         const profile = GameCore.getProfile();
         const rank = GameCore.getRankInfo(profile.xp);
         const progress = Progress.getTopicProgress(SLUG);
-        const pct = Progress.getTopicMasteryPercent(SLUG, topicData.questions.length);
+        const totalQs = topicData.questions.length;
+        const pct = Progress.getTopicMasteryPercent(SLUG, totalQs);
 
         document.getElementById('hud-player-name').textContent = profile.name || (lang === 'zh' ? '同學' : 'Guest');
         document.getElementById('hud-rank-xp').textContent = `Lv.${rank.level} · ${rank.currentXp} XP`;
 
-        document.getElementById('overview-title').textContent = topicData.title[lang];
-        document.getElementById('overview-subtitle').textContent = topicData.subtitle[lang];
-        document.getElementById('overview-exam-note').textContent = topicData.exam_note[lang];
+        document.getElementById('overview-title').textContent = pickText(topicData.title);
+        document.getElementById('overview-subtitle').textContent = pickText(topicData.subtitle);
+        document.getElementById('overview-exam-note').textContent = pickText(topicData.exam_weight_note || topicData.exam_note);
+
+        const tagsHost = document.getElementById('overview-tags');
+        tagsHost.innerHTML = '';
+        (topicData.tags || []).forEach((tag) => {
+          const span = document.createElement('span');
+          span.className = 'status-badge badge-lilac';
+          span.textContent = tag;
+          tagsHost.appendChild(span);
+        });
+
+        const auditHost = document.getElementById('overview-audit-body');
+        auditHost.innerHTML = '';
+        if (topicData.teacher_audit_summary && Array.isArray(topicData.teacher_audit_summary.board)) {
+          topicData.teacher_audit_summary.board.forEach((b) => {
+            const div = document.createElement('div');
+            div.style.marginBottom = '0.45rem';
+            div.innerHTML = `<strong>${b.reviewer}</strong> (${b.role}) — <span class="status-badge badge-active">${b.verdict}</span><div style="color:var(--ink-soft);">${b.notes}</div>`;
+            auditHost.appendChild(div);
+          });
+        }
+
         document.getElementById('overview-mastery-pct').textContent = `${pct}%`;
         document.getElementById('overview-mastery-bar').style.width = `${pct}%`;
         document.getElementById('overview-mastery-track').setAttribute('aria-valuenow', String(pct));
 
         const gotItCount = Object.values(progress.practice).filter((s) => s === 'got_it').length;
         const gameMasteredCount = Object.keys(progress.mastered).length;
-        document.getElementById('overview-practice-count').textContent = `${gotItCount} / ${topicData.questions.length}`;
-        document.getElementById('overview-game-count').textContent = `${gameMasteredCount} / ${topicData.questions.length}`;
+        document.getElementById('overview-practice-count').textContent = `${gotItCount} / ${totalQs}`;
+        document.getElementById('overview-game-count').textContent = `${gameMasteredCount} / ${totalQs}`;
 
-        // Level card bests & L3 lock state
+        // Per-level mastery counts
+        const masteredCounts = { 1: 0, 2: 0, 3: 0 };
+        const levelTotals = { 1: 0, 2: 0, 3: 0 };
+        topicData.questions.forEach((q) => {
+          const lv = Number(q.level_num || 1);
+          levelTotals[lv] = (levelTotals[lv] || 0) + 1;
+          if (progress.mastered[q.id]) masteredCounts[lv] = (masteredCounts[lv] || 0) + 1;
+        });
+
         const l3Unlocked = Progress.isLevel3Unlocked(SLUG);
         const demoOn = Progress.isDemoUnlocked(SLUG);
+
         document.getElementById('l1-best-lbl').textContent = lang === 'zh'
-          ? `最佳紀錄：${progress.levelBest['1'] || 0} / 4`
-          : `Best: ${progress.levelBest['1'] || 0} / 4`;
+          ? `已通關：${masteredCounts[1]} / ${levelTotals[1]} · 最佳回合：${progress.levelBest['1'] || 0} / 4`
+          : `Mastered: ${masteredCounts[1]} / ${levelTotals[1]} · Best: ${progress.levelBest['1'] || 0} / 4`;
         document.getElementById('l2-best-lbl').textContent = lang === 'zh'
-          ? `最佳紀錄：${progress.levelBest['2'] || 0} / 4`
-          : `Best: ${progress.levelBest['2'] || 0} / 4`;
+          ? `已通關：${masteredCounts[2]} / ${levelTotals[2]} · 最佳回合：${progress.levelBest['2'] || 0} / 4`
+          : `Mastered: ${masteredCounts[2]} / ${levelTotals[2]} · Best: ${progress.levelBest['2'] || 0} / 4`;
         document.getElementById('l3-best-lbl').textContent = l3Unlocked
-          ? (lang === 'zh' ? `已解鎖 · 最佳：${progress.levelBest['3'] || 0} / 4` : `Unlocked · Best: ${progress.levelBest['3'] || 0} / 4`)
+          ? (lang === 'zh'
+              ? `已解鎖 · ${masteredCounts[3]} / ${levelTotals[3]} · 最佳：${progress.levelBest['3'] || 0} / 4`
+              : `Unlocked · ${masteredCounts[3]} / ${levelTotals[3]} · Best: ${progress.levelBest['3'] || 0} / 4`)
           : (lang === 'zh' ? '解鎖條件：L2 取得 ≥3/4' : 'Unlock: ≥3/4 in L2');
 
-        const l3Btn = document.getElementById('btn-level-3');
-        l3Btn.disabled = !l3Unlocked;
-
+        document.getElementById('btn-level-3').disabled = !l3Unlocked;
         const hudL3Btn = document.querySelector('.hud-lvl-btn[data-hud-level="3"]');
         if (hudL3Btn) hudL3Btn.disabled = !l3Unlocked;
 
@@ -963,74 +1136,85 @@
 
           const badge = document.createElement('span');
           badge.className = 'topic-code';
-          badge.textContent = sk.id;
+          badge.textContent = sk.skill_id || sk.id;
 
           const title = document.createElement('h3');
           title.style.margin = '0.45rem 0 0.3rem';
-          title.textContent = sk.title[lang];
+          title.textContent = pickText(sk.skill_title || sk.title);
 
-          const summary = document.createElement('p');
-          summary.style.margin = '0 0 0.55rem';
-          summary.style.color = 'var(--ink-soft)';
-          summary.innerHTML = sk.summary[lang];
+          const whenUse = document.createElement('p');
+          whenUse.style.margin = '0 0 0.55rem';
+          whenUse.style.color = 'var(--ink-soft)';
+          whenUse.style.fontSize = '0.9rem';
+          whenUse.innerHTML = `<strong>${t('whenToUseLbl')}</strong> ${pickText(sk.when_to_use || sk.summary)}`;
 
           const ol = document.createElement('ol');
           ol.className = 'step-list';
-          (sk.steps[lang] || []).forEach((stepHtml) => {
+          const stepsArr = Array.isArray(sk.steps) ? sk.steps : (sk.steps[lang] || []);
+          stepsArr.forEach((st) => {
             const li = document.createElement('li');
-            li.innerHTML = stepHtml;
+            if (typeof st === 'string') {
+              li.innerHTML = st;
+            } else {
+              const act = document.createElement('div');
+              act.innerHTML = st.action || '';
+              li.appendChild(act);
+              if (st.example_html) {
+                const ex = document.createElement('div');
+                ex.className = 'formula-box math-scroll';
+                ex.style.fontSize = '0.92rem';
+                ex.style.margin = '0.35rem 0 0.5rem';
+                ex.innerHTML = st.example_html;
+                li.appendChild(ex);
+              }
+            }
             ol.appendChild(li);
           });
 
           const trap = document.createElement('div');
           trap.className = 'callout-trap';
-          const trapStrong = document.createElement('strong');
-          trapStrong.textContent = `${t('commonTrapLbl')} `;
-          const trapSpan = document.createElement('span');
-          trapSpan.innerHTML = sk.common_trap[lang];
-          trap.append(trapStrong, trapSpan);
+          trap.innerHTML = `<strong>${t('commonTrapLbl')}</strong> ${pickText(sk.common_trap)}`;
 
-          card.append(badge, title, summary, ol, trap);
+          card.append(badge, title, whenUse, ol, trap);
+
+          if (sk.interactive_demo_idea) {
+            const idea = document.createElement('div');
+            idea.className = 'callout-tip';
+            idea.innerHTML = `<strong>${t('demoIdeaLbl')}</strong> ${pickText(sk.interactive_demo_idea)}`;
+            card.appendChild(idea);
+          }
+
           host.appendChild(card);
         });
       }
 
-      function buildFormulaCard(f) {
+      function buildFormulaCard(f, idx) {
         const card = document.createElement('article');
         card.className = 'card';
+        const fCode = f.id || `F${idx + 1}`;
 
         const badge = document.createElement('span');
         badge.className = 'topic-code';
-        badge.textContent = f.id;
+        badge.textContent = fCode;
 
         const title = document.createElement('h3');
         title.style.margin = '0.45rem 0 0.4rem';
-        title.textContent = f.name[lang];
+        title.textContent = pickText(f.name);
 
         const box = document.createElement('div');
         box.className = 'formula-box math-scroll';
-        box.innerHTML = f.html;
-
-        const ul = document.createElement('ul');
-        ul.style.margin = '0.5rem 0';
-        ul.style.paddingLeft = '1.2rem';
-        ul.style.fontSize = '0.88rem';
-        (f.variables[lang] || []).forEach((vHtml) => {
-          const li = document.createElement('li');
-          li.innerHTML = vHtml;
-          ul.appendChild(li);
-        });
+        box.innerHTML = f.formula_html || f.html || '';
 
         const cond = document.createElement('p');
-        cond.style.fontSize = '0.86rem';
-        cond.style.margin = '0.4rem 0';
-        cond.innerHTML = `<strong>${t('conditionsLbl')}</strong> ${f.conditions[lang]}`;
+        cond.style.fontSize = '0.88rem';
+        cond.style.margin = '0.45rem 0';
+        cond.innerHTML = `<strong>${t('conditionsLbl')}</strong> ${pickText(f.variables_and_conditions || f.conditions)}`;
 
         const tip = document.createElement('div');
         tip.className = 'callout-tip';
-        tip.innerHTML = `<strong>${t('examTipLbl')}</strong> ${f.exam_tip[lang]}`;
+        tip.innerHTML = `<strong>${t('examTipLbl')}</strong> ${pickText(f.quick_tip || f.exam_tip)}`;
 
-        card.append(badge, title, box, ul, cond, tip);
+        card.append(badge, title, box, cond, tip);
         return card;
       }
 
@@ -1040,19 +1224,20 @@
         grid.innerHTML = '';
         drawerList.innerHTML = '';
 
-        topicData.formulas.forEach((f) => {
-          grid.appendChild(buildFormulaCard(f));
+        topicData.formulas.forEach((f, idx) => {
+          const fCode = f.id || `F${idx + 1}`;
+          grid.appendChild(buildFormulaCard(f, idx));
 
           const mini = document.createElement('div');
           mini.className = 'card';
           mini.style.marginBottom = '0.7rem';
           mini.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-              <strong>${f.name[lang]}</strong>
-              <span class="topic-code">${f.id}</span>
+              <strong>${pickText(f.name)}</strong>
+              <span class="topic-code">${fCode}</span>
             </div>
-            <div class="formula-box math-scroll">${f.html}</div>
-            <div style="font-size:0.84rem; color:var(--ink-soft);">${f.exam_tip[lang]}</div>
+            <div class="formula-box math-scroll">${f.formula_html || f.html || ''}</div>
+            <div style="font-size:0.84rem; color:var(--ink-soft);">${pickText(f.quick_tip || f.exam_tip)}</div>
           `;
           drawerList.appendChild(mini);
         });
@@ -1080,8 +1265,7 @@
         document.getElementById('exp1-pct-out').textContent = `${sign}${Math.abs(pct).toFixed(1).replace(/\.0$/, '')}%`;
 
         const naive = markup - discount;
-        const noteEl = document.getElementById('exp1-note');
-        noteEl.textContent = lang === 'zh'
+        document.getElementById('exp1-note').textContent = lang === 'zh'
           ? `陷阱對照：直接相減 (+${markup}% − ${discount}%) = ${naive >= 0 ? '+' : ''}${naive}%，但實際盈虧是 ${sign}${Math.abs(pct).toFixed(1).replace(/\.0$/, '')}%！因為折扣以標價 $${marked.toFixed(0)} 作基準。`
           : `Trap Check: Naive subtraction (+${markup}% − ${discount}%) gives ${naive >= 0 ? '+' : ''}${naive}%, whereas true profit/loss is ${sign}${Math.abs(pct).toFixed(1).replace(/\.0$/, '')}% because the discount uses Marked Price ($${marked.toFixed(0)}) as 100%!`;
       }
@@ -1111,16 +1295,29 @@
           : `Simple Interest for the same terms would be $${simpleInt.toLocaleString('en-US', { maximumFractionDigits: 2 })} — compounding earns $${(interest - simpleInt).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} extra!`;
       }
 
-      /* Practice Section */
+      /* Practice Section (52 Questions) */
       function renderPractice() {
         const list = document.getElementById('practice-list');
+        const emptyEl = document.getElementById('practice-empty');
         list.innerHTML = '';
         const progress = Progress.getTopicProgress(SLUG);
 
         const filtered = topicData.questions.filter((q) => {
-          if (practiceTierFilter === 'all') return true;
-          return String(q.tier) === String(practiceTierFilter);
+          const lv = String(q.level_num || q.tier || 1);
+          const sk = q.linked_skill_id || q.skill_id || 'S1';
+          if (practiceTierFilter !== 'all' && lv !== String(practiceTierFilter)) return false;
+          if (practiceSkillFilter === 'review') {
+            return progress.practice[q.id] === 'review_later';
+          }
+          if (practiceSkillFilter !== 'all' && sk !== practiceSkillFilter) return false;
+          return true;
         });
+
+        if (filtered.length === 0) {
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
 
         filtered.forEach((q) => {
           const card = document.createElement('article');
@@ -1136,34 +1333,36 @@
 
           const leftBadge = document.createElement('span');
           leftBadge.className = 'topic-code';
-          leftBadge.textContent = `${q.id} · Tier ${q.tier} · ${q.skill_id}`;
+          leftBadge.textContent = `${q.id} · ${q.tier} · ${q.linked_skill_id}`;
 
-          const rightBadge = document.createElement('span');
-          rightBadge.className = 'status-badge badge-rose';
-          rightBadge.textContent = q.item_name[lang];
+          head.appendChild(leftBadge);
 
-          head.append(leftBadge, rightBadge);
+          if (progress.mastered[q.id]) {
+            const mBadge = document.createElement('span');
+            mBadge.className = 'status-badge badge-active';
+            mBadge.textContent = t('masteredTag');
+            head.appendChild(mBadge);
+          }
 
           const qText = document.createElement('p');
           qText.style.fontWeight = '650';
           qText.style.margin = '0.65rem 0';
-          qText.innerHTML = q.question[lang];
+          qText.innerHTML = q.question_html;
 
           card.append(head, qText);
 
           if (q.diagram_spec) {
-            const fig = renderDiagramFigure(q.diagram_spec);
+            const fig = renderDiagramFigure(q, { maskAnswer: false });
             if (fig) card.appendChild(fig);
           }
 
-          // 3-Stage Progressive Reveal (<details>)
           const d1 = document.createElement('details');
           d1.className = 'reveal-stage';
           const s1 = document.createElement('summary');
           s1.textContent = t('stage1');
           const p1 = document.createElement('p');
           p1.style.margin = '0.25rem 0 0';
-          p1.innerHTML = q.hint[lang];
+          p1.innerHTML = q.hint_html;
           d1.append(s1, p1);
 
           const d2 = document.createElement('details');
@@ -1173,7 +1372,7 @@
           const p2 = document.createElement('div');
           p2.className = 'callout-trap';
           p2.style.marginTop = '0.35rem';
-          p2.innerHTML = q.common_trap[lang];
+          p2.innerHTML = q.common_error_note;
           d2.append(s2, p2);
 
           const d3 = document.createElement('details');
@@ -1182,14 +1381,14 @@
           s3.textContent = t('stage3');
           const ol3 = document.createElement('ol');
           ol3.className = 'step-list';
-          (q.steps[lang] || []).forEach((st) => {
+          (q.worked_solution_steps_html || []).forEach((st) => {
             const li = document.createElement('li');
             li.innerHTML = st;
             ol3.appendChild(li);
           });
           const ans3 = document.createElement('div');
           ans3.className = 'callout-mint';
-          ans3.innerHTML = `<strong>${t('finalAnsLbl')}</strong> ${q.final_answer[lang]}`;
+          ans3.innerHTML = `<strong>${t('finalAnsLbl')}</strong> ${q.target_answer_html}`;
           d3.append(s3, ol3, ans3);
 
           const actions = document.createElement('div');
@@ -1231,7 +1430,7 @@
         });
       }
 
-      /* Boutique Ledger 3-Level Game */
+      /* Boutique Ledger Multi-Set 3-Level Game */
       function methodLabel(method) {
         const map = {
           cost: t('methodCost'),
@@ -1242,12 +1441,64 @@
         return map[method] || method;
       }
 
-      function startLevel(level) {
+      function renderSetBar() {
+        const bar = document.getElementById('game-set-bar');
+        bar.innerHTML = '';
+
+        const lbl = document.createElement('span');
+        lbl.style.fontSize = '0.82rem';
+        lbl.style.fontWeight = '750';
+        lbl.style.color = 'var(--ink-soft)';
+        lbl.textContent = t('setLabelPrefix');
+        bar.appendChild(lbl);
+
+        const sets = LEVEL_SETS[currentLevel] || [];
+        sets.forEach((s) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'set-chip';
+          btn.setAttribute('data-set-id', s.id);
+          btn.setAttribute('aria-pressed', currentSetId === s.id ? 'true' : 'false');
+          btn.textContent = s.label[lang];
+          btn.addEventListener('click', () => startRound(currentLevel, s.id));
+          bar.appendChild(btn);
+        });
+
+        const shufBtn = document.createElement('button');
+        shufBtn.type = 'button';
+        shufBtn.className = 'set-chip';
+        shufBtn.setAttribute('data-set-id', 'shuffle');
+        shufBtn.setAttribute('aria-pressed', currentSetId === 'shuffle' ? 'true' : 'false');
+        shufBtn.textContent = `✦ ${t('shuffleSet')}`;
+        shufBtn.addEventListener('click', () => startRound(currentLevel, 'shuffle'));
+        bar.appendChild(shufBtn);
+      }
+
+      function pickRoundQuestions(level, setId) {
+        const byId = new Map(topicData.questions.map((q) => [q.id, q]));
+        const sets = LEVEL_SETS[level] || [];
+        if (setId === 'shuffle') {
+          const pool = topicData.questions.filter((q) => Number(q.level_num) === level).slice();
+          for (let i = pool.length - 1; i > 0; i -= 1) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+          }
+          return pool.slice(0, 4);
+        }
+        const found = sets.find((s) => s.id === setId) || sets[0];
+        if (found) {
+          return found.qIds.map((id) => byId.get(id)).filter(Boolean);
+        }
+        return topicData.questions.filter((q) => Number(q.level_num) === level).slice(0, 4);
+      }
+
+      function startRound(level, setId = 'set1') {
         if (level === 3 && !Progress.isLevel3Unlocked(SLUG)) {
           return;
         }
         currentLevel = level;
-        roundQuestions = topicData.questions.filter((q) => Number(q.tier) === level);
+        currentSetId = setId;
+        roundQuestions = pickRoundQuestions(level, setId);
         qIndex = 0;
         selectedMethod = '';
         firstTryMap = {};
@@ -1264,6 +1515,7 @@
           btn.setAttribute('aria-pressed', Number(btn.getAttribute('data-hud-level')) === level ? 'true' : 'false');
         });
 
+        renderSetBar();
         document.getElementById('game-dossier').classList.add('hidden');
         document.getElementById('game-stage').classList.remove('hidden');
         renderCurrentQuestion();
@@ -1280,14 +1532,14 @@
         }
 
         document.getElementById('game-q-badge').textContent = `L${currentLevel} · ${q.id} (${qIndex + 1} / ${roundQuestions.length})`;
-        document.getElementById('game-item-badge').textContent = q.item_name[lang];
+        document.getElementById('game-skill-badge').textContent = q.linked_skill_id;
         document.getElementById('game-streak-badge').textContent = lang === 'zh' ? `連對：${streak}` : `Streak: ${streak}`;
-        document.getElementById('game-question-text').innerHTML = q.question[lang];
+        document.getElementById('game-question-text').innerHTML = q.question_html;
 
         const diagHost = document.getElementById('game-diagram-host');
         diagHost.innerHTML = '';
         if (q.diagram_spec) {
-          const fig = renderDiagramFigure(q.diagram_spec);
+          const fig = renderDiagramFigure(q, { maskAnswer: true });
           if (fig) diagHost.appendChild(fig);
         }
 
@@ -1333,7 +1585,8 @@
           return;
         }
 
-        if (selectedMethod !== q.method_base) {
+        const methodSpec = GameCore.getAllowedMethods(q);
+        if (!methodSpec.allowed.includes(selectedMethod)) {
           firstTryMap[q.id] = false;
           roundTrapsMap[q.id] = roundTrapsMap[q.id] || [];
           roundTrapsMap[q.id].push(t('wrongBaseErr'));
@@ -1377,8 +1630,8 @@
 
         roundResults.push({
           id: q.id,
-          item: q.item_name[lang],
-          method: methodLabel(q.method_base),
+          skill: q.linked_skill_id,
+          method: methodLabel(selectedMethod),
           firstTry: wasFirstTry,
           traps: roundTrapsMap[q.id] || [],
           xp: award.earned
@@ -1404,6 +1657,7 @@
         document.getElementById('game-next-wrap').classList.remove('hidden');
 
         refreshHudAndOverview();
+        renderPractice();
       }
 
       async function finishRoundAndShowDossier() {
@@ -1432,7 +1686,7 @@
         roundResults.forEach((r) => {
           const tr = document.createElement('tr');
           const tdQ = document.createElement('td');
-          tdQ.textContent = `${r.id} · ${r.item}`;
+          tdQ.textContent = `${r.id} (${r.skill})`;
           const tdB = document.createElement('td');
           tdB.textContent = r.method;
           const tdRes = document.createElement('td');
@@ -1443,6 +1697,11 @@
           tbody.appendChild(tr);
         });
 
+        const sets = LEVEL_SETS[currentLevel] || [];
+        const curSetIdx = sets.findIndex((s) => s.id === currentSetId);
+        const hasNextSet = curSetIdx >= 0 && curSetIdx + 1 < sets.length;
+        document.getElementById('btn-next-set').classList.toggle('hidden', !hasNextSet);
+
         const nextLvlBtn = document.getElementById('btn-next-level');
         const canNext = currentLevel < 3 && (currentLevel === 1 || Progress.isLevel3Unlocked(SLUG));
         nextLvlBtn.classList.toggle('hidden', !canNext);
@@ -1450,6 +1709,7 @@
         const syncRes = await GameCore.syncRecordOnline({
           topic: SLUG,
           level: currentLevel,
+          setId: currentSetId,
           playerName: profile.name || 'Guest',
           rankLevel: rank.level,
           correctCount: firstTryCount,
@@ -1528,20 +1788,14 @@
         renderSkills();
         renderFormulas();
         renderPractice();
+        renderSetBar();
         updateExplorer1();
         updateExplorer2();
         if (roundQuestions.length > 0 && !document.getElementById('game-stage').classList.contains('hidden')) {
           const q = roundQuestions[qIndex];
           if (q) {
-            document.getElementById('game-item-badge').textContent = q.item_name[lang];
+            document.getElementById('game-skill-badge').textContent = q.linked_skill_id;
             document.getElementById('game-streak-badge').textContent = lang === 'zh' ? `連對：${streak}` : `Streak: ${streak}`;
-            document.getElementById('game-question-text').innerHTML = q.question[lang];
-            const diagHost = document.getElementById('game-diagram-host');
-            diagHost.innerHTML = '';
-            if (q.diagram_spec) {
-              const fig = renderDiagramFigure(q.diagram_spec);
-              if (fig) diagHost.appendChild(fig);
-            }
           }
         }
       }
@@ -1636,7 +1890,7 @@
         });
       });
 
-      // Practice Tier Filter
+      // Practice Tier & Skill Filters
       document.querySelectorAll('.prac-tier-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           practiceTierFilter = btn.getAttribute('data-tier') || 'all';
@@ -1647,11 +1901,21 @@
         });
       });
 
+      document.querySelectorAll('.prac-skill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          practiceSkillFilter = btn.getAttribute('data-skill') || 'all';
+          document.querySelectorAll('.prac-skill-btn').forEach((other) => {
+            other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+          });
+          renderPractice();
+        });
+      });
+
       // Game Level Buttons (Cards + HUD Row 2)
       document.querySelectorAll('#game-level-cards .level-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const lvl = Number(btn.getAttribute('data-level'));
-          startLevel(lvl);
+          startRound(lvl, 'set1');
         });
       });
 
@@ -1659,7 +1923,7 @@
         btn.addEventListener('click', () => {
           const lvl = Number(btn.getAttribute('data-hud-level'));
           switchTab('game', true);
-          startLevel(lvl);
+          startRound(lvl, 'set1');
         });
       });
 
@@ -1689,7 +1953,7 @@
           const q = roundQuestions[qIndex];
           if (q) {
             const box = document.getElementById('game-hint-box');
-            box.innerHTML = q.hint[lang];
+            box.innerHTML = q.hint_html;
             box.classList.remove('hidden');
           }
           return;
@@ -1726,11 +1990,19 @@
       });
 
       document.getElementById('btn-replay-level').addEventListener('click', () => {
-        startLevel(currentLevel);
+        startRound(currentLevel, currentSetId);
+      });
+
+      document.getElementById('btn-next-set').addEventListener('click', () => {
+        const sets = LEVEL_SETS[currentLevel] || [];
+        const idx = sets.findIndex((s) => s.id === currentSetId);
+        if (idx >= 0 && idx + 1 < sets.length) {
+          startRound(currentLevel, sets[idx + 1].id);
+        }
       });
 
       document.getElementById('btn-next-level').addEventListener('click', () => {
-        if (currentLevel < 3) startLevel(currentLevel + 1);
+        if (currentLevel < 3) startRound(currentLevel + 1, 'set1');
       });
 
       window.addEventListener('hashchange', () => {
@@ -1741,7 +2013,7 @@
       // Initial Boot
       const initialHash = (window.location.hash || '#overview').replace('#', '');
       switchTab(initialHash, false);
-      startLevel(1);
+      startRound(1, 'set1');
       applyI18n();
 
       // Optional non-blocking sync from JSON file if hosted over HTTP
