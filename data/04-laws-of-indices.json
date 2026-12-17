@@ -1,0 +1,1597 @@
+{
+  "meta": {
+    "id": "A1-04",
+    "slug": "04-laws-of-indices",
+    "title": {
+      "en": "Laws of Indices",
+      "zh": "指數定律"
+    },
+    "subtitle": {
+      "en": "Integral Index Laws, Positive-Index Simplification & Prime-Base Strategies",
+      "zh": "整數指數定律、正指數化簡與質數底轉換策略"
+    },
+    "form": "S1-S4 / HKDSE Foundation",
+    "hasRationalIndices": true,
+    "objectives": [
+      {
+        "en": "Apply the seven laws of integral indices accurately for non-zero bases (<i>a</i>, <i>b</i> &ne; 0).",
+        "zh": "準確運用七條整數指數定律處理非零底數（<i>a</i>、<i>b</i> &ne; 0）的代數式。"
+      },
+      {
+        "en": "Simplify multi-variable algebraic fractions and express final answers strictly with positive indices.",
+        "zh": "化簡多變數代數分式，並嚴格按公開試要求以正指數表示答案。"
+      },
+      {
+        "en": "Rewrite composite bases into prime bases or align huge exponents using <i>a</i><sup><i>n</i></sup> &middot; <i>b</i><sup><i>n</i></sup> = (<i>ab</i>)<sup><i>n</i></sup>.",
+        "zh": "將合成數底數改寫為質數底，或利用 <i>a</i><sup><i>n</i></sup> &middot; <i>b</i><sup><i>n</i></sup> = (<i>ab</i>)<sup><i>n</i></sup> 統一大指數作合併。"
+      },
+      {
+        "en": "Identify and avoid high-frequency HKDSE traps including bracket signs, coefficient powers, and double-negative subtraction.",
+        "zh": "辨識並避開香港中學文憑試常見陷阱，包括括號正負號、係數次方及負負得正減法錯誤。"
+      }
+    ]
+  },
+  "warmup": [
+    {
+      "id": "w1",
+      "prompt": {
+        "en": "In the expression 5<i>x</i><sup>3</sup>, which part is the base of the exponent 3?",
+        "zh": "在代數式 5<i>x</i><sup>3</sup> 中，指數 3 的底數是哪一部分？"
+      },
+      "options": [
+        {
+          "en": "<i>x</i> only",
+          "zh": "只有 <i>x</i>"
+        },
+        {
+          "en": "5<i>x</i>",
+          "zh": "整個 5<i>x</i>"
+        },
+        {
+          "en": "5 only",
+          "zh": "只有 5"
+        }
+      ],
+      "answerIndex": 0,
+      "explanation": {
+        "en": "Without brackets, an exponent applies only to the symbol immediately before it: 5<i>x</i><sup>3</sup> = 5 &times; <i>x</i> &times; <i>x</i> &times; <i>x</i>. To raise 5<i>x</i> to the power 3, brackets must be written as (5<i>x</i>)<sup>3</sup>.",
+        "zh": "在沒有括號的情況下，指數只作用於緊貼其前的符號，即 5<i>x</i><sup>3</sup> = 5 &times; <i>x</i> &times; <i>x</i> &times; <i>x</i>。若要將 5<i>x</i> 整體取 3 次方，必須加上括號寫成 (5<i>x</i>)<sup>3</sup>。"
+      }
+    },
+    {
+      "id": "w2",
+      "prompt": {
+        "en": "Compare (&minus;2)<sup>4</sup> and &minus;2<sup>4</sup>. Which statement is correct?",
+        "zh": "比較 (&minus;2)<sup>4</sup> 與 &minus;2<sup>4</sup>，下列哪一項陳述正確？"
+      },
+      "options": [
+        {
+          "en": "Both expressions equal 16.",
+          "zh": "兩者的數值均等於 16。"
+        },
+        {
+          "en": "(&minus;2)<sup>4</sup> = 16, whereas &minus;2<sup>4</sup> = &minus;16.",
+          "zh": "(&minus;2)<sup>4</sup> = 16，而 &minus;2<sup>4</sup> = &minus;16。"
+        },
+        {
+          "en": "(&minus;2)<sup>4</sup> = &minus;16, whereas &minus;2<sup>4</sup> = 16.",
+          "zh": "(&minus;2)<sup>4</sup> = &minus;16，而 &minus;2<sup>4</sup> = 16。"
+        }
+      ],
+      "answerIndex": 1,
+      "explanation": {
+        "en": "In (&minus;2)<sup>4</sup>, the base is &minus;2, so four negative factors multiply to +16. In &minus;2<sup>4</sup>, the exponent 4 applies only to 2, giving &minus;(2<sup>4</sup>) = &minus;16.",
+        "zh": "在 (&minus;2)<sup>4</sup> 中，底數為 &minus;2，四個負數相乘得 +16；而在 &minus;2<sup>4</sup> 中，指數 4 只作用於 2，故得 &minus;(2<sup>4</sup>) = &minus;16。"
+      }
+    },
+    {
+      "id": "w3",
+      "prompt": {
+        "en": "What is the exact value of 3<sup>&minus;2</sup>?",
+        "zh": "3<sup>&minus;2</sup> 的準確值是多少？"
+      },
+      "options": [
+        {
+          "en": "&minus;9",
+          "zh": "&minus;9"
+        },
+        {
+          "en": "&minus;6",
+          "zh": "&minus;6"
+        },
+        {
+          "en": "<span class=\"frac\" aria-label=\"1 over 9\"><span class=\"num\">1</span><span class=\"den\">9</span></span>",
+          "zh": "<span class=\"frac\" aria-label=\"9分之1\"><span class=\"num\">1</span><span class=\"den\">9</span></span>"
+        }
+      ],
+      "answerIndex": 2,
+      "explanation": {
+        "en": "A negative index means taking the reciprocal, not making the number negative: 3<sup>&minus;2</sup> = <span class=\"frac\" aria-label=\"1 over 3 squared\"><span class=\"num\">1</span><span class=\"den\">3<sup>2</sup></span></span> = <span class=\"frac\" aria-label=\"1 over 9\"><span class=\"num\">1</span><span class=\"den\">9</span></span>.",
+        "zh": "負指數代表取倒數，而不是把數值變成負數：3<sup>&minus;2</sup> = <span class=\"frac\" aria-label=\"3的2次方分之1\"><span class=\"num\">1</span><span class=\"den\">3<sup>2</sup></span></span> = <span class=\"frac\" aria-label=\"9分之1\"><span class=\"num\">1</span><span class=\"den\">9</span></span>。"
+      }
+    }
+  ],
+  "concepts": [
+    {
+      "id": "concept-1",
+      "title": {
+        "en": "Product & Quotient Laws of Integral Indices",
+        "zh": "整數指數的乘法與除法定律"
+      },
+      "formula_html": "<i>a</i><sup><i>m</i></sup> &times; <i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i>+<i>n</i></sup> &nbsp;;&nbsp; <span class=\"frac\" aria-label=\"a to the power of m over a to the power of n\"><span class=\"num\"><i>a</i><sup><i>m</i></sup></span><span class=\"den\"><i>a</i><sup><i>n</i></sup></span></span> = <i>a</i><sup><i>m</i>&minus;<i>n</i></sup>",
+      "formula_aria": "a to the power of m times a to the power of n equals a to the power of m plus n; a to the power of m over a to the power of n equals a to the power of m minus n",
+      "restriction": {
+        "en": "<i>a</i> &ne; 0, and <i>m</i>, <i>n</i> are integers.",
+        "zh": "<i>a</i> &ne; 0，且 <i>m</i>、<i>n</i> 為整數。"
+      },
+      "summary": {
+        "en": "When multiplying powers with the same base, keep the base and add the indices. When dividing powers with the same base, keep the base and subtract the denominator's index from the numerator's index.",
+        "zh": "同底數冪相乘時，底數不變，指數相加；同底數冪相除時，底數不變，將分子的指數減去分母的指數。"
+      },
+      "common_trap": {
+        "en": "Dropping brackets around a negative denominator index: writing <i>q</i><sup>4&minus;3</sup> instead of <i>q</i><sup>4&minus;(&minus;3)</sup> = <i>q</i><sup>7</sup>.",
+        "zh": "除以負指數時漏寫括號，把 <i>q</i><sup>4&minus;(&minus;3)</sup> 誤算為 <i>q</i><sup>4&minus;3</sup> = <i>q</i>，而非正確的 <i>q</i><sup>7</sup>。"
+      },
+      "sandbox_preset": {
+        "base": 2,
+        "expA": 4,
+        "expB": 3,
+        "mode": "product"
+      },
+      "examples": [
+        {
+          "id": "ex1-1",
+          "problem": {
+            "en": "Simplify <i>p</i><sup>5</sup> &times; <i>p</i><sup>&minus;2</sup> and express your answer with positive indices.",
+            "zh": "化簡 <i>p</i><sup>5</sup> &times; <i>p</i><sup>&minus;2</sup>，並以正指數表示答案。"
+          },
+          "steps": [
+            {
+              "expr_html": "<i>p</i><sup>5+(&minus;2)</sup>",
+              "law_tag": {
+                "en": "Product Law",
+                "zh": "乘法定律"
+              },
+              "reason": {
+                "en": "Both factors share the same base <i>p</i>, so add the indices 5 and &minus;2.",
+                "zh": "兩項擁有相同底數 <i>p</i>，故將指數 5 與 &minus;2 相加。"
+              }
+            },
+            {
+              "expr_html": "<i>p</i><sup>3</sup>",
+              "law_tag": {
+                "en": "Simplify Exponent",
+                "zh": "化簡指數"
+              },
+              "reason": {
+                "en": "Compute 5 &minus; 2 = 3, which is already a positive index.",
+                "zh": "計算 5 &minus; 2 = 3，已為正指數形式。"
+              }
+            }
+          ],
+          "final_answer_html": "<i>p</i><sup>3</sup>",
+          "trap_note": {
+            "en": "Do not multiply the indices (5 &times; &minus;2 = &minus;10); multiplication of powers calls for adding indices.",
+            "zh": "切勿把指數相乘（5 &times; &minus;2 = &minus;10）；同底相乘應將指數相加。"
+          }
+        },
+        {
+          "id": "ex1-2",
+          "problem": {
+            "en": "Simplify <span class=\"frac\" aria-label=\"q to the power of 4 over q to the power of minus 3\"><span class=\"num\"><i>q</i><sup>4</sup></span><span class=\"den\"><i>q</i><sup>&minus;3</sup></span></span> and express your answer with positive indices.",
+            "zh": "化簡 <span class=\"frac\" aria-label=\"q的負3次方分之q的4次方\"><span class=\"num\"><i>q</i><sup>4</sup></span><span class=\"den\"><i>q</i><sup>&minus;3</sup></span></span>，並以正指數表示答案。"
+          },
+          "steps": [
+            {
+              "expr_html": "<i>q</i><sup>4&minus;(&minus;3)</sup>",
+              "law_tag": {
+                "en": "Quotient Law",
+                "zh": "除法定律"
+              },
+              "reason": {
+                "en": "Subtract the denominator's index (&minus;3) from the numerator's index (4), keeping brackets around &minus;3.",
+                "zh": "將分子的指數 4 減去分母的指數 (&minus;3)，並以括號標示負號。"
+              }
+            },
+            {
+              "expr_html": "<i>q</i><sup>4+3</sup>",
+              "law_tag": {
+                "en": "Sign Simplification",
+                "zh": "正負號處理"
+              },
+              "reason": {
+                "en": "Subtracting a negative number is equivalent to adding its positive counterpart.",
+                "zh": "負負得正，減去 &minus;3 等同加上 3。"
+              }
+            },
+            {
+              "expr_html": "<i>q</i><sup>7</sup>",
+              "law_tag": {
+                "en": "Final Simplification",
+                "zh": "最終化簡"
+              },
+              "reason": {
+                "en": "Add 4 + 3 = 7.",
+                "zh": "計算 4 + 3 = 7。"
+              }
+            }
+          ],
+          "final_answer_html": "<i>q</i><sup>7</sup>",
+          "trap_note": {
+            "en": "Always wrap negative indices in parentheses when subtracting so 4 &minus; (&minus;3) never becomes 4 &minus; 3.",
+            "zh": "進行指數相減時務必把負指數放入括號，避免將 4 &minus; (&minus;3) 錯寫為 4 &minus; 3。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "concept-2",
+      "title": {
+        "en": "Power of a Power, Product & Quotient",
+        "zh": "冪的乘方、積的乘方與商的乘方"
+      },
+      "formula_html": "(<i>a</i><sup><i>m</i></sup>)<sup><i>n</i></sup> = <i>a</i><sup><i>mn</i></sup> &nbsp;;&nbsp; (<i>ab</i>)<sup><i>n</i></sup> = <i>a</i><sup><i>n</i></sup><i>b</i><sup><i>n</i></sup> &nbsp;;&nbsp; (<span class=\"frac\" aria-label=\"a over b\"><span class=\"num\"><i>a</i></span><span class=\"den\"><i>b</i></span></span>)<sup><i>n</i></sup> = <span class=\"frac\" aria-label=\"a to the power of n over b to the power of n\"><span class=\"num\"><i>a</i><sup><i>n</i></sup></span><span class=\"den\"><i>b</i><sup><i>n</i></sup></span></span>",
+      "formula_aria": "a to the power of m all to the power of n equals a to the power of m n; a b all to the power of n equals a to the power of n times b to the power of n; a over b all to the power of n equals a to the power of n over b to the power of n",
+      "restriction": {
+        "en": "<i>a</i> &ne; 0, <i>b</i> &ne; 0, and <i>m</i>, <i>n</i> are integers.",
+        "zh": "<i>a</i> &ne; 0、<i>b</i> &ne; 0，且 <i>m</i>、<i>n</i> 為整數。"
+      },
+      "summary": {
+        "en": "When a power is raised to another power, multiply the exponents. An outer exponent distributes to every multiplied or divided factor inside the brackets, including numerical coefficients and bare variables with implicit index 1.",
+        "zh": "冪再取乘方時，須把內外指數相乘。括號外的指數必須分配至括號內每一個相乘或相除的因子，包括數字係數及隱含指數為 1 的變數。"
+      },
+      "common_trap": {
+        "en": "Forgetting to raise the numerical coefficient to the outer power, or adding exponents instead of multiplying them in (<i>a</i><sup><i>m</i></sup>)<sup><i>n</i></sup>.",
+        "zh": "忘記把數字係數同時取外層次方，或把 (<i>a</i><sup><i>m</i></sup>)<sup><i>n</i></sup> 的指數誤作相加而非相乘。"
+      },
+      "sandbox_preset": {
+        "base": 3,
+        "expA": 2,
+        "expB": 3,
+        "mode": "power_of_power"
+      },
+      "examples": [
+        {
+          "id": "ex2-1",
+          "problem": {
+            "en": "Simplify (3<i>x</i><sup>4</sup><i>y</i>)<sup>2</sup>.",
+            "zh": "化簡 (3<i>x</i><sup>4</sup><i>y</i>)<sup>2</sup>。"
+          },
+          "steps": [
+            {
+              "expr_html": "3<sup>2</sup>(<i>x</i><sup>4</sup>)<sup>2</sup><i>y</i><sup>2</sup>",
+              "law_tag": {
+                "en": "Power of a Product",
+                "zh": "積的乘方"
+              },
+              "reason": {
+                "en": "Distribute the outer index 2 to all three factors: 3, <i>x</i><sup>4</sup>, and <i>y</i><sup>1</sup>.",
+                "zh": "把括號外的指數 2 分配給三個因子：3、<i>x</i><sup>4</sup> 及 <i>y</i><sup>1</sup>。"
+              }
+            },
+            {
+              "expr_html": "9<i>x</i><sup>4&times;2</sup><i>y</i><sup>2</sup>",
+              "law_tag": {
+                "en": "Power of a Power",
+                "zh": "冪的乘方"
+              },
+              "reason": {
+                "en": "Evaluate 3<sup>2</sup> = 9 and multiply the indices on <i>x</i>.",
+                "zh": "計算 3<sup>2</sup> = 9，並將 <i>x</i> 的內外指數相乘。"
+              }
+            },
+            {
+              "expr_html": "9<i>x</i><sup>8</sup><i>y</i><sup>2</sup>",
+              "law_tag": {
+                "en": "Final Simplification",
+                "zh": "最終化簡"
+              },
+              "reason": {
+                "en": "Compute 4 &times; 2 = 8.",
+                "zh": "計算 4 &times; 2 = 8。"
+              }
+            }
+          ],
+          "final_answer_html": "9<i>x</i><sup>8</sup><i>y</i><sup>2</sup>",
+          "trap_note": {
+            "en": "3<sup>2</sup> is 9 (not 3 &times; 2 = 6), and the bare variable <i>y</i> becomes <i>y</i><sup>2</sup>, not <i>y</i>.",
+            "zh": "3<sup>2</sup> 等於 9（不是 3 &times; 2 = 6），而沒有標示指數的 <i>y</i> 須寫成 <i>y</i><sup>2</sup>，切勿漏掉。"
+          }
+        },
+        {
+          "id": "ex2-2",
+          "problem": {
+            "en": "Simplify (<span class=\"frac\" aria-label=\"2 u cubed over 5 v squared\"><span class=\"num\">2<i>u</i><sup>3</sup></span><span class=\"den\">5<i>v</i><sup>2</sup></span></span>)<sup>3</sup>.",
+            "zh": "化簡 (<span class=\"frac\" aria-label=\"5 v的2次方分之2 u的3次方\"><span class=\"num\">2<i>u</i><sup>3</sup></span><span class=\"den\">5<i>v</i><sup>2</sup></span></span>)<sup>3</sup>。"
+          },
+          "steps": [
+            {
+              "expr_html": "<span class=\"frac\" aria-label=\"open bracket 2 u cubed close bracket cubed over open bracket 5 v squared close bracket cubed\"><span class=\"num\">(2<i>u</i><sup>3</sup>)<sup>3</sup></span><span class=\"den\">(5<i>v</i><sup>2</sup>)<sup>3</sup></span></span>",
+              "law_tag": {
+                "en": "Power of a Quotient",
+                "zh": "商的乘方"
+              },
+              "reason": {
+                "en": "Apply the outer exponent 3 to both the numerator and the denominator.",
+                "zh": "把外層指數 3 分別套用於分子及分母。"
+              }
+            },
+            {
+              "expr_html": "<span class=\"frac\" aria-label=\"2 cubed u to the 3 times 3 over 5 cubed v to the 2 times 3\"><span class=\"num\">2<sup>3</sup><i>u</i><sup>3&times;3</sup></span><span class=\"den\">5<sup>3</sup><i>v</i><sup>2&times;3</sup></span></span>",
+              "law_tag": {
+                "en": "Power of a Product & Power",
+                "zh": "積的乘方與冪的乘方"
+              },
+              "reason": {
+                "en": "Cube the coefficients 2 and 5, and multiply each variable's exponent by 3.",
+                "zh": "將係數 2 與 5 取 3 次方，並把每個變數的指數乘以 3。"
+              }
+            },
+            {
+              "expr_html": "<span class=\"frac\" aria-label=\"8 u to the power of 9 over 125 v to the power of 6\"><span class=\"num\">8<i>u</i><sup>9</sup></span><span class=\"den\">125<i>v</i><sup>6</sup></span></span>",
+              "law_tag": {
+                "en": "Evaluation",
+                "zh": "數值化簡"
+              },
+              "reason": {
+                "en": "Compute 2<sup>3</sup> = 8, 5<sup>3</sup> = 125, 3 &times; 3 = 9, and 2 &times; 3 = 6.",
+                "zh": "計算 2<sup>3</sup> = 8、5<sup>3</sup> = 125、3 &times; 3 = 9 及 2 &times; 3 = 6。"
+              }
+            }
+          ],
+          "final_answer_html": "<span class=\"frac\" aria-label=\"8 u to the power of 9 over 125 v to the power of 6\"><span class=\"num\">8<i>u</i><sup>9</sup></span><span class=\"den\">125<i>v</i><sup>6</sup></span></span>",
+          "trap_note": {
+            "en": "Remember to cube the denominator coefficient 5 as well: 5<sup>3</sup> = 125, not 15.",
+            "zh": "緊記分母的係數 5 亦須取 3 次方，得 5<sup>3</sup> = 125，而非 15。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "concept-3",
+      "title": {
+        "en": "Zero Index & Negative Integral Indices",
+        "zh": "零指數與負整數指數"
+      },
+      "formula_html": "<i>a</i><sup>0</sup> = 1 &nbsp;;&nbsp; <i>a</i><sup>&minus;<i>n</i></sup> = <span class=\"frac\" aria-label=\"1 over a to the power of n\"><span class=\"num\">1</span><span class=\"den\"><i>a</i><sup><i>n</i></sup></span></span>",
+      "formula_aria": "a to the power of 0 equals 1; a to the power of minus n equals 1 over a to the power of n",
+      "restriction": {
+        "en": "<i>a</i> &ne; 0, and <i>n</i> is a positive integer (more generally any integer).",
+        "zh": "<i>a</i> &ne; 0，且 <i>n</i> 為正整數（推廣至任意整數亦成立）。"
+      },
+      "summary": {
+        "en": "Any non-zero base raised to the power 0 equals 1. A negative index moves the power across the fraction bar and flips the sign of its exponent so the final answer uses positive indices only.",
+        "zh": "任何非零底數的 0 次方皆等於 1。負指數可把該項移至分數線另一邊，同時把指數轉為正數，以滿足正指數表達要求。"
+      },
+      "common_trap": {
+        "en": "Leaving a negative index such as <i>m</i><sup>&minus;13</sup> in the final answer when the question asks for positive indices, or treating <i>a</i><sup>&minus;<i>n</i></sup> as &minus;<i>a</i><sup><i>n</i></sup>.",
+        "zh": "題目要求以正指數作答時仍保留負指數（如 <i>m</i><sup>&minus;13</sup>），或把 <i>a</i><sup>&minus;<i>n</i></sup> 誤當作負數 &minus;<i>a</i><sup><i>n</i></sup>。"
+      },
+      "sandbox_preset": {
+        "base": 2,
+        "expA": -3,
+        "expB": 0,
+        "mode": "negative"
+      },
+      "examples": [
+        {
+          "id": "ex3-1",
+          "problem": {
+            "en": "Simplify <span class=\"frac\" aria-label=\"h to the power of minus 4 over h cubed\"><span class=\"num\"><i>h</i><sup>&minus;4</sup></span><span class=\"den\"><i>h</i><sup>3</sup></span></span> and express your answer with positive indices.",
+            "zh": "化簡 <span class=\"frac\" aria-label=\"h的3次方分之h的負4次方\"><span class=\"num\"><i>h</i><sup>&minus;4</sup></span><span class=\"den\"><i>h</i><sup>3</sup></span></span>，並以正指數表示答案。"
+          },
+          "steps": [
+            {
+              "expr_html": "<i>h</i><sup>&minus;4&minus;3</sup>",
+              "law_tag": {
+                "en": "Quotient Law",
+                "zh": "除法定律"
+              },
+              "reason": {
+                "en": "Subtract the denominator index 3 from the numerator index &minus;4.",
+                "zh": "把分子的指數 &minus;4 減去分母的指數 3。"
+              }
+            },
+            {
+              "expr_html": "<i>h</i><sup>&minus;7</sup>",
+              "law_tag": {
+                "en": "Simplify Exponent",
+                "zh": "化簡指數"
+              },
+              "reason": {
+                "en": "Compute &minus;4 &minus; 3 = &minus;7.",
+                "zh": "計算 &minus;4 &minus; 3 = &minus;7。"
+              }
+            },
+            {
+              "expr_html": "<span class=\"frac\" aria-label=\"1 over h to the power of 7\"><span class=\"num\">1</span><span class=\"den\"><i>h</i><sup>7</sup></span></span>",
+              "law_tag": {
+                "en": "Negative Index Law",
+                "zh": "負指數定律"
+              },
+              "reason": {
+                "en": "Rewrite <i>h</i><sup>&minus;7</sup> as a reciprocal with a positive exponent.",
+                "zh": "將 <i>h</i><sup>&minus;7</sup> 寫成正指數倒數形式。"
+              }
+            }
+          ],
+          "final_answer_html": "<span class=\"frac\" aria-label=\"1 over h to the power of 7\"><span class=\"num\">1</span><span class=\"den\"><i>h</i><sup>7</sup></span></span>",
+          "trap_note": {
+            "en": "Stopping at <i>h</i><sup>&minus;7</sup> loses the final answer mark in HKDSE Paper 1 Q1.",
+            "zh": "在文憑試卷一第 1 題中，若止步於 <i>h</i><sup>&minus;7</sup> 而未化為正指數，將失去最後答案分。"
+          }
+        },
+        {
+          "id": "ex3-2",
+          "problem": {
+            "en": "Simplify <span class=\"frac\" aria-label=\"open bracket k cubed m to the minus 2 close bracket to the power of 5 over k to the minus 4 m cubed\"><span class=\"num\">(<i>k</i><sup>3</sup><i>m</i><sup>&minus;2</sup>)<sup>5</sup></span><span class=\"den\"><i>k</i><sup>&minus;4</sup><i>m</i><sup>3</sup></span></span> and express your answer with positive indices.",
+            "zh": "化簡 <span class=\"frac\" aria-label=\"k的負4次方乘m的3次方分之括號k的3次方乘m的負2次方的5次方\"><span class=\"num\">(<i>k</i><sup>3</sup><i>m</i><sup>&minus;2</sup>)<sup>5</sup></span><span class=\"den\"><i>k</i><sup>&minus;4</sup><i>m</i><sup>3</sup></span></span>，並以正指數表示答案。"
+          },
+          "steps": [
+            {
+              "expr_html": "<span class=\"frac\" aria-label=\"k to the power of 15 m to the power of minus 10 over k to the power of minus 4 m cubed\"><span class=\"num\"><i>k</i><sup>15</sup><i>m</i><sup>&minus;10</sup></span><span class=\"den\"><i>k</i><sup>&minus;4</sup><i>m</i><sup>3</sup></span></span>",
+              "law_tag": {
+                "en": "Power of a Product & Power",
+                "zh": "積的乘方與冪的乘方"
+              },
+              "reason": {
+                "en": "Expand the numerator bracket: 3 &times; 5 = 15 and (&minus;2) &times; 5 = &minus;10.",
+                "zh": "展開分子括號：3 &times; 5 = 15，(&minus;2) &times; 5 = &minus;10。"
+              }
+            },
+            {
+              "expr_html": "<i>k</i><sup>15&minus;(&minus;4)</sup><i>m</i><sup>&minus;10&minus;3</sup>",
+              "law_tag": {
+                "en": "Quotient Law",
+                "zh": "除法定律"
+              },
+              "reason": {
+                "en": "Combine like bases <i>k</i> and <i>m</i> by subtracting denominator exponents.",
+                "zh": "按同底數 <i>k</i> 與 <i>m</i> 分別將分子指數減去分母指數。"
+              }
+            },
+            {
+              "expr_html": "<i>k</i><sup>19</sup><i>m</i><sup>&minus;13</sup>",
+              "law_tag": {
+                "en": "Simplify Exponents",
+                "zh": "化簡指數"
+              },
+              "reason": {
+                "en": "Compute 15 + 4 = 19 and &minus;10 &minus; 3 = &minus;13.",
+                "zh": "計算 15 + 4 = 19 及 &minus;10 &minus; 3 = &minus;13。"
+              }
+            },
+            {
+              "expr_html": "<span class=\"frac\" aria-label=\"k to the power of 19 over m to the power of 13\"><span class=\"num\"><i>k</i><sup>19</sup></span><span class=\"den\"><i>m</i><sup>13</sup></span></span>",
+              "law_tag": {
+                "en": "Negative Index Law",
+                "zh": "負指數定律"
+              },
+              "reason": {
+                "en": "Move <i>m</i><sup>&minus;13</sup> to the denominator as <i>m</i><sup>13</sup>.",
+                "zh": "把 <i>m</i><sup>&minus;13</sup> 移至分母寫成 <i>m</i><sup>13</sup>。"
+              }
+            }
+          ],
+          "final_answer_html": "<span class=\"frac\" aria-label=\"k to the power of 19 over m to the power of 13\"><span class=\"num\"><i>k</i><sup>19</sup></span><span class=\"den\"><i>m</i><sup>13</sup></span></span>",
+          "trap_note": {
+            "en": "Check both sign steps carefully: 15 &minus; (&minus;4) = 19 (not 11), and &minus;10 &minus; 3 = &minus;13 (not &minus;7).",
+            "zh": "細心核對兩組正負號：15 &minus; (&minus;4) = 19（不是 11），而 &minus;10 &minus; 3 = &minus;13（不是 &minus;7）。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "concept-4",
+      "title": {
+        "en": "Prime-Base Conversion & Same-Index Merging",
+        "zh": "質數底轉換與同指數合併"
+      },
+      "formula_html": "<i>a</i><sup><i>n</i></sup> &middot; <i>b</i><sup><i>n</i></sup> = (<i>ab</i>)<sup><i>n</i></sup>",
+      "formula_aria": "a to the power of n times b to the power of n equals a times b all to the power of n",
+      "restriction": {
+        "en": "<i>a</i>, <i>b</i> &ne; 0 and <i>n</i> is an integer; rewrite composite bases such as 4, 8, 9, 16, 25, 27 into prime powers first.",
+        "zh": "<i>a</i>、<i>b</i> &ne; 0 且 <i>n</i> 為整數；遇上 4、8、9、16、25、27 等合成數底數時，先改寫為質數的冪。"
+      },
+      "summary": {
+        "en": "When bases differ, check two strategies: either express all composite bases using a common prime base (such as 2, 3, or 5) to combine exponents, or rewrite one base as a power so both factors share the exact same exponent and merge via <i>a</i><sup><i>n</i></sup> &middot; <i>b</i><sup><i>n</i></sup> = (<i>ab</i>)<sup><i>n</i></sup>.",
+        "zh": "當底數不同時，可採用兩大策略：把所有合成數底數化為同一質數底（如 2、3 或 5）以合併指數，或將其中一項轉化使兩項擁有相同指數，再以 <i>a</i><sup><i>n</i></sup> &middot; <i>b</i><sup><i>n</i></sup> = (<i>ab</i>)<sup><i>n</i></sup> 合併底數。"
+      },
+      "common_trap": {
+        "en": "Multiplying different bases AND adding their exponents at the same time (e.g., turning 3<sup>400</sup> &middot; 25<sup>200</sup> into 75<sup>600</sup>), or forgetting to distribute the prime exponent across a linear index like 2<i>n</i> &minus; 1.",
+        "zh": "同時把不同底數相乘又把指數相加（例如誤把 3<sup>400</sup> &middot; 25<sup>200</sup> 算成 75<sup>600</sup>），或在改寫質數底時忘記把指數乘遍線性式（如 2<i>n</i> &minus; 1）的每一項。"
+      },
+      "sandbox_preset": {
+        "base": 2,
+        "expA": 6,
+        "expB": 3,
+        "mode": "prime_base"
+      },
+      "examples": [
+        {
+          "id": "ex4-1",
+          "problem": {
+            "en": "Simplify <span class=\"frac\" aria-label=\"16 to the power of 2n minus 1 over 8 to the power of n plus 1\"><span class=\"num\">16<sup>2<i>n</i>&minus;1</sup></span><span class=\"den\">8<sup><i>n</i>+1</sup></span></span>, where <i>n</i> is an integer.",
+            "zh": "化簡 <span class=\"frac\" aria-label=\"8的n加1次方分之16的2n減1次方\"><span class=\"num\">16<sup>2<i>n</i>&minus;1</sup></span><span class=\"den\">8<sup><i>n</i>+1</sup></span></span>，其中 <i>n</i> 為整數。"
+          },
+          "steps": [
+            {
+              "expr_html": "<span class=\"frac\" aria-label=\"2 to the 4 all to the 2n minus 1 over 2 cubed all to the n plus 1\"><span class=\"num\">(2<sup>4</sup>)<sup>2<i>n</i>&minus;1</sup></span><span class=\"den\">(2<sup>3</sup>)<sup><i>n</i>+1</sup></span></span>",
+              "law_tag": {
+                "en": "Prime-Base Conversion",
+                "zh": "質數底轉換"
+              },
+              "reason": {
+                "en": "Rewrite 16 = 2<sup>4</sup> and 8 = 2<sup>3</sup> to obtain a common base 2.",
+                "zh": "將 16 改寫為 2<sup>4</sup>、8 改寫為 2<sup>3</sup>，統一底數為 2。"
+              }
+            },
+            {
+              "expr_html": "<span class=\"frac\" aria-label=\"2 to the power of 8n minus 4 over 2 to the power of 3n plus 3\"><span class=\"num\">2<sup>8<i>n</i>&minus;4</sup></span><span class=\"den\">2<sup>3<i>n</i>+3</sup></span></span>",
+              "law_tag": {
+                "en": "Power of a Power",
+                "zh": "冪的乘方"
+              },
+              "reason": {
+                "en": "Distribute carefully: 4(2<i>n</i> &minus; 1) = 8<i>n</i> &minus; 4 and 3(<i>n</i> + 1) = 3<i>n</i> + 3.",
+                "zh": "小心分配乘開：4(2<i>n</i> &minus; 1) = 8<i>n</i> &minus; 4，3(<i>n</i> + 1) = 3<i>n</i> + 3。"
+              }
+            },
+            {
+              "expr_html": "2<sup>(8<i>n</i>&minus;4)&minus;(3<i>n</i>+3)</sup> = 2<sup>5<i>n</i>&minus;7</sup>",
+              "law_tag": {
+                "en": "Quotient Law",
+                "zh": "除法定律"
+              },
+              "reason": {
+                "en": "Subtract the entire denominator exponent: 8<i>n</i> &minus; 4 &minus; 3<i>n</i> &minus; 3 = 5<i>n</i> &minus; 7.",
+                "zh": "把分子指數減去整個分母指數：8<i>n</i> &minus; 4 &minus; 3<i>n</i> &minus; 3 = 5<i>n</i> &minus; 7。"
+              }
+            }
+          ],
+          "final_answer_html": "2<sup>5<i>n</i>&minus;7</sup>",
+          "trap_note": {
+            "en": "Watch the brackets in (8<i>n</i> &minus; 4) &minus; (3<i>n</i> + 3): the +3 becomes &minus;3, giving &minus;7 instead of &minus;1.",
+            "zh": "留意 (8<i>n</i> &minus; 4) &minus; (3<i>n</i> + 3) 的括號，去括號後 +3 變為 &minus;3，常數項為 &minus;7 而非 &minus;1。"
+          }
+        },
+        {
+          "id": "ex4-2",
+          "problem": {
+            "en": "Simplify 3<sup>400</sup> &middot; 25<sup>200</sup>.",
+            "zh": "化簡 3<sup>400</sup> &middot; 25<sup>200</sup>。"
+          },
+          "steps": [
+            {
+              "expr_html": "3<sup>400</sup> &middot; (5<sup>2</sup>)<sup>200</sup>",
+              "law_tag": {
+                "en": "Prime-Base Conversion",
+                "zh": "質數底轉換"
+              },
+              "reason": {
+                "en": "Rewrite 25 as 5<sup>2</sup> to match the exponent 400.",
+                "zh": "將 25 改寫為 5<sup>2</sup>，以便把指數對齊為 400。"
+              }
+            },
+            {
+              "expr_html": "3<sup>400</sup> &middot; 5<sup>400</sup>",
+              "law_tag": {
+                "en": "Power of a Power",
+                "zh": "冪的乘方"
+              },
+              "reason": {
+                "en": "Multiply indices: 2 &times; 200 = 400.",
+                "zh": "將指數相乘：2 &times; 200 = 400。"
+              }
+            },
+            {
+              "expr_html": "(3 &times; 5)<sup>400</sup> = 15<sup>400</sup>",
+              "law_tag": {
+                "en": "Same-Index Merging",
+                "zh": "同指數合併"
+              },
+              "reason": {
+                "en": "Apply <i>a</i><sup><i>n</i></sup> &middot; <i>b</i><sup><i>n</i></sup> = (<i>ab</i>)<sup><i>n</i></sup>, keeping the common exponent 400 unchanged.",
+                "zh": "運用 <i>a</i><sup><i>n</i></sup> &middot; <i>b</i><sup><i>n</i></sup> = (<i>ab</i>)<sup><i>n</i></sup>，底數相乘而共同指數 400 保持不變。"
+              }
+            }
+          ],
+          "final_answer_html": "15<sup>400</sup>",
+          "trap_note": {
+            "en": "Keep the exponent as 400 after merging bases; do not add 400 + 400 to get 15<sup>800</sup>.",
+            "zh": "合併底數後共同指數仍為 400，切勿再把 400 + 400 誤算為 15<sup>800</sup>。"
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "level": 1,
+      "skill_tag": {
+        "en": "Zero Index & Bracket Scope",
+        "zh": "零指數與括號作用範圍"
+      },
+      "stem": {
+        "en": "Evaluate 4<i>x</i><sup>0</sup> + (4<i>x</i>)<sup>0</sup>, where <i>x</i> &ne; 0.",
+        "zh": "計算 4<i>x</i><sup>0</sup> + (4<i>x</i>)<sup>0</sup> 的值，其中 <i>x</i> &ne; 0。"
+      },
+      "options": [
+        {
+          "en": "2",
+          "zh": "2"
+        },
+        {
+          "en": "5",
+          "zh": "5"
+        },
+        {
+          "en": "0",
+          "zh": "0"
+        },
+        {
+          "en": "8",
+          "zh": "8"
+        }
+      ],
+      "answerIndex": 1,
+      "hint": {
+        "en": "Check which part each exponent 0 applies to: in 4<i>x</i><sup>0</sup>, only <i>x</i> has the exponent 0.",
+        "zh": "先分辨每個指數 0 的作用範圍：在 4<i>x</i><sup>0</sup> 中，只有 <i>x</i> 取 0 次方。"
+      },
+      "solution_steps": [
+        {
+          "en": "Since <i>x</i> &ne; 0, we have <i>x</i><sup>0</sup> = 1, so 4<i>x</i><sup>0</sup> = 4 &times; 1 = 4.",
+          "zh": "因 <i>x</i> &ne; 0，故 <i>x</i><sup>0</sup> = 1，由此得 4<i>x</i><sup>0</sup> = 4 &times; 1 = 4。"
+        },
+        {
+          "en": "Because 4<i>x</i> is enclosed in brackets and 4<i>x</i> &ne; 0, we have (4<i>x</i>)<sup>0</sup> = 1.",
+          "zh": "由於整個 4<i>x</i> 被括號包圍且 4<i>x</i> &ne; 0，故 (4<i>x</i>)<sup>0</sup> = 1。"
+        },
+        {
+          "en": "Add the two results: 4 + 1 = 5.",
+          "zh": "將兩項相加：4 + 1 = 5。"
+        }
+      ],
+      "distractor_traps": [
+        {
+          "optionIndex": 0,
+          "trap": {
+            "en": "Treated 4<i>x</i><sup>0</sup> as (4<i>x</i>)<sup>0</sup> = 1, giving 1 + 1 = 2.",
+            "zh": "把 4<i>x</i><sup>0</sup> 誤當作 (4<i>x</i>)<sup>0</sup> = 1，因而錯算 1 + 1 = 2。"
+          }
+        },
+        {
+          "optionIndex": 2,
+          "trap": {
+            "en": "Mistakenly assumed any term with a zero exponent equals 0, giving 0 + 0 = 0.",
+            "zh": "誤以為任何含零指數的項皆等於 0，因而得出 0 + 0 = 0。"
+          }
+        },
+        {
+          "optionIndex": 3,
+          "trap": {
+            "en": "Ignored the brackets in (4<i>x</i>)<sup>0</sup> and evaluated both terms as 4, giving 4 + 4 = 8.",
+            "zh": "忽略 (4<i>x</i>)<sup>0</sup> 的括號，將兩項均誤算為 4，得出 4 + 4 = 8。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "level": 1,
+      "skill_tag": {
+        "en": "Negative Index & Bracket Sign",
+        "zh": "負指數與括號正負號"
+      },
+      "stem": {
+        "en": "Evaluate (&minus;3)<sup>2</sup> &times; 3<sup>&minus;4</sup>.",
+        "zh": "計算 (&minus;3)<sup>2</sup> &times; 3<sup>&minus;4</sup> 的值。"
+      },
+      "options": [
+        {
+          "en": "&minus;<span class=\"frac\" aria-label=\"1 over 9\"><span class=\"num\">1</span><span class=\"den\">9</span></span>",
+          "zh": "&minus;<span class=\"frac\" aria-label=\"9分之1\"><span class=\"num\">1</span><span class=\"den\">9</span></span>"
+        },
+        {
+          "en": "&minus;9",
+          "zh": "&minus;9"
+        },
+        {
+          "en": "<span class=\"frac\" aria-label=\"1 over 9\"><span class=\"num\">1</span><span class=\"den\">9</span></span>",
+          "zh": "<span class=\"frac\" aria-label=\"9分之1\"><span class=\"num\">1</span><span class=\"den\">9</span></span>"
+        },
+        {
+          "en": "<span class=\"frac\" aria-label=\"1 over 729\"><span class=\"num\">1</span><span class=\"den\">729</span></span>",
+          "zh": "<span class=\"frac\" aria-label=\"729分之1\"><span class=\"num\">1</span><span class=\"den\">729</span></span>"
+        }
+      ],
+      "answerIndex": 2,
+      "hint": {
+        "en": "First evaluate the sign of (&minus;3)<sup>2</sup>, then apply the product law and negative index law.",
+        "zh": "先判斷 (&minus;3)<sup>2</sup> 的正負號，再運用乘法定律與負指數定律。"
+      },
+      "solution_steps": [
+        {
+          "en": "Since the exponent 2 is even and covers the minus sign, (&minus;3)<sup>2</sup> = 3<sup>2</sup> = 9.",
+          "zh": "由於偶數指數 2 作用於括號內的負號，故 (&minus;3)<sup>2</sup> = 3<sup>2</sup> = 9。"
+        },
+        {
+          "en": "Multiply with 3<sup>&minus;4</sup>: 3<sup>2</sup> &times; 3<sup>&minus;4</sup> = 3<sup>2+(&minus;4)</sup> = 3<sup>&minus;2</sup>.",
+          "zh": "與 3<sup>&minus;4</sup> 相乘：3<sup>2</sup> &times; 3<sup>&minus;4</sup> = 3<sup>2+(&minus;4)</sup> = 3<sup>&minus;2</sup>。"
+        },
+        {
+          "en": "Convert the negative index to a positive fraction: 3<sup>&minus;2</sup> = <span class=\"frac\" aria-label=\"1 over 3 squared\"><span class=\"num\">1</span><span class=\"den\">3<sup>2</sup></span></span> = <span class=\"frac\" aria-label=\"1 over 9\"><span class=\"num\">1</span><span class=\"den\">9</span></span>.",
+          "zh": "把負指數化為正數分數：3<sup>&minus;2</sup> = <span class=\"frac\" aria-label=\"3的2次方分之1\"><span class=\"num\">1</span><span class=\"den\">3<sup>2</sup></span></span> = <span class=\"frac\" aria-label=\"9分之1\"><span class=\"num\">1</span><span class=\"den\">9</span></span>。"
+        }
+      ],
+      "distractor_traps": [
+        {
+          "optionIndex": 0,
+          "trap": {
+            "en": "Confused (&minus;3)<sup>2</sup> with &minus;3<sup>2</sup> = &minus;9, leading to a negative fraction &minus;<span class=\"frac\" aria-label=\"1 over 9\"><span class=\"num\">1</span><span class=\"den\">9</span></span>.",
+            "zh": "混淆 (&minus;3)<sup>2</sup> 與 &minus;3<sup>2</sup> = &minus;9，結果錯得負分數 &minus;<span class=\"frac\" aria-label=\"9分之1\"><span class=\"num\">1</span><span class=\"den\">9</span></span>。"
+          }
+        },
+        {
+          "optionIndex": 1,
+          "trap": {
+            "en": "Misread the negative index 3<sup>&minus;2</sup> as the negative number &minus;3<sup>2</sup> = &minus;9.",
+            "zh": "把負指數 3<sup>&minus;2</sup> 誤解為負數 &minus;3<sup>2</sup> = &minus;9。"
+          }
+        },
+        {
+          "optionIndex": 3,
+          "trap": {
+            "en": "Combined exponents as &minus;2 &minus; 4 = &minus;6, obtaining 3<sup>&minus;6</sup> = <span class=\"frac\" aria-label=\"1 over 729\"><span class=\"num\">1</span><span class=\"den\">729</span></span>.",
+            "zh": "把指數錯算成 &minus;2 &minus; 4 = &minus;6，因而得出 3<sup>&minus;6</sup> = <span class=\"frac\" aria-label=\"729分之1\"><span class=\"num\">1</span><span class=\"den\">729</span></span>。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "level": 1,
+      "skill_tag": {
+        "en": "Power of a Product",
+        "zh": "積的乘方"
+      },
+      "stem": {
+        "en": "Simplify (4<i>p</i><i>q</i><sup>3</sup>)<sup>2</sup>.",
+        "zh": "化簡 (4<i>p</i><i>q</i><sup>3</sup>)<sup>2</sup>。"
+      },
+      "options": [
+        {
+          "en": "16<i>p</i><sup>2</sup><i>q</i><sup>6</sup>",
+          "zh": "16<i>p</i><sup>2</sup><i>q</i><sup>6</sup>"
+        },
+        {
+          "en": "8<i>p</i><sup>2</sup><i>q</i><sup>6</sup>",
+          "zh": "8<i>p</i><sup>2</sup><i>q</i><sup>6</sup>"
+        },
+        {
+          "en": "16<i>p</i><i>q</i><sup>6</sup>",
+          "zh": "16<i>p</i><i>q</i><sup>6</sup>"
+        },
+        {
+          "en": "16<i>p</i><sup>2</sup><i>q</i><sup>5</sup>",
+          "zh": "16<i>p</i><sup>2</sup><i>q</i><sup>5</sup>"
+        }
+      ],
+      "answerIndex": 0,
+      "hint": {
+        "en": "Apply the outer exponent 2 to every factor inside the brackets: 4, <i>p</i><sup>1</sup>, and <i>q</i><sup>3</sup>.",
+        "zh": "將括號外的 2 次方分別套用於括號內每個因子：4、<i>p</i><sup>1</sup> 及 <i>q</i><sup>3</sup>。"
+      },
+      "solution_steps": [
+        {
+          "en": "Distribute the outer exponent 2 using (<i>ab</i>)<sup><i>n</i></sup> = <i>a</i><sup><i>n</i></sup><i>b</i><sup><i>n</i></sup>: 4<sup>2</sup> &middot; <i>p</i><sup>2</sup> &middot; (<i>q</i><sup>3</sup>)<sup>2</sup>.",
+          "zh": "運用 (<i>ab</i>)<sup><i>n</i></sup> = <i>a</i><sup><i>n</i></sup><i>b</i><sup><i>n</i></sup> 展開得 4<sup>2</sup> &middot; <i>p</i><sup>2</sup> &middot; (<i>q</i><sup>3</sup>)<sup>2</sup>。"
+        },
+        {
+          "en": "Compute 4<sup>2</sup> = 16 and apply (<i>a</i><sup><i>m</i></sup>)<sup><i>n</i></sup> = <i>a</i><sup><i>mn</i></sup> to get (<i>q</i><sup>3</sup>)<sup>2</sup> = <i>q</i><sup>3&times;2</sup> = <i>q</i><sup>6</sup>.",
+          "zh": "計算 4<sup>2</sup> = 16，並由 (<i>a</i><sup><i>m</i></sup>)<sup><i>n</i></sup> = <i>a</i><sup><i>mn</i></sup> 得 (<i>q</i><sup>3</sup>)<sup>2</sup> = <i>q</i><sup>3&times;2</sup> = <i>q</i><sup>6</sup>。"
+        },
+        {
+          "en": "Combine all factors: 16<i>p</i><sup>2</sup><i>q</i><sup>6</sup>.",
+          "zh": "合併各因子得 16<i>p</i><sup>2</sup><i>q</i><sup>6</sup>。"
+        }
+      ],
+      "distractor_traps": [
+        {
+          "optionIndex": 1,
+          "trap": {
+            "en": "Multiplied the coefficient 4 by 2 instead of squaring it (4 &times; 2 = 8 instead of 4<sup>2</sup> = 16).",
+            "zh": "把係數 4 誤作乘以 2（4 &times; 2 = 8），而非取平方 4<sup>2</sup> = 16。"
+          }
+        },
+        {
+          "optionIndex": 2,
+          "trap": {
+            "en": "Forgot the implicit power 1 on <i>p</i>, leaving <i>p</i> unchanged instead of <i>p</i><sup>2</sup>.",
+            "zh": "忽略 <i>p</i> 隱含的指數 1，忘記將 <i>p</i> 平方為 <i>p</i><sup>2</sup>。"
+          }
+        },
+        {
+          "optionIndex": 3,
+          "trap": {
+            "en": "Added exponents 3 + 2 = 5 instead of multiplying 3 &times; 2 = 6 for (<i>q</i><sup>3</sup>)<sup>2</sup>.",
+            "zh": "計算 (<i>q</i><sup>3</sup>)<sup>2</sup> 時誤將指數相加 3 + 2 = 5，而非相乘得 6。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "level": 1,
+      "skill_tag": {
+        "en": "Quotient Law with Negative Index",
+        "zh": "含負指數的除法定律"
+      },
+      "stem": {
+        "en": "Simplify <span class=\"frac\" aria-label=\"12 w to the power of 5 over 4 w to the power of minus 3\"><span class=\"num\">12<i>w</i><sup>5</sup></span><span class=\"den\">4<i>w</i><sup>&minus;3</sup></span></span> and express your answer with positive indices.",
+        "zh": "化簡 <span class=\"frac\" aria-label=\"4 w的負3次方分之12 w的5次方\"><span class=\"num\">12<i>w</i><sup>5</sup></span><span class=\"den\">4<i>w</i><sup>&minus;3</sup></span></span>，並以正指數表示答案。"
+      },
+      "options": [
+        {
+          "en": "3<i>w</i><sup>2</sup>",
+          "zh": "3<i>w</i><sup>2</sup>"
+        },
+        {
+          "en": "8<i>w</i><sup>8</sup>",
+          "zh": "8<i>w</i><sup>8</sup>"
+        },
+        {
+          "en": "<span class=\"frac\" aria-label=\"3 over w squared\"><span class=\"num\">3</span><span class=\"den\"><i>w</i><sup>2</sup></span></span>",
+          "zh": "<span class=\"frac\" aria-label=\"w的2次方分之3\"><span class=\"num\">3</span><span class=\"den\"><i>w</i><sup>2</sup></span></span>"
+        },
+        {
+          "en": "3<i>w</i><sup>8</sup>",
+          "zh": "3<i>w</i><sup>8</sup>"
+        }
+      ],
+      "answerIndex": 3,
+      "hint": {
+        "en": "Divide the numerical coefficients 12 &divide; 4, and subtract the denominator index (&minus;3) from 5.",
+        "zh": "先將數字係數相除 12 &divide; 4，再將分子的指數 5 減去分母的指數 (&minus;3)。"
+      },
+      "solution_steps": [
+        {
+          "en": "Divide the numerical coefficients: <span class=\"frac\" aria-label=\"12 over 4\"><span class=\"num\">12</span><span class=\"den\">4</span></span> = 3.",
+          "zh": "約簡數字係數：<span class=\"frac\" aria-label=\"4分之12\"><span class=\"num\">12</span><span class=\"den\">4</span></span> = 3。"
+        },
+        {
+          "en": "Apply the quotient law to <i>w</i>: <span class=\"frac\" aria-label=\"w to the power of 5 over w to the power of minus 3\"><span class=\"num\"><i>w</i><sup>5</sup></span><span class=\"den\"><i>w</i><sup>&minus;3</sup></span></span> = <i>w</i><sup>5&minus;(&minus;3)</sup> = <i>w</i><sup>5+3</sup> = <i>w</i><sup>8</sup>.",
+          "zh": "對 <i>w</i> 運用除法定律：<span class=\"frac\" aria-label=\"w的負3次方分之w的5次方\"><span class=\"num\"><i>w</i><sup>5</sup></span><span class=\"den\"><i>w</i><sup>&minus;3</sup></span></span> = <i>w</i><sup>5&minus;(&minus;3)</sup> = <i>w</i><sup>5+3</sup> = <i>w</i><sup>8</sup>。"
+        },
+        {
+          "en": "Combine the coefficient and variable part: 3<i>w</i><sup>8</sup>.",
+          "zh": "合併係數與變數部分得 3<i>w</i><sup>8</sup>。"
+        }
+      ],
+      "distractor_traps": [
+        {
+          "optionIndex": 0,
+          "trap": {
+            "en": "Ignored the negative sign on &minus;3 and computed 5 &minus; 3 = 2.",
+            "zh": "忽略 &minus;3 的負號，錯算指數為 5 &minus; 3 = 2。"
+          }
+        },
+        {
+          "optionIndex": 1,
+          "trap": {
+            "en": "Subtracted the coefficients 12 &minus; 4 = 8 instead of dividing 12 &divide; 4 = 3.",
+            "zh": "把係數誤作相減 12 &minus; 4 = 8，而非相除得 3。"
+          }
+        },
+        {
+          "optionIndex": 2,
+          "trap": {
+            "en": "Misplaced the negative exponent, treating <i>w</i><sup>5&minus;3</sup> as <i>w</i><sup>&minus;2</sup> = <span class=\"frac\" aria-label=\"1 over w squared\"><span class=\"num\">1</span><span class=\"den\"><i>w</i><sup>2</sup></span></span>.",
+            "zh": "錯誤處理負指數位置，將指數誤算為 &minus;2 並寫成 <span class=\"frac\" aria-label=\"w的2次方分之3\"><span class=\"num\">3</span><span class=\"den\"><i>w</i><sup>2</sup></span></span>。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "level": 2,
+      "skill_tag": {
+        "en": "Two-Variable Positive-Index Fraction",
+        "zh": "雙變數正指數分式化簡"
+      },
+      "stem": {
+        "en": "Simplify <span class=\"frac\" aria-label=\"open bracket u cubed v to the minus 4 close bracket squared over u to the minus 5 v to the 5\"><span class=\"num\">(<i>u</i><sup>3</sup><i>v</i><sup>&minus;4</sup>)<sup>2</sup></span><span class=\"den\"><i>u</i><sup>&minus;5</sup><i>v</i><sup>5</sup></span></span> and express your answer with positive indices.",
+        "zh": "化簡 <span class=\"frac\" aria-label=\"u的負5次方乘v的5次方分之括號u的3次方乘v的負4次方的2次方\"><span class=\"num\">(<i>u</i><sup>3</sup><i>v</i><sup>&minus;4</sup>)<sup>2</sup></span><span class=\"den\"><i>u</i><sup>&minus;5</sup><i>v</i><sup>5</sup></span></span>，並以正指數表示答案。"
+      },
+      "options": [
+        {
+          "en": "<span class=\"frac\" aria-label=\"u to the power of 11 over v to the power of 13\"><span class=\"num\"><i>u</i><sup>11</sup></span><span class=\"den\"><i>v</i><sup>13</sup></span></span>",
+          "zh": "<span class=\"frac\" aria-label=\"v的13次方分之u的11次方\"><span class=\"num\"><i>u</i><sup>11</sup></span><span class=\"den\"><i>v</i><sup>13</sup></span></span>"
+        },
+        {
+          "en": "<span class=\"frac\" aria-label=\"u over v to the power of 13\"><span class=\"num\"><i>u</i></span><span class=\"den\"><i>v</i><sup>13</sup></span></span>",
+          "zh": "<span class=\"frac\" aria-label=\"v的13次方分之u\"><span class=\"num\"><i>u</i></span><span class=\"den\"><i>v</i><sup>13</sup></span></span>"
+        },
+        {
+          "en": "<span class=\"frac\" aria-label=\"u to the power of 11 over v cubed\"><span class=\"num\"><i>u</i><sup>11</sup></span><span class=\"den\"><i>v</i><sup>3</sup></span></span>",
+          "zh": "<span class=\"frac\" aria-label=\"v的3次方分之u的11次方\"><span class=\"num\"><i>u</i><sup>11</sup></span><span class=\"den\"><i>v</i><sup>3</sup></span></span>"
+        },
+        {
+          "en": "<span class=\"frac\" aria-label=\"u to the power of 10 over v to the power of 7\"><span class=\"num\"><i>u</i><sup>10</sup></span><span class=\"den\"><i>v</i><sup>7</sup></span></span>",
+          "zh": "<span class=\"frac\" aria-label=\"v的7次方分之u的10次方\"><span class=\"num\"><i>u</i><sup>10</sup></span><span class=\"den\"><i>v</i><sup>7</sup></span></span>"
+        }
+      ],
+      "answerIndex": 0,
+      "hint": {
+        "en": "Expand the bracket in the numerator first, then apply the quotient law to <i>u</i> and <i>v</i> separately.",
+        "zh": "先展開分子中的括號，再對 <i>u</i> 及 <i>v</i> 分別運用除法定律。"
+      },
+      "solution_steps": [
+        {
+          "en": "Expand the numerator: (<i>u</i><sup>3</sup><i>v</i><sup>&minus;4</sup>)<sup>2</sup> = <i>u</i><sup>3&times;2</sup><i>v</i><sup>(&minus;4)&times;2</sup> = <i>u</i><sup>6</sup><i>v</i><sup>&minus;8</sup>.",
+          "zh": "展開分子括號：(<i>u</i><sup>3</sup><i>v</i><sup>&minus;4</sup>)<sup>2</sup> = <i>u</i><sup>3&times;2</sup><i>v</i><sup>(&minus;4)&times;2</sup> = <i>u</i><sup>6</sup><i>v</i><sup>&minus;8</sup>。"
+        },
+        {
+          "en": "Apply the quotient law to each variable: <i>u</i><sup>6&minus;(&minus;5)</sup><i>v</i><sup>&minus;8&minus;5</sup> = <i>u</i><sup>11</sup><i>v</i><sup>&minus;13</sup>.",
+          "zh": "分別運用除法定律：<i>u</i><sup>6&minus;(&minus;5)</sup><i>v</i><sup>&minus;8&minus;5</sup> = <i>u</i><sup>11</sup><i>v</i><sup>&minus;13</sup>。"
+        },
+        {
+          "en": "Express with positive indices: <span class=\"frac\" aria-label=\"u to the power of 11 over v to the power of 13\"><span class=\"num\"><i>u</i><sup>11</sup></span><span class=\"den\"><i>v</i><sup>13</sup></span></span>.",
+          "zh": "以正指數表示：<span class=\"frac\" aria-label=\"v的13次方分之u的11次方\"><span class=\"num\"><i>u</i><sup>11</sup></span><span class=\"den\"><i>v</i><sup>13</sup></span></span>。"
+        }
+      ],
+      "distractor_traps": [
+        {
+          "optionIndex": 1,
+          "trap": {
+            "en": "Computed 6 &minus; 5 = 1 instead of 6 &minus; (&minus;5) = 11 for the base <i>u</i>.",
+            "zh": "計算底數 <i>u</i> 的指數時忘記負負得正，錯算 6 &minus; 5 = 1 而非 11。"
+          }
+        },
+        {
+          "optionIndex": 2,
+          "trap": {
+            "en": "Computed &minus;8 + 5 = &minus;3 instead of &minus;8 &minus; 5 = &minus;13 for the base <i>v</i>.",
+            "zh": "計算底數 <i>v</i> 的指數時誤作 &minus;8 + 5 = &minus;3，而非 &minus;8 &minus; 5 = &minus;13。"
+          }
+        },
+        {
+          "optionIndex": 3,
+          "trap": {
+            "en": "Added 2 to the exponents inside the bracket (obtaining <i>u</i><sup>5</sup><i>v</i><sup>&minus;2</sup>) before dividing.",
+            "zh": "展開分子括號時誤把指數加上 2（得 <i>u</i><sup>5</sup><i>v</i><sup>&minus;2</sup>），再相除得出錯誤結果。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "level": 2,
+      "skill_tag": {
+        "en": "Greek-Variable Algebraic Product",
+        "zh": "希臘字母代數積化簡"
+      },
+      "stem": {
+        "en": "Simplify (<i>&alpha;</i><sup>2</sup><i>&beta;</i>)(<i>&alpha;</i><sup>&minus;3</sup><i>&beta;</i><sup>2</sup>)<sup>4</sup> and express your answer with positive indices.",
+        "zh": "化簡 (<i>&alpha;</i><sup>2</sup><i>&beta;</i>)(<i>&alpha;</i><sup>&minus;3</sup><i>&beta;</i><sup>2</sup>)<sup>4</sup>，並以正指數表示答案。"
+      },
+      "options": [
+        {
+          "en": "<span class=\"frac\" aria-label=\"beta to the power of 8 over alpha to the power of 10\"><span class=\"num\"><i>&beta;</i><sup>8</sup></span><span class=\"den\"><i>&alpha;</i><sup>10</sup></span></span>",
+          "zh": "<span class=\"frac\" aria-label=\"alpha的10次方分之beta的8次方\"><span class=\"num\"><i>&beta;</i><sup>8</sup></span><span class=\"den\"><i>&alpha;</i><sup>10</sup></span></span>"
+        },
+        {
+          "en": "<span class=\"frac\" aria-label=\"beta to the power of 9 over alpha to the power of 10\"><span class=\"num\"><i>&beta;</i><sup>9</sup></span><span class=\"den\"><i>&alpha;</i><sup>10</sup></span></span>",
+          "zh": "<span class=\"frac\" aria-label=\"alpha的10次方分之beta的9次方\"><span class=\"num\"><i>&beta;</i><sup>9</sup></span><span class=\"den\"><i>&alpha;</i><sup>10</sup></span></span>"
+        },
+        {
+          "en": "<i>&alpha;</i><sup>14</sup><i>&beta;</i><sup>9</sup>",
+          "zh": "<i>&alpha;</i><sup>14</sup><i>&beta;</i><sup>9</sup>"
+        },
+        {
+          "en": "<i>&alpha;</i><sup>3</sup><i>&beta;</i><sup>7</sup>",
+          "zh": "<i>&alpha;</i><sup>3</sup><i>&beta;</i><sup>7</sup>"
+        }
+      ],
+      "answerIndex": 1,
+      "hint": {
+        "en": "Remember that <i>&beta;</i> in the first bracket means <i>&beta;</i><sup>1</sup>; expand the second bracket before combining like bases.",
+        "zh": "留意第一個括號內的 <i>&beta;</i> 即 <i>&beta;</i><sup>1</sup>；先展開第二個括號，再把同底項相乘。"
+      },
+      "solution_steps": [
+        {
+          "en": "Expand the second bracket: (<i>&alpha;</i><sup>&minus;3</sup><i>&beta;</i><sup>2</sup>)<sup>4</sup> = <i>&alpha;</i><sup>(&minus;3)&times;4</sup><i>&beta;</i><sup>2&times;4</sup> = <i>&alpha;</i><sup>&minus;12</sup><i>&beta;</i><sup>8</sup>.",
+          "zh": "展開第二個括號：(<i>&alpha;</i><sup>&minus;3</sup><i>&beta;</i><sup>2</sup>)<sup>4</sup> = <i>&alpha;</i><sup>(&minus;3)&times;4</sup><i>&beta;</i><sup>2&times;4</sup> = <i>&alpha;</i><sup>&minus;12</sup><i>&beta;</i><sup>8</sup>。"
+        },
+        {
+          "en": "Multiply by (<i>&alpha;</i><sup>2</sup><i>&beta;</i><sup>1</sup>): <i>&alpha;</i><sup>2+(&minus;12)</sup><i>&beta;</i><sup>1+8</sup> = <i>&alpha;</i><sup>&minus;10</sup><i>&beta;</i><sup>9</sup>.",
+          "zh": "與 (<i>&alpha;</i><sup>2</sup><i>&beta;</i><sup>1</sup>) 相乘：<i>&alpha;</i><sup>2+(&minus;12)</sup><i>&beta;</i><sup>1+8</sup> = <i>&alpha;</i><sup>&minus;10</sup><i>&beta;</i><sup>9</sup>。"
+        },
+        {
+          "en": "Rewrite with positive indices: <span class=\"frac\" aria-label=\"beta to the power of 9 over alpha to the power of 10\"><span class=\"num\"><i>&beta;</i><sup>9</sup></span><span class=\"den\"><i>&alpha;</i><sup>10</sup></span></span>.",
+          "zh": "以正指數表示：<span class=\"frac\" aria-label=\"alpha的10次方分之beta的9次方\"><span class=\"num\"><i>&beta;</i><sup>9</sup></span><span class=\"den\"><i>&alpha;</i><sup>10</sup></span></span>。"
+        }
+      ],
+      "distractor_traps": [
+        {
+          "optionIndex": 0,
+          "trap": {
+            "en": "Dropped the implicit exponent 1 on <i>&beta;</i> in the first bracket, giving <i>&beta;</i><sup>8</sup> instead of <i>&beta;</i><sup>1+8</sup> = <i>&beta;</i><sup>9</sup>.",
+            "zh": "遺漏首個括號中 <i>&beta;</i> 隱含的指數 1，將 <i>&beta;</i><sup>1+8</sup> 錯算為 <i>&beta;</i><sup>8</sup>。"
+          }
+        },
+        {
+          "optionIndex": 2,
+          "trap": {
+            "en": "Dropped the minus sign on &minus;3, computing 2 + 12 = 14 for <i>&alpha;</i>.",
+            "zh": "漏掉 &minus;3 的負號，把 <i>&alpha;</i> 的指數誤算為 2 + 12 = 14。"
+          }
+        },
+        {
+          "optionIndex": 3,
+          "trap": {
+            "en": "Added 4 to the exponents inside the second bracket (&minus;3 + 4 = 1 and 2 + 4 = 6) instead of multiplying by 4.",
+            "zh": "把第二個括號內的指數誤作加上 4（得 <i>&alpha;</i><sup>1</sup><i>&beta;</i><sup>6</sup>），而非乘以 4。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "level": 2,
+      "skill_tag": {
+        "en": "Negative Outer Exponent & Coefficient Inversion",
+        "zh": "負外層指數與係數倒置"
+      },
+      "stem": {
+        "en": "Simplify <span class=\"frac\" aria-label=\"5 x squared over open bracket 3 x to the minus 2 close bracket to the minus 3\"><span class=\"num\">5<i>x</i><sup>2</sup></span><span class=\"den\">(3<i>x</i><sup>&minus;2</sup>)<sup>&minus;3</sup></span></span> and express your answer with positive indices.",
+        "zh": "化簡 <span class=\"frac\" aria-label=\"括號3 x的負2次方的負3次方分之5 x的2次方\"><span class=\"num\">5<i>x</i><sup>2</sup></span><span class=\"den\">(3<i>x</i><sup>&minus;2</sup>)<sup>&minus;3</sup></span></span>，並以正指數表示答案。"
+      },
+      "options": [
+        {
+          "en": "<span class=\"frac\" aria-label=\"5 over 27 x to the power of 4\"><span class=\"num\">5</span><span class=\"den\">27<i>x</i><sup>4</sup></span></span>",
+          "zh": "<span class=\"frac\" aria-label=\"27 x的4次方分之5\"><span class=\"num\">5</span><span class=\"den\">27<i>x</i><sup>4</sup></span></span>"
+        },
+        {
+          "en": "135<i>x</i><sup>8</sup>",
+          "zh": "135<i>x</i><sup>8</sup>"
+        },
+        {
+          "en": "<span class=\"frac\" aria-label=\"135 over x to the power of 4\"><span class=\"num\">135</span><span class=\"den\"><i>x</i><sup>4</sup></span></span>",
+          "zh": "<span class=\"frac\" aria-label=\"x的4次方分之135\"><span class=\"num\">135</span><span class=\"den\"><i>x</i><sup>4</sup></span></span>"
+        },
+        {
+          "en": "<span class=\"frac\" aria-label=\"45 over x to the power of 4\"><span class=\"num\">45</span><span class=\"den\"><i>x</i><sup>4</sup></span></span>",
+          "zh": "<span class=\"frac\" aria-label=\"x的4次方分之45\"><span class=\"num\">45</span><span class=\"den\"><i>x</i><sup>4</sup></span></span>"
+        }
+      ],
+      "answerIndex": 2,
+      "hint": {
+        "en": "Move (3<i>x</i><sup>&minus;2</sup>)<sup>&minus;3</sup> from the denominator to the numerator as (3<i>x</i><sup>&minus;2</sup>)<sup>3</sup> first—this prevents coefficient placement errors.",
+        "zh": "先把分母中的 (3<i>x</i><sup>&minus;2</sup>)<sup>&minus;3</sup> 移上分子改寫為 (3<i>x</i><sup>&minus;2</sup>)<sup>3</sup>，可有效避免係數位置錯誤。"
+      },
+      "solution_steps": [
+        {
+          "en": "Use <span class=\"frac\" aria-label=\"1 over a to the minus n\"><span class=\"num\">1</span><span class=\"den\"><i>a</i><sup>&minus;<i>n</i></sup></span></span> = <i>a</i><sup><i>n</i></sup> to rewrite the expression as 5<i>x</i><sup>2</sup>(3<i>x</i><sup>&minus;2</sup>)<sup>3</sup>.",
+          "zh": "運用 <span class=\"frac\" aria-label=\"a的負n次方分之1\"><span class=\"num\">1</span><span class=\"den\"><i>a</i><sup>&minus;<i>n</i></sup></span></span> = <i>a</i><sup><i>n</i></sup>，將原式改寫為 5<i>x</i><sup>2</sup>(3<i>x</i><sup>&minus;2</sup>)<sup>3</sup>。"
+        },
+        {
+          "en": "Expand the cubed bracket: (3<i>x</i><sup>&minus;2</sup>)<sup>3</sup> = 3<sup>3</sup><i>x</i><sup>(&minus;2)&times;3</sup> = 27<i>x</i><sup>&minus;6</sup>.",
+          "zh": "展開括號：(3<i>x</i><sup>&minus;2</sup>)<sup>3</sup> = 3<sup>3</sup><i>x</i><sup>(&minus;2)&times;3</sup> = 27<i>x</i><sup>&minus;6</sup>。"
+        },
+        {
+          "en": "Multiply and convert to positive indices: 5<i>x</i><sup>2</sup> &middot; 27<i>x</i><sup>&minus;6</sup> = 135<i>x</i><sup>&minus;4</sup> = <span class=\"frac\" aria-label=\"135 over x to the power of 4\"><span class=\"num\">135</span><span class=\"den\"><i>x</i><sup>4</sup></span></span>.",
+          "zh": "相乘並轉為正指數：5<i>x</i><sup>2</sup> &middot; 27<i>x</i><sup>&minus;6</sup> = 135<i>x</i><sup>&minus;4</sup> = <span class=\"frac\" aria-label=\"x的4次方分之135\"><span class=\"num\">135</span><span class=\"den\"><i>x</i><sup>4</sup></span></span>。"
+        }
+      ],
+      "distractor_traps": [
+        {
+          "optionIndex": 0,
+          "trap": {
+            "en": "Left 3<sup>3</sup> = 27 in the denominator instead of inverting 3<sup>&minus;3</sup> up to the numerator.",
+            "zh": "誤把 3<sup>3</sup> = 27 留在分母，忘記將 3<sup>&minus;3</sup> 倒置移上分子。"
+          }
+        },
+        {
+          "optionIndex": 1,
+          "trap": {
+            "en": "Miscomputed (&minus;2) &times; (&minus;3) as &minus;6 in the denominator, then evaluated 2 &minus; (&minus;6) = 8.",
+            "zh": "在分母中誤把 (&minus;2) &times; (&minus;3) 算作 &minus;6，導致指數變成 2 &minus; (&minus;6) = 8。"
+          }
+        },
+        {
+          "optionIndex": 3,
+          "trap": {
+            "en": "Calculated 3 &times; 3 = 9 instead of 3<sup>3</sup> = 27, obtaining 5 &times; 9 = 45.",
+            "zh": "誤將 3<sup>3</sup> 算作 3 &times; 3 = 9，導致係數變成 5 &times; 9 = 45。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "level": 2,
+      "skill_tag": {
+        "en": "Prime-Base Linear Exponent Simplification",
+        "zh": "質數底線性指數化簡"
+      },
+      "stem": {
+        "en": "Simplify <span class=\"frac\" aria-label=\"8 to the power of 2n plus 1 over 4 to the power of 3n minus 1\"><span class=\"num\">8<sup>2<i>n</i>+1</sup></span><span class=\"den\">4<sup>3<i>n</i>&minus;1</sup></span></span>, where <i>n</i> is an integer.",
+        "zh": "化簡 <span class=\"frac\" aria-label=\"4的3n減1次方分之8的2n加1次方\"><span class=\"num\">8<sup>2<i>n</i>+1</sup></span><span class=\"den\">4<sup>3<i>n</i>&minus;1</sup></span></span>，其中 <i>n</i> 為整數。"
+      },
+      "options": [
+        {
+          "en": "2",
+          "zh": "2"
+        },
+        {
+          "en": "4",
+          "zh": "4"
+        },
+        {
+          "en": "2<sup>&minus;<i>n</i>+2</sup>",
+          "zh": "2<sup>&minus;<i>n</i>+2</sup>"
+        },
+        {
+          "en": "32",
+          "zh": "32"
+        }
+      ],
+      "answerIndex": 3,
+      "hint": {
+        "en": "Convert both 8 and 4 into powers of base 2, and remember to distribute across every term in the exponents.",
+        "zh": "先將 8 與 4 同化為底數 2 的冪，並記得把指數分配乘開每一項。"
+      },
+      "solution_steps": [
+        {
+          "en": "Rewrite 8 = 2<sup>3</sup> and 4 = 2<sup>2</sup>: <span class=\"frac\" aria-label=\"2 cubed all to the 2n plus 1 over 2 squared all to the 3n minus 1\"><span class=\"num\">(2<sup>3</sup>)<sup>2<i>n</i>+1</sup></span><span class=\"den\">(2<sup>2</sup>)<sup>3<i>n</i>&minus;1</sup></span></span>.",
+          "zh": "將 8 寫成 2<sup>3</sup>、4 寫成 2<sup>2</sup>：<span class=\"frac\" aria-label=\"2的2次方的3n減1次方分之2的3次方的2n加1次方\"><span class=\"num\">(2<sup>3</sup>)<sup>2<i>n</i>+1</sup></span><span class=\"den\">(2<sup>2</sup>)<sup>3<i>n</i>&minus;1</sup></span></span>。"
+        },
+        {
+          "en": "Expand both exponents: <span class=\"frac\" aria-label=\"2 to the 6n plus 3 over 2 to the 6n minus 2\"><span class=\"num\">2<sup>6<i>n</i>+3</sup></span><span class=\"den\">2<sup>6<i>n</i>&minus;2</sup></span></span>.",
+          "zh": "展開分子與分母的指數：<span class=\"frac\" aria-label=\"2的6n減2次方分之2的6n加3次方\"><span class=\"num\">2<sup>6<i>n</i>+3</sup></span><span class=\"den\">2<sup>6<i>n</i>&minus;2</sup></span></span>。"
+        },
+        {
+          "en": "Apply the quotient law: 2<sup>(6<i>n</i>+3)&minus;(6<i>n</i>&minus;2)</sup> = 2<sup>6<i>n</i>+3&minus;6<i>n</i>+2</sup> = 2<sup>5</sup> = 32.",
+          "zh": "運用除法定律：2<sup>(6<i>n</i>+3)&minus;(6<i>n</i>&minus;2)</sup> = 2<sup>6<i>n</i>+3&minus;6<i>n</i>+2</sup> = 2<sup>5</sup> = 32。"
+        }
+      ],
+      "distractor_traps": [
+        {
+          "optionIndex": 0,
+          "trap": {
+            "en": "Dropped brackets during subtraction, computing (6<i>n</i> + 3) &minus; 6<i>n</i> &minus; 2 = 1 and getting 2<sup>1</sup> = 2.",
+            "zh": "相減時漏寫括號，錯算 6<i>n</i> + 3 &minus; 6<i>n</i> &minus; 2 = 1，得出 2<sup>1</sup> = 2。"
+          }
+        },
+        {
+          "optionIndex": 1,
+          "trap": {
+            "en": "Forgot to distribute 3 and 2 to the constant terms +1 and &minus;1, computing (6<i>n</i> + 1) &minus; (6<i>n</i> &minus; 1) = 2 to get 2<sup>2</sup> = 4.",
+            "zh": "忘記把 3 與 2 乘入常數項 +1 及 &minus;1，錯算 (6<i>n</i> + 1) &minus; (6<i>n</i> &minus; 1) = 2 而得 4。"
+          }
+        },
+        {
+          "optionIndex": 2,
+          "trap": {
+            "en": "Divided the bases directly (8 &divide; 4 = 2) while subtracting raw exponents (2<i>n</i> + 1) &minus; (3<i>n</i> &minus; 1) = &minus;<i>n</i> + 2.",
+            "zh": "誤把不同底數直接相除（8 &divide; 4 = 2），再將原指數相減得 2<sup>&minus;<i>n</i>+2</sup>。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "level": 3,
+      "skill_tag": {
+        "en": "Multi-Variable Positive-Index Fraction",
+        "zh": "多變數正指數分式化簡"
+      },
+      "stem": {
+        "en": "Simplify <span class=\"frac\" aria-label=\"open bracket 3 a to the minus 2 b cubed close bracket squared over open bracket a to the minus 3 b to the 4 close bracket cubed\"><span class=\"num\">(3<i>a</i><sup>&minus;2</sup><i>b</i><sup>3</sup>)<sup>2</sup></span><span class=\"den\">(<i>a</i><sup>&minus;3</sup><i>b</i><sup>4</sup>)<sup>3</sup></span></span> and express your answer with positive indices.",
+        "zh": "化簡 <span class=\"frac\" aria-label=\"括號a的負3次方乘b的4次方的3次方分之括號3乘a的負2次方乘b的3次方的2次方\"><span class=\"num\">(3<i>a</i><sup>&minus;2</sup><i>b</i><sup>3</sup>)<sup>2</sup></span><span class=\"den\">(<i>a</i><sup>&minus;3</sup><i>b</i><sup>4</sup>)<sup>3</sup></span></span>，並以正指數表示答案。"
+      },
+      "options": [
+        {
+          "en": "<span class=\"frac\" aria-label=\"6 a to the power of 5 over b to the power of 6\"><span class=\"num\">6<i>a</i><sup>5</sup></span><span class=\"den\"><i>b</i><sup>6</sup></span></span>",
+          "zh": "<span class=\"frac\" aria-label=\"b的6次方分之6 a的5次方\"><span class=\"num\">6<i>a</i><sup>5</sup></span><span class=\"den\"><i>b</i><sup>6</sup></span></span>"
+        },
+        {
+          "en": "<span class=\"frac\" aria-label=\"9 a to the power of 5 over b to the power of 6\"><span class=\"num\">9<i>a</i><sup>5</sup></span><span class=\"den\"><i>b</i><sup>6</sup></span></span>",
+          "zh": "<span class=\"frac\" aria-label=\"b的6次方分之9 a的5次方\"><span class=\"num\">9<i>a</i><sup>5</sup></span><span class=\"den\"><i>b</i><sup>6</sup></span></span>"
+        },
+        {
+          "en": "<span class=\"frac\" aria-label=\"9 over a to the power of 13 b to the power of 6\"><span class=\"num\">9</span><span class=\"den\"><i>a</i><sup>13</sup><i>b</i><sup>6</sup></span></span>",
+          "zh": "<span class=\"frac\" aria-label=\"a的13次方乘b的6次方分之9\"><span class=\"num\">9</span><span class=\"den\"><i>a</i><sup>13</sup><i>b</i><sup>6</sup></span></span>"
+        },
+        {
+          "en": "9<i>a</i><sup>5</sup><i>b</i><sup>6</sup>",
+          "zh": "9<i>a</i><sup>5</sup><i>b</i><sup>6</sup>"
+        }
+      ],
+      "answerIndex": 1,
+      "hint": {
+        "en": "Expand both brackets first (remembering to square the coefficient 3), then apply the quotient law to <i>a</i> and <i>b</i> separately.",
+        "zh": "先分別展開分子與分母的括號（切記把係數 3 取平方），再對 <i>a</i> 與 <i>b</i> 各自運用除法定律。"
+      },
+      "solution_steps": [
+        {
+          "en": "Expand the numerator and denominator: <span class=\"frac\" aria-label=\"3 squared a to the minus 4 b to the 6 over a to the minus 9 b to the 12\"><span class=\"num\">3<sup>2</sup><i>a</i><sup>(&minus;2)&times;2</sup><i>b</i><sup>3&times;2</sup></span><span class=\"den\"><i>a</i><sup>(&minus;3)&times;3</sup><i>b</i><sup>4&times;3</sup></span></span> = <span class=\"frac\" aria-label=\"9 a to the minus 4 b to the 6 over a to the minus 9 b to the 12\"><span class=\"num\">9<i>a</i><sup>&minus;4</sup><i>b</i><sup>6</sup></span><span class=\"den\"><i>a</i><sup>&minus;9</sup><i>b</i><sup>12</sup></span></span>.",
+          "zh": "展開分子與分母括號：<span class=\"frac\" aria-label=\"a的負9次方乘b的12次方分之3的2次方乘a的負4次方乘b的6次方\"><span class=\"num\">3<sup>2</sup><i>a</i><sup>(&minus;2)&times;2</sup><i>b</i><sup>3&times;2</sup></span><span class=\"den\"><i>a</i><sup>(&minus;3)&times;3</sup><i>b</i><sup>4&times;3</sup></span></span> = <span class=\"frac\" aria-label=\"a的負9次方乘b的12次方分之9乘a的負4次方乘b的6次方\"><span class=\"num\">9<i>a</i><sup>&minus;4</sup><i>b</i><sup>6</sup></span><span class=\"den\"><i>a</i><sup>&minus;9</sup><i>b</i><sup>12</sup></span></span>。"
+        },
+        {
+          "en": "Apply the quotient law to each base: 9<i>a</i><sup>&minus;4&minus;(&minus;9)</sup><i>b</i><sup>6&minus;12</sup> = 9<i>a</i><sup>5</sup><i>b</i><sup>&minus;6</sup>.",
+          "zh": "對兩個底數分別運用除法定律：9<i>a</i><sup>&minus;4&minus;(&minus;9)</sup><i>b</i><sup>6&minus;12</sup> = 9<i>a</i><sup>5</sup><i>b</i><sup>&minus;6</sup>。"
+        },
+        {
+          "en": "Express with positive indices: <span class=\"frac\" aria-label=\"9 a to the power of 5 over b to the power of 6\"><span class=\"num\">9<i>a</i><sup>5</sup></span><span class=\"den\"><i>b</i><sup>6</sup></span></span>.",
+          "zh": "以正指數表示：<span class=\"frac\" aria-label=\"b的6次方分之9 a的5次方\"><span class=\"num\">9<i>a</i><sup>5</sup></span><span class=\"den\"><i>b</i><sup>6</sup></span></span>。"
+        }
+      ],
+      "distractor_traps": [
+        {
+          "optionIndex": 0,
+          "trap": {
+            "en": "Multiplied the coefficient 3 by 2 (getting 6) instead of squaring 3<sup>2</sup> = 9.",
+            "zh": "把係數 3 誤作乘以 2（得 6），而非取平方 3<sup>2</sup> = 9。"
+          }
+        },
+        {
+          "optionIndex": 2,
+          "trap": {
+            "en": "Computed &minus;4 &minus; 9 = &minus;13 instead of &minus;4 &minus; (&minus;9) = 5 for the base <i>a</i>.",
+            "zh": "計算底數 <i>a</i> 的指數時忘記負負得正，錯算 &minus;4 &minus; 9 = &minus;13。"
+          }
+        },
+        {
+          "optionIndex": 3,
+          "trap": {
+            "en": "Subtracted 12 &minus; 6 = 6 for <i>b</i> and placed <i>b</i><sup>6</sup> in the numerator instead of the denominator.",
+            "zh": "計算底數 <i>b</i> 時把 12 &minus; 6 = 6 留在分子，忘記 <i>b</i><sup>6&minus;12</sup> = <i>b</i><sup>&minus;6</sup> 須移至分母。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "level": 3,
+      "skill_tag": {
+        "en": "Huge-Exponent Same-Index Merging",
+        "zh": "大指數同指數合併"
+      },
+      "stem": {
+        "en": "Simplify 8<sup>150</sup> &middot; 5<sup>450</sup>.",
+        "zh": "化簡 8<sup>150</sup> &middot; 5<sup>450</sup>。"
+      },
+      "options": [
+        {
+          "en": "10<sup>450</sup>",
+          "zh": "10<sup>450</sup>"
+        },
+        {
+          "en": "40<sup>600</sup>",
+          "zh": "40<sup>600</sup>"
+        },
+        {
+          "en": "10<sup>900</sup>",
+          "zh": "10<sup>900</sup>"
+        },
+        {
+          "en": "40<sup>450</sup>",
+          "zh": "40<sup>450</sup>"
+        }
+      ],
+      "answerIndex": 0,
+      "hint": {
+        "en": "Express 8 as a power of 2 so that both factors share the exact same exponent 450.",
+        "zh": "將 8 改寫為 2 的冪，使兩項擁有完全相同的指數 450。"
+      },
+      "solution_steps": [
+        {
+          "en": "Rewrite 8 as 2<sup>3</sup>: 8<sup>150</sup> &middot; 5<sup>450</sup> = (2<sup>3</sup>)<sup>150</sup> &middot; 5<sup>450</sup>.",
+          "zh": "將 8 改寫為 2<sup>3</sup>：8<sup>150</sup> &middot; 5<sup>450</sup> = (2<sup>3</sup>)<sup>150</sup> &middot; 5<sup>450</sup>。"
+        },
+        {
+          "en": "Apply (<i>a</i><sup><i>m</i></sup>)<sup><i>n</i></sup> = <i>a</i><sup><i>mn</i></sup>: 2<sup>3&times;150</sup> &middot; 5<sup>450</sup> = 2<sup>450</sup> &middot; 5<sup>450</sup>.",
+          "zh": "運用 (<i>a</i><sup><i>m</i></sup>)<sup><i>n</i></sup> = <i>a</i><sup><i>mn</i></sup>：2<sup>3&times;150</sup> &middot; 5<sup>450</sup> = 2<sup>450</sup> &middot; 5<sup>450</sup>。"
+        },
+        {
+          "en": "Merge the bases with the shared exponent 450: (2 &times; 5)<sup>450</sup> = 10<sup>450</sup>.",
+          "zh": "以共同指數 450 合併底數：(2 &times; 5)<sup>450</sup> = 10<sup>450</sup>。"
+        }
+      ],
+      "distractor_traps": [
+        {
+          "optionIndex": 1,
+          "trap": {
+            "en": "Simultaneously multiplied bases (8 &times; 5 = 40) and added exponents (150 + 450 = 600).",
+            "zh": "同時將底數相乘（8 &times; 5 = 40）及指數相加（150 + 450 = 600）。"
+          }
+        },
+        {
+          "optionIndex": 2,
+          "trap": {
+            "en": "Aligned the exponents to 450 correctly, then erroneously added 450 + 450 = 900 while multiplying 2 &times; 5 = 10.",
+            "zh": "正確化出共同指數 450 後，誤把指數相加（450 + 450 = 900）同時相乘底數。"
+          }
+        },
+        {
+          "optionIndex": 3,
+          "trap": {
+            "en": "Kept the original base 8 instead of 2 after rewriting the exponent as 450, getting (8 &times; 5)<sup>450</sup> = 40<sup>450</sup>.",
+            "zh": "把指數改為 450 後未有將底數 8 改為 2，錯算 (8 &times; 5)<sup>450</sup> = 40<sup>450</sup>。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "level": 3,
+      "skill_tag": {
+        "en": "Multi-Factor Prime-Base Fraction",
+        "zh": "多項質數底代數分式"
+      },
+      "stem": {
+        "en": "Simplify <span class=\"frac\" aria-label=\"5 to the n times 25 to the 2n plus 1 over 125 to the n minus 1\"><span class=\"num\">5<sup><i>n</i></sup> &middot; 25<sup>2<i>n</i>+1</sup></span><span class=\"den\">125<sup><i>n</i>&minus;1</sup></span></span>, where <i>n</i> is an integer.",
+        "zh": "化簡 <span class=\"frac\" aria-label=\"125的n減1次方分之5的n次方乘25的2n加1次方\"><span class=\"num\">5<sup><i>n</i></sup> &middot; 25<sup>2<i>n</i>+1</sup></span><span class=\"den\">125<sup><i>n</i>&minus;1</sup></span></span>，其中 <i>n</i> 為整數。"
+      },
+      "options": [
+        {
+          "en": "5<sup>2<i>n</i>&minus;1</sup>",
+          "zh": "5<sup>2<i>n</i>&minus;1</sup>"
+        },
+        {
+          "en": "5<sup>2<i>n</i>+5</sup>",
+          "zh": "5<sup>2<i>n</i>+5</sup>"
+        },
+        {
+          "en": "5<sup>2<i>n</i>+2</sup>",
+          "zh": "5<sup>2<i>n</i>+2</sup>"
+        },
+        {
+          "en": "5<sup>8<i>n</i>&minus;1</sup>",
+          "zh": "5<sup>8<i>n</i>&minus;1</sup>"
+        }
+      ],
+      "answerIndex": 1,
+      "hint": {
+        "en": "Rewrite 25 = 5<sup>2</sup> and 125 = 5<sup>3</sup>, combine the numerator first, then subtract the denominator's entire exponent using brackets.",
+        "zh": "把 25 寫成 5<sup>2</sup>、125 寫成 5<sup>3</sup>，先合併分子指數，再加括號減去整個分母指數。"
+      },
+      "solution_steps": [
+        {
+          "en": "Express every factor with base 5: <span class=\"frac\" aria-label=\"5 to the n times 5 squared all to the 2n plus 1 over 5 cubed all to the n minus 1\"><span class=\"num\">5<sup><i>n</i></sup> &middot; (5<sup>2</sup>)<sup>2<i>n</i>+1</sup></span><span class=\"den\">(5<sup>3</sup>)<sup><i>n</i>&minus;1</sup></span></span> = <span class=\"frac\" aria-label=\"5 to the n times 5 to the 4n plus 2 over 5 to the 3n minus 3\"><span class=\"num\">5<sup><i>n</i></sup> &middot; 5<sup>4<i>n</i>+2</sup></span><span class=\"den\">5<sup>3<i>n</i>&minus;3</sup></span></span>.",
+          "zh": "全部改寫為底數 5：<span class=\"frac\" aria-label=\"5的3次方的n減1次方分之5的n次方乘5的2次方的2n加1次方\"><span class=\"num\">5<sup><i>n</i></sup> &middot; (5<sup>2</sup>)<sup>2<i>n</i>+1</sup></span><span class=\"den\">(5<sup>3</sup>)<sup><i>n</i>&minus;1</sup></span></span> = <span class=\"frac\" aria-label=\"5的3n減3次方分之5的n次方乘5的4n加2次方\"><span class=\"num\">5<sup><i>n</i></sup> &middot; 5<sup>4<i>n</i>+2</sup></span><span class=\"den\">5<sup>3<i>n</i>&minus;3</sup></span></span>。"
+        },
+        {
+          "en": "Combine the numerator using the product law: 5<sup><i>n</i>+(4<i>n</i>+2)</sup> = 5<sup>5<i>n</i>+2</sup>.",
+          "zh": "以乘法定律合併分子：5<sup><i>n</i>+(4<i>n</i>+2)</sup> = 5<sup>5<i>n</i>+2</sup>。"
+        },
+        {
+          "en": "Apply the quotient law: 5<sup>(5<i>n</i>+2)&minus;(3<i>n</i>&minus;3)</sup> = 5<sup>5<i>n</i>+2&minus;3<i>n</i>+3</sup> = 5<sup>2<i>n</i>+5</sup>.",
+          "zh": "運用除法定律：5<sup>(5<i>n</i>+2)&minus;(3<i>n</i>&minus;3)</sup> = 5<sup>5<i>n</i>+2&minus;3<i>n</i>+3</sup> = 5<sup>2<i>n</i>+5</sup>。"
+        }
+      ],
+      "distractor_traps": [
+        {
+          "optionIndex": 0,
+          "trap": {
+            "en": "Omitted brackets when subtracting 3<i>n</i> &minus; 3, computing 5<i>n</i> + 2 &minus; 3<i>n</i> &minus; 3 = 2<i>n</i> &minus; 1.",
+            "zh": "減去 3<i>n</i> &minus; 3 時漏寫括號，錯算 5<i>n</i> + 2 &minus; 3<i>n</i> &minus; 3 = 2<i>n</i> &minus; 1。"
+          }
+        },
+        {
+          "optionIndex": 2,
+          "trap": {
+            "en": "Failed to multiply the constants +1 and &minus;1 by 2 and 3 respectively, getting (5<i>n</i> + 1) &minus; (3<i>n</i> &minus; 1) = 2<i>n</i> + 2.",
+            "zh": "展開時忘記把 2 與 3 分別乘入常數項 +1 及 &minus;1，錯算 (5<i>n</i> + 1) &minus; (3<i>n</i> &minus; 1) = 2<i>n</i> + 2。"
+          }
+        },
+        {
+          "optionIndex": 3,
+          "trap": {
+            "en": "Added the denominator exponent instead of subtracting it: (5<i>n</i> + 2) + (3<i>n</i> &minus; 3) = 8<i>n</i> &minus; 1.",
+            "zh": "誤把分母指數相加而非相減，錯算 (5<i>n</i> + 2) + (3<i>n</i> &minus; 3) = 8<i>n</i> &minus; 1。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "level": 3,
+      "skill_tag": {
+        "en": "Public Exam Bridge: Rational Indices & Radicals",
+        "zh": "公開試銜接：分數指數與根式"
+      },
+      "stem": {
+        "en": "Given that <i>a</i> &gt; 0, simplify <span class=\"frac\" aria-label=\"a to the power of 5 over 2 times square root of a over a to the power of minus 2\"><span class=\"num\"><i>a</i><sup>5/2</sup> &middot; &radic;<i>a</i></span><span class=\"den\"><i>a</i><sup>&minus;2</sup></span></span>.",
+        "zh": "已知 <i>a</i> &gt; 0，化簡 <span class=\"frac\" aria-label=\"a的負2次方分之a的2分之5次方乘開方a\"><span class=\"num\"><i>a</i><sup>5/2</sup> &middot; &radic;<i>a</i></span><span class=\"den\"><i>a</i><sup>&minus;2</sup></span></span>。"
+      },
+      "options": [
+        {
+          "en": "<i>a</i>",
+          "zh": "<i>a</i>"
+        },
+        {
+          "en": "<i>a</i><sup>9/2</sup>",
+          "zh": "<i>a</i><sup>9/2</sup>"
+        },
+        {
+          "en": "<i>a</i><sup>11/2</sup>",
+          "zh": "<i>a</i><sup>11/2</sup>"
+        },
+        {
+          "en": "<i>a</i><sup>5</sup>",
+          "zh": "<i>a</i><sup>5</sup>"
+        }
+      ],
+      "answerIndex": 3,
+      "hint": {
+        "en": "First rewrite &radic;<i>a</i> in index form as <i>a</i><sup>1/2</sup>, then apply the product and quotient laws.",
+        "zh": "先把 &radic;<i>a</i> 改寫為分數指數 <i>a</i><sup>1/2</sup>，再運用乘法與除法定律。"
+      },
+      "solution_steps": [
+        {
+          "en": "Convert the square root to a rational index: &radic;<i>a</i> = <i>a</i><sup>1/2</sup>.",
+          "zh": "將開方轉為分數指數：&radic;<i>a</i> = <i>a</i><sup>1/2</sup>。"
+        },
+        {
+          "en": "Combine the numerator using the product law: <i>a</i><sup>5/2</sup> &middot; <i>a</i><sup>1/2</sup> = <i>a</i><sup>5/2+1/2</sup> = <i>a</i><sup>6/2</sup> = <i>a</i><sup>3</sup>.",
+          "zh": "以乘法定律合併分子：<i>a</i><sup>5/2</sup> &middot; <i>a</i><sup>1/2</sup> = <i>a</i><sup>5/2+1/2</sup> = <i>a</i><sup>6/2</sup> = <i>a</i><sup>3</sup>。"
+        },
+        {
+          "en": "Divide by <i>a</i><sup>&minus;2</sup> using the quotient law: <i>a</i><sup>3&minus;(&minus;2)</sup> = <i>a</i><sup>3+2</sup> = <i>a</i><sup>5</sup>.",
+          "zh": "以除法定律除以 <i>a</i><sup>&minus;2</sup>：<i>a</i><sup>3&minus;(&minus;2)</sup> = <i>a</i><sup>3+2</sup> = <i>a</i><sup>5</sup>。"
+        }
+      ],
+      "distractor_traps": [
+        {
+          "optionIndex": 0,
+          "trap": {
+            "en": "Subtracted 3 &minus; 2 = 1 instead of 3 &minus; (&minus;2) = 5 in the final division step.",
+            "zh": "最後相除時忘記負負得正，錯算 3 &minus; 2 = 1 而得 <i>a</i>。"
+          }
+        },
+        {
+          "optionIndex": 1,
+          "trap": {
+            "en": "Dropped the &radic;<i>a</i> factor in the numerator, computing <span class=\"frac\" aria-label=\"5 over 2\"><span class=\"num\">5</span><span class=\"den\">2</span></span> &minus; (&minus;2) = <span class=\"frac\" aria-label=\"9 over 2\"><span class=\"num\">9</span><span class=\"den\">2</span></span>.",
+            "zh": "遺漏分子中的 &radic;<i>a</i> 項，只計算 <span class=\"frac\" aria-label=\"2分之5\"><span class=\"num\">5</span><span class=\"den\">2</span></span> &minus; (&minus;2) = <span class=\"frac\" aria-label=\"2分之9\"><span class=\"num\">9</span><span class=\"den\">2</span></span>。"
+          }
+        },
+        {
+          "optionIndex": 2,
+          "trap": {
+            "en": "Treated &radic;<i>a</i> as <i>a</i><sup>1</sup> instead of <i>a</i><sup>1/2</sup>, giving <span class=\"frac\" aria-label=\"5 over 2\"><span class=\"num\">5</span><span class=\"den\">2</span></span> + 1 &minus; (&minus;2) = <span class=\"frac\" aria-label=\"11 over 2\"><span class=\"num\">11</span><span class=\"den\">2</span></span>.",
+            "zh": "把 &radic;<i>a</i> 誤當作 <i>a</i><sup>1</sup> 而非 <i>a</i><sup>1/2</sup>，錯算總指數為 <span class=\"frac\" aria-label=\"2分之11\"><span class=\"num\">11</span><span class=\"den\">2</span></span>。"
+          }
+        }
+      ]
+    }
+  ],
+  "game_seeds": {
+    "rank1_core": [
+      {
+        "template": "c * x^p / (d * x^(-q))",
+        "target_laws": [
+          "quotient_law",
+          "negative_index"
+        ],
+        "trap_focus": {
+          "en": "Double-negative sign error in <i>p</i> &minus; (&minus;<i>q</i>) and subtracting coefficients instead of dividing.",
+          "zh": "指數相減 <i>p</i> &minus; (&minus;<i>q</i>) 漏計負負得正，以及誤將係數相減而非相除。"
+        },
+        "extension": false
+      },
+      {
+        "template": "(c * x * y^p)^k",
+        "target_laws": [
+          "power_of_product",
+          "power_of_power"
+        ],
+        "trap_focus": {
+          "en": "Multiplying coefficient <i>c</i> by <i>k</i> instead of computing <i>c</i><sup><i>k</i></sup>, or forgetting the implicit exponent 1 on bare variable <i>x</i>.",
+          "zh": "把係數 <i>c</i> 誤乘 <i>k</i> 而非取 <i>c</i><sup><i>k</i></sup>，以及遺漏單獨變數 <i>x</i> 隱含的指數 1。"
+        },
+        "extension": false
+      },
+      {
+        "template": "(-b)^k vs -b^k and c * x^0 + (c * x)^0",
+        "target_laws": [
+          "zero_index",
+          "bracket_sign"
+        ],
+        "trap_focus": {
+          "en": "Confusing whether the minus sign or numerical coefficient sits inside the exponent's scope.",
+          "zh": "混淆負號或數字係數是否受括號及指數所涵蓋。"
+        },
+        "extension": false
+      }
+    ],
+    "rank2_standard": [
+      {
+        "template": "(c * x^(-p) * y^q)^k / (x^(-r) * y^s)^m",
+        "target_laws": [
+          "power_of_product",
+          "power_of_power",
+          "quotient_law",
+          "negative_index"
+        ],
+        "trap_focus": {
+          "en": "Leaving negative indices unconverted, squaring coefficients incorrectly, or making sign errors when dividing by negative exponents (HKDSE Paper 1 Q1 pattern).",
+          "zh": "未按要求把負指數化為正指數、係數次方算錯，或除以負指數時正負號出錯（文憑試卷一第 1 題型）。"
+        },
+        "extension": false
+      },
+      {
+        "template": "(c1 * x^p) / (c2 * x^(-q))^(-k)",
+        "target_laws": [
+          "negative_index",
+          "power_of_product",
+          "power_of_power"
+        ],
+        "trap_focus": {
+          "en": "Leaving <i>c</i><sub>2</sub><sup><i>k</i></sup> in the denominator instead of inverting <i>c</i><sub>2</sub><sup>&minus;<i>k</i></sup> up to the numerator (HKDSE Paper 2 Q1 pattern).",
+          "zh": "忘記把分母中的 <i>c</i><sub>2</sub><sup>&minus;<i>k</i></sup> 倒置移上分子，錯把 <i>c</i><sub>2</sub><sup><i>k</i></sup> 留在分母（文憑試卷二第 1 題型）。"
+        },
+        "extension": false
+      },
+      {
+        "template": "(b^r)^(p*n + q) / (b^s)^(t*n - u)",
+        "target_laws": [
+          "prime_base",
+          "power_of_power",
+          "quotient_law"
+        ],
+        "trap_focus": {
+          "en": "Incomplete distribution into constant terms (+<i>q</i>, &minus;<i>u</i>) and dropping brackets when subtracting the denominator exponent.",
+          "zh": "忘記把質數底指數分配乘入常數項，以及指數相減時漏寫括號導致變號錯誤。"
+        },
+        "extension": false
+      }
+    ],
+    "rank3_master": [
+      {
+        "template": "p^(k*N) * (q^k)^N",
+        "target_laws": [
+          "prime_base",
+          "power_of_power",
+          "same_index_merging"
+        ],
+        "trap_focus": {
+          "en": "Simultaneously multiplying unlike bases and adding huge exponents instead of aligning exponents first.",
+          "zh": "未先對齊指數便同時相乘底數及相加指數，或在合併底數後再次把共同指數相加。"
+        },
+        "extension": false
+      },
+      {
+        "template": "(b^n * (b^2)^(p*n + q)) / (b^3)^(r*n - s)",
+        "target_laws": [
+          "prime_base",
+          "product_law",
+          "quotient_law"
+        ],
+        "trap_focus": {
+          "en": "Sign flip errors across three composite bases and adding instead of subtracting the denominator's linear exponent.",
+          "zh": "三個合成數底同時轉換時出現括號變號失誤，或誤將分母線性指數相加。"
+        },
+        "extension": false
+      },
+      {
+        "template": "(a^(p/2) * sqrt(a)) / a^(-q) for a > 0",
+        "target_laws": [
+          "rational_index",
+          "product_law",
+          "quotient_law"
+        ],
+        "trap_focus": {
+          "en": "Treating &radic;<i>a</i> as <i>a</i><sup>1</sup> instead of <i>a</i><sup>1/2</sup> or dropping the double-negative subtraction when dividing by <i>a</i><sup>&minus;<i>q</i></sup>.",
+          "zh": "把 &radic;<i>a</i> 誤當作 <i>a</i><sup>1</sup> 而非 <i>a</i><sup>1/2</sup>，以及除以 <i>a</i><sup>&minus;<i>q</i></sup> 時忽略負負得正。"
+        },
+        "extension": true
+      }
+    ]
+  }
+}

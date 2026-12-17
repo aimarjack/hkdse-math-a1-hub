@@ -94,53 +94,124 @@ function main() {
 
     let fileFailed = false;
 
-    for (const key of REQUIRED_TOP_KEYS) {
-      if (!isNonEmptyValue(parsed[key])) {
-        fail(filename, key, `Missing or empty required v1.0 key "${key}"`);
-        fileFailed = true;
-      }
-    }
+    const isTopicSpecV2 = Boolean(
+      parsed.meta &&
+      typeof parsed.meta === 'object' &&
+      !Array.isArray(parsed.meta) &&
+      Array.isArray(parsed.concepts) &&
+      Array.isArray(parsed.questions)
+    );
 
-    for (const arrKey of ['sub_skills', 'formulas', 'questions']) {
-      if (!Array.isArray(parsed[arrKey]) || parsed[arrKey].length === 0) {
-        fail(filename, arrKey, `"${arrKey}" must be a non-empty array`);
-        fileFailed = true;
-      }
-    }
-
-    if (Array.isArray(parsed.questions)) {
-      parsed.questions.forEach((q, idx) => {
-        const qPath = `questions[${idx}]`;
-        if (!q || typeof q !== 'object') {
-          fail(filename, qPath, 'Question must be an object');
+    if (isTopicSpecV2) {
+      for (const mKey of ['id', 'slug', 'title']) {
+        if (!isNonEmptyValue(parsed.meta[mKey])) {
+          fail(filename, `meta.${mKey}`, `Missing or empty required TOPIC_SPEC v2 key "meta.${mKey}"`);
           fileFailed = true;
-          return;
         }
-        for (const qKey of REQUIRED_QUESTION_KEYS) {
-          if (!isNonEmptyValue(q[qKey])) {
-            fail(filename, `${qPath}.${qKey}`, `Missing or empty required question key "${qKey}"`);
+      }
+      for (const arrKey of ['concepts', 'questions']) {
+        if (!Array.isArray(parsed[arrKey]) || parsed[arrKey].length === 0) {
+          fail(filename, arrKey, `"${arrKey}" must be a non-empty array`);
+          fileFailed = true;
+        }
+      }
+      if (Array.isArray(parsed.questions)) {
+        parsed.questions.forEach((q, idx) => {
+          const qPath = `questions[${idx}]`;
+          if (!q || typeof q !== 'object') {
+            fail(filename, qPath, 'Question must be an object');
+            fileFailed = true;
+            return;
+          }
+          if (!isNonEmptyValue(q.id)) {
+            fail(filename, `${qPath}.id`, 'Missing or empty required question key "id"');
             fileFailed = true;
           }
-        }
-        if (![1, 2, 3].includes(q.level_num)) {
-          fail(filename, `${qPath}.level_num`, 'level_num must be 1, 2, or 3', String(q.level_num));
+          if (![1, 2, 3].includes(q.level)) {
+            fail(filename, `${qPath}.level`, 'level must be 1, 2, or 3', String(q.level));
+            fileFailed = true;
+          }
+          if (!isNonEmptyValue(q.stem)) {
+            fail(filename, `${qPath}.stem`, 'Missing or empty required question key "stem"');
+            fileFailed = true;
+          }
+          if (!Array.isArray(q.options) || q.options.length < 2) {
+            fail(filename, `${qPath}.options`, 'options must be an array with at least 2 choices');
+            fileFailed = true;
+          } else if (
+            !Number.isInteger(q.answerIndex) ||
+            q.answerIndex < 0 ||
+            q.answerIndex >= q.options.length
+          ) {
+            fail(
+              filename,
+              `${qPath}.answerIndex`,
+              `answerIndex must be an integer in [0, ${q.options.length - 1}]`,
+              String(q.answerIndex)
+            );
+            fileFailed = true;
+          }
+          if (!isNonEmptyValue(q.hint)) {
+            fail(filename, `${qPath}.hint`, 'Missing or empty required question key "hint"');
+            fileFailed = true;
+          }
+          if (!Array.isArray(q.solution_steps) || q.solution_steps.length === 0) {
+            fail(filename, `${qPath}.solution_steps`, 'solution_steps must be a non-empty array');
+            fileFailed = true;
+          }
+        });
+      }
+    } else {
+      for (const key of REQUIRED_TOP_KEYS) {
+        if (!isNonEmptyValue(parsed[key])) {
+          fail(filename, key, `Missing or empty required v1.0 key "${key}"`);
           fileFailed = true;
         }
-        if (!Array.isArray(q.acceptable_plain_answers) || q.acceptable_plain_answers.length === 0) {
-          fail(filename, `${qPath}.acceptable_plain_answers`, 'acceptable_plain_answers must be a non-empty array');
+      }
+
+      for (const arrKey of ['sub_skills', 'formulas', 'questions']) {
+        if (!Array.isArray(parsed[arrKey]) || parsed[arrKey].length === 0) {
+          fail(filename, arrKey, `"${arrKey}" must be a non-empty array`);
           fileFailed = true;
         }
-        if (!Array.isArray(q.worked_solution_steps_html) || q.worked_solution_steps_html.length === 0) {
-          fail(filename, `${qPath}.worked_solution_steps_html`, 'worked_solution_steps_html must be a non-empty array');
-          fileFailed = true;
-        }
-      });
+      }
+
+      if (Array.isArray(parsed.questions)) {
+        parsed.questions.forEach((q, idx) => {
+          const qPath = `questions[${idx}]`;
+          if (!q || typeof q !== 'object') {
+            fail(filename, qPath, 'Question must be an object');
+            fileFailed = true;
+            return;
+          }
+          for (const qKey of REQUIRED_QUESTION_KEYS) {
+            if (!isNonEmptyValue(q[qKey])) {
+              fail(filename, `${qPath}.${qKey}`, `Missing or empty required question key "${qKey}"`);
+              fileFailed = true;
+            }
+          }
+          if (![1, 2, 3].includes(q.level_num)) {
+            fail(filename, `${qPath}.level_num`, 'level_num must be 1, 2, or 3', String(q.level_num));
+            fileFailed = true;
+          }
+          if (!Array.isArray(q.acceptable_plain_answers) || q.acceptable_plain_answers.length === 0) {
+            fail(filename, `${qPath}.acceptable_plain_answers`, 'acceptable_plain_answers must be a non-empty array');
+            fileFailed = true;
+          }
+          if (!Array.isArray(q.worked_solution_steps_html) || q.worked_solution_steps_html.length === 0) {
+            fail(filename, `${qPath}.worked_solution_steps_html`, 'worked_solution_steps_html must be a non-empty array');
+            fileFailed = true;
+          }
+        });
+      }
     }
 
     const strings = collectStrings(parsed, '');
+    const metaSlug = parsed.meta && typeof parsed.meta.slug === 'string' ? parsed.meta.slug : '';
     const isIndicesTopic =
       filename.includes('04-laws-of-indices') ||
-      (typeof parsed.slug === 'string' && parsed.slug.includes('04-laws-of-indices'));
+      (typeof parsed.slug === 'string' && parsed.slug.includes('04-laws-of-indices')) ||
+      metaSlug.includes('04-laws-of-indices');
 
     for (const { path: jsonPath, value } of strings) {
       const latexMatch = value.match(LATEX_LEAK_REGEX);
@@ -159,6 +230,10 @@ function main() {
 
     if (fileFailed) {
       hasErrors = true;
+    } else if (isTopicSpecV2) {
+      console.log(
+        `[PASS] ${filename} (${parsed.questions.length} questions, ${parsed.concepts.length} concepts, TOPIC_SPEC v2)`
+      );
     } else {
       console.log(
         `[PASS] ${filename} (${parsed.questions.length} questions, ${parsed.sub_skills.length} sub-skills, ${parsed.formulas.length} formulas)`
