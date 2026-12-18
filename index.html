@@ -191,6 +191,7 @@
         {
           unit: '1',
           code: 'A1-01B',
+          hasBastion: true,
           slug: '01b-factorization',
           active: true,
           totalQuestions: 100,
@@ -367,6 +368,7 @@
           gamePreviewPrefix: 'Game',
           studyBtn: 'Study Mode',
           studioBtn: 'Sentence-to-Equation Studio',
+          bastionBtn: 'Play Factor Bastion',
           playPrefix: 'Play',
           soonBtn: 'Coming Soon',
           profileTitle: 'Player Profile & Leaderboard',
@@ -400,6 +402,7 @@
           gamePreviewPrefix: '遊戲',
           studyBtn: '溫習模式',
           studioBtn: '語句轉方程互動教室',
+          bastionBtn: '因式堡壘防衛戰',
           playPrefix: '開始',
           soonBtn: '即將推出',
           profileTitle: '玩家檔案與排行榜',
@@ -725,6 +728,14 @@
 
             actions.appendChild(studyLink);
             actions.appendChild(playLink);
+
+            if (mod.hasBastion) {
+              const bastionLink = document.createElement('a');
+              bastionLink.className = 'btn btn-mint';
+              bastionLink.href = `./topics/${mod.slug}/factor-bastion.html`;
+              bastionLink.textContent = t('bastionBtn');
+              actions.appendChild(bastionLink);
+            }
 
             if (mod.hasTranslator) {
               const studioLink = document.createElement('a');

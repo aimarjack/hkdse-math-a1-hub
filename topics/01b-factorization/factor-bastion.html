@@ -1,0 +1,2865 @@
+<!DOCTYPE html><html lang="en" data-ga-turn="turnSeq" data-ga-flow="off" data-ga-state="ready"><head><meta charset="utf-8"><script>(() => {
+  const data = {"i18n/en.json":["application/json","ewogICJ0aXRsZSI6ICJGYWN0b3IgQmFzdGlvbiIsCiAgInN1YnRpdGxlIjogIkF0ZWxpZXIgRGVmZW5zZSDCtyBIS0RTRSBBMS0wMUIiLAogICJiYWNrQXRlbGllciI6ICLihpAgQXRlbGllciIsCiAgImJhY2tIdWIiOiAi4oaQIEh1YiIsCiAgIm1vZGVDYW1wYWlnbiI6ICI0IFdhdmVzIiwKICAibW9kZUVuZGxlc3MiOiAiRW5kbGVzcyIsCiAgInBhY2VDaGlsbCI6ICJDaGlsbCIsCiAgInBhY2VTdGFuZGFyZCI6ICJTdGFuZGFyZCIsCiAgInBhY2VCbGl0eiI6ICJCbGl0eiIsCiAgImJ0blBhdXNlIjogIlBhdXNlIiwKICAiYnRuUmVzdW1lIjogIlJlc3VtZSIsCiAgImJ0blJlc2V0IjogIlJlc2V0IiwKICAiYnRuUmVzdGFydCI6ICJQbGF5IEFnYWluIiwKICAibXV0ZU9uIjogIlNGWCBPbiIsCiAgIm11dGVPZmYiOiAiTXV0ZWQiLAogICJyZWFkeVRpdGxlIjogIkRlZmVuZCB0aGUgUmliYm9uIEdhdGUiLAogICJyZWFkeUdvYWwiOiAiU2hhdHRlciBtYXJjaGluZyBwb2x5bm9taWFsIGNyeXN0YWxzIGludG8gaXJyZWR1Y2libGUgZmFjdG9ycyBiZWZvcmUgR2F0ZSBIZWFydHMgaGl0IDAuIiwKICAicmVhZHlSdWxlMSI6ICJGaXJlIHRoZSBtYXRjaGluZyB0b29sICgx4oCTNiksIHRoZW4gbG9jayB0aGUgZXhhY3QgY29tcGxldGUgc3BsaXQgKFEvVy9FL1IpLiIsCiAgInJlYWR5UnVsZTIiOiAiU2hhcmRzIHRoYXQgY2FuIHN0aWxsIHNwbGl0IGtlZXAgbWFyY2hpbmcuIEEgbWlzc2VkIOKIkjEgb3Igc2lnbiBjb3N0cyBhIEdhdGUgSGVhcnQuIiwKICAiYnRuU3RhcnQiOiAiU3RhcnQgRGVmZW5zZSIsCiAgInBhdXNlZFRpdGxlIjogIkRlZmVuc2UgUGF1c2VkIiwKICAid2F2ZUxhYmVsIjogIldhdmUiLAogICJnYXRlTGFiZWwiOiAiR2F0ZSIsCiAgImdhdGVXYXJuaW5nIjogIkxvdyBHYXRlISIsCiAgInNjb3JlTGFiZWwiOiAiU2NvcmUiLAogICJjb21ib0xhYmVsIjogIkNvbWJvIiwKICAiYmVhdDFIaW50IjogIkJlYXQgMSDCtyBGaXJlIEZhY3Rvcml6YXRpb24gVG9vbCAoMeKAkzYpIiwKICAiYmVhdDJIaW50IjogIkJlYXQgMiDCtyBTbmFwIEV4YWN0IEZhY3RvciBTcGxpdCAoUS9XL0UvUikiLAogICJwdWxzZVJlYWR5IjogIlB1bHNlIFJlYWR5IiwKICAicHVsc2VDaGFyZ2luZyI6ICJQdWxzZSIsCiAgImdhdGVDYXVzZSI6ICJBIHBvbHlub21pYWwgY3J5c3RhbCBicmVhY2hlZCB0aGUgR2F0ZSAoMCBIZWFydHMgbGVmdCkuIiwKICAid2luQmFubmVyIjogIkJhc3Rpb24gU2VjdXJlZCEgQWxsIDQgSEtEU0UgV2F2ZXMgQ2xlYXJlZCIsCiAgImxvc3NCYW5uZXIiOiAiUmliYm9uIEdhdGUgQnJlYWNoZWQiLAogICJkb3NzaWVyUGxheWVyIjogIlN0dWRlbnQiLAogICJkb3NzaWVyUmFuayI6ICJSYW5rIiwKICAiZG9zc2llckFjY3VyYWN5IjogIkFjY3VyYWN5IiwKICAiZG9zc2llckNvbWJvIjogIk1heCBDb21ibyIsCiAgImRvc3NpZXJUcmFwc1RpdGxlIjogIlRvcCBIS0RTRSBUcmFwcyBFbmNvdW50ZXJlZCIsCiAgImRvc3NpZXJOb1RyYXBzIjogIkZsYXdsZXNzIGRlZmVuc2Ug4oCUIHplcm8gSEtEU0UgdHJhcHMgdHJpZ2dlcmVkISIsCiAgImJ0blBsYXlBZ2FpbiI6ICJQbGF5IEFnYWluIiwKICAiYnRuVHJ5RW5kbGVzcyI6ICJUcnkgRW5kbGVzcyBCbGl0eiIsCiAgImd1ZXN0TmFtZSI6ICJHdWVzdCIsCiAgInRvb2xzIjogewogICAgImhjZiI6IHsKICAgICAgIm5hbWUiOiAiSENGIEJlYW0iLAogICAgICAic2hvcnQiOiAiSENGIgogICAgfSwKICAgICJncm91cCI6IHsKICAgICAgIm5hbWUiOiAiMisyIEdyb3VwIiwKICAgICAgInNob3J0IjogIjIrMiIKICAgIH0sCiAgICAiZmxpcCI6IHsKICAgICAgIm5hbWUiOiAiU2lnbiBGbGlwIiwKICAgICAgInNob3J0IjogIuKIkjEgRmxpcCIKICAgIH0sCiAgICAiaWRlbnRpdHkiOiB7CiAgICAgICJuYW1lIjogIklkZW50aXR5IiwKICAgICAgInNob3J0IjogIkHCsuKIkkLCsiIKICAgIH0sCiAgICAiY3Jvc3MiOiB7CiAgICAgICJuYW1lIjogIkNyb3NzIExvb20iLAogICAgICAic2hvcnQiOiAiQ3Jvc3MiCiAgICB9LAogICAgImhlbmNlIjogewogICAgICAibmFtZSI6ICJIZW5jZSBMaW5rIiwKICAgICAgInNob3J0IjogIkhlbmNlIgogICAgfQogIH0sCiAgIndhdmVUaXRsZXMiOiBbCiAgICAiV2F2ZSAxIMK3IE1vbm9taWFscyAmIEdyb3VwaW5nIChTMSkiLAogICAgIldhdmUgMiDCtyBCcmFja2V0cyAmIFNwbGl0dGVycyAoUzIpIiwKICAgICJXYXZlIDMgwrcgSWRlbnRpdGllcyAmIENyb3NzIChTMykiLAogICAgIldhdmUgNCDCtyBIS0RTRSBCb3NzIENoYWlucyAoUzQpIiwKICAgICJFbmRsZXNzIERTRSBQYXBlciAyIEJsaXR6IgogIF0sCiAgImZlZWRiYWNrIjogewogICAgInJpY29jaGV0IjogIkFybW9yIFJpY29jaGV0ISBUcnkgbWF0Y2hpbmcgdGhlIHBhdHRlcm4gd2l0aCBhbm90aGVyIHRvb2wuIiwKICAgICJ0b29sTG9jayI6ICJCZWFtIExvY2tlZCEgTm93IHNuYXAgdGhlIGV4YWN0IGZhY3RvciBzcGxpdC4iLAogICAgInNwbGl0U2hhcmQiOiAiUGFydGlhbCBDcmFjayEgUmVkdWNpYmxlIHNoYXJkIGtlZXBzIGNoYXJnaW5nIOKAlCBzaGF0dGVyIGl0IGZhc3QhIiwKICAgICJmdWxsU2hhdHRlciI6ICJJcnJlZHVjaWJsZSBTaGF0dGVyISIsCiAgICAicHVsc2VGaXJlZCI6ICJSaWJib24gUHVsc2UhIExhbmVzIHN0YWxsZWQgZm9yIDMuNXMuIiwKICAgICJ0cmFwUHJlZml4IjogIlRyYXAgSGl0OiIsCiAgICAiZ2F0ZUhpdCI6ICJHYXRlIGhpdCEgKOKIkjEgSGVhcnQpIgogIH0sCiAgImdvYWxUb29sIjogIkdvYWw6IHBpY2sgdGhlIG1hdGNoaW5nIHRvb2wuIiwKICAiZ29hbFNwbGl0IjogIkdvYWw6IHBpY2sgdGhlIGZ1bGwgZmFjdG9yIHNwbGl0LiIKfQo="],"i18n/zh-HK.json":["application/json","ewogICJ0aXRsZSI6ICLlm6DlvI/loKHlo5giLAogICJzdWJ0aXRsZSI6ICLlt6XlnYrpmLLooZvmiLAgwrcg5paH5oaR6Kmm5Zug5byP5YiG6KejIiwKICAiYmFja0F0ZWxpZXIiOiAi4oaQIOW3peWdiiIsCiAgImJhY2tIdWIiOiAi4oaQIOS4u+mggSIsCiAgIm1vZGVDYW1wYWlnbiI6ICLlm5vms6Lpl5bpl5wiLAogICJtb2RlRW5kbGVzcyI6ICLnhKHnm6HploPpm7siLAogICJwYWNlQ2hpbGwiOiAi5b6e5a65IiwKICAicGFjZVN0YW5kYXJkIjogIuaomea6liIsCiAgInBhY2VCbGl0eiI6ICLoqabloLTmpbXpgJ8iLAogICJidG5QYXVzZSI6ICLmmqvlgZwiLAogICJidG5SZXN1bWUiOiAi57m857qMIiwKICAiYnRuUmVzZXQiOiAi6YeN6KitIiwKICAiYnRuUmVzdGFydCI6ICLlho3miLDkuIDlsYAiLAogICJtdXRlT24iOiAi6Z+z5pWI6ZaLIiwKICAibXV0ZU9mZiI6ICLlt7LpnZzpn7MiLAogICJyZWFkeVRpdGxlIjogIue3nuW4tumWmOmWgOWuiOihm+aIsCIsCiAgInJlYWR5R29hbCI6ICLmiorkvobopbLnmoTlpJrpoIXlvI/msLTmmbblvrnlupXliIbop6PngrrkuI3lj6/ntITlm6DlvI/vvIzlrojorbflhajpg6ggMyDpoYbplpjploDmhJvlv4PjgIIiLAogICJyZWFkeVJ1bGUxIjogIuWFiOeZvOWwhOWIhuino+W3peWFt++8iDHigJM277yJ77yM5YaN6Y6W5a6a5a6M5YWo5LiN5Y+v57SE55qE5Zug5byP5ouG6Kej77yIUS9XL0UvUu+8ieOAgiIsCiAgInJlYWR5UnVsZTIiOiAi5Y+v5YaN5YiG6Kej55qE56KO54mH5pyD5YiG6KOC5YmN6YCy77yb5ryP5a+rIOKIkjEg5oiW5bGV6ZaL5ryP6LKg6Jmf5pyD5pCN5a6z6ZaY6ZaA44CCIiwKICAiYnRuU3RhcnQiOiAi6ZaL5aeL5a6I6KGb5oiwIiwKICAicGF1c2VkVGl0bGUiOiAi6Ziy56am5pqr5YGc5LitIiwKICAid2F2ZUxhYmVsIjogIuazouasoSIsCiAgImdhdGVMYWJlbCI6ICLplpjploAiLAogICJnYXRlV2FybmluZyI6ICLplpjploDlkYrmgKXvvIEiLAogICJzY29yZUxhYmVsIjogIuWIhuaVuCIsCiAgImNvbWJvTGFiZWwiOiAi6YCj5pOKIiwKICAiYmVhdDFIaW50IjogIuesrOS4gOaTiiDCtyDnmbzlsITliIbop6Plt6XlhbcgKDHigJM2KSIsCiAgImJlYXQySGludCI6ICLnrKzkuozmk4ogwrcg6Y6W5a6a5q2j56K65Zug5byP5ouG6KejIChRL1cvRS9SKSIsCiAgInB1bHNlUmVhZHkiOiAi6ISI6KGd5bCx57eSIiwKICAicHVsc2VDaGFyZ2luZyI6ICLohIjooZ0iLAogICJnYXRlQ2F1c2UiOiAi5aSa6aCF5byP5rC05pm256qB56C05LqG6ZaY6ZaA77yI5oSb5b+D5q246Zu277yJ44CCIiwKICAid2luQmFubmVyIjogIuaIkOWKn+WuiOS9j+WgoeWjmO+8geWFqOmDqOWbm+azouWboOW8j+WIhuino+aMkeaIsOmAmumXnCIsCiAgImxvc3NCYW5uZXIiOiAi57ee5bi26ZaY6ZaA5aSx5a6IIiwKICAiZG9zc2llclBsYXllciI6ICLlrbjnlJ8iLAogICJkb3NzaWVyUmFuayI6ICLoqZXntJoiLAogICJkb3NzaWVyQWNjdXJhY3kiOiAi5rqW56K6546HIiwKICAiZG9zc2llckNvbWJvIjogIuacgOmrmOmAo+aTiiIsCiAgImRvc3NpZXJUcmFwc1RpdGxlIjogIuW4uOimi+aWh+aGkeippuWkseWIhumZt+mYseiomOmMhCIsCiAgImRvc3NpZXJOb1RyYXBzIjogIuWujOe+jumYsuempuKAlOKAlOmbtuWkseWIhumZt+mYse+8gSIsCiAgImJ0blBsYXlBZ2FpbiI6ICLlho3miLDkuIDlsYAiLAogICJidG5UcnlFbmRsZXNzIjogIuaMkeaIsOeEoeeboeaooeW8jyIsCiAgImd1ZXN0TmFtZSI6ICLoqKrlrqIiLAogICJ0b29scyI6IHsKICAgICJoY2YiOiB7CiAgICAgICJuYW1lIjogIuaKveWFrOWboOW8jyIsCiAgICAgICJzaG9ydCI6ICLlhazlm6DlvI8iCiAgICB9LAogICAgImdyb3VwIjogewogICAgICAibmFtZSI6ICLkvbXpoIXliIbntYQiLAogICAgICAic2hvcnQiOiAiMisyIgogICAgfSwKICAgICJmbGlwIjogewogICAgICAibmFtZSI6ICLlj43omZ/nqJzpj6EiLAogICAgICAic2hvcnQiOiAi5oq94oiSMSIKICAgIH0sCiAgICAiaWRlbnRpdHkiOiB7CiAgICAgICJuYW1lIjogIuaBhuetieeonOmPoSIsCiAgICAgICJzaG9ydCI6ICLlubPmlrnlt64iCiAgICB9LAogICAgImNyb3NzIjogewogICAgICAibmFtZSI6ICLljYHlrZfnm7jkuZgiLAogICAgICAic2hvcnQiOiAi5Y2B5a2XIgogICAgfSwKICAgICJoZW5jZSI6IHsKICAgICAgIm5hbWUiOiAi55Sx5q2k6YCj6Y6WIiwKICAgICAgInNob3J0IjogIueUseatpCIKICAgIH0KICB9LAogICJ3YXZlVGl0bGVzIjogWwogICAgIuesrCAxIOazoiDCtyDllq7poIXlvI/oiIfliIbntYQgKFMxKSIsCiAgICAi56ysIDIg5rOiIMK3IOaLrOiZn+mZt+mYseiIh+WIhuijgumrlCAoUzIpIiwKICAgICLnrKwgMyDms6Igwrcg5oGG562J5byP6IiH5Y2B5a2X55u45LmYIChTMykiLAogICAgIuesrCA0IOazoiDCtyDpgKPpjpbpppbpoJjmjJHmiLAgKFM0KSIsCiAgICAi54Sh55uh5paH5oaR6Kmm6ZaD6Zu75oiwIgogIF0sCiAgImZlZWRiYWNrIjogewogICAgInJpY29jaGV0IjogIuitt+ebvuWPjeW9iO+8geiri+WIh+aPm+mHneWwjeatpOe1kOani+eahOWIhuino+W3peWFt+OAgiIsCiAgICAidG9vbExvY2siOiAi5YWJ5p2f6Y6W5a6a77yB5b+r6bue6YG45q2j56K65Zug5byP5YiG6Kej57WQ5p6c44CCIiwKICAgICJzcGxpdFNoYXJkIjogIumDqOWIhuijguino++8geWPr+WGjeWIhuino+eijueJh+e5vOe6jOihneWIuuKAlOKAlOeri+WNs+ijnOaTiu+8gSIsCiAgICAiZnVsbFNoYXR0ZXIiOiAi5b655bqV5YiG6Kej5pOK56KO77yBIiwKICAgICJwdWxzZUZpcmVkIjogIue3nuW4tuiEiOihne+8geWFqOe3muWHjee1kCAzLjUg56eS44CCIiwKICAgICJ0cmFwUHJlZml4IjogIui4qeS4remZt+mYse+8miIsCiAgICAiZ2F0ZUhpdCI6ICLplpjploDlj5fmkI3vvIHvvIjiiJIxIOmhhuaEm+W/g++8iSIKICB9LAogICJnb2FsVG9vbCI6ICLnm67mqJnvvJrpgbjlh7rphY3lkIjnmoTlm6DlvI/liIbop6Plt6XlhbfjgIIiLAogICJnb2FsU3BsaXQiOiAi55uu5qiZ77ya6YG45Ye65a6M5pW055qE5Zug5byP5YiG6Kej57WQ5p6c44CCIgp9Cg=="]};
+  const base = new URL("./", document.baseURI);
+  function match(value, from = document.baseURI) {
+    const raw = String(value);
+    const url = raw.startsWith('/game/') ? new URL(raw.slice(6), base) : new URL(raw, from);
+    url.search = url.hash = '';
+    if (!url.href.startsWith(base.href)) return;
+    const key = url.href.slice(base.href.length);
+    if (Object.hasOwn(data, key)) return data[key];
+  }
+  function inline(value, only) {
+    const found = match(value);
+    if (found && (!only || found[0].startsWith(only))) return 'data:' + found[0] + ';base64,' + found[1];
+    return value;
+  }
+  const fetch = window.fetch.bind(window);
+  window.fetch = async (input, init) => {
+    const method = init?.method ?? (input instanceof Request ? input.method : 'GET');
+    const found = method.toUpperCase() === 'GET' && match(input instanceof Request ? input.url : input);
+    if (!found) return fetch(input, init);
+    const [type, bytes] = found;
+    return new Response(Uint8Array.from(atob(bytes), (char) => char.charCodeAt(0)),
+      { headers: { 'Content-Type': type } });
+  };
+  const reflect = (prototype, property, transform) => {
+    const descriptor = Object.getOwnPropertyDescriptor(prototype, property);
+    Object.defineProperty(prototype, property, {
+      ...descriptor, set(value) { descriptor.set.call(this, transform(value)); },
+    });
+  };
+  
+  reflect(HTMLImageElement.prototype, 'src', (value) => inline(value, 'image/'));
+  
+  
+  for (const [prototype, property] of [[HTMLMediaElement.prototype, 'src'], [HTMLSourceElement.prototype, 'src'],
+    [HTMLVideoElement.prototype, 'poster']]) reflect(prototype, property, (value) => inline(value));
+  const set = Element.prototype.setAttribute;
+  Element.prototype.setAttribute = function (name, value) {
+    const attribute = name.toLowerCase();
+    const media = ['IMG', 'SOURCE', 'AUDIO', 'VIDEO', 'TRACK'].includes(this.tagName);
+    return set.call(this, name, media && ['src', 'poster'].includes(attribute) ? inline(value) : value);
+  };
+  const open = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (method, url, ...options) {
+    return open.call(this, method, method.toUpperCase() === 'GET' ? inline(url) : url, ...options);
+  };
+  
+})();
+</script><script type="application/json" id="ga-offline-licenses">{"LICENSE":"MIT License\n\nCopyright (c) 2026 HKDSE Math Section A(1) Revision Hub\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"}</script>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Factor Bastion: Atelier Defense — HKDSE A1-01B</title>
+  <style>
+    :root {
+      --bg-canvas: #fffafc;
+      --bg-lilac: #f8f5ff;
+      --bg-card: #ffffff;
+      --ink-main: #2d2235;
+      --ink-muted: #5b4d66;
+      --rose: #9d174d;
+      --rose-bright: #db2777;
+      --rose-soft: #fce7f3;
+      --lilac: #5b21b6;
+      --lilac-soft: #ede9fe;
+      --mint: #047857;
+      --mint-soft: #d1fae5;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --crimson: #b91c1c;
+      --crimson-soft: #fee2e2;
+      --border: rgba(157, 23, 77, 0.16);
+      --shadow-card: 0 6px 18px rgba(45, 34, 53, 0.08);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
+      color: var(--ink-main);
+      background: linear-gradient(160deg, var(--bg-canvas) 0%, var(--bg-lilac) 100%);
+      overscroll-behavior: contain;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: none;
+      height: 100dvh;
+      margin: 0 auto;
+      padding: 0.28rem 0.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    /* Compact HUD Header */
+    .hud-header {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      padding: 0.32rem 0.55rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.32rem;
+      flex: 0 0 auto;
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--rose);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .hud-meters {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .meter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      background: var(--bg-lilac);
+      border: 1px solid rgba(91, 33, 182, 0.16);
+      color: var(--ink-main);
+      white-space: nowrap;
+    }
+
+    .meter-pill.gate {
+      background: var(--rose-soft);
+      border-color: rgba(157, 23, 77, 0.24);
+      color: var(--rose);
+    }
+
+    .meter-pill.gate[data-ga-level="danger"] {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      color: #7f1d1d;
+    }
+
+    .meter-pill.combo {
+      background: var(--mint-soft);
+      border-color: rgba(4, 120, 87, 0.22);
+      color: var(--mint);
+    }
+
+    .gate-warn-badge {
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 0.05rem 0.32rem;
+      border-radius: 6px;
+      background: var(--crimson);
+      color: #ffffff;
+    }
+
+    .gate-warn-badge[hidden] {
+      display: none;
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.32rem;
+    }
+
+    .hud-btn, .hud-link {
+      min-height: 36px;
+      min-width: 36px;
+      padding: 0.24rem 0.54rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-canvas);
+      color: var(--ink-main);
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.22rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hud-btn:hover, .hud-link:hover {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+    }
+
+    .hud-btn[hidden] {
+      display: none;
+    }
+
+    .hud-btn:focus-visible, .hud-link:focus-visible,
+    .tool-btn:focus-visible, .split-btn:focus-visible,
+    .pulse-btn:focus-visible, .dossier-btn:focus-visible,
+    .flow-btn:focus-visible {
+      outline: 3px solid var(--lilac);
+      outline-offset: 2px;
+    }
+
+    /* Main Spatial Courtyard World backed full-bleed by canvas */
+    .world-stage {
+      position: relative;
+      background: transparent;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      padding: 0.35rem 0.45rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 0.35rem;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    #battlefield {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      touch-action: none;
+    }
+
+    .courtyard-wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 160px;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .lane-hitboxes {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      pointer-events: none;
+      display: grid;
+      grid-template-rows: repeat(3, 1fr);
+    }
+
+    .lane-hit {
+      pointer-events: auto;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    /* Ready & Pause Overlay Panels compact centered inside Courtyard */
+    .stage-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(460px, 92%);
+      max-height: 92%;
+      pointer-events: auto;
+      background: rgba(255, 250, 252, 0.94);
+      border: 2px solid var(--rose);
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(45, 34, 53, 0.14);
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0.4rem;
+      z-index: 6;
+      overflow-y: auto;
+    }
+
+    .stage-overlay[hidden] {
+      display: none;
+    }
+
+    .stage-overlay h2 {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--rose);
+    }
+
+    .stage-overlay p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: var(--ink-main);
+      font-weight: 600;
+    }
+
+    .stage-rules {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    .flow-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 0.15rem;
+    }
+
+    .flow-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.45rem 0.95rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--rose);
+      background: var(--rose);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .flow-btn.secondary {
+      background: var(--lilac-soft);
+      border-color: var(--lilac);
+      color: var(--lilac);
+    }
+
+    /* Tactical Command Dock translucent over full-bleed courtyard canvas */
+    .tactical-dock {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 250, 252, 0.36);
+      border: 1.5px solid rgba(91, 33, 182, 0.28);
+      border-radius: 13px;
+      padding: 0.45rem 0.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .target-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.38rem;
+      padding: 0.32rem 0.52rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1.5px solid rgba(157, 23, 77, 0.28);
+    }
+
+    .target-expr-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .target-chip {
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 0.16rem 0.46rem;
+      border-radius: 999px;
+      background: rgba(252, 231, 243, 0.46);
+      border: 1px solid rgba(157, 23, 77, 0.26);
+      color: var(--rose);
+    }
+
+    .target-expr {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .target-beat {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--lilac);
+    }
+
+    .feedback-bar {
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.26rem 0.52rem;
+      border-radius: 9px;
+      background: rgba(237, 233, 254, 0.44);
+      color: var(--lilac);
+      border-left: 4px solid var(--lilac);
+      min-height: 1.75rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .feedback-bar.warn {
+      background: rgba(254, 243, 199, 0.46);
+      color: #78350f;
+      border-left-color: var(--amber);
+    }
+
+    .feedback-bar.good {
+      background: rgba(209, 250, 229, 0.46);
+      color: #065f46;
+      border-left-color: var(--mint);
+    }
+
+    .feedback-bar.trap {
+      background: rgba(254, 226, 226, 0.46);
+      color: #991b1b;
+      border-left-color: var(--crimson);
+    }
+
+    .tool-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr)) auto;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .tool-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.28rem 0.3rem;
+      border-radius: 10px;
+      border: 1.5px solid rgba(157, 23, 77, 0.34);
+      background: rgba(255, 255, 255, 0.45);
+      color: var(--ink-main);
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.14rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      transition: transform 0.1s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .tool-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--rose);
+      background: rgba(252, 231, 243, 0.48);
+    }
+
+    .tool-btn.locked-tool {
+      border-color: var(--mint);
+      background: rgba(209, 250, 229, 0.48);
+      color: #065f46;
+    }
+
+    .tool-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .tool-head {
+      display: flex;
+      align-items: center;
+      gap: 0.22rem;
+    }
+
+    .kbd-tag {
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 0.04rem 0.3rem;
+      border-radius: 5px;
+      background: rgba(45, 34, 53, 0.09);
+      color: var(--ink-muted);
+    }
+
+    .pulse-btn {
+      min-height: 44px;
+      min-width: 96px;
+      padding: 0.32rem 0.6rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--mint);
+      background: rgba(209, 250, 229, 0.46);
+      color: #065f46;
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.28rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .pulse-btn:disabled {
+      opacity: 0.48;
+      background: rgba(243, 244, 246, 0.42);
+      border-color: #9ca3af;
+      color: #4b5563;
+      cursor: not-allowed;
+    }
+
+    .split-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .split-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.34rem 0.48rem;
+      border-radius: 10px;
+      border: 1.5px solid rgba(91, 33, 182, 0.34);
+      background: rgba(255, 255, 255, 0.45);
+      color: var(--ink-main);
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.36rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      text-align: left;
+      overflow: visible;
+      transition: transform 0.1s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .split-btn:hover:not(:disabled) {
+      border-color: var(--lilac);
+      background: rgba(237, 233, 254, 0.48);
+      transform: translateY(-1px);
+    }
+
+    .split-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      background: rgba(250, 248, 252, 0.38);
+    }
+
+    .split-mark {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .split-math {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+
+    /* End-of-Run Diagnostic Dossier inside world-stage */
+    .dossier-overlay {
+      position: absolute;
+      inset: 0.45rem;
+      background: rgba(255, 250, 252, 0.96);
+      border: 2px solid var(--rose);
+      border-radius: 14px;
+      box-shadow: 0 14px 36px rgba(45, 34, 53, 0.16);
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+      overflow-y: auto;
+      z-index: 8;
+    }
+
+    .dossier-overlay[hidden] {
+      display: none;
+    }
+
+    .dossier-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 11px;
+      background: var(--mint-soft);
+      color: #065f46;
+      border-left: 5px solid var(--mint);
+    }
+
+    .dossier-head.lost {
+      background: var(--crimson-soft);
+      color: #991b1b;
+      border-left-color: var(--crimson);
+    }
+
+    .dossier-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+    }
+
+    .dossier-cause {
+      margin: 0.2rem 0 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #7f1d1d;
+    }
+
+    .dossier-cause[hidden] {
+      display: none;
+    }
+
+    .dossier-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.42rem 0.58rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.08rem;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .stat-val {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--rose);
+    }
+
+    .dossier-traps {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.5rem 0.7rem;
+    }
+
+    .dossier-traps h3 {
+      margin: 0 0 0.3rem;
+      font-size: 1rem;
+      color: var(--lilac);
+    }
+
+    .trap-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 1rem;
+      line-height: 1.42;
+      color: var(--ink-main);
+    }
+
+    .dossier-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .dossier-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--rose);
+      background: var(--rose);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .dossier-btn.secondary {
+      background: var(--lilac-soft);
+      border-color: var(--lilac);
+      color: var(--lilac);
+    }
+
+    sup, sub {
+      line-height: 0;
+      font-size: inherit;
+    }
+
+    @media (max-width: 820px) {
+      .tool-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .pulse-btn {
+        grid-column: 1 / -1;
+        min-height: 44px;
+      }
+      .split-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .dossier-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .app-shell {
+        padding: 0.25rem;
+        gap: 0.25rem;
+      }
+      .hud-header {
+        padding: 0.28rem 0.4rem;
+        gap: 0.25rem;
+      }
+      .brand-title {
+        font-size: 1rem;
+      }
+      .brand-sub {
+        font-size: 1rem;
+      }
+      .world-stage {
+        padding: 0.3rem;
+      }
+      .courtyard-wrap {
+        min-height: 150px;
+      }
+      .split-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .split-btn {
+        min-height: 44px;
+        font-size: 1rem;
+        padding: 0.28rem 0.36rem;
+      }
+      .hud-btn, .hud-link {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0.18rem 0.5rem;
+        font-size: 1rem;
+      }
+    }
+
+
+    /* Accessibility floors: 44px touch targets, larger text on big screens, dossier replaces dock */
+    button, .hud-btn, .hud-link, a.hud-link, select, [role="button"] { min-height: 44px !important; min-width: 44px !important; }
+    html[data-ga-state="ended"] .tactical-dock { display: none; }
+    @media (min-width: 1600px) { html { font-size: 18px; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+    @media (max-width: 520px) { #ready-panel ul { display: none; } }
+  </style>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-header">
+      <div class="hud-brand">
+        <h1 class="brand-title" data-ga-copy="title">Factor Bastion</h1>
+        <span class="brand-sub" data-ga-copy="subtitle">Atelier Defense · HKDSE A1-01B</span>
+      </div>
+
+      <div class="hud-meters" data-ga-hud="critical">
+        <span class="meter-pill" data-ga-meter="wave" id="meter-wave">
+          <span data-ga-meter-label="" id="lbl-wave">Wave</span>
+          <span id="val-wave">1/4</span>
+        </span>
+        <span class="meter-pill gate" data-ga-meter="gateHp" data-ga-threshold="0" data-ga-fail="below" data-ga-level="ok" id="meter-gate">
+          <span data-ga-meter-label="" id="lbl-gate">Gate</span>
+          <span id="val-gate">3/3</span>
+          <strong class="gate-warn-badge" data-ga-warning="" id="warn-gate" hidden="">Low Gate!</strong>
+        </span>
+        <span class="meter-pill" data-ga-meter="score" id="meter-score">
+          <span data-ga-meter-label="" id="lbl-score">Score</span>
+          <span id="val-score">0</span>
+        </span>
+        <span class="meter-pill combo" data-ga-meter="combo" id="meter-combo">
+          <span data-ga-meter-label="" id="lbl-combo">Combo</span>
+          <span id="val-combo">x1</span>
+        </span>
+      </div>
+
+      <div class="hud-controls">
+        <button type="button" class="hud-btn" id="btn-mode">4 Waves</button>
+        <button type="button" class="hud-btn" id="btn-pace">Standard</button>
+        <button type="button" class="hud-btn" id="btn-pause" data-ga-ui="pause">Pause</button>
+        <button type="button" class="hud-btn" id="btn-reset" data-ga-ui="reset">Reset</button>
+        <button type="button" class="hud-btn" id="btn-lang" data-ga-locale-switch="">繁中</button>
+        <button type="button" class="hud-btn" id="btn-mute" data-ga-audio="mute" aria-pressed="false">SFX On</button>
+        <a class="hud-link" id="link-atelier" href="./index.html#game">← Atelier</a>
+        <a class="hud-link" id="link-hub" href="../../index.html">← Hub</a>
+      </div>
+    </header>
+
+    <main id="world-stage" class="world-stage" data-ga-world="" data-ga-art-stage="" data-ga-audio-occurrence="init">
+      <canvas id="battlefield" data-ga-world-object="courtyard" aria-label="Three-lane factorization defense courtyard"></canvas>
+      <div class="courtyard-wrap">
+        <div class="lane-hitboxes" aria-hidden="true">
+          <button type="button" class="lane-hit" tabindex="-1" data-lane="0"></button>
+          <button type="button" class="lane-hit" tabindex="-1" data-lane="1"></button>
+          <button type="button" class="lane-hit" tabindex="-1" data-lane="2"></button>
+        </div>
+
+        <section class="stage-overlay" id="ready-panel" aria-live="polite">
+          <h2 id="ready-title">Defend the Ribbon Gate</h2>
+          <p id="ready-goal" data-ga-goal="" data-ga-hud="critical">Shatter marching polynomial crystals into irreducible factors before Gate Hearts hit 0.</p>
+          <ul class="stage-rules">
+            <li id="ready-rule-1">Fire the matching tool (1–6), then lock the exact complete split (Q/W/E/R).</li>
+            <li id="ready-rule-2">Shards that can still split keep marching. A missed −1 or sign costs a Gate Heart.</li>
+          </ul>
+          <div class="flow-btn-row">
+            <button type="button" class="flow-btn" id="btn-start" data-ga-ui="start">Start Defense</button>
+          </div>
+        </section>
+
+        <section class="stage-overlay" id="pause-panel" hidden="" aria-live="polite">
+          <h2 id="paused-title">Defense Paused</h2>
+          <div class="flow-btn-row">
+            <button type="button" class="flow-btn" id="btn-resume" data-ga-ui="resume">Resume</button>
+            <button type="button" class="flow-btn secondary" id="btn-pause-reset" data-ga-ui="reset">Reset</button>
+          </div>
+        </section>
+      </div>
+
+      <section id="tactical-dock" class="tactical-dock" data-ga-world-object="tactical-dock" aria-label="Two-Beat Factorization Controls">
+        <div class="target-banner">
+          <span class="target-chip" id="goal-line" data-ga-goal="" data-ga-hud="critical">Goal: factor every crystal completely.</span>
+          <div class="target-expr-wrap">
+            <span class="target-chip" id="target-badge">Q1 · Monomial</span>
+            <span class="target-expr" id="target-expr">15<i>a</i><sup>2</sup><i>b</i> − 5<i>ab</i></span>
+          </div>
+          <span class="target-beat" id="beat-prompt" data-ga-prompt="tool">Beat 1 · Fire Factorization Tool (1–6)</span>
+        </div>
+
+        <div class="feedback-bar" id="battle-feedback" data-ga-feedback="" role="status" aria-live="polite">
+          <span>Wave 1 · Monomials &amp; Grouping (S1)</span>
+        </div>
+
+        <div class="tool-row" id="tool-row">
+          <button type="button" class="tool-btn" id="tool-hcf" data-ga-action="tool-hcf" data-ga-card="" aria-keyshortcuts="1">
+            <span class="tool-head">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <polygon points="12,2 21,9 17,21 7,21 3,9" fill="#fce7f3" stroke="#9d174d" stroke-width="2"></polygon>
+                <circle cx="12" cy="12" r="3" fill="#9d174d"></circle>
+              </svg>
+              <span class="kbd-tag">1</span>
+            </span>
+            <span class="tool-label">HCF</span>
+          </button>
+
+          <button type="button" class="tool-btn" id="tool-group" data-ga-action="tool-group" data-ga-card="" aria-keyshortcuts="2">
+            <span class="tool-head">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <rect x="3" y="3" width="8" height="8" rx="2" fill="#ede9fe" stroke="#5b21b6" stroke-width="2"></rect>
+                <rect x="13" y="3" width="8" height="8" rx="2" fill="#fce7f3" stroke="#9d174d" stroke-width="2"></rect>
+                <rect x="3" y="13" width="8" height="8" rx="2" fill="#fce7f3" stroke="#9d174d" stroke-width="2"></rect>
+                <rect x="13" y="13" width="8" height="8" rx="2" fill="#ede9fe" stroke="#5b21b6" stroke-width="2"></rect>
+              </svg>
+              <span class="kbd-tag">2</span>
+            </span>
+            <span class="tool-label">2+2</span>
+          </button>
+
+          <button type="button" class="tool-btn" id="tool-flip" data-ga-action="tool-flip" data-ga-card="" aria-keyshortcuts="3">
+            <span class="tool-head">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M7 7h10l-3-3M17 17H7l3 3" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="12" cy="12" r="2.5" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"></circle>
+              </svg>
+              <span class="kbd-tag">3</span>
+            </span>
+            <span class="tool-label">−1 Flip</span>
+          </button>
+
+          <button type="button" class="tool-btn" id="tool-identity" data-ga-action="tool-identity" data-ga-card="" aria-keyshortcuts="4">
+            <span class="tool-head">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" fill="#d1fae5" stroke="#047857" stroke-width="2"></rect>
+                <rect x="11" y="4" width="9" height="9" fill="#ffffff" stroke="#047857" stroke-width="1.8"></rect>
+              </svg>
+              <span class="kbd-tag">4</span>
+            </span>
+            <span class="tool-label">A²−B²</span>
+          </button>
+
+          <button type="button" class="tool-btn" id="tool-cross" data-ga-action="tool-cross" data-ga-card="" aria-keyshortcuts="5">
+            <span class="tool-head">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <line x1="5" y1="5" x2="19" y2="19" stroke="#5b21b6" stroke-width="2.4" stroke-linecap="round"></line>
+                <line x1="19" y1="5" x2="5" y2="19" stroke="#9d174d" stroke-width="2.4" stroke-linecap="round"></line>
+              </svg>
+              <span class="kbd-tag">5</span>
+            </span>
+            <span class="tool-label">Cross</span>
+          </button>
+
+          <button type="button" class="tool-btn" id="tool-hence" data-ga-action="tool-hence" data-ga-card="" aria-keyshortcuts="6">
+            <span class="tool-head">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <circle cx="7" cy="12" r="4" fill="#fce7f3" stroke="#9d174d" stroke-width="2"></circle>
+                <circle cx="17" cy="12" r="4" fill="#ede9fe" stroke="#5b21b6" stroke-width="2"></circle>
+                <line x1="11" y1="12" x2="13" y2="12" stroke="#2d2235" stroke-width="2.2"></line>
+              </svg>
+              <span class="kbd-tag">6</span>
+            </span>
+            <span class="tool-label">Hence</span>
+          </button>
+
+          <button type="button" class="pulse-btn" id="btn-pulse" data-ga-action="pulse" aria-keyshortcuts="Space" disabled="">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" fill="none" stroke="#047857" stroke-width="2"></circle>
+              <circle cx="12" cy="12" r="3" fill="#047857"></circle>
+            </svg>
+            <span id="pulse-label">Pulse 0/5</span>
+          </button>
+        </div>
+
+        <div class="split-row" id="split-row">
+          <button type="button" class="split-btn" id="split-0" data-ga-action="split-0" data-ga-card="" aria-keyshortcuts="q" disabled="">
+            <span class="split-mark">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <circle cx="10" cy="10" r="6" fill="#fce7f3" stroke="#9d174d" stroke-width="2"></circle>
+              </svg>
+            </span>
+            <span class="kbd-tag">Q</span>
+            <span class="split-math" id="split-math-0">---</span>
+          </button>
+
+          <button type="button" class="split-btn" id="split-1" data-ga-action="split-1" data-ga-card="" aria-keyshortcuts="w" disabled="">
+            <span class="split-mark">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <polygon points="10,3 17,16 3,16" fill="#ede9fe" stroke="#5b21b6" stroke-width="2"></polygon>
+              </svg>
+            </span>
+            <span class="kbd-tag">W</span>
+            <span class="split-math" id="split-math-1">---</span>
+          </button>
+
+          <button type="button" class="split-btn" id="split-2" data-ga-action="split-2" data-ga-card="" aria-keyshortcuts="e" disabled="">
+            <span class="split-mark">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <rect x="4" y="4" width="12" height="12" fill="#d1fae5" stroke="#047857" stroke-width="2"></rect>
+              </svg>
+            </span>
+            <span class="kbd-tag">E</span>
+            <span class="split-math" id="split-math-2">---</span>
+          </button>
+
+          <button type="button" class="split-btn" id="split-3" data-ga-action="split-3" data-ga-card="" aria-keyshortcuts="r" disabled="">
+            <span class="split-mark">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <polygon points="10,2 18,10 10,18 2,10" fill="#fef3c7" stroke="#b45309" stroke-width="2"></polygon>
+              </svg>
+            </span>
+            <span class="kbd-tag">R</span>
+            <span class="split-math" id="split-math-3">---</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="dossier-overlay" id="dossier-panel" hidden="" aria-live="polite">
+        <div>
+          <div class="dossier-head" id="dossier-head">
+            <div>
+              <h2 class="dossier-title" id="dossier-banner">Bastion Secured! All 4 HKDSE Waves Cleared</h2>
+              <p class="dossier-cause" id="dossier-cause" data-ga-cause="gateHp" hidden="">A polynomial crystal breached the Gate (0 Hearts left).</p>
+            </div>
+            <span class="target-chip" id="dossier-xp">+0 XP</span>
+          </div>
+        </div>
+
+        <div class="dossier-stats">
+          <div class="stat-card">
+            <span class="stat-label" id="lbl-dossier-player">Student</span>
+            <span class="stat-val" id="val-dossier-player">Guest</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label" id="lbl-dossier-rank">Rank</span>
+            <span class="stat-val" id="val-dossier-rank">S</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label" id="lbl-dossier-accuracy">Accuracy</span>
+            <span class="stat-val" id="val-dossier-accuracy">100%</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label" id="lbl-dossier-combo">Max Combo</span>
+            <span class="stat-val" id="val-dossier-combo">x4</span>
+          </div>
+        </div>
+
+        <div class="dossier-traps">
+          <h3 id="lbl-dossier-traps">Top HKDSE Traps Encountered</h3>
+          <ul class="trap-list" id="dossier-trap-list"></ul>
+        </div>
+
+        <div class="dossier-actions">
+          <button type="button" class="dossier-btn secondary" id="btn-dossier-reset" data-ga-ui="reset">Reset</button>
+          <button type="button" class="dossier-btn secondary" id="btn-try-endless">Try Endless Blitz</button>
+          <button type="button" class="dossier-btn" id="btn-dossier-restart" data-ga-action="restart" data-ga-ui="restart">Play Again</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      window.__GA_READY__ = false;
+
+      const LOCALES = {
+        en: {
+          title: 'Factor Bastion',
+          subtitle: 'Atelier Defense · HKDSE A1-01B',
+          backAtelier: '← Atelier',
+          backHub: '← Hub',
+          modeCampaign: '4 Waves',
+          modeEndless: 'Endless',
+          paceChill: 'Chill',
+          paceStandard: 'Standard',
+          paceBlitz: 'Blitz',
+          btnPause: 'Pause',
+          btnResume: 'Resume',
+          btnReset: 'Reset',
+          btnRestart: 'Play Again',
+          muteOn: 'SFX On',
+          muteOff: 'Muted',
+          readyTitle: 'Defend the Ribbon Gate',
+          readyGoal: 'Shatter marching polynomial crystals into irreducible factors before Gate Hearts hit 0.',
+          readyRule1: 'Fire the matching tool (1–6), then lock the exact complete split (Q/W/E/R).',
+          goalTool: 'Goal: pick the matching tool.',
+          goalSplit: 'Goal: pick the full factor split.',
+          readyRule2: 'Shards that can still split keep marching. A missed −1 or sign costs a Gate Heart.',
+          btnStart: 'Start Defense',
+          pausedTitle: 'Defense Paused',
+          waveLabel: 'Wave',
+          gateLabel: 'Gate',
+          gateWarning: 'Low Gate!',
+          scoreLabel: 'Score',
+          comboLabel: 'Combo',
+          beat1Hint: 'Beat 1 · Fire Factorization Tool (1–6)',
+          beat2Hint: 'Beat 2 · Snap Exact Factor Split (Q/W/E/R)',
+          pulseReady: 'Pulse Ready',
+          pulseCharging: 'Pulse',
+          gateCause: 'A polynomial crystal breached the Gate (0 Hearts left).',
+          winBanner: 'Bastion Secured! All 4 HKDSE Waves Cleared',
+          lossBanner: 'Ribbon Gate Breached',
+          dossierPlayer: 'Student',
+          dossierRank: 'Rank',
+          dossierAccuracy: 'Accuracy',
+          dossierCombo: 'Max Combo',
+          dossierTrapsTitle: 'Top HKDSE Traps Encountered',
+          dossierNoTraps: 'Flawless defense — zero HKDSE traps triggered!',
+          btnPlayAgain: 'Play Again',
+          btnTryEndless: 'Try Endless Blitz',
+          guestName: 'Guest',
+          tools: {
+            hcf: { name: 'HCF Beam', short: 'HCF' },
+            group: { name: '2+2 Group', short: '2+2' },
+            flip: { name: 'Sign Flip', short: '−1 Flip' },
+            identity: { name: 'Identity', short: 'A²−B²' },
+            cross: { name: 'Cross Loom', short: 'Cross' },
+            hence: { name: 'Hence Link', short: 'Hence' }
+          },
+          waveTitles: [
+            'Wave 1 · Monomials & Grouping (S1)',
+            'Wave 2 · Brackets & Splitters (S2)',
+            'Wave 3 · Identities & Cross (S3)',
+            'Wave 4 · HKDSE Boss Chains (S4)',
+            'Endless DSE Paper 2 Blitz'
+          ],
+          feedback: {
+            ricochet: 'Armor Ricochet! Try matching the pattern with another tool.',
+            toolLock: 'Beam Locked! Now snap the exact factor split.',
+            splitShard: 'Partial Crack! Reducible shard keeps charging — shatter it fast!',
+            fullShatter: 'Irreducible Shatter!',
+            pulseFired: 'Ribbon Pulse! Lanes stalled for 3.5s.',
+            trapPrefix: 'Trap Hit:',
+            gateHit: 'Gate hit! (−1 Heart)'
+          }
+        },
+        'zh-HK': {
+          title: '因式堡壘',
+          subtitle: '工坊防衛戰 · 文憑試因式分解',
+          backAtelier: '← 工坊',
+          backHub: '← 主頁',
+          modeCampaign: '四波闖關',
+          modeEndless: '無盡閃電',
+          paceChill: '從容',
+          paceStandard: '標準',
+          paceBlitz: '試場極速',
+          btnPause: '暫停',
+          btnResume: '繼續',
+          btnReset: '重設',
+          btnRestart: '再戰一局',
+          muteOn: '音效開',
+          muteOff: '已靜音',
+          readyTitle: '緞帶閘門守衛戰',
+          readyGoal: '把來襲的多項式水晶徹底分解為不可約因式，守護全部 3 顆閘門愛心。',
+          readyRule1: '先發射分解工具（1–6），再鎖定完全不可約的因式拆解（Q/W/E/R）。',
+          goalTool: '目標：選出配合的因式分解工具。',
+          goalSplit: '目標：選出完整的因式分解結果。',
+          readyRule2: '可再分解的碎片會分裂前進；漏寫 −1 或展開漏負號會損害閘門。',
+          btnStart: '開始守衛戰',
+          pausedTitle: '防禦暫停中',
+          waveLabel: '波次',
+          gateLabel: '閘門',
+          gateWarning: '閘門告急！',
+          scoreLabel: '分數',
+          comboLabel: '連擊',
+          beat1Hint: '第一擊 · 發射分解工具 (1–6)',
+          beat2Hint: '第二擊 · 鎖定正確因式拆解 (Q/W/E/R)',
+          pulseReady: '脈衝就緒',
+          pulseCharging: '脈衝',
+          gateCause: '多項式水晶突破了閘門（愛心歸零）。',
+          winBanner: '成功守住堡壘！全部四波因式分解挑戰通關',
+          lossBanner: '緞帶閘門失守',
+          dossierPlayer: '學生',
+          dossierRank: '評級',
+          dossierAccuracy: '準確率',
+          dossierCombo: '最高連擊',
+          dossierTrapsTitle: '常見文憑試失分陷阱記錄',
+          dossierNoTraps: '完美防禦——零失分陷阱！',
+          btnPlayAgain: '再戰一局',
+          btnTryEndless: '挑戰無盡模式',
+          guestName: '訪客',
+          tools: {
+            hcf: { name: '抽公因式', short: '公因式' },
+            group: { name: '併項分組', short: '2+2' },
+            flip: { name: '反號稜鏡', short: '抽−1' },
+            identity: { "name": "恆等稜鏡", "short": "平方差" },
+            cross: { name: '十字相乘', short: '十字' },
+            hence: { name: '由此連鎖', short: '由此' }
+          },
+          waveTitles: [
+            '第 1 波 · 單項式與分組 (S1)',
+            '第 2 波 · 括號陷阱與分裂體 (S2)',
+            '第 3 波 · 恆等式與十字相乘 (S3)',
+            '第 4 波 · 連鎖首領挑戰 (S4)',
+            '無盡文憑試閃電戰'
+          ],
+          feedback: {
+            ricochet: '護盾反彈！請切換針對此結構的分解工具。',
+            toolLock: '光束鎖定！快點選正確因式分解結果。',
+            splitShard: '部分裂解！可再分解碎片繼續衝刺——立即補擊！',
+            fullShatter: '徹底分解擊碎！',
+            pulseFired: '緞帶脈衝！全線凍結 3.5 秒。',
+            trapPrefix: '踩中陷阱：',
+            gateHit: '閘門受損！（−1 顆愛心）'
+          }
+        }
+      };
+
+      const TOOL_ORDER = ['hcf', 'group', 'flip', 'identity', 'cross', 'hence'];
+      const SPEED_MAP = { chill: 0.014, standard: 0.020, blitz: 0.036 };
+
+      const CRYSTAL_BANK = {
+        'w1-q1': {
+          id: 'w1-q1', wave: 1, qCode: 'Q1', skill: 'S1', rule: 'K1', tool: 'hcf',
+          badgeEn: 'Q1 · Monomial', badgeZh: 'Q1 · 單項式',
+          exprHtml: '15<i>a</i><sup>2</sup><i>b</i> &minus; 5<i>ab</i>',
+          canvasText: '15a²b − 5ab',
+          accent: '#9d174d',
+          options: [
+            { html: '5<i>ab</i>(3<i>a</i> &minus; 1)', correct: true },
+            { html: '5<i>ab</i>(3<i>a</i>)', trapRule: 'K1', en: 'Dropped hidden −1 when pulling out entire term 5ab.', zh: '抽出整項 5ab 後漏掉隱藏的 −1。' },
+            { html: '5<i>a</i>(3<i>ab</i> &minus; <i>b</i>)', trapRule: 'K1', en: 'Variable b not extracted into HCF 5ab.', zh: '未完全抽出公因式 b。' },
+            { html: '15<i>ab</i>(<i>a</i> &minus; 1)', trapRule: 'K1', en: 'Numerical HCF of 15 and 5 is 5, not 15.', zh: '15 與 5 的最大公因數是 5，不是 15。' }
+          ]
+        },
+        'w1-q2': {
+          id: 'w1-q2', wave: 1, qCode: 'Q2', skill: 'S1', rule: 'K2', tool: 'group',
+          badgeEn: 'Q2 · 2+2 Group', badgeZh: 'Q2 · 兩兩分組',
+          exprHtml: '3<i>px</i> &minus; 6<i>py</i> + 2<i>qx</i> &minus; 4<i>qy</i>',
+          canvasText: '3px − 6py + 2qx − 4qy',
+          accent: '#5b21b6',
+          options: [
+            { html: '(<i>x</i> &minus; 2<i>y</i>)(3<i>p</i> + 2<i>q</i>)', correct: true },
+            { html: '(<i>x</i> + 2<i>y</i>)(3<i>p</i> + 2<i>q</i>)', trapRule: 'K2', en: 'Sign mistake in second pair: 2qx − 4qy yields (x − 2y).', zh: '第二組符號出錯：2qx − 4qy 應為 (x − 2y)。' },
+            { html: '(<i>x</i> &minus; 2<i>y</i>)(3<i>p</i> &minus; 2<i>q</i>)', trapRule: 'K2', en: '+2q keeps its positive sign when pulled out.', zh: '第二組抽出 +2q，應為加號。' },
+            { html: '(<i>p</i> &minus; 2<i>q</i>)(3<i>x</i> + 2<i>y</i>)', trapRule: 'K2', en: 'Grouped mismatched variable pairs.', zh: '分組對象錯配。' }
+          ]
+        },
+        'w1-q3': {
+          id: 'w1-q3', wave: 1, qCode: 'Q3', skill: 'S1', rule: 'K1', tool: 'hcf',
+          badgeEn: 'Q3 · Monomial', badgeZh: 'Q3 · 單項式',
+          exprHtml: '24<i>u</i><sup>2</sup><i>v</i> &minus; 8<i>uv</i>',
+          canvasText: '24u²v − 8uv',
+          accent: '#9d174d',
+          options: [
+            { html: '8<i>uv</i>(3<i>u</i> &minus; 1)', correct: true },
+            { html: '8<i>uv</i>(3<i>u</i>)', trapRule: 'K1', en: 'Dropping −1 omits −8uv when expanded back.', zh: '漏寫 −1 會令展開後失去 −8uv。' },
+            { html: '8<i>uv</i>(3<i>u</i> + 1)', trapRule: 'K1', en: 'Original second term is −8uv (negative).', zh: '第二項原為負數 −8uv。' },
+            { html: '4<i>uv</i>(6<i>u</i> &minus; 2)', trapRule: 'K1', en: 'Factorization incomplete: 2 remains inside bracket.', zh: '未完全因式分解（括號內仍可抽 2）。' }
+          ]
+        },
+        'w1-q18': {
+          id: 'w1-q18', wave: 1, qCode: 'Q18', skill: 'S1', rule: 'K2', tool: 'group',
+          badgeEn: 'Q18 · Minus Group', badgeZh: 'Q18 · 負號分組',
+          exprHtml: '3<i>mx</i> &minus; 6<i>my</i> &minus; 2<i>nx</i> + 4<i>ny</i>',
+          canvasText: '3mx − 6my − 2nx + 4ny',
+          accent: '#5b21b6',
+          options: [
+            { html: '(<i>x</i> &minus; 2<i>y</i>)(3<i>m</i> &minus; 2<i>n</i>)', correct: true },
+            { html: '(<i>x</i> + 2<i>y</i>)(3<i>m</i> &minus; 2<i>n</i>)', trapRule: 'K2', en: 'Pulling −2n from −2nx + 4ny gives −2n(x − 2y), not (x + 2y).', zh: '從 −2nx + 4ny 抽 −2n 應得 −2n(x − 2y)。' },
+            { html: '(<i>x</i> &minus; 2<i>y</i>)(3<i>m</i> + 2<i>n</i>)', trapRule: 'K2', en: '−2nx requires negative −2n outside the bracket.', zh: '−2nx 抽出的是 −2n。' },
+            { html: '(2<i>x</i> &minus; <i>y</i>)(3<i>m</i> &minus; 2<i>n</i>)', trapRule: 'K2', en: 'Coefficient 2 belongs to y, not x.', zh: '係數 2 屬於 y 而非 x。' }
+          ]
+        },
+        'w2-q26': {
+          id: 'w2-q26', wave: 2, qCode: 'Q26', skill: 'S2', rule: 'K3', tool: 'flip',
+          badgeEn: 'Q26 · Sign Flip', badgeZh: 'Q26 · 反號陷阱',
+          exprHtml: '4<i>u</i>(<i>m</i> &minus; 3<i>n</i>) &minus; <i>v</i>(3<i>n</i> &minus; <i>m</i>)',
+          canvasText: '4u(m − 3n) − v(3n − m)',
+          accent: '#b45309',
+          options: [
+            { html: '(<i>m</i> &minus; 3<i>n</i>)(4<i>u</i> + <i>v</i>)', correct: true },
+            { html: '(<i>m</i> &minus; 3<i>n</i>)(4<i>u</i> &minus; <i>v</i>)', trapRule: 'K3', en: 'Forgot sign flip: −v(3n − m) = +v(m − 3n).', zh: '忘記反號：−v(3n − m) = +v(m − 3n)。' },
+            { html: '(3<i>n</i> &minus; <i>m</i>)(4<i>u</i> &minus; <i>v</i>)', trapRule: 'K3', en: '4u goes with (m − 3n), opposite of (3n − m).', zh: '4u 乘的是 (m − 3n)，符號相反。' },
+            { html: '(<i>m</i> + 3<i>n</i>)(4<i>u</i> + <i>v</i>)', trapRule: 'K3', en: 'Common bracket stays subtraction (m − 3n).', zh: '公因式括號仍為減法 (m − 3n)。' }
+          ]
+        },
+        'w2-q27': {
+          id: 'w2-q27', wave: 2, qCode: 'Q27', skill: 'S2', rule: 'K4', tool: 'hcf',
+          badgeEn: 'Q27 · Minus Brack.', badgeZh: 'Q27 · 拆負括號',
+          exprHtml: '6(<i>x</i> + 2) &minus; (<i>x</i> + 2)<sup>2</sup>',
+          canvasText: '6(x + 2) − (x + 2)²',
+          accent: '#9d174d',
+          options: [
+            { html: '(<i>x</i> + 2)(4 &minus; <i>x</i>)', correct: true },
+            { html: '(<i>x</i> + 2)(8 &minus; <i>x</i>)', trapRule: 'K4', en: 'Missing minus distribution: 6 − (x + 2) = 6 − x − 2 = 4 − x, not 8 − x.', zh: '漏了負號展開：6 − (x + 2) = 6 − x − 2 = 4 − x，不是 8 − x。' },
+            { html: '(<i>x</i> + 2)(<i>x</i> &minus; 4)', trapRule: 'K4', en: 'Term order flipped: 4 − x has positive 4.', zh: '正負顛倒：應為 4 − x。' },
+            { html: '(<i>x</i> + 2)<sup>2</sup>(4 &minus; <i>x</i>)', trapRule: 'K4', en: 'Lowest shared power of (x + 2) is 1, not 2.', zh: '(x + 2) 最低次方為 1 次。' }
+          ]
+        },
+        'w2-q30p': {
+          id: 'w2-q30p', wave: 2, qCode: 'Q30(1)', skill: 'S2', rule: 'K4', tool: 'hcf',
+          badgeEn: 'Q30 · Reducible', badgeZh: 'Q30 · 可再分解',
+          exprHtml: '(<i>y</i> + 3)<sup>3</sup> &minus; 9(<i>y</i> + 3)',
+          canvasText: '(y + 3)³ − 9(y + 3)',
+          accent: '#047857',
+          options: [
+            { html: '(<i>y</i> + 3)(<i>y</i><sup>2</sup> + 6<i>y</i>)', correct: true, spawnsChild: 'w2-q30c' },
+            { html: '(<i>y</i> + 3)(<i>y</i><sup>2</sup> &minus; 6<i>y</i>)', trapRule: 'K4', en: '(y + 3)² expands to y² + 6y + 9 (+6y, not −6y).', zh: '(y + 3)² 展開中間項是 +6y，非 −6y。' },
+            { html: '(<i>y</i> + 3)(<i>y</i><sup>2</sup> + 3<i>y</i>)', trapRule: 'K4', en: 'Forgot 2ab in (y + 3)²: middle term is 6y.', zh: '漏乘 2：應為 6y。' },
+            { html: '(<i>y</i> + 3)<sup>2</sup>(<i>y</i> &minus; 6)', trapRule: 'K4', en: 'Common factor is (y + 3) to power 1.', zh: '公因式最高只可抽一次方 (y + 3)。' }
+          ]
+        },
+        'w2-q30c': {
+          id: 'w2-q30c', wave: 2, qCode: 'Q30(2)', skill: 'S1', rule: 'K1', tool: 'hcf',
+          badgeEn: 'Shard · Q30', badgeZh: '碎片 · Q30',
+          exprHtml: 'Finish (<i>y</i> + 3)[ <i>y</i><sup>2</sup> + 6<i>y</i> ]',
+          canvasText: 'y² + 6y [Shard]',
+          accent: '#9d174d',
+          options: [
+            { html: '<i>y</i>(<i>y</i> + 3)(<i>y</i> + 6)', correct: true },
+            { html: '(<i>y</i> + 3)(<i>y</i><sup>2</sup> + 6<i>y</i>)', trapRule: 'K1', en: 'y² + 6y still shares common factor y! Finish extracting y.', zh: 'y² + 6y 仍可抽公因式 y，切勿提早停步！' },
+            { html: '<i>y</i>(<i>y</i> + 3)(<i>y</i> &minus; 6)', trapRule: 'K1', en: 'Keep +6 inside (y + 6).', zh: '括號內為 +6。' },
+            { html: '<i>y</i><sup>2</sup>(<i>y</i> + 3)(<i>y</i> + 6)', trapRule: 'K1', en: 'Only y (power 1) is common.', zh: '只可抽 y 的一次方。' }
+          ]
+        },
+        'w3-q51': {
+          id: 'w3-q51', wave: 3, qCode: 'Q51', skill: 'S3', rule: 'K5', tool: 'cross',
+          badgeEn: 'Q51 · Cross', badgeZh: 'Q51 · 十字相乘',
+          exprHtml: '4<i>x</i><sup>2</sup> &minus; 11<i>xy</i> &minus; 3<i>y</i><sup>2</sup>',
+          canvasText: '4x² − 11xy − 3y²',
+          accent: '#5b21b6',
+          options: [
+            { html: '(4<i>x</i> + <i>y</i>)(<i>x</i> &minus; 3<i>y</i>)', correct: true },
+            { html: '(4<i>x</i> &minus; <i>y</i>)(<i>x</i> + 3<i>y</i>)', trapRule: 'K5', en: 'Swapped signs produce +11xy instead of −11xy.', zh: '符號顛倒會得出 +11xy，而非 −11xy。' },
+            { html: '(4<i>x</i> &minus; 3<i>y</i>)(<i>x</i> + <i>y</i>)', trapRule: 'K5', en: 'Middle term is +xy, not −11xy.', zh: '交叉項只得 +xy。' },
+            { html: '(2<i>x</i> &minus; 3<i>y</i>)(2<i>x</i> + <i>y</i>)', trapRule: 'K5', en: 'Middle term is −4xy, not −11xy.', zh: '交叉項只得 −4xy。' }
+          ]
+        },
+        'w3-q53p': {
+          id: 'w3-q53p', wave: 3, qCode: 'Q53(1)', skill: 'S3', rule: 'K3', tool: 'flip',
+          badgeEn: 'Q53 · Pull −1', badgeZh: 'Q53 · 先抽負號',
+          exprHtml: '&minus;9<i>m</i><sup>2</sup> + 24<i>mn</i> &minus; 16<i>n</i><sup>2</sup>',
+          canvasText: '−9m² + 24mn − 16n²',
+          accent: '#b45309',
+          options: [
+            { html: '&minus;(9<i>m</i><sup>2</sup> &minus; 24<i>mn</i> + 16<i>n</i><sup>2</sup>)', correct: true, spawnsChild: 'w3-q53c' },
+            { html: '(3<i>m</i> + 4<i>n</i>)<sup>2</sup>', trapRule: 'K3', en: 'Ignored the negative sign on −9m²!', zh: '忽略了 −9m² 前的負號！' },
+            { html: '&minus;(9<i>m</i><sup>2</sup> + 24<i>mn</i> + 16<i>n</i><sup>2</sup>)', trapRule: 'K3', en: 'Pulling out −1 flips +24mn to −24mn.', zh: '抽出負號時 +24mn 必須反號為 −24mn。' },
+            { html: '&minus;(9<i>m</i><sup>2</sup> &minus; 24<i>mn</i> &minus; 16<i>n</i><sup>2</sup>)', trapRule: 'K3', en: 'Pulling out −1 flips −16n² to +16n².', zh: '抽出負號時 −16n² 必須反號為 +16n²。' }
+          ]
+        },
+        'w3-q53c': {
+          id: 'w3-q53c', wave: 3, qCode: 'Q53(2)', skill: 'S3', rule: 'K4', tool: 'identity',
+          badgeEn: 'Shard · Q53', badgeZh: '碎片 · Q53',
+          exprHtml: 'Finish &minus;[ 9<i>m</i><sup>2</sup> &minus; 24<i>mn</i> + 16<i>n</i><sup>2</sup> ]',
+          canvasText: '9m² − 24mn + 16n²',
+          accent: '#047857',
+          options: [
+            { html: '&minus;(3<i>m</i> &minus; 4<i>n</i>)<sup>2</sup>', correct: true },
+            { html: '&minus;(3<i>m</i> + 4<i>n</i>)<sup>2</sup>', trapRule: 'K4', en: 'Middle term −24mn needs subtraction inside (3m − 4n)².', zh: '中間項為 −24mn，完全平方須為減號。' },
+            { html: '&minus;(3<i>m</i> + 4<i>n</i>)(3<i>m</i> &minus; 4<i>n</i>)', trapRule: 'K4', en: '+16n² is positive, so it is a perfect square, not A² − B².', zh: '尾項是 +16n²，應為完全平方而非平方差。' },
+            { html: '&minus;(9<i>m</i> &minus; 16<i>n</i>)<sup>2</sup>', trapRule: 'K4', en: 'Take square roots: 3m and 4n.', zh: '須對 9 與 16 開平方。' }
+          ]
+        },
+        'w3-q62': {
+          id: 'w3-q62', wave: 3, qCode: 'Q62', skill: 'S3', rule: 'K5', tool: 'cross',
+          badgeEn: 'Q62 · Cross', badgeZh: 'Q62 · 十字相乘',
+          exprHtml: '8<i>u</i><sup>2</sup> + 2<i>uv</i> &minus; 3<i>v</i><sup>2</sup>',
+          canvasText: '8u² + 2uv − 3v²',
+          accent: '#5b21b6',
+          options: [
+            { html: '(2<i>u</i> &minus; <i>v</i>)(4<i>u</i> + 3<i>v</i>)', correct: true },
+            { html: '(2<i>u</i> + <i>v</i>)(4<i>u</i> &minus; 3<i>v</i>)', trapRule: 'K5', en: 'Swapped signs produce −2uv instead of +2uv.', zh: '符號顛倒會得出 −2uv，而非 +2uv。' },
+            { html: '(8<i>u</i> &minus; 3<i>v</i>)(<i>u</i> + <i>v</i>)', trapRule: 'K5', en: 'Middle term is +5uv, not +2uv.', zh: '交叉項為 +5uv。' },
+            { html: '(2<i>u</i> &minus; 3<i>v</i>)(4<i>u</i> + <i>v</i>)', trapRule: 'K5', en: 'Middle term is −10uv, not +2uv.', zh: '交叉項為 −10uv。' }
+          ]
+        },
+        'w4-q76a': {
+          id: 'w4-q76a', wave: 4, qCode: 'Q76(a)', skill: 'S4', rule: 'K5', tool: 'cross',
+          badgeEn: 'Boss · Q76(a)', badgeZh: '首領 · Q76(a)',
+          exprHtml: '6<i>x</i><sup>2</sup> &minus; 7<i>xy</i> &minus; 3<i>y</i><sup>2</sup>',
+          canvasText: '6x² − 7xy − 3y²',
+          accent: '#9d174d',
+          options: [
+            { html: '(2<i>x</i> &minus; 3<i>y</i>)(3<i>x</i> + <i>y</i>)', correct: true, spawnsChild: 'w4-q76b' },
+            { html: '(2<i>x</i> + 3<i>y</i>)(3<i>x</i> &minus; <i>y</i>)', trapRule: 'K5', en: 'Flipped signs give +7xy instead of −7xy.', zh: '正負調轉會得出 +7xy。' },
+            { html: '(6<i>x</i> &minus; 3<i>y</i>)(<i>x</i> + <i>y</i>)', trapRule: 'K5', en: 'First bracket retains common factor 3 and middle is +3xy.', zh: '首括號未約簡且交叉項為 +3xy。' },
+            { html: '(2<i>x</i> &minus; <i>y</i>)(3<i>x</i> + 3<i>y</i>)', trapRule: 'K5', en: 'Outer + inner yields +3xy, not −7xy.', zh: '交叉項為 +3xy。' }
+          ]
+        },
+        'w4-q76b': {
+          id: 'w4-q76b', wave: 4, qCode: 'Q76(b)', skill: 'S4', rule: 'K6', tool: 'hence',
+          badgeEn: 'Boss · Q76(b)', badgeZh: '首領 · Q76(b)',
+          exprHtml: '(2<i>x</i> &minus; 3<i>y</i>)(3<i>x</i> + <i>y</i>) &minus; 4<i>x</i> + 6<i>y</i>',
+          canvasText: '(2x−3y)(3x+y) − 4x + 6y',
+          accent: '#5b21b6',
+          options: [
+            { html: '(2<i>x</i> &minus; 3<i>y</i>)(3<i>x</i> + <i>y</i> &minus; 2)', correct: true },
+            { html: '(2<i>x</i> &minus; 3<i>y</i>)(3<i>x</i> + <i>y</i> + 2)', trapRule: 'K6', en: 'In part (b), pull −2 out of −4x + 6y to get −2(2x − 3y).', zh: '(b) 部須抽 −2：−4x + 6y = −2(2x − 3y)。' },
+            { html: '(2<i>x</i> &minus; 3<i>y</i>)(3<i>x</i> &minus; <i>y</i> &minus; 2)', trapRule: 'K6', en: 'Keep +y inside (3x + y) from part (a).', zh: '(a) 部應保持 +y。' },
+            { html: '(3<i>x</i> + <i>y</i>)(2<i>x</i> &minus; 3<i>y</i> &minus; 2)', trapRule: 'K6', en: '−4x + 6y shares (2x − 3y), not (3x + y).', zh: '尾項公因式為 (2x − 3y)。' }
+          ]
+        },
+        'w4-q97a': {
+          id: 'w4-q97a', wave: 4, qCode: 'Q97(a)', skill: 'S4', rule: 'K1', tool: 'hcf',
+          badgeEn: 'Final · Q97(a)', badgeZh: '終極 · Q97(a)',
+          exprHtml: '4<i>k</i><sup>3</sup> &minus; 16<i>k</i><sup>2</sup><i>m</i>',
+          canvasText: '4k³ − 16k²m',
+          accent: '#9d174d',
+          options: [
+            { html: '4<i>k</i><sup>2</sup>(<i>k</i> &minus; 4<i>m</i>)', correct: true, spawnsChild: 'w4-q97b' },
+            { html: '4<i>k</i>(<i>k</i><sup>2</sup> &minus; 4<i>km</i>)', trapRule: 'K1', en: 'Highest power of k shared by both terms is k², not k.', zh: 'k 的最大公因次方是 k²。' },
+            { html: '4<i>k</i><sup>2</sup>(<i>k</i> + 4<i>m</i>)', trapRule: 'K1', en: 'Second term carries negative sign −4m.', zh: '第二項為負數 −4m。' },
+            { html: '2<i>k</i><sup>2</sup>(2<i>k</i> &minus; 8<i>m</i>)', trapRule: 'K1', en: 'Numerical HCF of 4 and 16 is 4, not 2.', zh: '4 與 16 的公因數是 4。' }
+          ]
+        },
+        'w4-q97b': {
+          id: 'w4-q97b', wave: 4, qCode: 'Q97(b)', skill: 'S4', rule: 'K6', tool: 'hence',
+          badgeEn: 'Final · Q97(b)', badgeZh: '終極 · Q97(b)',
+          exprHtml: '4<i>k</i><sup>2</sup>(<i>k</i> &minus; 4<i>m</i>) &minus; <i>k</i> + 4<i>m</i>',
+          canvasText: '4k²(k − 4m) − k + 4m',
+          accent: '#5b21b6',
+          options: [
+            { html: '(<i>k</i> &minus; 4<i>m</i>)(4<i>k</i><sup>2</sup> &minus; 1)', correct: true, spawnsChild: 'w4-q97c' },
+            { html: '(<i>k</i> &minus; 4<i>m</i>)(4<i>k</i><sup>2</sup> + 1)', trapRule: 'K6', en: 'Tail −k + 4m = −1(k − 4m), so bracket receives −1.', zh: '尾項 −k + 4m = −1(k − 4m)，括號內為 −1。' },
+            { html: '(<i>k</i> &minus; 4<i>m</i>)(4<i>k</i><sup>2</sup>)', trapRule: 'K6', en: 'Forgot hidden −1 when factoring −(k − 4m).', zh: '抽出 −(k − 4m) 後漏寫 −1。' },
+            { html: '(<i>k</i> + 4<i>m</i>)(4<i>k</i><sup>2</sup> &minus; 1)', trapRule: 'K6', en: 'Shared factor is (k − 4m), not (k + 4m).', zh: '公因式應為 (k − 4m)。' }
+          ]
+        },
+        'w4-q97c': {
+          id: 'w4-q97c', wave: 4, qCode: 'Q97(c)', skill: 'S4', rule: 'K4', tool: 'identity',
+          badgeEn: 'Core · Q97(c)', badgeZh: '核心 · Q97(c)',
+          exprHtml: 'Finish (<i>k</i> &minus; 4<i>m</i>)[ 4<i>k</i><sup>2</sup> &minus; 1 ]',
+          canvasText: '4k² − 1 [Core]',
+          accent: '#047857',
+          options: [
+            { html: '(<i>k</i> &minus; 4<i>m</i>)(2<i>k</i> + 1)(2<i>k</i> &minus; 1)', correct: true },
+            { html: '(<i>k</i> &minus; 4<i>m</i>)(4<i>k</i> + 1)(4<i>k</i> &minus; 1)', trapRule: 'K4', en: '4k² = (2k)², not (4k)²!', zh: '4k² = (2k)²，並非 (4k)²！' },
+            { html: '(<i>k</i> &minus; 4<i>m</i>)(2<i>k</i> &minus; 1)<sup>2</sup>', trapRule: 'K4', en: '4k² − 1 is difference of squares, not perfect square.', zh: '4k² − 1 是平方差，非完全平方。' },
+            { html: '(<i>k</i> &minus; 4<i>m</i>)(2<i>k</i> + 1)<sup>2</sup>', trapRule: 'K4', en: 'Difference of squares needs conjugate (+1)(−1).', zh: '平方差必須一正一負 (+1)(−1)。' }
+          ]
+        }
+      };
+
+      const CAMPAIGN_WAVES = [
+        ['w1-q1', 'w1-q2', 'w1-q3', 'w1-q18'],
+        ['w2-q26', 'w2-q27', 'w2-q30p'],
+        ['w3-q51', 'w3-q53p', 'w3-q62'],
+        ['w4-q76a', 'w4-q97a']
+      ];
+
+      const CAMPAIGN_TOTAL_CRYSTALS = 17;
+
+      const ENDLESS_POOL = [
+        'w1-q1', 'w1-q2', 'w1-q3', 'w1-q18',
+        'w2-q26', 'w2-q27', 'w2-q30p',
+        'w3-q51', 'w3-q53p', 'w3-q62',
+        'w4-q76a', 'w4-q97a'
+      ];
+
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return () => {
+          a = (a + 0x6d2b79f5) >>> 0;
+          let t = a;
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function safeReadStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (_e) {
+          return null;
+        }
+      }
+
+      function safeWriteStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (_e) {}
+      }
+
+      function parseInitialLang() {
+        const params = new URLSearchParams(window.location.search);
+        const qp = params.get('lang');
+        if (qp === 'zh-HK' || qp === 'zh') return 'zh-HK';
+        if (qp === 'en') return 'en';
+        const stored = safeReadStorage('mathHub_lang');
+        if (stored === 'zh' || stored === 'zh-HK') return 'zh-HK';
+        return 'en';
+      }
+
+      function parseInitialSeed() {
+        const params = new URLSearchParams(window.location.search);
+        const raw = Number(params.get('seed'));
+        return Number.isFinite(raw) && raw > 0 ? Math.floor(raw) : 1000;
+      }
+
+      const AUDIO = {
+        ctx: null,
+        master: null,
+        muted: safeReadStorage('mathHub_muted') === 'true',
+        occSeq: 0
+      };
+
+      function ensureAudio() {
+        if (AUDIO.muted) return null;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!AUDIO.ctx) {
+          AUDIO.ctx = new AC();
+          AUDIO.master = AUDIO.ctx.createGain();
+          AUDIO.master.gain.value = 0.25;
+          AUDIO.master.connect(AUDIO.ctx.destination);
+        }
+        if (AUDIO.ctx.state === 'suspended') {
+          AUDIO.ctx.resume().catch(() => {});
+        }
+        return AUDIO.ctx;
+      }
+
+      function syncMuteGain() {
+        if (AUDIO.master && AUDIO.ctx) {
+          try {
+            AUDIO.master.gain.setValueAtTime(AUDIO.muted ? 0 : 0.25, AUDIO.ctx.currentTime);
+          } catch (_e) {}
+        }
+      }
+
+      function playCue(cueName, role, fromUserGesture) {
+        if (suppressNotifications) return '';
+        AUDIO.occSeq += 1;
+        const occ = `${GAME.turnSeq}/${cueName}/${AUDIO.occSeq}`;
+        const worldEl = document.getElementById('world-stage');
+        if (worldEl) {
+          worldEl.dataset.gaAudioOccurrence = occ;
+        }
+        if (!fromUserGesture || AUDIO.muted) return occ;
+        const ctx = ensureAudio();
+        if (!ctx || !AUDIO.master) return occ;
+        const when = ctx.currentTime + 0.015;
+        const freqsMap = {
+          'open-gate': [440, 554.37],
+          'tool-lock': [523.25, 659.25],
+          'split-shatter': [587.33, 783.99, 1046.5],
+          'pulse-freeze': [440, 554.37, 659.25, 880],
+          'armor-ricochet': [220, 185],
+          'trap-hit': [196, 146.83],
+          'victory-fanfare': [523.25, 659.25, 783.99, 1046.5],
+          'gate-breach': [246.94, 185, 130.81],
+          'retry-reset': [440, 523.25]
+        };
+        const notes = freqsMap[cueName] || [440];
+        const dur = notes.length * 0.08 + 0.08;
+        const end = when + dur;
+        try {
+          const cueGain = ctx.createGain();
+          cueGain.gain.setValueAtTime(0.0001, when);
+          cueGain.gain.exponentialRampToValueAtTime(0.34, when + 0.012);
+          cueGain.gain.exponentialRampToValueAtTime(0.0001, end);
+          cueGain.connect(AUDIO.master);
+          notes.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            osc.type = role === 'mistake' || role === 'loss' ? 'sawtooth' : 'triangle';
+            osc.frequency.setValueAtTime(f, when + idx * 0.075);
+            osc.connect(cueGain);
+            osc.start(when + idx * 0.075);
+            osc.stop(when + idx * 0.075 + 0.095);
+          });
+          if (window.__GA_AUDIO_PROBE__ && typeof window.__GA_AUDIO_PROBE__.observeStinger === 'function') {
+            window.__GA_AUDIO_PROBE__.observeStinger(cueName, cueGain, when, end, { role, occurrence: occ });
+          }
+        } catch (_e) {}
+        return occ;
+      }
+
+      // Game State + Lifecycle State ('ready' | 'playing' | 'paused' | 'ended')
+      let currentLang = parseInitialLang();
+      let initialSeed = parseInitialSeed();
+      let uiState = 'ready';
+      let suppressNotifications = false;
+      let uiClockMs = null;
+      let playerActorState = 'idle';
+      let playerActorRev = 1;
+      let playerActionId = 'init';
+      // API-driven (harness/agent) runs advance only by explicit steps; real-time ticks need a player gesture.
+      let apiDriven = false;
+      // ?fast=1 is the harness stepping mode: time advances only through explicit actions.
+      const FAST_STEP_MODE = new URLSearchParams(window.location.search).get('fast') === '1';
+      let playerReactTicks = 0;
+      let fxBeam = null;
+      let fxTicks = 0;
+      let xpCreditedForRun = false;
+
+      const DEFAULT_RULE_PARAMS = {
+        K1: { retainHiddenOne: true },
+        K2: { groupingTool: 'group' },
+        K3: { signFlipTool: 'flip' },
+        K4: { distributeMinus: true },
+        K5: { crossTool: 'cross' },
+        K6: { henceTool: 'hence' }
+      };
+
+      function cloneRuleParams(src = DEFAULT_RULE_PARAMS) {
+        return {
+          K1: { ...src.K1 },
+          K2: { ...src.K2 },
+          K3: { ...src.K3 },
+          K4: { ...src.K4 },
+          K5: { ...src.K5 },
+          K6: { ...src.K6 }
+        };
+      }
+
+      let ruleParams = cloneRuleParams();
+
+      function expectedToolFor(target) {
+        if (!target) return null;
+        if (target.rule === 'K2') return ruleParams.K2.groupingTool;
+        if (target.rule === 'K3') return ruleParams.K3.signFlipTool;
+        if (target.rule === 'K5') return ruleParams.K5.crossTool;
+        if (target.rule === 'K6') return ruleParams.K6.henceTool;
+        return target.tool;
+      }
+
+      const GAME = {
+        seed: initialSeed,
+        mode: 'campaign',
+        pace: 'standard',
+        status: 'playing',
+        wave: 1,
+        gateHp: 3,
+        score: 0,
+        combo: 1,
+        maxCombo: 1,
+        shatters: 0,
+        attempts: 0,
+        correctHits: 0,
+        clearedProgressUnits: 0,
+        totalUnits: CAMPAIGN_TOTAL_CRYSTALS,
+        pulseCharge: 0,
+        freezeTimer: 0,
+        nextEnemyUid: 1,
+        waveQueue: [],
+        enemies: [],
+        targetUid: null,
+        beat: 1,
+        lockedTool: null,
+        feedbackKey: 'wave',
+        feedbackKind: 'info',
+        feedbackCustomEn: '',
+        feedbackCustomZh: '',
+        trapsLog: [],
+        turnSeq: 0,
+        endlessIdx: 0
+      };
+
+      function buildOptionsForBank(bankKey, seed) {
+        const tmpl = CRYSTAL_BANK[bankKey];
+        const rng = mulberry32(seed * 97 + bankKey.length * 31 + bankKey.charCodeAt(bankKey.length - 1));
+        const idxs = [0, 1, 2, 3];
+        for (let i = idxs.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(rng() * (i + 1));
+          const tmp = idxs[i];
+          idxs[i] = idxs[j];
+          idxs[j] = tmp;
+        }
+        return idxs.map((origIdx) => ({ ...tmpl.options[origIdx] }));
+      }
+
+      function spawnCrystal(bankKey, lane, startX, uidNum) {
+        const tmpl = CRYSTAL_BANK[bankKey];
+        const uid = uidNum ?? GAME.nextEnemyUid++;
+        return {
+          uid,
+          bankKey,
+          qCode: tmpl.qCode,
+          skill: tmpl.skill,
+          rule: tmpl.rule,
+          tool: tmpl.tool,
+          lane: lane % 3,
+          x: startX,
+          yNorm: (lane % 3 + 0.5) / 3,
+          lockedTool: null,
+          options: buildOptionsForBank(bankKey, GAME.seed + uid),
+          rev: 1,
+          actorState: 'walk'
+        };
+      }
+
+      function spawnWaveEnemies(waveNum) {
+        if (GAME.mode === 'campaign') {
+          const keys = CAMPAIGN_WAVES[waveNum - 1] || [];
+          GAME.waveQueue = keys.slice(2);
+          keys.slice(0, 2).forEach((key, idx) => {
+            GAME.enemies.push(spawnCrystal(key, idx % 3, 0.72 + idx * 0.16));
+          });
+        } else {
+          const rng = mulberry32(GAME.seed + waveNum * 137 + GAME.endlessIdx * 19);
+          const batch = [];
+          for (let i = 0; i < 3; i += 1) {
+            batch.push(ENDLESS_POOL[Math.floor(rng() * ENDLESS_POOL.length)]);
+          }
+          GAME.waveQueue = batch.slice(2);
+          batch.slice(0, 2).forEach((k, idx) => {
+            GAME.enemies.push(spawnCrystal(k, (waveNum + idx) % 3, 0.74 + idx * 0.15));
+          });
+        }
+      }
+
+      function selectFrontTarget() {
+        if (!GAME.enemies.length) {
+          GAME.targetUid = null;
+          GAME.beat = 1;
+          GAME.lockedTool = null;
+          return null;
+        }
+        const existing = GAME.enemies.find((e) => e.uid === GAME.targetUid);
+        if (existing) {
+          GAME.beat = existing.lockedTool ? 2 : 1;
+          GAME.lockedTool = existing.lockedTool;
+          return existing;
+        }
+        let front = GAME.enemies[0];
+        for (const e of GAME.enemies) {
+          if (e.x < front.x) front = e;
+        }
+        GAME.targetUid = front.uid;
+        GAME.beat = front.lockedTool ? 2 : 1;
+        GAME.lockedTool = front.lockedTool;
+        return front;
+      }
+
+      function resetEpisode(seed, options = {}) {
+        const prevUiState = uiState;
+        const s = Number.isFinite(Number(seed)) && Number(seed) > 0 ? Math.floor(Number(seed)) : initialSeed;
+        initialSeed = s;
+        GAME.seed = s;
+        if (options.mode) GAME.mode = options.mode;
+        if (options.pace) GAME.pace = options.pace;
+        if (options.nextUiState) {
+          uiState = options.nextUiState;
+        } else {
+          uiState = (prevUiState === 'playing' || prevUiState === 'ended') ? 'playing' : 'ready';
+        }
+        GAME.status = 'playing';
+        GAME.wave = 1;
+        GAME.gateHp = 3;
+        GAME.score = 0;
+        GAME.combo = 1;
+        GAME.maxCombo = 1;
+        GAME.shatters = 0;
+        GAME.attempts = 0;
+        GAME.correctHits = 0;
+        GAME.clearedProgressUnits = 0;
+        GAME.totalUnits = GAME.mode === 'campaign' ? CAMPAIGN_TOTAL_CRYSTALS : 40;
+        GAME.pulseCharge = 0;
+        GAME.freezeTimer = 0;
+        GAME.nextEnemyUid = 1;
+        GAME.waveQueue = [];
+        GAME.enemies = [];
+        GAME.targetUid = null;
+        GAME.beat = 1;
+        GAME.lockedTool = null;
+        GAME.feedbackKey = 'wave';
+        GAME.feedbackKind = 'info';
+        GAME.feedbackCustomEn = '';
+        GAME.feedbackCustomZh = '';
+        GAME.trapsLog = [];
+        GAME.turnSeq = 0;
+        GAME.endlessIdx = 0;
+        uiClockMs = null;
+        playerActorState = 'idle';
+        playerActorRev += 1;
+        playerActionId = 'restart';
+        playerReactTicks = 0;
+        fxBeam = null;
+        fxTicks = 0;
+        xpCreditedForRun = false;
+        ruleParams = cloneRuleParams();
+
+        spawnWaveEnemies(1);
+        selectFrontTarget();
+        syncDOM();
+        renderWorld();
+        return GAME.status;
+      }
+
+      function advanceSimulation(dtSeconds) {
+        if (GAME.status !== 'playing' || uiState !== 'playing') return false;
+        let domNeedsSync = false;
+        if (GAME.freezeTimer > 0) {
+          GAME.freezeTimer = Math.max(0, GAME.freezeTimer - dtSeconds);
+          return false;
+        }
+        const speed = SPEED_MAP[GAME.pace] || SPEED_MAP.standard;
+        const GATE_X = 0.14;
+        for (const enemy of GAME.enemies) {
+          enemy.x -= speed * dtSeconds;
+          if (enemy.x <= GATE_X) {
+            GAME.gateHp = Math.max(0, GAME.gateHp - 1);
+            GAME.combo = 1;
+            enemy.x = 0.62;
+            enemy.rev += 1;
+            enemy.actorState = 'react';
+            GAME.feedbackKey = 'gateHit';
+            GAME.feedbackKind = 'trap';
+            GAME.feedbackCustomEn = '';
+            GAME.feedbackCustomZh = '';
+            domNeedsSync = true;
+            if (GAME.gateHp <= 0) {
+              GAME.status = 'lost';
+              uiState = 'ended';
+              playerActorState = 'fail';
+              playerActorRev += 1;
+              playCue('gate-breach', 'loss', false);
+              return true;
+            }
+          }
+        }
+        return domNeedsSync;
+      }
+
+      function refillOrAdvanceWave() {
+        while (GAME.enemies.length < 2 && GAME.waveQueue.length > 0) {
+          const nextKey = GAME.waveQueue.shift();
+          const usedLanes = new Set(GAME.enemies.map((e) => e.lane));
+          let lane = 0;
+          while (usedLanes.has(lane) && lane < 3) lane += 1;
+          GAME.enemies.push(spawnCrystal(nextKey, lane % 3, 0.84));
+        }
+        if (GAME.enemies.length === 0 && GAME.waveQueue.length === 0) {
+          if (GAME.mode === 'campaign' && GAME.wave < 4) {
+            GAME.wave += 1;
+            spawnWaveEnemies(GAME.wave);
+            GAME.feedbackKey = 'wave';
+            GAME.feedbackKind = 'info';
+          } else if (GAME.mode === 'campaign' && GAME.wave >= 4) {
+            GAME.status = 'won';
+            uiState = 'ended';
+            playerActorState = 'celebrate';
+            playerActorRev += 1;
+            creditHubXpIfNeeded();
+            return 'victory';
+          } else {
+            GAME.wave += 1;
+            GAME.endlessIdx += 1;
+            spawnWaveEnemies(GAME.wave);
+            GAME.feedbackKey = 'wave';
+            GAME.feedbackKind = 'info';
+          }
+        }
+        selectFrontTarget();
+        return null;
+      }
+
+      function creditHubXpIfNeeded() {
+        if (suppressNotifications || xpCreditedForRun) return 0;
+        xpCreditedForRun = true;
+        const earned = Math.max(15, Math.min(180, Math.round(GAME.shatters * 12 + (GAME.status === 'won' ? 40 : 10))));
+        try {
+          const raw = window.localStorage.getItem('mathHub_player');
+          const cur = raw ? JSON.parse(raw) : { name: '', xp: 0, roundsCompleted: 0 };
+          if (cur && typeof cur === 'object') {
+            cur.xp = Math.max(0, (Number(cur.xp) || 0) + earned);
+            cur.roundsCompleted = Math.max(0, (Number(cur.roundsCompleted) || 0) + (GAME.status === 'won' ? 1 : 0));
+            cur.updatedAt = new Date().toISOString();
+            window.localStorage.setItem('mathHub_player', JSON.stringify(cur));
+          }
+        } catch (_e) {}
+        return earned;
+      }
+
+      function executeAction(actionInput, fromUserGesture = false) {
+        const id = typeof actionInput === 'string' ? actionInput : actionInput?.id;
+        if (!id) return false;
+        apiDriven = !fromUserGesture;
+
+        if (id === 'restart') {
+          resetEpisode(GAME.seed, { nextUiState: 'playing' });
+          playCue('retry-reset', 'ack', fromUserGesture);
+          return true;
+        }
+
+        if (GAME.status !== 'playing') return false;
+        if (fromUserGesture && uiState !== 'playing') return false;
+        if (!fromUserGesture && uiState === 'ready') {
+          uiState = 'playing';
+        }
+
+        GAME.turnSeq += 1;
+        playerActionId = id;
+
+        if (id === 'wait') {
+          const prevUi = uiState;
+          uiState = 'playing';
+          advanceSimulation(4.2);
+          if (GAME.status === 'playing') uiState = prevUi;
+          if (playerReactTicks > 0) {
+            playerReactTicks -= 1;
+            if (playerReactTicks === 0 && GAME.status === 'playing') playerActorState = 'idle';
+          }
+          if (fxTicks > 0) {
+            fxTicks -= 1;
+            if (fxTicks === 0) fxBeam = null;
+          }
+          syncDOM();
+          renderWorld();
+          return true;
+        }
+
+        if (id.startsWith('lane-')) {
+          const laneIdx = Number(id.split('-')[1]);
+          const match = GAME.enemies.filter((e) => e.lane === laneIdx).sort((a, b) => a.x - b.x)[0];
+          if (match) {
+            GAME.targetUid = match.uid;
+            GAME.beat = match.lockedTool ? 2 : 1;
+            GAME.lockedTool = match.lockedTool;
+            playerActorState = 'work';
+            playerActorRev += 1;
+            playerReactTicks = 1;
+            syncDOM();
+            renderWorld();
+            return true;
+          }
+          return false;
+        }
+
+        if (id === 'pulse') {
+          if (GAME.pulseCharge < 5) return false;
+          GAME.pulseCharge = 0;
+          GAME.freezeTimer = 3.5;
+          GAME.score += 40;
+          GAME.feedbackKey = 'pulseFired';
+          GAME.feedbackKind = 'good';
+          GAME.feedbackCustomEn = '';
+          GAME.feedbackCustomZh = '';
+          playerActorState = 'work';
+          playerActorRev += 1;
+          playerReactTicks = 1;
+          fxBeam = { kind: 'pulse', lane: 1, x: 0.5 };
+          fxTicks = 2;
+          playCue('pulse-freeze', 'contact', fromUserGesture);
+          syncDOM();
+          renderWorld();
+          return true;
+        }
+
+        const target = selectFrontTarget();
+        if (!target) return false;
+
+        if (id.startsWith('tool-') && GAME.beat === 1) {
+          const toolKey = id.slice(5);
+          if (!TOOL_ORDER.includes(toolKey)) return false;
+          GAME.attempts += 1;
+          if (toolKey === expectedToolFor(target)) {
+            target.lockedTool = toolKey;
+            target.rev += 1;
+            target.actorState = 'work';
+            GAME.beat = 2;
+            GAME.lockedTool = toolKey;
+            GAME.correctHits += 1;
+            GAME.clearedProgressUnits += 0.4;
+            GAME.score += 15 * GAME.combo;
+            GAME.feedbackKey = 'toolLock';
+            GAME.feedbackKind = 'good';
+            GAME.feedbackCustomEn = '';
+            GAME.feedbackCustomZh = '';
+            playerActorState = 'work';
+            playerActorRev += 1;
+            playerReactTicks = 1;
+            fxBeam = { kind: 'lock', lane: target.lane, x: target.x, color: CRYSTAL_BANK[target.bankKey].accent };
+            fxTicks = 2;
+            playCue('tool-lock', 'contact', fromUserGesture);
+          } else {
+            GAME.combo = 1;
+            target.x -= 0.25;
+            target.rev += 1;
+            target.actorState = 'react';
+            GAME.feedbackKey = 'ricochet';
+            GAME.feedbackKind = 'warn';
+            GAME.feedbackCustomEn = '';
+            GAME.feedbackCustomZh = '';
+            playerActorState = 'react';
+            playerActorRev += 1;
+            playerReactTicks = 1;
+            fxBeam = { kind: 'ricochet', lane: target.lane, x: target.x, color: '#b45309' };
+            fxTicks = 2;
+            if (target.x <= 0.14) {
+              GAME.gateHp = Math.max(0, GAME.gateHp - 1);
+              target.x = 0.56;
+              if (GAME.gateHp <= 0) {
+                GAME.status = 'lost';
+                uiState = 'ended';
+                playerActorState = 'fail';
+                playerActorRev += 1;
+                playCue('gate-breach', 'loss', fromUserGesture);
+                syncDOM();
+                renderWorld();
+                return true;
+              }
+            }
+            playCue('armor-ricochet', 'mistake', fromUserGesture);
+          }
+          syncDOM();
+          renderWorld();
+          return true;
+        }
+
+        if (id.startsWith('split-') && GAME.beat === 2) {
+          const idx = Number(id.slice(6));
+          const opt = target.options[idx];
+          if (!opt) return false;
+          GAME.attempts += 1;
+          const splitAccepted = Boolean(opt.correct) &&
+            !(target.rule === 'K1' && !ruleParams.K1.retainHiddenOne) &&
+            !(target.rule === 'K4' && !ruleParams.K4.distributeMinus);
+          if (splitAccepted) {
+            GAME.correctHits += 1;
+            GAME.shatters += 1;
+            GAME.combo = Math.min(4, GAME.combo + 1);
+            GAME.maxCombo = Math.max(GAME.maxCombo, GAME.combo);
+            GAME.pulseCharge = Math.min(5, GAME.pulseCharge + 1);
+            GAME.clearedProgressUnits += 0.6;
+            GAME.score += 35 * GAME.combo;
+            const prevX = target.x;
+            const prevLane = target.lane;
+            GAME.enemies = GAME.enemies.filter((e) => e.uid !== target.uid);
+            GAME.targetUid = null;
+
+            if (opt.spawnsChild && CRYSTAL_BANK[opt.spawnsChild]) {
+              const child = spawnCrystal(opt.spawnsChild, prevLane, Math.max(0.46, prevX));
+              GAME.enemies.unshift(child);
+              GAME.targetUid = child.uid;
+              GAME.feedbackKey = 'splitShard';
+              GAME.feedbackKind = 'warn';
+            } else {
+              GAME.feedbackKey = 'fullShatter';
+              GAME.feedbackKind = 'good';
+            }
+            GAME.feedbackCustomEn = '';
+            GAME.feedbackCustomZh = '';
+
+            const waveOutcome = refillOrAdvanceWave();
+            if (waveOutcome === 'victory') {
+              playCue('victory-fanfare', 'win', fromUserGesture);
+            } else {
+              playerActorState = 'work';
+              playerActorRev += 1;
+              playerReactTicks = 1;
+              fxBeam = { kind: 'shatter', lane: prevLane, x: prevX, color: '#047857' };
+              fxTicks = 2;
+              playCue('split-shatter', 'contact', fromUserGesture);
+            }
+          } else {
+            GAME.combo = 1;
+            GAME.gateHp = Math.max(0, GAME.gateHp - 1);
+            target.x = Math.max(0.32, target.x - 0.14);
+            target.rev += 1;
+            target.actorState = 'react';
+            const enNote = opt.en || CRYSTAL_BANK[target.bankKey].qCode;
+            const zhNote = opt.zh || CRYSTAL_BANK[target.bankKey].qCode;
+            GAME.feedbackKey = 'trap';
+            GAME.feedbackKind = 'trap';
+            GAME.feedbackCustomEn = enNote;
+            GAME.feedbackCustomZh = zhNote;
+            const ruleTag = opt.trapRule || target.rule;
+            if (!GAME.trapsLog.some((t) => t.qCode === target.qCode && t.rule === ruleTag)) {
+              GAME.trapsLog.push({ qCode: target.qCode, rule: ruleTag, en: enNote, zh: zhNote });
+            }
+            fxBeam = { kind: 'trap', lane: target.lane, x: target.x, color: '#b91c1c' };
+            fxTicks = 2;
+            if (GAME.gateHp <= 0) {
+              GAME.status = 'lost';
+              uiState = 'ended';
+              playerActorState = 'fail';
+              playerActorRev += 1;
+              playCue('gate-breach', 'loss', fromUserGesture);
+            } else {
+              playerActorState = 'react';
+              playerActorRev += 1;
+              playerReactTicks = 1;
+              playCue('trap-hit', 'mistake', fromUserGesture);
+            }
+          }
+          syncDOM();
+          renderWorld();
+          return true;
+        }
+
+        return false;
+      }
+
+      function computeLegalActions() {
+        const t = LOCALES[currentLang] || LOCALES.en;
+        if (GAME.status !== 'playing') {
+          return [{ id: 'restart', label: t.btnPlayAgain }];
+        }
+        const acts = [];
+        if (GAME.beat === 1) {
+          for (const tk of TOOL_ORDER) {
+            acts.push({ id: `tool-${tk}`, type: 'tool', label: t.tools[tk].name });
+          }
+        } else {
+          for (let i = 0; i < 4; i += 1) {
+            acts.push({ id: `split-${i}`, type: 'split', label: `Split ${i + 1}` });
+          }
+        }
+        if (GAME.pulseCharge >= 5) {
+          acts.push({ id: 'pulse', type: 'pulse', label: t.pulseReady });
+        }
+        acts.push({ id: 'wait', idle: true, label: 'Wait', input: { kind: 'time', everyMs: 450 } });
+        return acts;
+      }
+
+      function computeActionTags(actionInput) {
+        const id = typeof actionInput === 'string' ? actionInput : actionInput?.id;
+        if (!id || id === 'wait' || id === 'restart' || id === 'pulse' || id.startsWith('lane-')) return [];
+        const target = GAME.enemies.find((e) => e.uid === GAME.targetUid);
+        if (!target) return [];
+        if (id.startsWith('tool-') && GAME.beat === 1) {
+          const toolKey = id.slice(5);
+          return toolKey === target.tool ? [`${target.rule}:follow`] : [`${target.rule}:violate`];
+        }
+        if (id.startsWith('split-') && GAME.beat === 2) {
+          const idx = Number(id.slice(6));
+          const opt = target.options[idx];
+          if (!opt) return [];
+          const rule = opt.trapRule || target.rule;
+          return opt.correct ? [`${target.rule}:follow`] : [`${rule}:violate`];
+        }
+        return [];
+      }
+
+      function cloneGameFast(src = GAME) {
+        return {
+          ...src,
+          waveQueue: src.waveQueue.slice(),
+          enemies: src.enemies.map((e) => ({ ...e })),
+          trapsLog: src.trapsLog.map((t) => ({ ...t }))
+        };
+      }
+
+      function snapshotGame() {
+        return {
+          GAME: cloneGameFast(GAME),
+          uiState,
+          playerActorState,
+          playerActorRev,
+          playerActionId,
+          playerReactTicks,
+          fxBeam: fxBeam ? { ...fxBeam } : null,
+          fxTicks
+        };
+      }
+
+      function restoreGame(snap) {
+        if (!snap || !snap.GAME) return;
+        const src = snap.GAME;
+        Object.assign(GAME, {
+          ...src,
+          waveQueue: src.waveQueue.slice(),
+          enemies: src.enemies.map((e) => ({ ...e })),
+          trapsLog: src.trapsLog.map((t) => ({ ...t }))
+        });
+        uiState = snap.uiState || (GAME.status === 'playing' ? 'playing' : 'ended');
+        playerActorState = snap.playerActorState || 'idle';
+        playerActorRev = snap.playerActorRev || 1;
+        playerActionId = snap.playerActionId || 'restore';
+        playerReactTicks = snap.playerReactTicks || 0;
+        fxBeam = snap.fxBeam ? { ...snap.fxBeam } : null;
+        fxTicks = snap.fxTicks || 0;
+        uiClockMs = null;
+        if (!suppressNotifications) {
+          syncDOM();
+          renderWorld();
+        }
+      }
+
+      function syncDOM() {
+        layoutDirty = true;
+        if (suppressNotifications) return;
+        const t = LOCALES[currentLang] || LOCALES.en;
+        document.documentElement.lang = currentLang;
+        document.documentElement.dataset.gaState = GAME.status !== 'playing' ? 'ended' : uiState;
+
+        document.querySelector('[data-ga-copy="title"]').textContent = t.title;
+        document.querySelector('[data-ga-copy="subtitle"]').textContent = t.subtitle;
+        document.getElementById('btn-lang').textContent = currentLang === 'zh-HK' ? 'EN' : '\u7e41\u4e2d';
+        document.getElementById('link-atelier').textContent = t.backAtelier;
+        document.getElementById('link-hub').textContent = t.backHub;
+        document.getElementById('btn-mode').textContent = GAME.mode === 'campaign' ? t.modeCampaign : t.modeEndless;
+        document.getElementById('btn-pace').textContent =
+          GAME.pace === 'chill' ? t.paceChill : GAME.pace === 'blitz' ? t.paceBlitz : t.paceStandard;
+
+        const pauseBtn = document.getElementById('btn-pause');
+        pauseBtn.textContent = t.btnPause;
+        pauseBtn.hidden = uiState !== 'playing' || GAME.status !== 'playing';
+        const resetBtn = document.getElementById('btn-reset');
+        resetBtn.textContent = t.btnReset;
+        resetBtn.hidden = uiState === 'ready';
+
+        const muteBtn = document.getElementById('btn-mute');
+        muteBtn.textContent = AUDIO.muted ? t.muteOff : t.muteOn;
+        muteBtn.setAttribute('aria-pressed', String(AUDIO.muted));
+
+        // Meters
+        document.getElementById('lbl-wave').textContent = t.waveLabel;
+        document.getElementById('val-wave').textContent = GAME.mode === 'campaign' ? `${GAME.wave}/4` : `${GAME.wave}`;
+        document.getElementById('lbl-gate').textContent = t.gateLabel;
+        document.getElementById('val-gate').textContent = `${GAME.gateHp}/3`;
+        const gateMeter = document.getElementById('meter-gate');
+        const gateWarn = document.getElementById('warn-gate');
+        const gateDanger = GAME.gateHp <= 1;
+        gateMeter.dataset.gaLevel = gateDanger ? 'danger' : 'ok';
+        gateWarn.textContent = t.gateWarning;
+        gateWarn.hidden = !gateDanger;
+        document.getElementById('lbl-score').textContent = t.scoreLabel;
+        document.getElementById('val-score').textContent = String(GAME.score);
+        document.getElementById('lbl-combo').textContent = t.comboLabel;
+        document.getElementById('val-combo').textContent = `x${GAME.combo}`;
+
+        // Overlays
+        const readyPanel = document.getElementById('ready-panel');
+        readyPanel.hidden = uiState !== 'ready' || GAME.status !== 'playing';
+        document.getElementById('ready-title').textContent = t.readyTitle;
+        document.getElementById('ready-goal').textContent = t.readyGoal;
+        document.getElementById('ready-rule-1').textContent = t.readyRule1;
+        document.getElementById('ready-rule-2').textContent = t.readyRule2;
+        document.getElementById('btn-start').textContent = t.btnStart;
+
+        const pausePanel = document.getElementById('pause-panel');
+        pausePanel.hidden = uiState !== 'paused' || GAME.status !== 'playing';
+        document.getElementById('paused-title').textContent = t.pausedTitle;
+        document.getElementById('btn-resume').textContent = t.btnResume;
+        document.getElementById('btn-pause-reset').textContent = t.btnReset;
+
+        const target = selectFrontTarget();
+        const badgeEl = document.getElementById('target-badge');
+        const exprEl = document.getElementById('target-expr');
+        const beatEl = document.getElementById('beat-prompt');
+        if (GAME.status === 'playing') {
+          beatEl.setAttribute('data-ga-prompt', GAME.beat === 1 ? 'tool' : 'split');
+        } else {
+          beatEl.removeAttribute('data-ga-prompt');
+        }
+
+        if (target) {
+          const bank = CRYSTAL_BANK[target.bankKey];
+          badgeEl.textContent = currentLang === 'zh-HK' ? bank.badgeZh : bank.badgeEn;
+          exprEl.innerHTML = bank.exprHtml;
+          beatEl.textContent = GAME.beat === 1 ? t.beat1Hint : t.beat2Hint;
+        } else {
+          badgeEl.textContent = t.waveLabel;
+          exprEl.textContent = GAME.status === 'won' ? t.winBanner : t.lossBanner;
+          beatEl.textContent = GAME.status === 'won' ? t.dossierNoTraps : t.gateCause;
+        }
+
+        document.getElementById('goal-line').textContent = GAME.beat === 1 ? t.goalTool : t.goalSplit;
+        const fbEl = document.getElementById('battle-feedback');
+        if (GAME.turnSeq > 0 && /^(tool|split)-/.test(playerActionId || '')) {
+          fbEl.setAttribute('data-ga-confirmed', playerActionId);
+        } else {
+          fbEl.removeAttribute('data-ga-confirmed');
+        }
+        fbEl.className = `feedback-bar ${GAME.feedbackKind === 'good' ? 'good' : GAME.feedbackKind === 'warn' ? 'warn' : GAME.feedbackKind === 'trap' ? 'trap' : ''}`;
+        if (GAME.feedbackKey === 'wave') {
+          const wt = GAME.mode === 'endless' ? t.waveTitles[4] : (t.waveTitles[GAME.wave - 1] || t.waveTitles[0]);
+          fbEl.textContent = wt;
+        } else if (GAME.feedbackKey === 'trap') {
+          const msg = currentLang === 'zh-HK' ? GAME.feedbackCustomZh : GAME.feedbackCustomEn;
+          fbEl.textContent = `${t.feedback.trapPrefix} ${msg}`;
+        } else {
+          fbEl.textContent = t.feedback[GAME.feedbackKey] || t.waveTitles[0];
+        }
+
+        // Update Tools (Beat 1)
+        const activePlay = GAME.status === 'playing' && uiState !== 'paused';
+        TOOL_ORDER.forEach((tk) => {
+          const btn = document.getElementById(`tool-${tk}`);
+          if (!btn) return;
+          btn.querySelector('.tool-label').textContent = t.tools[tk].short;
+          const enableTool = activePlay && GAME.beat === 1;
+          btn.disabled = !enableTool;
+          btn.setAttribute('aria-disabled', String(!enableTool));
+          btn.classList.toggle('locked-tool', GAME.beat === 2 && GAME.lockedTool === tk);
+        });
+
+        // Update Pulse
+        const pulseBtn = document.getElementById('btn-pulse');
+        const pulseReady = activePlay && GAME.pulseCharge >= 5;
+        pulseBtn.disabled = !pulseReady;
+        pulseBtn.setAttribute('aria-disabled', String(!pulseReady));
+        document.getElementById('pulse-label').textContent =
+          GAME.pulseCharge >= 5 ? t.pulseReady : `${t.pulseCharging} ${GAME.pulseCharge}/5`;
+
+        // Update Split Cards (Beat 2)
+        for (let i = 0; i < 4; i += 1) {
+          const sBtn = document.getElementById(`split-${i}`);
+          const sMath = document.getElementById(`split-math-${i}`);
+          const enableSplit = Boolean(target) && activePlay && GAME.beat === 2;
+          sBtn.disabled = !enableSplit;
+          sBtn.setAttribute('aria-disabled', String(!enableSplit));
+          if (target && target.options[i]) {
+            sMath.innerHTML = target.options[i].html;
+          } else {
+            sMath.textContent = '---';
+          }
+        }
+
+        // Dossier Overlay on terminal state
+        const dossier = document.getElementById('dossier-panel');
+        if (GAME.status === 'playing') {
+          dossier.hidden = true;
+        } else {
+          dossier.hidden = false;
+          const isLoss = GAME.status === 'lost';
+          const dHead = document.getElementById('dossier-head');
+          dHead.classList.toggle('lost', isLoss);
+          document.getElementById('dossier-banner').textContent = isLoss ? t.lossBanner : t.winBanner;
+          const causeEl = document.getElementById('dossier-cause');
+          causeEl.textContent = t.gateCause;
+          causeEl.hidden = !isLoss;
+
+          let playerName = t.guestName;
+          try {
+            const p = JSON.parse(safeReadStorage('mathHub_player') || '{}');
+            if (p && p.name) playerName = p.name;
+          } catch (_e) {}
+
+          const acc = GAME.attempts > 0 ? Math.round((GAME.correctHits / GAME.attempts) * 100) : 100;
+          const rank = !isLoss && acc >= 90 ? 'S' : !isLoss && acc >= 75 ? 'A' : !isLoss ? 'B' : 'C';
+          const xpEarned = Math.max(15, Math.min(180, Math.round(GAME.shatters * 12 + (!isLoss ? 40 : 10))));
+
+          document.getElementById('lbl-dossier-player').textContent = t.dossierPlayer;
+          document.getElementById('val-dossier-player').textContent = playerName;
+          document.getElementById('lbl-dossier-rank').textContent = t.dossierRank;
+          document.getElementById('val-dossier-rank').textContent = rank;
+          document.getElementById('lbl-dossier-accuracy').textContent = t.dossierAccuracy;
+          document.getElementById('val-dossier-accuracy').textContent = `${acc}%`;
+          document.getElementById('lbl-dossier-combo').textContent = t.dossierCombo;
+          document.getElementById('val-dossier-combo').textContent = `x${GAME.maxCombo}`;
+          document.getElementById('dossier-xp').textContent = `+${xpEarned} XP`;
+
+          document.getElementById('lbl-dossier-traps').textContent = t.dossierTrapsTitle;
+          const trapUl = document.getElementById('dossier-trap-list');
+          trapUl.innerHTML = '';
+          if (!GAME.trapsLog.length) {
+            const li = document.createElement('li');
+            li.textContent = t.dossierNoTraps;
+            trapUl.appendChild(li);
+          } else {
+            GAME.trapsLog.slice(0, 5).forEach((item) => {
+              const li = document.createElement('li');
+              li.textContent = `${item.qCode} (${item.rule}): ${currentLang === 'zh-HK' ? item.zh : item.en}`;
+              trapUl.appendChild(li);
+            });
+          }
+
+          document.getElementById('btn-dossier-reset').textContent = t.btnReset;
+          document.getElementById('btn-dossier-restart').textContent = t.btnPlayAgain;
+          document.getElementById('btn-try-endless').textContent = t.btnTryEndless;
+        }
+      }
+
+      let layoutCache = null;
+      let layoutDirty = true;
+      window.addEventListener('resize', () => { layoutDirty = true; });
+
+      function renderWorld() {
+        if (suppressNotifications) return;
+        const canvas = document.getElementById('battlefield');
+        if (!canvas) return;
+        if (layoutDirty || !layoutCache) {
+          const rect = canvas.getBoundingClientRect();
+          const dockEl = document.getElementById('tactical-dock');
+          layoutCache = {
+            w: Math.max(300, Math.floor(rect.width || 640)),
+            h: Math.max(300, Math.floor(rect.height || 460)),
+            dockH: dockEl ? Math.ceil(dockEl.getBoundingClientRect().height || 180) : 180,
+          };
+          layoutDirty = false;
+        }
+        const { w, h, dockH } = layoutCache;
+        const playH = Math.max(150, h - dockH - 8);
+        const hitboxes = document.querySelector('.lane-hitboxes');
+        if (hitboxes) hitboxes.style.height = `${playH}px`;
+
+        const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        if (GAME.status === 'won') {
+          grad.addColorStop(0, '#ecfdf5');
+          grad.addColorStop(1, '#fffbeb');
+        } else if (GAME.status === 'lost') {
+          grad.addColorStop(0, '#fff1f2');
+          grad.addColorStop(1, '#fecdd3');
+        } else if (GAME.freezeTimer > 0) {
+          grad.addColorStop(0, '#eff6ff');
+          grad.addColorStop(1, '#d1fae5');
+        } else {
+          grad.addColorStop(0, '#fffafc');
+          grad.addColorStop(1, '#f3ecff');
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Textured sunlit Atelier terrace floor behind tactical dock (keeps visual warmth + anti-flat detail)
+        ctx.fillStyle = 'rgba(252, 231, 243, 0.34)';
+        ctx.fillRect(0, playH, w, h - playH);
+        ctx.strokeStyle = 'rgba(157, 23, 77, 0.12)';
+        ctx.lineWidth = 1;
+        for (let tx = 0; tx < w; tx += 36) {
+          ctx.beginPath();
+          ctx.moveTo(tx, playH);
+          ctx.lineTo(tx, h);
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.moveTo(0, playH);
+        ctx.lineTo(w, playH);
+        ctx.strokeStyle = 'rgba(157, 23, 77, 0.28)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        const laneH = playH / 3;
+        for (let i = 0; i < 3; i += 1) {
+          const ly = i * laneH;
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.72)' : 'rgba(252,231,243,0.42)';
+          ctx.fillRect(w * 0.12, ly + 5, w * 0.85, laneH - 10);
+          ctx.strokeStyle = 'rgba(157, 23, 77, 0.18)';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(w * 0.12, ly + 5, w * 0.85, laneH - 10);
+
+          ctx.beginPath();
+          ctx.setLineDash([7, 6]);
+          ctx.moveTo(w * 0.15, ly + laneH / 2);
+          ctx.lineTo(w * 0.94, ly + laneH / 2);
+          ctx.strokeStyle = 'rgba(91, 33, 182, 0.18)';
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        const gateX = w * 0.12;
+        ctx.fillStyle = GAME.status === 'lost' ? '#991b1b' : GAME.status === 'won' ? '#047857' : '#9d174d';
+        ctx.fillRect(gateX - 10, 10, 12, playH - 20);
+        ctx.beginPath();
+        ctx.arc(gateX - 4, playH / 2, 14, 0, Math.PI * 2);
+        ctx.fillStyle = GAME.status === 'lost' ? '#fecdd3' : '#fce7f3';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = GAME.status === 'lost' ? '#b91c1c' : '#9d174d';
+        ctx.stroke();
+
+        for (let i = 0; i < 3; i += 1) {
+          const hy = playH * 0.25 + i * (playH * 0.25);
+          const hx = gateX * 0.45;
+          const alive = i < GAME.gateHp;
+          ctx.beginPath();
+          ctx.arc(hx, hy, 8, 0, Math.PI * 2);
+          ctx.fillStyle = alive ? '#db2777' : 'rgba(45,34,53,0.16)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = alive ? '#831843' : '#9ca3af';
+          ctx.stroke();
+        }
+
+        const gy = playH * (GAME.enemies.length && GAME.targetUid ? (GAME.enemies.find((e) => e.uid === GAME.targetUid)?.lane ?? 1) * 0.333 + 0.167 : 0.5);
+        const gx = gateX + 24;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(gx, gy - 15);
+        ctx.lineTo(gx - 12, gy + 15);
+        ctx.lineTo(gx + 12, gy + 15);
+        ctx.closePath();
+        ctx.fillStyle = playerActorState === 'fail' ? '#b91c1c' : playerActorState === 'celebrate' ? '#047857' : '#5b21b6';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(gx, gy - 17, 9, 0, Math.PI * 2);
+        ctx.fillStyle = '#fde68a';
+        ctx.fill();
+        ctx.strokeStyle = '#9d174d';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(gx + 8, gy - 5);
+        ctx.lineTo(gx + 24, gy - 12);
+        ctx.strokeStyle = '#db2777';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(gx + 25, gy - 12, 5, 0, Math.PI * 2);
+        ctx.fillStyle = playerActorState === 'work' ? '#047857' : '#db2777';
+        ctx.fill();
+        ctx.restore();
+
+        if (fxBeam && fxTicks > 0) {
+          ctx.save();
+          if (fxBeam.kind === 'pulse') {
+            ctx.beginPath();
+            ctx.arc(gx, playH / 2, w * 0.45, -0.5, 0.5);
+            ctx.strokeStyle = '#047857';
+            ctx.lineWidth = 6;
+            ctx.stroke();
+          } else {
+            const tx = w * Math.max(0.16, Math.min(0.95, fxBeam.x));
+            const ty = (fxBeam.lane + 0.5) * laneH;
+            ctx.beginPath();
+            ctx.moveTo(gx + 24, gy - 12);
+            ctx.lineTo(tx, ty);
+            ctx.strokeStyle = fxBeam.color || '#db2777';
+            ctx.lineWidth = 5;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(tx, ty, 20, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(219, 39, 119, 0.22)';
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        if (GAME.freezeTimer > 0) {
+          ctx.strokeStyle = '#047857';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(4, 4, w - 8, playH - 8);
+        }
+
+        for (const enemy of GAME.enemies) {
+          const bank = CRYSTAL_BANK[enemy.bankKey];
+          const ex = w * Math.max(0.16, Math.min(0.94, enemy.x));
+          const ey = (enemy.lane + 0.5) * laneH;
+          const isTarget = enemy.uid === GAME.targetUid;
+          const cardW = Math.min(180, Math.max(114, w * 0.24));
+          const cardH = Math.min(48, Math.max(30, laneH - 12));
+
+          if (isTarget) {
+            ctx.beginPath();
+            ctx.roundRect(ex - cardW / 2 - 4, ey - cardH / 2 - 4, cardW + 8, cardH + 8, 12);
+            ctx.strokeStyle = enemy.lockedTool ? '#047857' : '#db2777';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.roundRect(ex - cardW / 2, ey - cardH / 2, cardW, cardH, 10);
+          ctx.fillStyle = enemy.lockedTool ? '#ecfdf5' : '#ffffff';
+          ctx.fill();
+          ctx.strokeStyle = bank.accent;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(ex - cardW / 2 + 13, ey - 8);
+          ctx.lineTo(ex - cardW / 2 + 21, ey);
+          ctx.lineTo(ex - cardW / 2 + 13, ey + 8);
+          ctx.lineTo(ex - cardW / 2 + 5, ey);
+          ctx.closePath();
+          ctx.fillStyle = enemy.lockedTool ? '#047857' : bank.accent;
+          ctx.fill();
+
+          ctx.fillStyle = '#2d2235';
+          ctx.font = `700 ${w < 460 ? 11 : 13}px Georgia, serif`;
+          ctx.textBaseline = 'middle';
+          ctx.fillText(bank.canvasText, ex - cardW / 2 + 26, ey, cardW - 32);
+        }
+
+        if (GAME.status === 'won') {
+          const petals = ['#047857', '#db2777', '#5b21b6', '#d97706'];
+          for (let i = 0; i < 16; i += 1) {
+            ctx.beginPath();
+            ctx.arc(((i * 67 + 29) % w), ((i * 43 + 21) % playH), 7, 0, Math.PI * 2);
+            ctx.fillStyle = petals[i % petals.length];
+            ctx.fill();
+          }
+        } else if (GAME.status === 'lost') {
+          ctx.strokeStyle = '#991b1b';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(gateX + 4, 20);
+          ctx.lineTo(gateX + 54, playH * 0.45);
+          ctx.lineTo(gateX + 18, playH * 0.72);
+          ctx.lineTo(gateX + 68, playH - 18);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      // Wire Lifecycle Controls
+      function startPlayFromReady(fromUserGesture = true) {
+        if (uiState !== 'ready' || GAME.status !== 'playing') return;
+        uiState = 'playing';
+        uiClockMs = performance.now();
+        syncDOM();
+        renderWorld();
+        playCue('open-gate', 'ack', fromUserGesture);
+      }
+
+      function pausePlay() {
+        if (uiState !== 'playing' || GAME.status !== 'playing') return;
+        uiState = 'paused';
+        syncDOM();
+        renderWorld();
+      }
+
+      function resumePlay() {
+        if (uiState !== 'paused' || GAME.status !== 'playing') return;
+        uiState = 'playing';
+        uiClockMs = performance.now();
+        syncDOM();
+        renderWorld();
+      }
+
+      function resetToReady() {
+        resetEpisode(GAME.seed, { nextUiState: 'ready' });
+      }
+
+      document.getElementById('btn-start').addEventListener('click', () => { apiDriven = false; startPlayFromReady(true); });
+      document.getElementById('btn-pause').addEventListener('click', () => pausePlay());
+      document.getElementById('btn-resume').addEventListener('click', () => { apiDriven = false; resumePlay(); });
+      document.getElementById('btn-reset').addEventListener('click', () => resetToReady());
+      document.getElementById('btn-pause-reset').addEventListener('click', () => resetToReady());
+      document.getElementById('btn-dossier-reset').addEventListener('click', () => resetToReady());
+
+      // Wire Gameplay Actions (user clicks require uiState === 'playing')
+      TOOL_ORDER.forEach((tk) => {
+        const el = document.getElementById(`tool-${tk}`);
+        el.addEventListener('click', () => {
+          executeAction(`tool-${tk}`, true);
+        });
+      });
+
+      for (let i = 0; i < 4; i += 1) {
+        const el = document.getElementById(`split-${i}`);
+        el.addEventListener('click', () => {
+          executeAction(`split-${i}`, true);
+        });
+      }
+
+      document.getElementById('btn-pulse').addEventListener('click', () => {
+        executeAction('pulse', true);
+      });
+
+      document.querySelectorAll('.lane-hit').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          executeAction(`lane-${btn.dataset.lane}`, true);
+        });
+      });
+
+      document.getElementById('btn-dossier-restart').addEventListener('click', () => {
+        executeAction('restart', true);
+      });
+
+      document.getElementById('btn-try-endless').addEventListener('click', () => {
+        resetEpisode(GAME.seed, { mode: 'endless', nextUiState: 'playing' });
+        playCue('retry-reset', 'ack', true);
+      });
+
+      document.getElementById('btn-mode').addEventListener('click', () => {
+        const nextMode = GAME.mode === 'campaign' ? 'endless' : 'campaign';
+        resetEpisode(GAME.seed, { mode: nextMode, nextUiState: 'playing' });
+        playCue('tool-lock', 'contact', true);
+      });
+
+      document.getElementById('btn-pace').addEventListener('click', () => {
+        const order = ['chill', 'standard', 'blitz'];
+        GAME.pace = order[(order.indexOf(GAME.pace) + 1) % order.length];
+        syncDOM();
+        renderWorld();
+      });
+
+      document.getElementById('btn-lang').addEventListener('click', () => {
+        currentLang = currentLang === 'en' ? 'zh-HK' : 'en';
+        safeWriteStorage('mathHub_lang', currentLang === 'zh-HK' ? 'zh' : 'en');
+        syncDOM();
+        renderWorld();
+      });
+
+      document.getElementById('btn-mute').addEventListener('click', () => {
+        AUDIO.muted = !AUDIO.muted;
+        safeWriteStorage('mathHub_muted', AUDIO.muted ? 'true' : 'false');
+        syncMuteGain();
+        syncDOM();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.isComposing || e.keyCode === 229) return;
+        const k = e.key.toLowerCase();
+
+        if (uiState === 'ready') {
+          if (k === 'enter' || k === ' ') {
+            e.preventDefault();
+            startPlayFromReady(true);
+          }
+          return;
+        }
+        if (k === 'escape') {
+          if (uiState === 'playing') { pausePlay(); return; }
+          if (uiState === 'paused') { resumePlay(); return; }
+        }
+        if (k === 'r' && (uiState === 'paused' || uiState === 'ended')) {
+          e.preventDefault();
+          resetToReady();
+          return;
+        }
+        if (uiState !== 'playing') return;
+
+        if (k >= '1' && k <= '6') {
+          executeAction(`tool-${TOOL_ORDER[Number(k) - 1]}`, true);
+        } else if (k === 'q') {
+          executeAction('split-0', true);
+        } else if (k === 'w') {
+          executeAction('split-1', true);
+        } else if (k === 'e') {
+          executeAction('split-2', true);
+        } else if (k === 'r') {
+          executeAction('split-3', true);
+        } else if (k === ' ') {
+          if (GAME.status === 'playing' && GAME.pulseCharge >= 5) {
+            e.preventDefault();
+            executeAction('pulse', true);
+          }
+        }
+      });
+
+      window.addEventListener('resize', () => renderWorld());
+
+      // Public Game-Anything API v1
+      window.__GA__ = {
+        version: 1,
+        reset: (seed) => { const r = resetEpisode(seed); apiDriven = true; return r; },
+        state: () => cloneGameFast(GAME),
+        status: () => GAME.status,
+        legalActions: () => computeLegalActions(),
+        step: (action) => executeAction(action, false),
+        progress: () => {
+          if (GAME.status === 'won') return 1;
+          return Math.max(0, Math.min(0.999, GAME.clearedProgressUnits / Math.max(1, GAME.totalUnits)));
+        },
+        snapshot: () => snapshotGame(),
+        restore: (snap) => restoreGame(snap),
+        actionTags: (action) => computeActionTags(action),
+        phase: () => (GAME.mode === 'endless' ? 'endless' : `wave-${GAME.wave}`),
+        structureParameters: () => cloneRuleParams(ruleParams),
+        setStructureParameter: (ruleId, key, val) => {
+          if (ruleParams[ruleId] && Object.hasOwn(ruleParams[ruleId], key)) {
+            ruleParams[ruleId][key] = val;
+          }
+        },
+        withoutNotifications: (fn) => {
+          suppressNotifications = true;
+          try {
+            return fn();
+          } finally {
+            suppressNotifications = false;
+          }
+        }
+      };
+
+      // Scene Life Cast Contract
+      window.__GA_LIFE__ = () => {
+        const worldEl = document.getElementById('world-stage');
+        const canvasEl = document.getElementById('battlefield');
+        const dockEl = document.getElementById('tactical-dock');
+        const wRect = worldEl ? worldEl.getBoundingClientRect() : { left: 0, top: 0, width: 640, height: 420 };
+        const cRect = canvasEl ? canvasEl.getBoundingClientRect() : { left: 0, top: 0, width: 600, height: 400 };
+        const offX = cRect.left - wRect.left;
+        const offY = cRect.top - wRect.top;
+        const cw = Math.max(200, cRect.width || 600);
+        const ch = Math.max(200, cRect.height || 400);
+        const dockH = dockEl ? Math.ceil(dockEl.getBoundingClientRect().height || 180) : 180;
+        const playH = Math.max(150, ch - dockH - 8);
+
+        const actors = [
+          {
+            id: 'atelier-guardian',
+            role: 'player',
+            state: playerActorState,
+            action: playerActionId,
+            revision: playerActorRev,
+            x: Math.round(offX + cw * 0.16),
+            y: Math.round(offY + playH * 0.42),
+            height: 40
+          }
+        ];
+
+        for (const e of GAME.enemies) {
+          actors.push({
+            id: `crystal-${e.uid}`,
+            role: 'npc',
+            state: e.actorState || 'walk',
+            action: playerActionId,
+            revision: e.rev || 1,
+            x: Math.round(offX + cw * Math.max(0.22, Math.min(0.88, e.x))),
+            y: Math.round(offY + playH * ((e.lane + 0.5) / 3) - 18),
+            height: 36
+          });
+        }
+
+        return {
+          actors,
+          depth: {
+            mode: 'orthographic',
+            origin: { x: Math.round(offX + cw * 0.15), y: Math.round(offY + playH * 0.78) },
+            across: { x: Math.round(offX + cw * 0.85), y: Math.round(offY + playH * 0.78) },
+            away: { x: Math.round(offX + cw * 0.15), y: Math.round(offY + playH * 0.22) },
+            raised: { x: Math.round(offX + cw * 0.15), y: Math.round(offY + playH * 0.55) }
+          }
+        };
+      };
+
+      // Boot cleanly in ready state
+      resetEpisode(initialSeed, { nextUiState: 'ready' });
+      let lastPoseResetRev = 0;
+
+      let lastDomSig = '';
+      function tickFrame(now) {
+        if (uiClockMs === null) {
+          uiClockMs = now;
+        } else {
+          const dt = Math.min(0.05, Math.max(0, (now - uiClockMs) / 1000));
+          uiClockMs = now;
+          if (GAME.status === 'playing' && (playerActorState === 'work' || playerActorState === 'react')) {
+            if (lastPoseResetRev !== playerActorRev) {
+              lastPoseResetRev = playerActorRev;
+            } else if (dt >= 0.014) {
+              playerActorState = 'idle';
+              playerActorRev += 1;
+              lastPoseResetRev = playerActorRev;
+            }
+          }
+          if (GAME.status === 'playing' && uiState === 'playing' && !apiDriven && !FAST_STEP_MODE && dt > 0) {
+            const changed = advanceSimulation(dt);
+            if (changed) {
+              const sig = [GAME.status, GAME.beat, GAME.targetUid, GAME.wave, GAME.gateHp, GAME.score, GAME.combo,
+                GAME.pulseCharge, GAME.freezeTimer > 0, GAME.feedbackKey, GAME.enemies.length, GAME.shatters].join('|');
+              if (sig !== lastDomSig) {
+                lastDomSig = sig;
+                syncDOM();
+              }
+            }
+            renderWorld();
+          }
+        }
+        window.requestAnimationFrame(tickFrame);
+      }
+
+      window.requestAnimationFrame((t) => {
+        uiClockMs = t;
+        renderWorld();
+        window.__GA_READY__ = true;
+        window.requestAnimationFrame(tickFrame);
+      });
+    })();
+  </script>
+
+
+</body></html>
